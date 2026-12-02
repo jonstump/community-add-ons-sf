@@ -24,12 +24,17 @@ jobs:
       - name: Validate everything, and check the indexes are current
         run: python3 scripts/build_index.py --check
 
+      # Grimoire checks a layout parses; this checks the names it draws exist
+      # and that a phone layout reaches every value the desktop one shows.
+      - name: Check sheet layouts against their fields
+        run: python3 scripts/check_sheet_layouts.py character-sheets/*/
+
       # The assistant skills' helper scripts run on users' own machines, so
       # they carry real tests rather than schema checks alone.
       - name: Test the assistant skills' scripts
         run: |
           pip install pytest pymupdf
-          python3 -m pytest skills/tests -q -p no:cacheprovider
+          python3 -m pytest skills/tests scripts/tests -q -p no:cacheprovider
 
   # The other half of Grimoire's contract tests (grimoire issue #581). Grimoire's
   # CI checks these add-ons against its own code; this checks a change here
