@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-21T05:41:16Z",
+  "generated": "2026-12-02T21:47:43Z",
   "sheets": [
     {
       "id": "basic-fantasy",
@@ -265,6 +265,23 @@
       "license": "Chaosium Fan Material Policy",
       "license_url": "https://www.chaosium.com/fan-material-policy/",
       "attribution": "This character sheet uses trademarks and/or copyrights owned by Chaosium Inc/Moon Design Publications LLC, which are used under Chaosium Inc's Fan Material Policy. We are expressly prohibited from charging you to use or access this content. This character sheet is not published, endorsed, or specifically approved by Chaosium Inc. For more information about Chaosium Inc's products, please visit www.chaosium.com."
+    },
+    {
+      "id": "starfinder-2e",
+      "name": "Starfinder 2e",
+      "version": "1.0.0",
+      "path": "character-sheets/starfinder-2e/starfinder-2e.json",
+      "sha256": "8d79ad846ce6586ddfd0f4a49e1626065da93cecc5fc48ec33c0892c5aa4a36a",
+      "custom_layout": false,
+      "custom_mobile_layout": false,
+      "field_count": 84,
+      "system": "Starfinder 2e",
+      "description": "A character sheet for Starfinder 2e: proficiency ranks that add your level once trained, three saves, ranged strikes with ammunition, bulk-based encumbrance, credits, and rank-based spellcasting. Picking an ancestry, background or class fills in what it gives; every value can still be set by hand.",
+      "author": "jonstump",
+      "homepage": "https://paizo.com/orclicense",
+      "license": "ORC",
+      "license_url": "https://paizo.com/orclicense",
+      "attribution": "This product is based on the Starfinder Second Edition rules, published by Paizo Inc. under the ORC License. Starfinder is a trademark of Paizo Inc. See https://paizo.com/orclicense."
     },
     {
       "id": "traveller-2e",
