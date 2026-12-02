@@ -1,0 +1,19 @@
+# Starfinder Player Core / Tech Core Reserved Material notice (ORC License).
+# The list is seeded from setting terms found in the Foundry data at commit
+# 6b1bc5fd06080261a9ace4ab31307a9173a65f33; issue #5, the packs story,
+# finalizes it against the books' Reserved Material notice. One term per line;
+# # lines and blanks are ignored.
+Drift\w*
+Swarm
+Pact Worlds
+Triune
+Veskarium
+Golarion
+Starfinder Society
+Idari
+Damoritosh
+Abadar
+Akiton\w*
+Lao Shu Po
+Pharasma
+Gap
