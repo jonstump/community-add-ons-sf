@@ -109,7 +109,9 @@ class when the class has exactly one, and MUST be left for the player to choose
 when it has more than one. In Foundry's data Witchwarper offers Charisma or
 Intelligence, and Mystic and Witchwarper take their tradition from a subclass
 choice (a connection or a paradox), so for those classes the sheet MUST NOT
-fill a value the player has not chosen. A spellcaster's slots MUST follow its
+fill a value the player has not chosen. Technomancer's tradition is always
+arcane; Foundry's class data does not record it, so the converter's tradition
+map MUST supply it. A spellcaster's slots MUST follow its
 `caster_level`, and the sheet MUST track focus points.
 
 #### Scenario: Witchwarper key attribute
@@ -121,6 +123,11 @@ fill a value the player has not chosen. A spellcaster's slots MUST follow its
 
 - **WHEN** a player picks Soldier
 - **THEN** the key attribute is filled with Constitution, marked auto
+
+#### Scenario: Technomancer tradition
+
+- **WHEN** a player picks Technomancer
+- **THEN** the spell tradition is filled with Arcane, marked auto
 
 ### Requirement: Ranged Strikes and Gear
 

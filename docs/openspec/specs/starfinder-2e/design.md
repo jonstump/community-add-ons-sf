@@ -28,7 +28,9 @@ Facts established before drafting, from a sparse checkout of
   Intelligence). Mystic and Witchwarper take their tradition from a level-1
   subclass feature (connections: divine, primal, occult; paradoxes: arcane,
   occult) - the same shape as PF2E's Witch, which `import_pf2e.py` already
-  handles with an empty tradition.
+  handles with an empty tradition. Technomancer is always arcane, but
+  Foundry's class data does not say so, so the converter's sf2e tradition map
+  supplies it (as `TRADITIONS` does for Wizard).
 - Weapons carry `range`, `reload`, `ammo.capacity`, `expend` and `usage`;
   prices are stored in Foundry's `sp` denomination, which Starfinder uses for
   credits.
@@ -215,9 +217,6 @@ converter refactor can stay, since it is proven output-neutral for PF2E.
 
 - Does Starfinder 2E use any currency besides credits that a character
   tracks? If so, add a field in a minor version.
-- Is the Technomancer's tradition fixed in Foundry's data? The converter will
-  set it from the data if fixed and leave it for the player otherwise, so the
-  answer changes data, not the spec.
 - Which builder's export should the first SF2E importer read (Pathbuilder if
   it gains Starfinder, or Hephaistos 2E)?
 - Should a later spec let `starfinder-2e` characters pick from Pathfinder
@@ -243,6 +242,11 @@ Round 2 (depended on round 1):
    PF2E: drop them.*
 6. **Converter** - generalize or fork `import_pf2e.py`? → *Generalize*, with a
    byte-identical PF2E gate.
+
+Resolved after planning:
+
+7. **Technomancer tradition** (was an open question) → *Always arcane*; set in
+   the converter's tradition map, since Foundry's data does not record it.
 
 Call graphs were not generated (SPEC-0001/0002 round: "No"; the SF2E work is
 mostly data and a single script).
