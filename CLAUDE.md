@@ -94,3 +94,4 @@ When orchestrating multiple SDD plugin skills in a single session (e.g., running
 - **Default Mode**: per-epic
 - **Iteration Weeks**: 2
 - **SPEC-0003 Project**: 46 (https://github.com/users/jonstump/projects/46)
+- **SPEC-0004 Project**: 47 (https://github.com/users/jonstump/projects/47)
