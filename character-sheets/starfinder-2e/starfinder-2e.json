@@ -2,7 +2,7 @@
   "$schema": "../../schema/character-sheet.schema.json",
   "id": "starfinder-2e",
   "name": "Starfinder 2e",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "system": "Starfinder 2e",
   "description": "A character sheet for Starfinder 2e: proficiency ranks that add your level once trained, three saves, ranged strikes with ammunition, bulk-based encumbrance, credits, and rank-based spellcasting. Picking an ancestry, background or class fills in what it gives; every value can still be set by hand.",
   "author": "jonstump",
@@ -1767,5 +1767,7 @@
       "rule": "level > 1 or (strength <= 4 and dexterity <= 4 and constitution <= 4 and intelligence <= 4 and wisdom <= 4 and charisma <= 4)",
       "message": "At 1st level no attribute modifier can be above +4."
     }
-  ]
+  ],
+  "layout_file": "starfinder-2e.html",
+  "styles_file": "starfinder-2e.css"
 }

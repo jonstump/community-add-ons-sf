@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-02T21:47:43Z",
+  "generated": "2026-12-02T22:58:31Z",
   "sheets": [
     {
       "id": "basic-fantasy",
@@ -269,12 +269,20 @@
     {
       "id": "starfinder-2e",
       "name": "Starfinder 2e",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "character-sheets/starfinder-2e/starfinder-2e.json",
-      "sha256": "8d79ad846ce6586ddfd0f4a49e1626065da93cecc5fc48ec33c0892c5aa4a36a",
-      "custom_layout": false,
-      "custom_mobile_layout": false,
+      "sha256": "0f0242ac66b0c58040430347cf24362e70b9100969912bc3454b4357b3ceeb82",
+      "custom_layout": true,
+      "custom_mobile_layout": true,
       "field_count": 84,
+      "layout_path": "character-sheets/starfinder-2e/starfinder-2e.html",
+      "layout_sha256": "b99a5ccea85640e22ef11850cef9eda5ec5fc10c4a30a5e6ed50d48295191426",
+      "styles_path": "character-sheets/starfinder-2e/starfinder-2e.css",
+      "styles_sha256": "68c973d754d2ecbba298151691b36b2f954df5e629983010ecf9afc9456f4ef8",
+      "mobile_layout_path": "character-sheets/starfinder-2e/starfinder-2e.mobile.html",
+      "mobile_layout_sha256": "5d3032da9841f5ce5ad29ec29c3e3ac224ee87d857d8e2fdffa3adc9d94deb85",
+      "mobile_styles_path": "character-sheets/starfinder-2e/starfinder-2e.mobile.css",
+      "mobile_styles_sha256": "1ba121fdba90ca9bea68820c0c92d9d191e7407deea0c217426df344f9c8cd4d",
       "system": "Starfinder 2e",
       "description": "A character sheet for Starfinder 2e: proficiency ranks that add your level once trained, three saves, ranged strikes with ammunition, bulk-based encumbrance, credits, and rank-based spellcasting. Picking an ancestry, background or class fills in what it gives; every value can still be set by hand.",
       "author": "jonstump",
