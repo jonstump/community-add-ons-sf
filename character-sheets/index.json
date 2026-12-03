@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-03T02:05:53Z",
+  "generated": "2026-12-03T03:59:19Z",
   "sheets": [
     {
       "id": "basic-fantasy",
@@ -294,12 +294,20 @@
     {
       "id": "starfinder-2e-starship",
       "name": "Starfinder 2e Starship",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "character-sheets/starfinder-2e-starship/starfinder-2e-starship.json",
-      "sha256": "ebdbbb183d2fbe7923e156684ae0c89199425e69d72acf429c977e3b78e4feb9",
-      "custom_layout": false,
-      "custom_mobile_layout": false,
+      "sha256": "7a0be79dd8972b720d19aacd671ebbd3884a5b5af3e9d4f3c2ac77c2b9dcc265",
+      "custom_layout": true,
+      "custom_mobile_layout": true,
       "field_count": 31,
+      "layout_path": "character-sheets/starfinder-2e-starship/starfinder-2e-starship.html",
+      "layout_sha256": "d7334486319a84154e92ddea2d01bf555c86d69d20191118a1b3836ffb0fe78c",
+      "styles_path": "character-sheets/starfinder-2e-starship/starfinder-2e-starship.css",
+      "styles_sha256": "ac90b56f833c6da1ac9d1c436837980226a4dd2814efdb8031f322e46a932bd9",
+      "mobile_layout_path": "character-sheets/starfinder-2e-starship/starfinder-2e-starship.mobile.html",
+      "mobile_layout_sha256": "4b3efd6d5b380f07bbd532de69f96e1e9cac4b5458c049e9fd78861350b2541f",
+      "mobile_styles_path": "character-sheets/starfinder-2e-starship/starfinder-2e-starship.mobile.css",
+      "mobile_styles_sha256": "ae475ba68be74e81315366e6288d77911742ac723e1d0b6daaa7e837c2b2802d",
       "system": "Starfinder 2e",
       "description": "A starship sheet for Starfinder 2e tactical starship combat: pick a frame and a level and the ship's Hull Points, Shield Points, AC, saves, Speed, sensor range and expansion bays fill in from the frame tables, each one still yours to override.",
       "author": "jonstump",

@@ -1,0 +1,258 @@
+/* Starfinder 2e starship sheet.
+   A ship's readouts: flat panels with a thin accent rule along the top, small
+   uppercase captions, and the worked-out values - Armor Class and the three
+   saves - in large tabular figures. Hull is green, shields blue and the
+   compromised boxes the danger colour. Every colour is an app token, so a
+   theme restyles it. */
+
+.sheet-sfs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--text);
+}
+
+.gc-tabpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* --- shared ---------------------------------------------------------------- */
+
+.panel {
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: 6px;
+  background: var(--bg-card);
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cap {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.of,
+.op {
+  font-size: 12px;
+  color: var(--text-muted);
+  align-self: center;
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+/* --- identity -------------------------------------------------------------- */
+
+.ident {
+  border-top: 3px solid var(--gold);
+}
+
+.ident-name input {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ident-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 80px 1.5fr;
+  gap: 10px;
+}
+
+/* --- the ship tab ---------------------------------------------------------- */
+
+.deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cur-max {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.gauge.hull .cur-max input {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.gauge.shields .cur-max input {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.damage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.damage .gc-pips {
+  color: var(--danger);
+}
+
+.recovery {
+  margin: 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline .cap {
+  min-width: 70px;
+}
+
+.readout {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+  font-variant: tabular-nums;
+}
+
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.term {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 72px;
+}
+
+.circumstance {
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.save-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 70px 1fr 1fr;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.save-name {
+  font-weight: 600;
+}
+
+.save-total {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant: tabular-nums;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* --- stations -------------------------------------------------------------- */
+
+/* The station list draws every column. A row's default upgrade is shown only
+   for a default station, in the list below the table, so its column is hidden
+   here: the seventh cell of every row and of the header. */
+.rows.stations .gc-list > div > div > div:nth-child(7) {
+  display: none !important;
+}
+
+.upgrades {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.upgrade-line {
+  display: grid;
+  grid-template-columns: 40px 140px 1fr 2fr;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.up-p {
+  font-weight: 700;
+  color: var(--gold);
+  text-align: center;
+}
+
+.up-station {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* --- bays ------------------------------------------------------------------ */
+
+.slots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slots-used {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant: tabular-nums;
+}
+
+.slots .gc-field,
+.slots input {
+  max-width: 80px;
+}

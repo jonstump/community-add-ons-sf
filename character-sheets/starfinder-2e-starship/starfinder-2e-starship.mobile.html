@@ -1,0 +1,173 @@
+<!-- Starfinder 2e starship sheet, on a phone.
+     The same values as the desktop sheet, in one column across four pages:
+       Combat   - Hull and Shield Points, compromised with its recovery DC,
+                  wrecked, then Armor Class and the saves, each beside the
+                  terms that change it: Piloting DC, Helmed bonuses, Evade and
+                  cover
+       Stations - one card per battle station: number, type, name, grade,
+                  upgrades, the default upgrade on a default station and the
+                  weapon on a gunnery station; then the list that adds,
+                  removes and reorders stations
+       Bays     - slots used against the ship's slots, then the bays
+       Ship     - name, class, frame, level, player, Speed, sensor range,
+                  traits, resistances and immunities
+     Every value a frame and level fill in can still be typed over. -->
+<div class="sheet-sfs-m">
+<g-tabs>
+
+<g-tab title="Combat">
+
+  <section class="box">
+    <h3 class="box-heading">Hull &amp; Shields</h3>
+    <div class="gauge hull">
+      <span class="cap">Hull Points</span>
+      <div class="cur-max">
+        <g-field name="hull_current" label="" variant="compact" />
+        <span class="of">of</span>
+        <g-field name="hull_max" label="" variant="compact" />
+      </div>
+    </div>
+    <div class="gauge shields">
+      <span class="cap">Shield Points</span>
+      <div class="cur-max">
+        <g-field name="shields_current" label="" variant="compact" />
+        <span class="of">of</span>
+        <g-field name="shields_max" label="" variant="compact" />
+      </div>
+    </div>
+  </section>
+
+  <section class="box damage">
+    <h3 class="box-heading">Damage</h3>
+    <span class="cap">Compromised</span>
+    <g-pips count="10" value="compromised" label="Compromised" />
+    <g-if test="compromised > 0">
+      <p class="recovery">Recovery flat check: DC <b><g-value name="recovery_dc" /></b></p>
+    </g-if>
+    <div class="cell"><span class="cap">Wrecked</span><g-field name="wrecked" label="" variant="compact" /></div>
+  </section>
+
+  <section class="box defense">
+    <h3 class="box-heading">Armor Class</h3>
+    <span class="readout"><g-value name="armor_class" /></span>
+    <div class="trio">
+      <div class="cell"><span class="cap">Frame AC</span><g-field name="frame_ac" label="" variant="compact" /></div>
+      <div class="cell"><span class="cap">Piloting DC</span><g-field name="piloting_dc" label="" variant="compact" /></div>
+      <div class="cell"><span class="cap">Helmed</span><g-field name="helmed_ac" label="" variant="compact" /></div>
+    </div>
+    <span class="cap">Circumstance: the higher of</span>
+    <div class="trio">
+      <div class="cell"><span class="cap">Evade</span><g-field name="evade" label="" /></div>
+      <div class="cell"><span class="cap">Cover</span><label class="opt"><g-field name="in_cover" label="" />In cover</label></div>
+      <div class="cell"><span class="cap">Cover bonus</span><g-field name="cover_bonus" label="" variant="compact" /></div>
+    </div>
+    <p class="hint">The higher of frame AC and Piloting DC, plus Helmed, plus the higher of Evade and cover. Cover also adds to Reflex.</p>
+  </section>
+
+  <section class="box">
+    <h3 class="box-heading">Saving Throws</h3>
+    <div class="save-grid">
+      <span></span><span class="cap">Total</span><span class="cap">Base</span><span class="cap">Helmed</span>
+      <span class="save-name">Fort</span>
+      <span class="save-total"><g-value name="fortitude" /></span>
+      <g-field name="fortitude_base" label="" variant="compact" />
+      <g-field name="helmed_fortitude" label="" variant="compact" />
+      <span class="save-name">Reflex</span>
+      <span class="save-total"><g-value name="reflex" /></span>
+      <g-field name="reflex_base" label="" variant="compact" />
+      <g-field name="helmed_reflex" label="" variant="compact" />
+      <span class="save-name">Will</span>
+      <span class="save-total"><g-value name="will" /></span>
+      <g-field name="will_base" label="" variant="compact" />
+      <g-field name="helmed_will" label="" variant="compact" />
+    </div>
+  </section>
+
+</g-tab>
+
+<g-tab title="Stations">
+
+  <g-if test="len(stations) == 0">
+    <p class="hint">No stations yet. Add them with the list at the bottom of this page.</p>
+  </g-if>
+
+  <g-repeat over="stations">
+    <section class="box card">
+      <div class="card-head">
+        <div class="cell p"><span class="cap">P</span><g-field name="p" label="" /></div>
+        <div class="cell type"><span class="cap">Station</span><g-field name="station" label="" /></div>
+      </div>
+      <div class="cell"><span class="cap">Name or model</span><g-field name="name" label="" /></div>
+      <div class="duo">
+        <div class="cell"><span class="cap">Grade</span><g-field name="grade" label="" /></div>
+        <div class="cell"><span class="cap">Default</span><label class="opt"><g-field name="is_default" label="" />Default station</label></div>
+      </div>
+      <div class="cell"><span class="cap">Upgrades</span><g-field name="upgrades" label="" /></div>
+      <g-if test="row.is_default">
+        <div class="cell"><span class="cap">Default upgrade</span><g-field name="default_upgrade" label="" /></div>
+      </g-if>
+      <g-if test="row.station == 'Gunnery' or row.damage or row.range or row.weapon_traits">
+        <div class="weapon">
+          <span class="cap">Weapon</span>
+          <div class="duo">
+            <div class="cell"><span class="cap">Damage</span><g-field name="damage" label="" /></div>
+            <div class="cell"><span class="cap">Range</span><g-field name="range" label="" /></div>
+          </div>
+          <div class="cell"><span class="cap">Traits</span><g-field name="weapon_traits" label="" /></div>
+        </div>
+      </g-if>
+    </section>
+  </g-repeat>
+
+  <section class="box">
+    <h3 class="box-heading">Add or Remove Stations</h3>
+    <p class="hint">Add, remove and reorder stations here; fill each one in on its card above. Grade fills in from the station type and the ship's level.</p>
+    <div class="rows roster"><g-field name="stations" label="" /></div>
+  </section>
+
+</g-tab>
+
+<g-tab title="Bays">
+
+  <section class="box">
+    <h3 class="box-heading">Expansion Bays</h3>
+    <div class="slots">
+      <span class="cap">Slots used</span>
+      <span class="slots-used"><g-value name="bay_slots_used" /></span>
+      <span class="of">of</span>
+      <g-field name="bay_slots" label="" variant="compact" />
+    </div>
+    <p class="hint">A bay marked Free, such as comfortable crew quarters, takes no slot.</p>
+    <div class="rows bays"><g-field name="bays" label="" /></div>
+  </section>
+
+</g-tab>
+
+<g-tab title="Ship">
+
+  <section class="box">
+    <h3 class="box-heading">Starship</h3>
+    <div class="cell"><span class="cap">Name</span><g-field name="ship_name" label="" /></div>
+    <div class="cell"><span class="cap">Class or model</span><g-field name="ship_class" label="" /></div>
+    <div class="duo">
+      <div class="cell"><span class="cap">Frame</span><g-field name="frame" label="" /></div>
+      <div class="cell"><span class="cap">Level</span><g-field name="level" label="" variant="compact" /></div>
+    </div>
+    <div class="cell"><span class="cap">Player</span><g-field name="player" label="" /></div>
+  </section>
+
+  <section class="box">
+    <h3 class="box-heading">Profile</h3>
+    <div class="duo">
+      <div class="cell"><span class="cap">Speed (zones)</span><g-field name="speed" label="" variant="compact" /></div>
+      <div class="cell"><span class="cap">Sensors (zones)</span><g-field name="sensor_range" label="" variant="compact" /></div>
+    </div>
+    <div class="cell"><span class="cap">Traits</span><g-field name="traits" label="" /></div>
+    <div class="cell"><span class="cap">Resistances</span><g-field name="resistances" label="" /></div>
+    <div class="cell"><span class="cap">Immunities</span><g-field name="immunities" label="" /></div>
+  </section>
+
+</g-tab>
+
+</g-tabs>
+</div>
