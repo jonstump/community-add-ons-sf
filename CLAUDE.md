@@ -96,3 +96,4 @@ When orchestrating multiple SDD plugin skills in a single session (e.g., running
 - **SPEC-0003 Project**: 46 (https://github.com/users/jonstump/projects/46)
 - **SPEC-0004 Project**: 47 (https://github.com/users/jonstump/projects/47)
 - **SPEC-0005 Project**: 48 (https://github.com/users/jonstump/projects/48)
+- **SPEC-0006 Project**: 49 (https://github.com/users/jonstump/projects/49)
