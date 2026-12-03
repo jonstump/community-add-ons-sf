@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the starfinder-2e-starship sheet's frame formulas from Tech Core's tables.
+"""Write the starfinder-2e-starship sheet's generated formulas from Tech Core's tables.
 
     python3 scripts/starfinder-2e-starship/generate.py          # rewrite the sheet
     python3 scripts/starfinder-2e-starship/generate.py --check  # exit 1 if it is stale
@@ -10,8 +10,13 @@ frame and its level: Tech Core gives each frame a twenty-row table. Typing those
 data, and this script writes each statistic's `default_from` into
 character-sheets/starfinder-2e-starship/starfinder-2e-starship.json.
 
+The same goes for the level-driven parts of the battle stations: the pilot's
+console's Helmed AC and Reflex bonuses, and each station row's grade, which
+follows the Weapons or Systems track for its station type.
+
 The sheet JSON is kept by hand. This script only sets the `default_from` of the
-fields it owns (FORMULA_FIELDS below), and refuses to run if one is missing.
+fields and list columns it owns (see formulas() and column_formulas() below),
+and refuses to run if one is missing.
 Change a table, run it, then run `scripts/build_index.py`.
 
 Each per-level lookup is a balanced comparison on level
@@ -21,7 +26,8 @@ Levels that share a value are merged first, so Speed is only a few branches.
 
 Standard library only.
 """
-# Governing: SPEC-0004 REQ "Generated Frame Formulas", REQ "Frame Statistics"
+# Governing: SPEC-0004 REQ "Generated Frame Formulas", REQ "Frame Statistics",
+#   REQ "Armor Class", REQ "Saving Throws", REQ "Battle Stations"
 from __future__ import annotations
 
 import json
@@ -128,6 +134,43 @@ TABLE_FIELDS = {
     "speed": 6,
 }
 
+# Station grades, lowest first.
+GRADES = ["Commercial", "Tactical", "Advanced", "Superior", "Elite", "Ultimate", "Paragon"]
+
+# Source: Starfinder Tech Core, "Tactical Starship Combat", Battle Stations:
+# the ship level at which each grade (GRADES order) becomes available. Weapon
+# stations follow one track and system stations the other.
+TRACKS = {
+    "Weapons": [1, 2, 4, 10, 12, 16, 19],
+    "Systems": [1, 2, 5, 8, 11, 14, 18],
+}
+
+# Station type (the `station` column's options) -> its track. "Other" has
+# none, so its grade is left for the player.
+STATION_TRACK = {
+    "Gunnery": "Weapons",
+    "Drone Console": "Weapons",
+    "Pilot's Console": "Systems",
+    "Generator": "Systems",
+    "Scanners": "Systems",
+    "Magic Conduit": "Systems",
+}
+
+# Source: same section, Pilot's Console
+# (https://2e.aonsrd.com/tactical-starship-combat/battle-stations/5-pilots-console):
+# the item bonus its grade (GRADES order) gives the helmed ship's AC and Reflex.
+# The console follows the Systems track, so these default from the ship's level.
+HELMED = {
+    "helmed_ac": [0, 0, 1, 1, 2, 2, 3],
+    "helmed_reflex": [0, 0, 0, 1, 1, 2, 3],
+}
+
+
+def per_level(starts: list[int], values: list) -> list:
+    """The value at each level 1 to 20, given the level each value starts at."""
+    return [values[max(i for i, start in enumerate(starts) if start <= level)]
+            for level in range(1, 21)]
+
 
 def runs(values: list[int]) -> list[tuple[int, int]]:
     """Merge levels that share a value: [(last level of the run, value), ...]."""
@@ -167,13 +210,45 @@ def formulas() -> dict[str, str]:
         if len(rows) != 20 or any(len(row) != 7 for row in rows):
             raise SystemExit(f"error: the {frame} table needs 20 rows of 7 numbers")
 
+    if any(len(bonuses) != len(GRADES) for bonuses in HELMED.values()):
+        raise SystemExit(f"error: each Helmed bonus needs one value per grade ({len(GRADES)})")
+
     out: dict[str, tuple[str, int]] = {}
     for field, column in TABLE_FIELDS.items():
         out[field] = by_frame({f: by_level(runs([r[column] for r in rows]))
                                for f, rows in FRAMES.items()})
     out["sensor_range"] = by_frame({f: (str(v), 1) for f, v in SENSOR_RANGE.items()})
     out["bay_slots"] = by_frame({f: (str(v), 1) for f, v in EXPANSION_BAYS.items()})
+    for field, bonuses in HELMED.items():
+        out[field] = by_level(runs(per_level(TRACKS["Systems"], bonuses)))
+    return _checked(out)
 
+
+def column_formulas() -> dict[tuple[str, str], str]:
+    """Every generated list-column `default_from`, keyed by (field, column).
+
+    A station row's grade reads the row's own `station` column and the ship's
+    `level`. Station names go in double quotes, since one has an apostrophe.
+    """
+    for track, starts in TRACKS.items():
+        if len(starts) != len(GRADES) or starts != sorted(starts) or starts[0] != 1:
+            raise SystemExit(f"error: the {track} track needs {len(GRADES)} rising levels from 1")
+    if set(STATION_TRACK.values()) != set(TRACKS):
+        raise SystemExit("error: every track needs at least one station type")
+
+    formula, depth = "''", 1
+    for track in reversed(list(TRACKS)):
+        stations = [name for name, its in STATION_TRACK.items() if its == track]
+        test = " or ".join(f'station == "{name}"' for name in stations)
+        branch, branch_depth = by_level(runs(
+            [f"'{grade}'" for grade in per_level(TRACKS[track], GRADES)]))
+        formula = f"{test} ? {branch} : {formula}"
+        depth = 1 + max(branch_depth, depth, len(stations) + 1)
+    return _checked({("stations", "grade"): (formula, depth)})
+
+
+def _checked(out: dict) -> dict:
+    """Refuse any formula near Grimoire's limits; return the bare formulas."""
     for field, (formula, depth) in out.items():
         if depth > MAX_DEPTH // 2 or len(formula) > MAX_LENGTH // 4:
             raise SystemExit(f"error: {field}'s formula is too deep or long "
@@ -189,6 +264,11 @@ def render() -> str:
         if field not in fields:
             raise SystemExit(f"error: {SHEET.name} has no field {field!r} to fill")
         fields[field]["default_from"] = formula
+    for (field, key), formula in column_formulas().items():
+        columns = [c for c in fields.get(field, {}).get("columns", []) if c.get("key") == key]
+        if len(columns) != 1:
+            raise SystemExit(f"error: {SHEET.name} has no list column {field}.{key} to fill")
+        columns[0]["default_from"] = formula
     return json.dumps(sheet, indent=2, ensure_ascii=False) + "\n"
 
 

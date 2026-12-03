@@ -118,7 +118,225 @@
     "resistances": {
       "type": "text",
       "label": "Resistances"
+    },
+    "compromised": {
+      "type": "number",
+      "label": "Compromised",
+      "min": 0,
+      "max": 10,
+      "default": 0
+    },
+    "wrecked": {
+      "type": "number",
+      "label": "Wrecked",
+      "min": 0,
+      "default": 0
+    },
+    "piloting_dc": {
+      "type": "number",
+      "label": "Piloting DC",
+      "min": 0
+    },
+    "helmed_ac": {
+      "type": "number",
+      "label": "Helmed AC Bonus",
+      "min": 0,
+      "default_from": "(level <= 10 ? (level <= 4 ? 0 : 1) : (level <= 17 ? 2 : 3))"
+    },
+    "evade": {
+      "type": "select",
+      "label": "Evade",
+      "options": [
+        {
+          "value": 0,
+          "label": "None"
+        },
+        {
+          "value": 1,
+          "label": "+1"
+        },
+        {
+          "value": 2,
+          "label": "+2"
+        }
+      ],
+      "default": 0
+    },
+    "in_cover": {
+      "type": "checkbox",
+      "label": "Cover"
+    },
+    "cover_bonus": {
+      "type": "number",
+      "label": "Cover Bonus",
+      "min": 0,
+      "default": 4
+    },
+    "helmed_fortitude": {
+      "type": "number",
+      "label": "Helmed Fortitude Bonus",
+      "min": 0,
+      "default": 0
+    },
+    "helmed_reflex": {
+      "type": "number",
+      "label": "Helmed Reflex Bonus",
+      "min": 0,
+      "default_from": "(level <= 13 ? (level <= 7 ? 0 : 1) : (level <= 17 ? 2 : 3))"
+    },
+    "helmed_will": {
+      "type": "number",
+      "label": "Helmed Will Bonus",
+      "min": 0,
+      "default": 0
+    },
+    "stations": {
+      "type": "list",
+      "label": "Battle Stations",
+      "columns": [
+        {
+          "key": "p",
+          "type": "text",
+          "label": "P",
+          "flex": 1
+        },
+        {
+          "key": "station",
+          "type": "select",
+          "label": "Station",
+          "options": [
+            "Pilot's Console",
+            "Gunnery",
+            "Generator",
+            "Scanners",
+            "Drone Console",
+            "Magic Conduit",
+            "Other"
+          ],
+          "flex": 2
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "label": "Name or Model",
+          "flex": 3
+        },
+        {
+          "key": "is_default",
+          "type": "checkbox",
+          "label": "Default",
+          "flex": 1
+        },
+        {
+          "key": "grade",
+          "type": "select",
+          "label": "Grade",
+          "options": [
+            "Commercial",
+            "Tactical",
+            "Advanced",
+            "Superior",
+            "Elite",
+            "Ultimate",
+            "Paragon"
+          ],
+          "flex": 2,
+          "default_from": "station == \"Gunnery\" or station == \"Drone Console\" ? (level <= 9 ? (level <= 1 ? 'Commercial' : (level <= 3 ? 'Tactical' : 'Advanced')) : (level <= 15 ? (level <= 11 ? 'Superior' : 'Elite') : (level <= 18 ? 'Ultimate' : 'Paragon'))) : station == \"Pilot's Console\" or station == \"Generator\" or station == \"Scanners\" or station == \"Magic Conduit\" ? (level <= 7 ? (level <= 1 ? 'Commercial' : (level <= 4 ? 'Tactical' : 'Advanced')) : (level <= 13 ? (level <= 10 ? 'Superior' : 'Elite') : (level <= 17 ? 'Ultimate' : 'Paragon'))) : ''"
+        },
+        {
+          "key": "upgrades",
+          "type": "text",
+          "label": "Upgrades",
+          "flex": 3
+        },
+        {
+          "key": "default_upgrade",
+          "type": "text",
+          "label": "Default Upgrade",
+          "flex": 3
+        },
+        {
+          "key": "damage",
+          "type": "text",
+          "label": "Damage",
+          "flex": 2
+        },
+        {
+          "key": "range",
+          "type": "text",
+          "label": "Range",
+          "flex": 1
+        },
+        {
+          "key": "weapon_traits",
+          "type": "text",
+          "label": "Weapon Traits",
+          "flex": 3
+        }
+      ]
+    },
+    "bays": {
+      "type": "list",
+      "label": "Expansion Bays",
+      "columns": [
+        {
+          "key": "name",
+          "type": "text",
+          "label": "Bay",
+          "flex": 3
+        },
+        {
+          "key": "notes",
+          "type": "text",
+          "label": "Notes",
+          "flex": 5
+        },
+        {
+          "key": "free",
+          "type": "checkbox",
+          "label": "Free",
+          "flex": 1
+        }
+      ]
     }
   },
-  "name_field": "ship_name"
+  "name_field": "ship_name",
+  "computed": {
+    "armor_class": {
+      "label": "AC",
+      "formula": "max(frame_ac, piloting_dc) + helmed_ac + max(evade, in_cover ? cover_bonus : 0)"
+    },
+    "fortitude": {
+      "label": "Fortitude",
+      "formula": "signed(fortitude_base + helmed_fortitude)"
+    },
+    "reflex": {
+      "label": "Reflex",
+      "formula": "signed(reflex_base + helmed_reflex + (in_cover ? cover_bonus : 0))"
+    },
+    "will": {
+      "label": "Will",
+      "formula": "signed(will_base + helmed_will)"
+    },
+    "recovery_dc": {
+      "label": "Recovery DC",
+      "formula": "compromised > 0 ? 10 + compromised : ''"
+    },
+    "bay_slots_used": {
+      "label": "Bay Slots Used",
+      "formula": "len(bays) - count_where(bays, 'free', true)"
+    }
+  },
+  "validators": [
+    {
+      "rule": "compromised < 10",
+      "field": "compromised",
+      "message": "Compromised 10: the starship is destroyed."
+    },
+    {
+      "rule": "bay_slots_used <= bay_slots",
+      "field": "bays",
+      "message": "More expansion bays than the ship has slots. Bays marked free take no slot."
+    }
+  ]
 }
