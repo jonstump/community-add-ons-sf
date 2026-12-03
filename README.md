@@ -62,15 +62,16 @@ See [`docs/scripts.md`](docs/scripts.md) for the security model.
 ### Character importers
 
 Used from **Characters → Import a character**. One that only reads uploaded
-files with YAML, like both of these, can be installed by any user for their own
-account right there; one that fetches links or runs a script is installed by an
-admin under **Settings → Add-ons**. See
+files with YAML, like the ones marked No below, can be installed by any user
+for their own account right there; one that fetches links or runs a script is
+installed by an admin under **Settings → Add-ons**. See
 [Writing a character importer](docs/character-importers.md).
 
 | Importer | Reads | Builds on | Scripts? |
 | --- | --- | --- | --- |
 | [Forge Steel](importers/forge-steel/) | `.ds-hero` files from [Forge Steel](https://forgesteel.net) | [`draw-steel`](character-sheets/draw-steel/) | No |
 | [Pathbuilder 2e](importers/pathbuilder-2e/) | Export JSON from [Pathbuilder 2e](https://pathbuilder2e.com), saved as a file | [`pathfinder-2e`](character-sheets/pathfinder-2e/) | No |
+| [Hephaistos 2E](importers/hephaistos-2e/) | Character JSON from [Hephaistos 2E](https://sf2e.hephaistos.online), downloaded as a file | [`starfinder-2e`](character-sheets/starfinder-2e/) | No |
 | [D&D Beyond](importers/dndbeyond/) | A publicly shared character's link on [D&D Beyond](https://www.dndbeyond.com), or its JSON saved as a file | [`dnd-5e-2024`](character-sheets/dnd-5e-2024/) | Yes |
 | [DiceCloud v1](importers/dicecloud-v1/) | A character's link on [DiceCloud v1](https://v1.dicecloud.com) - private ones with your API key - or its API JSON saved as a file | [`dnd-5e-2024`](character-sheets/dnd-5e-2024/) | Yes |
 
