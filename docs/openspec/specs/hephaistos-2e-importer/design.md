@@ -183,8 +183,6 @@ regenerates the root `index.json`, which is committed with it.
 
 - **Credits.** Which key holds a character's credits? An export of a character
   with credits will show it. Until then `credits` is left for the player.
-- **CI step.** Add the importer test to the `grimoire-contract` job, as this
-  spec chooses, or keep it local-only (skipped in CI)?
 - **Specials.** Should `specials` (class features such as Bombard) be imported
   into `features`? This spec leaves them to the class pick.
 
@@ -198,3 +196,6 @@ regenerates the root `index.json`, which is committed with it.
    Grimoire; never a real player's export.
 4. **`specials`, weapon and armour proficiencies** → left to the sheet, as
    `pathbuilder-2e` does.
+5. **CI step** → the importer test runs as one more step in the existing
+   `grimoire-contract` job, as the Tests requirement says. It adds no workflow
+   run, only a step to a job that already runs.

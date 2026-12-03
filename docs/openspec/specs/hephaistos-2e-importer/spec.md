@@ -229,7 +229,8 @@ sheet keeps computing it after import:
 - `speed`;
 - weapon and armour proficiencies (`weapon_proficiencies`,
   `armor_proficiencies`);
-- class features (`specials`), which the sheet's class pick grants.
+- class features (`features`; the export's `specials`), which the sheet's class
+  pick grants.
 
 #### Scenario: Derived hit points
 
