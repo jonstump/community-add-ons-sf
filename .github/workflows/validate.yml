@@ -1,9 +1,20 @@
 name: Validate add-ons, templates, themes, character sheets, GM screens, and skills
 
+# Fork only (jonstump/community-add-ons-sf): a change to nothing but this
+# fork's SDD records (ADRs, specs, CLAUDE.md) runs no CI, because none of the
+# checks below read them. Leave this out of any PR submitted upstream.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/adrs/**"
+      - "docs/openspec/**"
+      - "CLAUDE.md"
   pull_request:
+    paths-ignore:
+      - "docs/adrs/**"
+      - "docs/openspec/**"
+      - "CLAUDE.md"
 
 jobs:
   validate:
