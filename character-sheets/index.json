@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-02T22:58:31Z",
+  "generated": "2026-12-03T01:14:38Z",
   "sheets": [
     {
       "id": "basic-fantasy",
@@ -285,6 +285,23 @@
       "mobile_styles_sha256": "1ba121fdba90ca9bea68820c0c92d9d191e7407deea0c217426df344f9c8cd4d",
       "system": "Starfinder 2e",
       "description": "A character sheet for Starfinder 2e: proficiency ranks that add your level once trained, three saves, ranged strikes with ammunition, bulk-based encumbrance, credits, and rank-based spellcasting. Picking an ancestry, background or class fills in what it gives; every value can still be set by hand.",
+      "author": "jonstump",
+      "homepage": "https://paizo.com/orclicense",
+      "license": "ORC",
+      "license_url": "https://paizo.com/orclicense",
+      "attribution": "This product is based on the Starfinder Second Edition rules, published by Paizo Inc. under the ORC License. Starfinder is a trademark of Paizo Inc. See https://paizo.com/orclicense."
+    },
+    {
+      "id": "starfinder-2e-starship",
+      "name": "Starfinder 2e Starship",
+      "version": "1.0.0",
+      "path": "character-sheets/starfinder-2e-starship/starfinder-2e-starship.json",
+      "sha256": "f22eaaabc85723b3e63ec2202c5453040c17259a9e8cb8c60269233cb9c70608",
+      "custom_layout": false,
+      "custom_mobile_layout": false,
+      "field_count": 19,
+      "system": "Starfinder 2e",
+      "description": "A starship sheet for Starfinder 2e tactical starship combat: pick a frame and a level and the ship's Hull Points, Shield Points, AC, saves, Speed, sensor range and expansion bays fill in from the frame tables, each one still yours to override.",
       "author": "jonstump",
       "homepage": "https://paizo.com/orclicense",
       "license": "ORC",
