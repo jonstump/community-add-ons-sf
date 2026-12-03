@@ -106,6 +106,37 @@ def test_identity_and_abilities_land_as_the_fixture_built_them():
     assert not any(str(v) for v in fields.get("deity", []))
 
 
+def test_the_rest_of_the_mapping_lands_as_the_fixture_built_it():
+    """Every other field the importer fills, so a key Hephaistos renames in a
+    later export fails here rather than quietly importing nothing."""
+    fields = mapping(build())
+    expected = {
+        "level": "6",
+        "xp": "1800",
+        "klass": "Operative",
+        "ancestry": "Lashunta",
+        "heritage": "Guarded Lashunta",
+        "background": "Outlaw Investigator",
+        "size": "Medium",
+        "perception_prof": "4",
+        "fortitude_prof": "2",
+        "reflex_prof": "4",
+        "will_prof": "2",
+        "class_dc_prof": "4",
+        "lore_1_name": "Black Market",
+        "lore_1_prof": "2",
+        "lore_2_name": "Xenobestiary",
+        "lore_2_prof": "6",
+        "languages": "Common, Akitonian, Ilvomi",
+    }
+    for name, value in expected.items():
+        assert [str(v) for v in fields.get(name, [])] == [value], name
+    assert "Athletics" in landed(fields, "skills_master")
+    assert "Survival" in landed(fields, "skills_legendary")
+    equipment = [(row["name"], str(row["qty"])) for row in fields["equipment"]]
+    assert equipment == [("Rigid Skin", "1"), ("Medkit", "2")]
+
+
 def test_skills_land_in_their_rank_lists_without_the_non_skills():
     fields = mapping(build())
     assert "Piloting" in landed(fields, "skills_expert")
