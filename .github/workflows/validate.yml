@@ -85,3 +85,14 @@ jobs:
           COMMUNITY_ADDONS_PATH: ${{ github.workspace }}/community-add-ons
           REQUIRE_COMMUNITY_ADDONS: "true"
         run: python -m pytest -m community_addons -q -p no:cacheprovider
+
+      # This fork's importer test runs Grimoire's importer engine against a
+      # hand-built Hephaistos 2E export; Grimoire's own contract tests only
+      # check the manifest loads. REQUIRE_GRIMOIRE makes a missing engine a
+      # failure here rather than a skip.
+      - name: Test the Hephaistos 2E importer against Grimoire's engine
+        working-directory: community-add-ons
+        env:
+          GRIMOIRE_PATH: ${{ github.workspace }}/grimoire
+          REQUIRE_GRIMOIRE: "true"
+        run: python -m pytest scripts/tests/test_hephaistos_importer.py -q -p no:cacheprovider

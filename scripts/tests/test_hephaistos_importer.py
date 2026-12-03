@@ -1,0 +1,143 @@
+"""Tests that run the hephaistos-2e importer through Grimoire's own engine.
+
+Grimoire's `test_bundled_importers.py`, which the grimoire-contract job
+already runs, loads every importer and checks its fields exist on the sheet.
+It cannot check the decision this importer rests on: that `detect` accepts a
+Starfinder export because of its Computers and Piloting skills and rejects a
+Pathfinder one without them, or that the mapping lands the values the export
+carries. This runs Grimoire's `detects` and `map_document` over a hand-built
+fixture, kept in this repository's own shape of a Hephaistos 2E export, for
+exactly that.
+
+Grimoire is not a dependency of this repository, so the module skips with a
+reason when its backend cannot be imported. The `grimoire-contract` CI job
+sets `GRIMOIRE_PATH` to its Grimoire checkout and `REQUIRE_GRIMOIRE=true`, so
+there a missing engine fails the run instead of skipping it.
+"""
+# Governing: SPEC-0005 REQ "Tests", REQ "Recognising a Hephaistos Export", ADR-0001
+import copy
+import json
+import os
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+REPO = Path(__file__).resolve().parents[2]
+FIXTURE = REPO / "scripts" / "tests" / "fixtures" / "hephaistos-2e" / "character.json"
+MANIFEST = REPO / "importers" / "hephaistos-2e" / "hephaistos-2e.yml"
+SHEET = REPO / "character-sheets" / "starfinder-2e" / "starfinder-2e.json"
+
+grimoire_path = os.environ.get("GRIMOIRE_PATH")
+if grimoire_path:
+    sys.path.insert(0, grimoire_path)
+try:
+    from backend.addons import importer
+    from backend.addons.manifest import AddonManifest
+except ImportError:
+    if os.environ.get("REQUIRE_GRIMOIRE", "").lower() == "true":
+        raise
+    pytest.skip(
+        "needs Grimoire's importer engine: set GRIMOIRE_PATH to a Grimoire"
+        " checkout and have its requirements installed (the grimoire-contract"
+        " job does both)",
+        allow_module_level=True,
+    )
+
+manifest = AddonManifest.model_validate(yaml.safe_load(MANIFEST.read_text(encoding="utf-8")))
+spec = importer.spec_of(manifest)
+fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
+sheet_fields = json.loads(SHEET.read_text(encoding="utf-8"))["fields"]
+
+# proficiencies keys the fixture sets that are saves or weapon groups, after
+# the mapping's titlecase; only real skill options may reach the sheet.
+NOT_SKILLS = {"Perception", "Fortitude", "Reflex", "Will", "Classdc",
+              "Martial", "Heavy", "Unarmored"}
+
+# Fields the starfinder-2e sheet computes itself, or grants from the class
+# pick, so the importer must not set them.
+LEFT_TO_SHEET = ["hp_max", "ac_prof", "ac_item_bonus", "ac_dex_cap", "speed",
+                 "weapon_proficiencies", "armor_proficiencies", "features",
+                 "credits", "copper", "silver", "gold", "platinum"]
+
+
+def build():
+    """A fresh copy of the fixture; variants are edited in memory only."""
+    return copy.deepcopy(fixture)
+
+
+def mapping(doc):
+    return importer.map_document(manifest, doc)["fields"]
+
+
+def landed(fields, name):
+    """What a skills_* field keeps: the mapping reads every proficiencies
+    key of the rank, and Grimoire keeps only the sheet's own options."""
+    options = set(sheet_fields[name]["options"])
+    return [value for value in fields.get(name, []) if value in options]
+
+
+def test_detect_accepts_the_fixture():
+    assert importer.detects(spec, build())
+
+
+def test_detect_accepts_a_character_untrained_in_both_starfinder_skills():
+    doc = build()
+    doc["build"]["proficiencies"]["computers"] = 0
+    doc["build"]["proficiencies"]["piloting"] = 0
+    assert importer.detects(spec, doc)
+
+
+def test_detect_rejects_a_pathfinder_export():
+    doc = build()
+    del doc["build"]["proficiencies"]["computers"]
+    del doc["build"]["proficiencies"]["piloting"]
+    assert not importer.detects(spec, doc)
+
+
+def test_identity_and_abilities_land_as_the_fixture_built_them():
+    fields = mapping(build())
+    assert fields["hero_name"] == ["Meridia Voss"]
+    # Scores become modifiers; 8 gives the negative one.
+    assert [str(v) for v in fields["dexterity"]] == ["4"]
+    assert [str(v) for v in fields["strength"]] == ["-1"]
+    assert fields["key_ability"] == ["dexterity"]
+    assert not any(str(v) for v in fields.get("deity", []))
+
+
+def test_skills_land_in_their_rank_lists_without_the_non_skills():
+    fields = mapping(build())
+    assert "Piloting" in landed(fields, "skills_expert")
+    assert "Computers" in landed(fields, "skills_trained")
+    # The mapping alone does keep the saves and weapon groups, so the next
+    # check is the sheet's options doing the filtering, not a missing value.
+    assert "Martial" in fields.get("skills_expert", [])
+    for name in ("skills_trained", "skills_expert", "skills_master", "skills_legendary"):
+        assert not NOT_SKILLS & set(landed(fields, name))
+
+
+def test_the_heritage_feat_is_left_out_and_awarded_feats_kept():
+    feats = mapping(build()).get("feats", [])
+    assert "Keen Eyes" not in feats
+    assert "Debt of the Patron" in feats
+
+
+def test_a_weapon_becomes_a_strike_without_its_grade():
+    strikes = mapping(build())["strikes"]
+    assert len(strikes) == 1
+    row = strikes[0]
+    assert row["name"] == "Arc Welder"
+    assert str(row["bonus"]) == "+11"
+    assert row["damage"] == "2d6 S"
+    assert "grade" not in row
+
+
+def test_the_values_left_to_the_sheet_are_not_set():
+    fields = mapping(build())
+    for name in LEFT_TO_SHEET:
+        assert not fields.get(name), name
+
+
+def test_every_mapped_field_exists_on_the_sheet():
+    assert set(mapping(build())) <= set(sheet_fields)
