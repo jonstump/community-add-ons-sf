@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-03T01:14:38Z",
+  "generated": "2026-12-03T02:05:53Z",
   "sheets": [
     {
       "id": "basic-fantasy",
@@ -296,10 +296,10 @@
       "name": "Starfinder 2e Starship",
       "version": "1.0.0",
       "path": "character-sheets/starfinder-2e-starship/starfinder-2e-starship.json",
-      "sha256": "f22eaaabc85723b3e63ec2202c5453040c17259a9e8cb8c60269233cb9c70608",
+      "sha256": "ebdbbb183d2fbe7923e156684ae0c89199425e69d72acf429c977e3b78e4feb9",
       "custom_layout": false,
       "custom_mobile_layout": false,
-      "field_count": 19,
+      "field_count": 31,
       "system": "Starfinder 2e",
       "description": "A starship sheet for Starfinder 2e tactical starship combat: pick a frame and a level and the ship's Hull Points, Shield Points, AC, saves, Speed, sensor range and expansion bays fill in from the frame tables, each one still yours to override.",
       "author": "jonstump",
