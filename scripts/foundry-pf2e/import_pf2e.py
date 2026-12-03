@@ -242,6 +242,12 @@ def scrub_clause(value: str) -> str:
     return RESERVED_CLAUSE.sub("", value).strip()
 
 
+# Governing: SPEC-0003 REQ "Starfinder Rules Text Only"
+def kept(names) -> list[str]:
+    """A list field (languages, lores, prerequisites) loses each member that names the setting."""
+    return [n for n in names if n and not RESERVED.search(n)]
+
+
 def without_flavour(markup: str) -> str:
     """Foundry marks an ancestry's or class's colour text as italic paragraphs."""
     return re.sub(r"<p>\s*<em>.*?</em>\s*</p>", "", markup or "", flags=re.S)
@@ -342,11 +348,11 @@ def ancestry_rules(system: dict) -> str:
         f"Attribute boosts: {boosts(system)}."
         + (f" Attribute flaw: {', '.join(ATTRIBUTES[v] for slot in (system.get('flaws') or {}).values() for v in slot.get('value') or [])}."
            if system.get("flaws") else ""),
-        "Languages: " + ", ".join(title(l) for l in (system.get("languages") or {}).get("value") or []) + ".",
+        "Languages: " + ", ".join(kept(title(l) for l in (system.get("languages") or {}).get("value") or [])) + ".",
     ]
     if extra.get("value"):
         parts.append("Additional languages equal to your Intelligence modifier (if it's positive), "
-                     "chosen from " + ", ".join(title(l) for l in extra["value"]) + ".")
+                     "chosen from " + ", ".join(kept(title(l) for l in extra["value"])) + ".")
     if (system.get("vision") or "normal") != "normal":
         parts.append(f"{title(system['vision'])}.")
     parts.append(f"Traits: {traits(system)}.")
@@ -417,7 +423,7 @@ def build(source: str, system: str, book: str, cfg: dict,
             "_id": entry_id, "name": f["name"], "level": (s.get("level") or {}).get("value", 1),
             "category": title(s.get("category", "")), "actions": actions(s), "traits": traits(s),
             "rarity": rarity(s),
-            "prerequisites": scrub_clause("; ".join(p.get("value", "") for p in (s.get("prerequisites") or {}).get("value") or [])),
+            "prerequisites": "; ".join(kept(scrub_clause(p.get("value", "")) for p in (s.get("prerequisites") or {}).get("value") or [])),
             "description": lead_trimmed(rules(s["description"]["value"]))})
 
     classes = load_all("classes")
@@ -473,7 +479,7 @@ def build(source: str, system: str, book: str, cfg: dict,
             "_id": claim(a["name"], "ancestry"), "name": a["name"], "hp": s.get("hp", 0),
             "size": SIZES.get(s.get("size"), "Medium"), "speed": s.get("speed", 25),
             "boosts": boosts(s), "flaws": ", ".join(flaws), "rarity": rarity(s),
-            "languages": ", ".join(title(l) for l in (s.get("languages") or {}).get("value") or []),
+            "languages": ", ".join(kept(title(l) for l in (s.get("languages") or {}).get("value") or [])),
             "vision": title(s.get("vision") or "normal"),
             "feature_ids": ", ".join(by_name[("feature", n)] for n in features),
             "feature_names": ", ".join(n.replace(",", "") for n in features),
@@ -509,7 +515,7 @@ def build(source: str, system: str, book: str, cfg: dict,
             "_id": claim(b["name"], "background"), "name": b["name"], "boosts": boosts(s),
             "skills": [title(v) for v in trained.get("value") or [] if title(v) in cfg["skills"]],
             "either_skills": either,
-            "lore": ", ".join(trained.get("lore") or []), "feat": feat,
+            "lore": ", ".join(kept(trained.get("lore") or [])), "feat": feat,
             "feat_id": by_name.get(("feat", feat), ""), "rarity": rarity(s),
             "description": from_first_rule(rules(s["description"]["value"]), "attribute boost")})
 
