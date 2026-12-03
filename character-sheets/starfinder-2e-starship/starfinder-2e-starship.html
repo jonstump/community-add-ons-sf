@@ -1,0 +1,160 @@
+<!-- Starfinder 2e starship sheet.
+     Three pages: the ship in play, its battle stations, and its expansion bays.
+     Each value a frame and level supply - Hull and Shield Points, frame AC,
+     the base saves, Speed, sensor range and bay slots - fills in and can be
+     typed over. Armor Class and the saves are worked out beside the terms that
+     change them: the pilot's Piloting DC and Helmed bonuses, Evade, and cover.
+     Designed for this sheet; it follows no printed sheet's layout. -->
+<div class="sheet-sfs">
+<g-tabs>
+
+<g-tab title="Ship">
+
+  <header class="ident panel">
+    <div class="ident-name"><span class="cap">Starship</span><g-field name="ship_name" label="" /></div>
+    <div class="ident-grid">
+      <div><span class="cap">Class or model</span><g-field name="ship_class" label="" /></div>
+      <div><span class="cap">Frame</span><g-field name="frame" label="" /></div>
+      <div><span class="cap">Level</span><g-field name="level" label="" variant="compact" /></div>
+      <div><span class="cap">Player</span><g-field name="player" label="" /></div>
+    </div>
+  </header>
+
+  <div class="deck">
+
+    <section class="panel integrity">
+      <h3 class="panel-title">Hull &amp; Shields</h3>
+      <div class="gauge hull">
+        <span class="cap">Hull Points</span>
+        <div class="cur-max">
+          <g-field name="hull_current" label="" variant="compact" />
+          <span class="of">of</span>
+          <g-field name="hull_max" label="" variant="compact" />
+        </div>
+      </div>
+      <div class="gauge shields">
+        <span class="cap">Shield Points</span>
+        <div class="cur-max">
+          <g-field name="shields_current" label="" variant="compact" />
+          <span class="of">of</span>
+          <g-field name="shields_max" label="" variant="compact" />
+        </div>
+      </div>
+      <div class="damage">
+        <span class="cap">Compromised</span>
+        <g-pips count="10" value="compromised" label="Compromised" />
+        <g-if test="compromised > 0">
+          <p class="recovery">Recovery flat check: DC <b><g-value name="recovery_dc" /></b></p>
+        </g-if>
+        <div class="inline"><span class="cap">Wrecked</span><g-field name="wrecked" label="" variant="compact" /></div>
+      </div>
+    </section>
+
+    <section class="panel defense">
+      <h3 class="panel-title">Armor Class</h3>
+      <span class="readout"><g-value name="armor_class" /></span>
+      <div class="terms">
+        <div class="term"><span class="cap">Frame AC</span><g-field name="frame_ac" label="" variant="compact" /></div>
+        <span class="op">or</span>
+        <div class="term"><span class="cap">Piloting DC</span><g-field name="piloting_dc" label="" variant="compact" /></div>
+        <span class="op">+</span>
+        <div class="term"><span class="cap">Helmed</span><g-field name="helmed_ac" label="" variant="compact" /></div>
+      </div>
+      <div class="circumstance">
+        <span class="cap">Circumstance: the higher of</span>
+        <div class="terms">
+          <div class="term"><span class="cap">Evade</span><g-field name="evade" label="" /></div>
+          <span class="op">or</span>
+          <div class="term">
+            <label class="opt"><g-field name="in_cover" label="" />In cover</label>
+            <g-field name="cover_bonus" label="" variant="compact" />
+          </div>
+        </div>
+      </div>
+      <p class="hint">The higher of frame AC and the pilot's Piloting DC, plus the pilot's console's Helmed bonus and one circumstance bonus. Cover also adds to Reflex.</p>
+    </section>
+
+    <section class="panel saves">
+      <h3 class="panel-title">Saving Throws</h3>
+      <div class="save-grid">
+        <span></span><span class="cap">Total</span><span class="cap">Base</span><span class="cap">Helmed</span>
+        <span class="save-name">Fortitude</span>
+        <span class="save-total"><g-value name="fortitude" /></span>
+        <g-field name="fortitude_base" label="" variant="compact" />
+        <g-field name="helmed_fortitude" label="" variant="compact" />
+        <span class="save-name">Reflex</span>
+        <span class="save-total"><g-value name="reflex" /></span>
+        <g-field name="reflex_base" label="" variant="compact" />
+        <g-field name="helmed_reflex" label="" variant="compact" />
+        <span class="save-name">Will</span>
+        <span class="save-total"><g-value name="will" /></span>
+        <g-field name="will_base" label="" variant="compact" />
+        <g-field name="helmed_will" label="" variant="compact" />
+      </div>
+      <g-if test="in_cover">
+        <p class="hint">Reflex includes the cover bonus while the ship is in cover.</p>
+      </g-if>
+    </section>
+
+    <section class="panel profile">
+      <h3 class="panel-title">Profile</h3>
+      <div class="pair">
+        <div><span class="cap">Speed (zones)</span><g-field name="speed" label="" variant="compact" /></div>
+        <div><span class="cap">Sensor range (zones)</span><g-field name="sensor_range" label="" variant="compact" /></div>
+      </div>
+      <div><span class="cap">Traits</span><g-field name="traits" label="" /></div>
+      <div><span class="cap">Resistances</span><g-field name="resistances" label="" /></div>
+      <div><span class="cap">Immunities</span><g-field name="immunities" label="" /></div>
+    </section>
+
+  </div>
+
+</g-tab>
+
+<g-tab title="Stations">
+
+  <section class="panel">
+    <h3 class="panel-title">Battle Stations</h3>
+    <p class="hint">P is the station's number. Grade fills in from the station type and the ship's level. Tick Default for the frame's fixed stations; their default upgrades are listed below. Damage, range and traits are for gunnery.</p>
+    <div class="rows stations"><g-field name="stations" label="" /></div>
+  </section>
+
+  <section class="panel">
+    <h3 class="panel-title">Default Upgrades</h3>
+    <g-if test="not any_where(stations, 'is_default')">
+      <p class="hint">No station is ticked Default yet.</p>
+    </g-if>
+    <ul class="upgrades">
+      <g-repeat over="stations">
+        <g-if test="row.is_default">
+          <li class="upgrade-line">
+            <span class="up-p" title="Station number (P)"><g-value name="p" /></span>
+            <span class="up-station"><g-value name="station" /></span>
+            <span class="up-name"><g-value name="name" /></span>
+            <g-field name="default_upgrade" label="" />
+          </li>
+        </g-if>
+      </g-repeat>
+    </ul>
+  </section>
+
+</g-tab>
+
+<g-tab title="Bays">
+
+  <section class="panel">
+    <h3 class="panel-title">Expansion Bays</h3>
+    <div class="slots">
+      <span class="cap">Slots used</span>
+      <span class="slots-used"><g-value name="bay_slots_used" /></span>
+      <span class="of">of</span>
+      <g-field name="bay_slots" label="" variant="compact" />
+    </div>
+    <p class="hint">A bay marked Free, such as comfortable crew quarters, takes no slot.</p>
+    <div class="rows bays"><g-field name="bays" label="" /></div>
+  </section>
+
+</g-tab>
+
+</g-tabs>
+</div>
