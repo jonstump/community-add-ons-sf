@@ -1,5 +1,5 @@
 ---
-status: draft
+status: implemented
 date: 2026-12-02
 ---
 
@@ -280,6 +280,10 @@ without the regular one. A `.mobile.css` without a `.mobile.html` MUST fail the
 build. The phone layout SHOULD use more tabs with one-word titles, one column
 first, controls about 44px tall and no row wider than four or five columns.
 
+**Exception:** `pendragon-6e` came from upstream without a phone layout. It is
+outside this fork's Starfinder 2E scope, so it is recorded here and left as it
+is. Every sheet this fork adds or changes MUST still ship a phone layout.
+
 #### Scenario: Phone stylesheet without phone layout
 
 - **WHEN** a sheet directory holds `starfinder-2e.mobile.css` but no `starfinder-2e.mobile.html`
@@ -383,13 +387,26 @@ Not applicable: no redirects. A layout's `src`/`href` MUST be relative or
 
 ## Accessibility Requirements
 
-This spec involves user-facing UI. The following are MANDATORY for every UI component this spec produces, per WCAG 2.1 AA:
+A sheet is drawn inside Grimoire's character page, and every `g-` directive
+draws one of Grimoire's own controls. WCAG 2.1 AA for that page and its
+controls - landmarks, control roles and names, keyboard handling, focus, live
+updates and dialogs - is therefore Grimoire's to meet, not the sheet's. A sheet
+cannot add landmarks or dialogs of its own. A sheet author owns only what the
+layout and stylesheet add:
 
-- **WCAG 2.1 AA compliance** — the minimum conformance target
-- **ARIA landmarks** — `role="banner"`, `role="navigation"`, `role="main"`, `role="contentinfo"` on page-structure elements
-- **`aria-label` on icon-only controls** — every button or link with no visible text label
-- **`aria-live` regions for dynamic content** — `polite` for routine updates, `assertive` for critical status changes (HTMX swaps, auto-refresh panels, real-time status)
-- **Keyboard navigation** — logical tab order, Enter/Space activation, Escape to dismiss, arrow keys within composite widgets
-- **Focus management in modals and dialogs** — trap focus while open, move focus to the first focusable element on open, return it to the trigger on close
+- **Names beside values.** A field placed with `label=""` SHOULD sit beside
+  visible text that names it (a caption, a row heading or a column header).
+- **Text with no words.** Text that is only a symbol standing for a word SHOULD
+  carry `aria-label` naming it. `role` and `aria-label` are allowed on any tag
+  (see "Custom Layout Language").
+- **Colour and contrast.** A stylesheet SHOULD take text and background colours
+  from the app's theme tokens (see "Scoped Stylesheet"), so contrast follows the
+  user's theme. A value SHOULD NOT be shown by colour alone.
+- **Reading order.** A layout's markup order SHOULD follow the order the sheet
+  is read in, so keyboard and screen-reader order match what is shown.
+- **Touch size.** Phone controls follow "Phone Layout" (about 44px tall).
 
-The full checklist behind each line is the SDD plugin's `references/accessibility-requirements.md`; this section is the normative summary and is not expanded inline.
+#### Scenario: Unlabelled field in a table row
+
+- **WHEN** a layout places `hp_max` with `label=""` inside a row of hit point boxes
+- **THEN** a caption such as "Max" sits beside or above it in the same row

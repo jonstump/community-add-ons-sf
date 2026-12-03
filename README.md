@@ -116,6 +116,7 @@ can use.
 | [Draw Steel](character-sheets/draw-steel/) | Draw Steel | Draw Steel Creator License | Custom, plus a phone layout |
 | [Pathfinder 2e](character-sheets/pathfinder-2e/) | Pathfinder 2e | ORC | Custom, plus a phone layout |
 | [Starfinder 2e](character-sheets/starfinder-2e/) | Starfinder 2e | ORC | Custom, plus a phone layout |
+| [Starfinder 2e Starship](character-sheets/starfinder-2e-starship/) | Starfinder 2e (starships) | ORC | Custom, plus a phone layout |
 | [Pathfinder 1e](character-sheets/pathfinder-1e/) | Pathfinder 1e | OGL 1.0a | Custom, plus a phone layout |
 | [Call of Cthulhu 7e](character-sheets/call-of-cthulhu-7e/) | Call of Cthulhu 7th Edition | Chaosium Fan Material Policy | Custom, plus a phone layout |
 | [Traveller](character-sheets/traveller-2e/) | Traveller (Mongoose 2nd Edition) | Traveller Fair Use Policy | Custom, plus a phone layout |

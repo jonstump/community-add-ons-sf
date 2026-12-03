@@ -111,11 +111,13 @@ has not changed.
 
 ### Error handling requirement applied to converters and the build
 
-**Choice**: The template error-handling requirement applies to converters and
-`build_index.py` - errors name the file they concern, and nothing is skipped
-silently. For these short scripts the equivalent of "structured logging" is one
-error line per problem prefixed with the file path; `build_index.py` already
-works this way.
+**Choice**: "Error Handling Standards" is written for command-line scripts:
+each error is one line on standard error naming the file it concerns, a
+converter stops rather than skipping input, and `build_index.py` reports every
+problem before exiting non-zero. It replaced the generic service template's
+sentinel errors and key-value logging, which fit a long-running service, not a
+script run by hand. `build_index.py` and the Foundry converter already work this
+way.
 **Rationale**: A silently skipped upstream file shows up as missing content
 only once someone tries to pick it.
 

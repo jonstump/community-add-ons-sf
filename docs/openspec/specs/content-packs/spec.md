@@ -1,5 +1,5 @@
 ---
-status: draft
+status: implemented
 date: 2026-12-02
 requires: [SPEC-0001]
 ---
@@ -37,6 +37,10 @@ A pack MUST live in its own directory `content-packs/<pack_id>/` holding a
 after the sheet's content type key. A pack MUST have a `README.md` recording
 where its content came from, how it was converted, and the commands that
 regenerate it.
+
+**Exception:** `dnd-5e-srd` came from upstream without a `README.md`. It is
+outside this fork's Starfinder 2E scope, so it is recorded here and left as it
+is. Every pack this fork adds or changes MUST still have a README.
 
 #### Scenario: Content file per type
 
@@ -226,12 +230,18 @@ MUST be committed with the pack, and CI MUST fail when it is stale
 
 ### Requirement: Error Handling Standards
 
-All error-producing operations MUST follow structured error handling:
+Converters and `scripts/build_index.py` are command-line scripts, so an error
+is a line on standard error and a non-zero exit:
 
-- Errors MUST be wrapped with contextual information at each layer boundary (e.g., "failed to create user: database insert failed: connection refused")
-- Sentinel errors MUST be defined for domain-specific failure modes that callers need to distinguish programmatically
-- Silent error swallowing MUST NOT occur — every error MUST be either returned to the caller, logged with sufficient context, or explicitly handled with a documented reason for suppression
-- Structured logging MUST be used for error reporting (key-value pairs, not string interpolation)
+- Every error MUST name the file, entry or setting it concerns and say what is
+  wrong with it.
+- A converter MUST stop at an input it cannot read, rather than skip it and
+  write a pack with entries silently missing.
+- `build_index.py` MUST report every problem it finds in one run, each on its
+  own line prefixed with the file it concerns, before exiting non-zero.
+- An error MUST NOT be swallowed. An input a script leaves out on purpose (an
+  item from another book, say) MUST be left out by a documented rule, not by
+  catching an error.
 
 #### Scenario: Malformed upstream file
 

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: implemented
 date: 2026-12-02
 requires: [SPEC-0001]
 ---
@@ -351,13 +351,9 @@ deviation.
 
 ## Accessibility Requirements
 
-This spec involves user-facing UI. The following are MANDATORY for every UI component this spec produces, per WCAG 2.1 AA:
-
-- **WCAG 2.1 AA compliance** — the minimum conformance target
-- **ARIA landmarks** — `role="banner"`, `role="navigation"`, `role="main"`, `role="contentinfo"` on page-structure elements
-- **`aria-label` on icon-only controls** — every button or link with no visible text label
-- **`aria-live` regions for dynamic content** — `polite` for routine updates, `assertive` for critical status changes (HTMX swaps, auto-refresh panels, real-time status)
-- **Keyboard navigation** — logical tab order, Enter/Space activation, Escape to dismiss, arrow keys within composite widgets
-- **Focus management in modals and dialogs** — trap focus while open, move focus to the first focusable element on open, return it to the trigger on close
-
-The full checklist behind each line is the SDD plugin's `references/accessibility-requirements.md`; this section is the normative summary and is not expanded inline.
+The sheet MUST follow SPEC-0001 "Accessibility Requirements": Grimoire meets
+WCAG 2.1 AA for the page and the controls it draws, and the sheet's layouts and
+stylesheets own the rest. Both layouts SHOULD place a caption, row heading or
+column header beside every field drawn with `label=""`, and both stylesheets
+MUST take their colours from the app's theme tokens. A station's type MUST be
+shown as text, not by its card's colour alone.
