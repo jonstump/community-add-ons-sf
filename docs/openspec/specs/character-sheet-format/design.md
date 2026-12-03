@@ -167,22 +167,22 @@ erDiagram
   regular-layout value to appear in the phone one; reviewers check both files.
 - **Formula verbosity** (no functions or lookup tables) → accepted; long ternary
   chains are the documented pattern until Grimoire adds a general capability.
-- **Accessibility obligations are new** → the existing thirteen sheets have not
-  been audited against the accessibility section (see Open Questions).
+- **Accessibility is split with Grimoire** → the sheet owns only what its
+  layout and stylesheet add (names beside values, symbol labels, theme colours,
+  reading order); Grimoire owns the page, its controls, focus and keyboard
+  handling.
 
 ## Migration Plan
 
-None: the spec describes the existing format. Existing sheets already meet
-every requirement except possibly the accessibility section, which is tracked
-as an open question rather than a blocking migration.
+None: the spec describes the existing format. One upstream sheet,
+`pendragon-6e`, has no phone layout. It is outside this fork's Starfinder 2E
+scope and is recorded as an exception in "Phone Layout", not migrated.
 
 ## Open Questions
 
-- How much of the accessibility section can a sheet author control, given that
-  `g-` directives render Grimoire's own controls? The likely split is: sheet
-  authors own `aria-label` on icon-only content and logical reading order;
-  Grimoire owns control semantics, focus and keyboard handling. Confirm, then
-  audit the existing sheets.
+- ~~How much of the accessibility section can a sheet author control?~~
+  Resolved: the accessibility section now gives the sheet only what its layout
+  and stylesheet add, and leaves the page and its controls to Grimoire.
 - Should the prose reference say `version` is required, to match the schema?
 
 ## Clarification Log
