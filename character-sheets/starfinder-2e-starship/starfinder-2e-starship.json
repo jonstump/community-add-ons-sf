@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/character-sheet.schema.json",
+  "id": "starfinder-2e-starship",
+  "name": "Starfinder 2e Starship",
+  "version": "1.0.0",
+  "system": "Starfinder 2e",
+  "description": "A starship sheet for Starfinder 2e tactical starship combat: pick a frame and a level and the ship's Hull Points, Shield Points, AC, saves, Speed, sensor range and expansion bays fill in from the frame tables, each one still yours to override.",
+  "author": "jonstump",
+  "homepage": "https://paizo.com/orclicense",
+  "license": "ORC",
+  "license_url": "https://paizo.com/orclicense",
+  "attribution": "This product is based on the Starfinder Second Edition rules, published by Paizo Inc. under the ORC License. Starfinder is a trademark of Paizo Inc. See https://paizo.com/orclicense.",
+  "fields": {
+    "ship_name": {
+      "type": "text",
+      "label": "Starship Name"
+    },
+    "ship_class": {
+      "type": "text",
+      "label": "Class or Model"
+    },
+    "player": {
+      "type": "text",
+      "label": "Player"
+    },
+    "level": {
+      "type": "number",
+      "label": "Level",
+      "min": 1,
+      "max": 20,
+      "default": 1
+    },
+    "frame": {
+      "type": "select",
+      "label": "Frame",
+      "options": [
+        "Bulwark",
+        "Explorer",
+        "Skirmisher",
+        "Other"
+      ],
+      "default": "Other"
+    },
+    "hull_max": {
+      "type": "number",
+      "label": "Hull Points Max",
+      "min": 0,
+      "default_from": "frame == 'Bulwark' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 27 : 42) : (level <= 3 ? 57 : (level <= 4 ? 72 : 92))) : (level <= 7 ? (level <= 6 ? 108 : 124) : (level <= 8 ? 140 : (level <= 9 ? 156 : 172)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 188 : 204) : (level <= 13 ? 220 : (level <= 14 ? 236 : 267))) : (level <= 17 ? (level <= 16 ? 284 : 301) : (level <= 18 ? 318 : (level <= 19 ? 335 : 372))))) : frame == 'Explorer' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 24 : 36) : (level <= 3 ? 48 : (level <= 4 ? 60 : 77))) : (level <= 7 ? (level <= 6 ? 90 : 103) : (level <= 8 ? 116 : (level <= 9 ? 129 : 142)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 155 : 168) : (level <= 13 ? 181 : (level <= 14 ? 194 : 222))) : (level <= 17 ? (level <= 16 ? 236 : 250) : (level <= 18 ? 264 : (level <= 19 ? 278 : 292))))) : frame == 'Skirmisher' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 22 : 32) : (level <= 3 ? 42 : (level <= 4 ? 52 : 67))) : (level <= 7 ? (level <= 6 ? 78 : 89) : (level <= 8 ? 100 : (level <= 9 ? 111 : 122)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 133 : 144) : (level <= 13 ? 155 : (level <= 14 ? 166 : 192))) : (level <= 17 ? (level <= 16 ? 204 : 216) : (level <= 18 ? 228 : (level <= 19 ? 240 : 252))))) : ''"
+    },
+    "hull_current": {
+      "type": "number",
+      "label": "Hull Points",
+      "min": 0,
+      "default_from": "hull_max"
+    },
+    "shields_max": {
+      "type": "number",
+      "label": "Shield Points Max",
+      "min": 0,
+      "default_from": "frame == 'Bulwark' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 10 : 14) : (level <= 3 ? 18 : (level <= 4 ? 22 : 31))) : (level <= 7 ? (level <= 6 ? 36 : 41) : (level <= 8 ? 46 : (level <= 9 ? 51 : 66)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 72 : 78) : (level <= 13 ? 84 : (level <= 14 ? 90 : 96))) : (level <= 17 ? (level <= 16 ? 102 : 108) : (level <= 18 ? 114 : (level <= 19 ? 120 : 146))))) : frame == 'Explorer' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 11 : 16) : (level <= 3 ? 21 : (level <= 4 ? 26 : 36))) : (level <= 7 ? (level <= 6 ? 42 : 48) : (level <= 8 ? 54 : (level <= 9 ? 60 : 66)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 72 : 78) : (level <= 13 ? 84 : (level <= 14 ? 90 : 111))) : (level <= 17 ? (level <= 16 ? 118 : 125) : (level <= 18 ? 132 : (level <= 19 ? 139 : 166))))) : frame == 'Skirmisher' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 8 : 12) : (level <= 3 ? 16 : (level <= 4 ? 20 : 29))) : (level <= 7 ? (level <= 6 ? 34 : 39) : (level <= 8 ? 44 : (level <= 9 ? 49 : 64)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 70 : 76) : (level <= 13 ? 82 : (level <= 14 ? 88 : 94))) : (level <= 17 ? (level <= 16 ? 100 : 106) : (level <= 18 ? 112 : (level <= 19 ? 118 : 144))))) : ''"
+    },
+    "shields_current": {
+      "type": "number",
+      "label": "Shield Points",
+      "min": 0,
+      "default_from": "shields_max"
+    },
+    "frame_ac": {
+      "type": "number",
+      "label": "Frame AC",
+      "min": 0,
+      "default_from": "frame == 'Bulwark' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 17 : 18) : (level <= 3 ? 19 : (level <= 4 ? 20 : 21))) : (level <= 7 ? (level <= 6 ? 22 : 25) : (level <= 8 ? 26 : (level <= 9 ? 27 : 28)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 29 : 30) : (level <= 13 ? 33 : (level <= 14 ? 34 : 35))) : (level <= 17 ? (level <= 16 ? 36 : 39) : (level <= 18 ? 40 : (level <= 19 ? 41 : 42))))) : frame == 'Explorer' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 15 : 16) : (level <= 3 ? 17 : (level <= 4 ? 18 : 20))) : (level <= 7 ? (level <= 6 ? 21 : 24) : (level <= 8 ? 25 : (level <= 9 ? 26 : 28)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 29 : 30) : (level <= 13 ? 33 : (level <= 14 ? 34 : 35))) : (level <= 17 ? (level <= 16 ? 36 : 39) : (level <= 18 ? 40 : (level <= 19 ? 41 : 43))))) : frame == 'Skirmisher' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 16 : 17) : (level <= 3 ? 18 : (level <= 4 ? 19 : 21))) : (level <= 7 ? (level <= 6 ? 22 : 25) : (level <= 8 ? 26 : (level <= 9 ? 27 : 28)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 29 : 30) : (level <= 13 ? 33 : (level <= 14 ? 34 : 36))) : (level <= 17 ? (level <= 16 ? 37 : 40) : (level <= 18 ? 41 : (level <= 19 ? 42 : 44))))) : ''"
+    },
+    "fortitude_base": {
+      "type": "number",
+      "label": "Fortitude (base)",
+      "default_from": "frame == 'Bulwark' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 9 : 10) : (level <= 3 ? 11 : (level <= 4 ? 12 : 14))) : (level <= 7 ? (level <= 6 ? 15 : 18) : (level <= 8 ? 19 : (level <= 9 ? 20 : 21)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 22 : 23) : (level <= 13 ? 24 : (level <= 14 ? 25 : 29))) : (level <= 17 ? (level <= 16 ? 30 : 31) : (level <= 18 ? 32 : (level <= 19 ? 33 : 35))))) : frame == 'Explorer' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 8 : 9) : (level <= 3 ? 10 : (level <= 4 ? 11 : 13))) : (level <= 7 ? (level <= 6 ? 14 : 15) : (level <= 8 ? 16 : (level <= 9 ? 17 : 18)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 21 : 22) : (level <= 13 ? 23 : (level <= 14 ? 24 : 26))) : (level <= 17 ? (level <= 16 ? 27 : 28) : (level <= 18 ? 29 : (level <= 19 ? 30 : 31))))) : frame == 'Skirmisher' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 6 : 7) : (level <= 3 ? 10 : (level <= 4 ? 11 : 13))) : (level <= 7 ? (level <= 6 ? 14 : 15) : (level <= 8 ? 16 : (level <= 9 ? 17 : 18)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 19 : 20) : (level <= 13 ? 21 : (level <= 14 ? 22 : 24))) : (level <= 17 ? (level <= 16 ? 25 : 26) : (level <= 18 ? 27 : (level <= 19 ? 28 : 29))))) : ''"
+    },
+    "reflex_base": {
+      "type": "number",
+      "label": "Reflex (base)",
+      "default_from": "frame == 'Bulwark' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 6 : 7) : (level <= 3 ? 10 : (level <= 4 ? 11 : 13))) : (level <= 7 ? (level <= 6 ? 14 : 15) : (level <= 8 ? 16 : (level <= 9 ? 17 : 18)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 19 : 20) : (level <= 13 ? 21 : (level <= 14 ? 22 : 24))) : (level <= 17 ? (level <= 16 ? 25 : 26) : (level <= 18 ? 27 : (level <= 19 ? 28 : 29))))) : frame == 'Explorer' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 6 : 7) : (level <= 3 ? 10 : (level <= 4 ? 11 : 13))) : (level <= 7 ? (level <= 6 ? 14 : 15) : (level <= 8 ? 16 : (level <= 9 ? 17 : 19)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 20 : 21) : (level <= 13 ? 22 : (level <= 14 ? 23 : 24))) : (level <= 17 ? (level <= 16 ? 25 : 26) : (level <= 18 ? 27 : (level <= 19 ? 28 : 30))))) : frame == 'Skirmisher' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 9 : 10) : (level <= 3 ? 11 : (level <= 4 ? 12 : 14))) : (level <= 7 ? (level <= 6 ? 15 : 18) : (level <= 8 ? 19 : (level <= 9 ? 20 : 21)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 22 : 23) : (level <= 13 ? 24 : (level <= 14 ? 25 : 29))) : (level <= 17 ? (level <= 16 ? 30 : 31) : (level <= 18 ? 32 : (level <= 19 ? 33 : 35))))) : ''"
+    },
+    "will_base": {
+      "type": "number",
+      "label": "Will (base)",
+      "default_from": "frame == 'Bulwark' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 8 : 9) : (level <= 3 ? 10 : (level <= 4 ? 11 : 13))) : (level <= 7 ? (level <= 6 ? 14 : 15) : (level <= 8 ? 16 : (level <= 9 ? 17 : 19)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 22 : 23) : (level <= 13 ? 24 : (level <= 14 ? 25 : 26))) : (level <= 17 ? (level <= 16 ? 27 : 28) : (level <= 18 ? 29 : (level <= 19 ? 30 : 32))))) : frame == 'Explorer' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 9 : 10) : (level <= 3 ? 11 : (level <= 4 ? 12 : 14))) : (level <= 7 ? (level <= 6 ? 15 : 18) : (level <= 8 ? 19 : (level <= 9 ? 20 : 21)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 22 : 23) : (level <= 13 ? 24 : (level <= 14 ? 25 : 29))) : (level <= 17 ? (level <= 16 ? 30 : 31) : (level <= 18 ? 32 : (level <= 19 ? 33 : 35))))) : frame == 'Skirmisher' ? (level <= 10 ? (level <= 5 ? (level <= 2 ? (level <= 1 ? 8 : 9) : (level <= 3 ? 10 : (level <= 4 ? 11 : 13))) : (level <= 7 ? (level <= 6 ? 14 : 15) : (level <= 8 ? 16 : (level <= 9 ? 17 : 19)))) : (level <= 15 ? (level <= 12 ? (level <= 11 ? 22 : 23) : (level <= 13 ? 24 : (level <= 14 ? 25 : 26))) : (level <= 17 ? (level <= 16 ? 27 : 28) : (level <= 18 ? 29 : (level <= 19 ? 30 : 32))))) : ''"
+    },
+    "speed": {
+      "type": "number",
+      "label": "Speed (zones)",
+      "min": 0,
+      "default_from": "frame == 'Bulwark' ? (level <= 9 ? 2 : (level <= 18 ? 3 : 4)) : frame == 'Explorer' ? (level <= 6 ? 3 : (level <= 14 ? 4 : 5)) : frame == 'Skirmisher' ? (level <= 6 ? 5 : (level <= 14 ? 6 : 7)) : ''"
+    },
+    "sensor_range": {
+      "type": "number",
+      "label": "Sensor Range (zones)",
+      "min": 0,
+      "default_from": "frame == 'Bulwark' ? 5 : frame == 'Explorer' ? 6 : frame == 'Skirmisher' ? 4 : ''"
+    },
+    "bay_slots": {
+      "type": "number",
+      "label": "Expansion Bay Slots",
+      "min": 0,
+      "default_from": "frame == 'Bulwark' ? 4 : frame == 'Explorer' ? 4 : frame == 'Skirmisher' ? 4 : ''"
+    },
+    "traits": {
+      "type": "text",
+      "label": "Traits",
+      "default": "Medium, Tech"
+    },
+    "immunities": {
+      "type": "textarea",
+      "label": "Immunities",
+      "rows": 2,
+      "default": "bleed, death effects, disease, drained, fatigued, paralyzed, poison, sickened, spirit, vitality, void, doomed, unconscious"
+    },
+    "resistances": {
+      "type": "text",
+      "label": "Resistances"
+    }
+  },
+  "name_field": "ship_name"
+}
