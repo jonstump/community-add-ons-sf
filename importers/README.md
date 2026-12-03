@@ -11,8 +11,13 @@ a script is installed by an admin, for everyone, under **Settings → Add-ons**.
 | --- | --- | --- |
 | [`forge-steel`](forge-steel/forge-steel.yml) | `.ds-hero` files from Forge Steel's Export | [`draw-steel`](../character-sheets/draw-steel/) |
 | [`pathbuilder-2e`](pathbuilder-2e/pathbuilder-2e.yml) | Pathbuilder 2e's Export JSON, saved as a file | [`pathfinder-2e`](../character-sheets/pathfinder-2e/) |
+| [`hephaistos-2e`](hephaistos-2e/hephaistos-2e.yml) | Hephaistos 2E's character JSON, downloaded from its menu | [`starfinder-2e`](../character-sheets/starfinder-2e/) |
 | [`dndbeyond`](dndbeyond/dndbeyond.yml) | A publicly shared D&D Beyond character's link, or its JSON (script) | [`dnd-5e-2024`](../character-sheets/dnd-5e-2024/) |
 | [`dicecloud-v1`](dicecloud-v1/dicecloud-v1.yml) | A DiceCloud v1 character's link - a private one with your API key - or its API JSON (script) | [`dnd-5e-2024`](../character-sheets/dnd-5e-2024/) |
+
+Hephaistos 2E exports in Pathbuilder 2e's format, so Grimoire recognises a
+Hephaistos file as both "Hephaistos 2E" and "Pathbuilder 2e". Pick **Hephaistos
+2E**, because "Pathbuilder 2e" builds the character on the Pathfinder sheet.
 
 An importer is a directory named after its `id`, holding `<id>.yml`:
 
