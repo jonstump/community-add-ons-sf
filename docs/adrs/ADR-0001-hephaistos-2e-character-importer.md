@@ -162,7 +162,7 @@ export and returns `fields`, as `dndbeyond` and `dicecloud-v1` do.
 
 ```mermaid
 flowchart LR
-    H["Hephaistos 2E<br/>menu → download JSON"] --> F["Lars.json<br/>Pathbuilder format<br/>+ computers, piloting"]
+    H["Hephaistos 2E<br/>menu → download JSON"] --> F["export.json<br/>Pathbuilder format<br/>+ computers, piloting"]
     F -->|player uploads| G["Grimoire<br/>Characters → Import"]
     G --> D{"which importers'<br/>detect match?"}
     D -->|"$.build.abilities +<br/>computers & piloting"| N["hephaistos-2e<br/>(new, YAML)"]
