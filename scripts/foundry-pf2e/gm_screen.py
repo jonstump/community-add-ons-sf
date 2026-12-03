@@ -105,6 +105,10 @@ def read_preset(path: pathlib.Path) -> tuple[dict, list[int]]:
     panels = preset.get("panels") if isinstance(preset, dict) else None
     if not isinstance(panels, list):
         import_pf2e.fail(f"error: {path}: no panels list")
+    for index, panel in enumerate(panels):
+        if not isinstance(panel, dict):
+            # Governing: SPEC-0006 REQ "Error Handling Standards"
+            import_pf2e.fail(f"error: {path}: panel {index + 1} is not an object")
     indices = [index for index, panel in enumerate(panels)
                if panel.get("kind") == "reference"
                and str(panel.get("title", "")).startswith("Conditions")]
@@ -139,7 +143,11 @@ def select(source: pathlib.Path) -> tuple[list[dict], list[tuple[str, str]]]:
             item = read_json(pathlib.Path(path))
             if not isinstance(item, dict) or "system" not in item:
                 continue
-            name = item["name"]
+            name = item.get("name")
+            if not isinstance(name, str) or not name or not isinstance(item["system"], dict):
+                # Governing: SPEC-0006 REQ "Error Handling Standards"
+                import_pf2e.fail(f"error: {path}: not a condition item "
+                                 "(no name, or no system object)")
             publication = item["system"].get("publication") or {}
             if publication.get("title") != BOOKS[system]:
                 skipped.append((name, publication.get("title") or "no book"))
