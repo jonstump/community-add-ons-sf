@@ -26,7 +26,8 @@ Piloting DC and adds item bonuses to AC and Reflex. In a fight the ship tracks
 Hull and Shield Points, a **compromised** value from 1 to 10 at 0 Hull Points,
 and a **wrecked** value afterwards.
 
-What the sheet records follows the fields of Paizo's printed starship sheet. The
+What the sheet records follows the fields of Paizo's printed starship sheet,
+and the filled-in example of it that Tech Core prints (a level-1 Explorer). The
 rules follow the Tech Core text, as published on Archives of Nethys
 (<https://2e.aonsrd.com/rules/1329>). Foundry VTT has no starship data, so
 nothing here is generated from Foundry, and no rules text is published.
@@ -95,6 +96,8 @@ Tech Core's frame tables, and the player MUST be able to override each one:
 
 Sensor range in zones MUST default to the frame's level-1 value (Bulwark 5,
 Explorer 6, Skirmisher 4) and stay editable. The tables give no later values.
+Expansion bay slots MUST default to the frame's count (4 for each frame) and
+stay editable.
 
 With frame Other, none of these values may be filled. Current Hull Points and
 current Shield Points MUST default to their maximums.
@@ -103,6 +106,11 @@ current Shield Points MUST default to their maximums.
 
 - **WHEN** a player sets frame Bulwark and level 5
 - **THEN** Hull Points max is 92, Shield Points max is 31, frame AC is 21, Fortitude +14, Reflex +13, Will +13 and Speed 2 zones, each marked auto
+
+#### Scenario: Explorer at level 1, as the book's example
+
+- **WHEN** a player sets frame Explorer and level 1
+- **THEN** Hull Points max is 24, Shield Points max is 11, frame AC is 15, Fortitude +8, Reflex +6, Will +9, Speed 3 zones and expansion bay slots 4, each marked auto
 
 #### Scenario: Level up
 
@@ -121,7 +129,8 @@ AC MUST use the frame AC when no Piloting DC is entered. The sheet MUST hold:
 
 - **Piloting DC:** a number field, empty by default.
 - **Evade:** a `select` of none, +1 and +2.
-- **Cover:** a checkbox, with an editable cover bonus that defaults to 2.
+- **Cover:** a checkbox, with an editable cover bonus that defaults to 4, the
+  value Paizo's printed sheet gives cover.
 - **Helmed AC bonus:** a `default_from` field following the pilot's console's
   grade at the ship's level:
   - +0 below level 5;
@@ -136,8 +145,8 @@ AC MUST use the frame AC when no Piloting DC is entered. The sheet MUST hold:
 
 #### Scenario: Circumstance bonuses do not stack
 
-- **WHEN** the same ship Evades for +2 and is also in cover (+2)
-- **THEN** AC is 26, not 28
+- **WHEN** the same ship Evades for +2 and is also in cover (+4)
+- **THEN** AC is 23 + 1 + 4 = 28, not 30
 
 ### Requirement: Saving Throws
 
@@ -160,7 +169,7 @@ signed modifier.
 #### Scenario: Reflex in cover
 
 - **WHEN** a level-8 Explorer (Reflex +16) is in cover with the default bonus
-- **THEN** Reflex is +16 + 1 + 2 = +19
+- **THEN** Reflex is +16 + 1 + 4 = +21
 
 ### Requirement: Hull, Shields and Damage State
 
@@ -194,11 +203,13 @@ these columns:
 - **station type:** a `select` of Pilot's Console, Gunnery, Generator, Scanners,
   Drone Console, Magic Conduit and Other;
 - **station name or model:** text;
-- **P:** short free text, as on the printed sheet;
+- **P:** the station's number, short text, as the book's example numbers its
+  stations 1, 2, 3 and on;
 - **default:** a checkbox for a frame's fixed station;
 - **grade:** a `select` from Commercial to Paragon;
 - **upgrades:** text;
-- **default upgrade:** text.
+- **default upgrade:** text, which only a default station has, so the column
+  MUST carry a per-row `visible_if` on the row's default checkbox.
 
 The **grade** column MUST be a per-row `default_from`, worked out from the row's
 station type and the ship's level, along one of two tracks:
@@ -215,6 +226,11 @@ A gunnery row MUST also record its weapon's damage, range and traits. The
 station list MUST NOT limit the number of rows below the format's own
 row limit.
 
+#### Scenario: The book's example stations
+
+- **WHEN** a player enters a level-1 Explorer's stations: Pilot's Console and Generator as default rows, the Generator with the default upgrade "Shielding overhaul", and Gunnery, Magic Conduit, Gunnery and Scanners as customizable rows
+- **THEN** every row's grade shows Commercial, marked auto, and the default upgrade shows only on the two default rows
+
 #### Scenario: Station grade follows level
 
 - **WHEN** a level-10 ship has a Gunnery row and a Pilot's Console row with grade left empty
@@ -222,13 +238,26 @@ row limit.
 
 ### Requirement: Expansion Bays
 
-Expansion bays MUST be a `list` with a name and notes for each bay. The sheet
-MUST show how many bays are recorded.
+Expansion bays MUST be a `list` with a name, notes and a **free** checkbox for
+each bay. A free bay (such as comfortable crew quarters) takes no slot. The
+sheet MUST show the slots used, counting bays not marked free, against the
+expansion bay slots from "Frame Statistics". A validator MUST warn when more
+slots are used than the ship has. The character still saves.
 
 #### Scenario: Recording a bay
 
 - **WHEN** a player adds a medical bay with a note about its downtime activity
-- **THEN** the bay appears in the list and the bay count reads 1
+- **THEN** the bay appears in the list and the sheet shows 1 of 4 slots used
+
+#### Scenario: The book's example bays
+
+- **WHEN** a level-1 Explorer records crew quarters marked free, then passenger quarters, a data center, a fabrication lab and a holo den
+- **THEN** the sheet shows 4 of 4 slots used, with no warning
+
+#### Scenario: Too many bays
+
+- **WHEN** a fifth bay not marked free is added to that ship
+- **THEN** the sheet shows 5 of 4 slots used and warns
 
 ### Requirement: Generated Frame Formulas
 
@@ -275,7 +304,7 @@ they change.
 #### Scenario: Station on a phone
 
 - **WHEN** a player opens the Stations tab on a phone
-- **THEN** each station is a card showing its type, grade, P, upgrades and, for gunnery, its weapon
+- **THEN** each station is a card showing its number (P), type, grade, upgrades, its default upgrade if it is a default station, and, for gunnery, its weapon
 
 ## Security Requirements
 

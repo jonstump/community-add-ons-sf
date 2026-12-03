@@ -22,6 +22,17 @@ Sources, and what each was used for:
   - resistances and immunities, and traits;
   - two default battle stations and up to seven customizable ones, each with P,
     Grade, Station Name, Upgrades and a default upgrade.
+- **The book's filled-in example** of that sheet (also from the owner's PDF,
+  shared as a screenshot, never committed): a level-1 Explorer. It shows:
+  - Evade's +1 and +2 and cover's +4 printed on the sheet, not written in, with
+    "or" between Evade and cover;
+  - frame AC 15 and the pilot's 17 in separate boxes;
+  - 24 HP, 11 SP, Fortitude +8, Reflex +6, Will +9, Speed 3 and sensor range 7;
+  - stations numbered 1 to 6 in the P column: Pilot's Console and Generator as
+    defaults, the Generator alone with a default upgrade, then four
+    customizable ones, all Commercial;
+  - four expansion bays holding five entries, because crew quarters is marked
+    "free slot".
 - **Tech Core rules on Archives of Nethys**, from `rules/1329` and its children
   (frames, battle stations, grades, helming, saving throws, shields, taking
   damage, becoming compromised, equipment). Facts taken from them:
@@ -36,7 +47,9 @@ Sources, and what each was used for:
     AC equal to its Helmed AC Bonus and an item bonus to its Reflex saves equal
     to its Helmed Reflex Bonus value."
   - Evade gives +1 or +2 circumstance to AC.
-  - Stick To Cover gives +2 circumstance to AC and Reflex.
+  - Stick To Cover gives +2 circumstance to AC and Reflex. The printed sheet
+    gives cover +4, so the two disagree (see "Cover as a toggle with an
+    editable bonus").
   - At 0 HP the ship becomes compromised, from 1 to 10. Each round it makes a
     flat check against DC 10 + the value, and it is destroyed at 10. Once it
     recovers, it becomes wrecked.
@@ -131,11 +144,32 @@ stations, or a console below its default grade, can be entered by hand.
 
 ### Cover as a toggle with an editable bonus
 
-**Choice**: A cover checkbox plus a `cover_bonus` that defaults to 2. It
+**Choice**: A cover checkbox plus a `cover_bonus` that defaults to 4. It
 applies to AC through the circumstance maximum, and to Reflex.
-**Rationale**: The rules give Stick To Cover +2. The printed sheet shows "+4
-Cover", which may come from a rule not yet confirmed, so the editable bonus
-covers both.
+**Rationale**: Paizo's sheet prints "+4 Cover" as part of the form, in the
+blank and in the book's example, next to Evade's printed +1 and +2. The sheet
+follows it. The rules text read earlier gives Stick To Cover +2. That may be a
+different case, such as an action rather than standing cover. The editable
+bonus covers both until the book settles it.
+**Alternatives considered**:
+- Default 2, from Stick To Cover: contradicts the book's own sheet.
+
+### Station number and default upgrade
+
+**Choice**: P is short text holding the station's number. The default-upgrade
+column carries a per-row `visible_if` on the row's default checkbox.
+**Rationale**: The book's example fills P with 1 to 6 down the stations, so P
+numbers them. Only its Generator, a default station, has a default upgrade, and
+the customizable stations have no box for one. Grimoire evaluates `visible_if`
+per list row.
+
+### Expansion bay slots and free bays
+
+**Choice**: An overridable `default_from` slot count (4 for each frame), a
+**free** checkbox per bay, and slots used counted from bays not marked free,
+with a validator warning when over.
+**Rationale**: The example records five bays in four slots, because comfortable
+crew quarters take a free slot. A plain row count would read 5 of 4.
 
 ### Battle stations as one list with per-row grade
 
@@ -191,7 +225,9 @@ flowchart TB
 - **Numbers typed from the frame tables may be wrong** → the generator holds
   them as one cited table. The README says which book and section each comes
   from. A test re-checks a few rows (Bulwark 5, Explorer 8, Skirmisher 20)
-  against the spec's scenarios.
+  against the spec's scenarios, and the book's level-1 Explorer is a fourth.
+  A disagreement between the typed table and the book's example stops the
+  work for the owner to check.
 - **Sensor range may change with level** → it defaults to the level-1 value
   and stays editable, until a per-level rule is found.
 - **Unknown printed-sheet marks** (P, the circles beside the saves and sensor
@@ -215,12 +251,18 @@ Rollback: remove the sheet directory and rebuild the index.
 
 ## Open Questions
 
-- What is the printed sheet's "P" column on a battle station? It is recorded
-  as free text until known.
+- ~~What is the printed sheet's "P" column?~~ The book's example numbers the
+  stations 1 to 6 in it. It stays short text.
 - What do the circles beside Fortitude, Reflex, Will and sensor range mark?
   The Bulwark frame mentions "extended sensor range", so one may be that.
+- Sensor range: the book's level-1 Explorer shows 7 zones, where the frame
+  table read earlier gives 6. The sheet keeps 6 until the book's table is
+  checked. One possibility is 6 plus an extended-sensors mark.
 - Does sensor range change with level?
-- Is there a +4 cover rule, as the printed sheet suggests?
+- Cover: the printed sheet gives +4, and Stick To Cover was read as +2. The
+  default follows the sheet (+4) until the book's cover rule is checked.
+- The level-8 Explorer's Reflex of +16 is a steep climb from +6 at level 1.
+  Check it against the book's table when the generator's data is typed.
 - What Helmed save bonuses do stations other than the pilot's console grant?
 - Should a later spec add catalogs of stations, upgrades, weapons and
   expansion bays from Tech Core?
@@ -250,6 +292,17 @@ Round 2 (the owner answered with the rules link and book text):
    - cover as an editable bonus defaulting to +2.
 
    The owner may revise any of them before planning.
+
+Round 3 (the owner shared the book's filled-in example sheet, 2026-12-02):
+
+6. **Evade and cover** → +1, +2 and +4 are printed on the form. Cover's default
+   becomes +4.
+7. **P** → station numbers.
+8. **Default upgrade** → default stations only.
+9. **Expansion bays** → a free bay takes no slot. Slots are counted against the
+   frame's four.
+10. **Explorer level 1** → added as a scenario. Sensor range 7 against the
+    table's 6 is left open.
 
 Call graphs were not generated: the work is a sheet document and one small
 generator.
