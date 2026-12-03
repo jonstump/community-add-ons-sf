@@ -208,8 +208,10 @@ these columns:
 - **default:** a checkbox for a frame's fixed station;
 - **grade:** a `select` from Commercial to Paragon;
 - **upgrades:** text;
-- **default upgrade:** text, which only a default station has, so the column
-  MUST carry a per-row `visible_if` on the row's default checkbox.
+- **default upgrade:** text, which only a default station has. Grimoire has no
+  per-row `visible_if` for a plain `list` column, so the sheet's layouts MUST
+  show it only on rows whose default checkbox is set (a `<g-if>` on the row
+  inside the stations' `<g-repeat>`).
 
 The **grade** column MUST be a per-row `default_from`, worked out from the row's
 station type and the ship's level, along one of two tracks:

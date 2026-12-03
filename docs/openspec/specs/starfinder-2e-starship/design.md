@@ -156,12 +156,14 @@ bonus covers both until the book settles it.
 
 ### Station number and default upgrade
 
-**Choice**: P is short text holding the station's number. The default-upgrade
-column carries a per-row `visible_if` on the row's default checkbox.
+**Choice**: P is short text holding the station's number. The layouts show the
+default-upgrade cell only on rows whose default checkbox is set, with a
+`<g-if>` on the row inside the stations' `<g-repeat>`.
 **Rationale**: The book's example fills P with 1 to 6 down the stations, so P
 numbers them. Only its Generator, a default station, has a default upgrade, and
-the customizable stations have no box for one. Grimoire evaluates `visible_if`
-per list row.
+the customizable stations have no box for one. Grimoire's per-row `visible_if`
+exists only for a `content_list`'s per-entry fields, not for the columns of a
+plain `list`, so hiding the cell is the layout's job (#12).
 
 ### Expansion bay slots and free bays
 
