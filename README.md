@@ -115,6 +115,7 @@ can use.
 | [D&D 5e (2014)](character-sheets/dnd-5e-2014/) | Dungeons & Dragons 5e (2014 rules) | CC BY 4.0 | Custom, plus a phone layout |
 | [Draw Steel](character-sheets/draw-steel/) | Draw Steel | Draw Steel Creator License | Custom, plus a phone layout |
 | [Pathfinder 2e](character-sheets/pathfinder-2e/) | Pathfinder 2e | ORC | Custom, plus a phone layout |
+| [Starfinder 2e](character-sheets/starfinder-2e/) | Starfinder 2e | ORC | Custom, plus a phone layout |
 | [Pathfinder 1e](character-sheets/pathfinder-1e/) | Pathfinder 1e | OGL 1.0a | Custom, plus a phone layout |
 | [Call of Cthulhu 7e](character-sheets/call-of-cthulhu-7e/) | Call of Cthulhu 7th Edition | Chaosium Fan Material Policy | Custom, plus a phone layout |
 | [Traveller](character-sheets/traveller-2e/) | Traveller (Mongoose 2nd Edition) | Traveller Fair Use Policy | Custom, plus a phone layout |
@@ -141,6 +142,8 @@ Installed server-wide by an admin, then imported into a campaign's ruleset. See
 | [D&D 5e SRD 5.1](content-packs/dnd-5e-srd-5-1/) | D&D 5e (2014) | CC BY 4.0 |
 | [Draw Steel: Heroes](content-packs/draw-steel-core/) | Draw Steel | Draw Steel Creator License |
 | [Pathfinder Player Core](content-packs/pf2e-player-core/) | Pathfinder 2e | ORC |
+| [Starfinder Player Core](content-packs/sf2e-player-core/) | Starfinder 2e | ORC |
+| [Starfinder Tech Core](content-packs/sf2e-tech-core/) | Starfinder 2e | ORC |
 
 ### GM screen presets
 
