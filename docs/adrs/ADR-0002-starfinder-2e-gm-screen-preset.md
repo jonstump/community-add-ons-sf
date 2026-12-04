@@ -94,7 +94,7 @@ Its shape:
 * Good, because the party stats are validated against the `starfinder-2e` sheet by Grimoire's own contract test.
 * Bad, because the journal carries no licence data. ORC rests on a hand-checked page list rather than per-item data, and a page Foundry adds or renames needs checking before it appears.
 * Bad, because conditions show Foundry's summary text, not the full entry. A GM settling an edge case still opens the book or the pack.
-* Bad, because the board draws on more books: *Starfinder Player Core*, *Starfinder GM Core* and *Alien Core*. The attribution can only name them, and the full credits move to the README.
+* Bad, because the board draws on more books: *Starfinder Player Core*, *Starfinder GM Core* and *Starfinder Alien Core*. The attribution can only name them, and the full credits move to the README.
 * Bad, because the generator merged for the first version (PR #38) reads condition items. It has to be reworked to read journal pages and convert tables.
 * Neutral, because tabs remain on the themed panels. Grimoire's tab styling and font size are upstream's to change.
 

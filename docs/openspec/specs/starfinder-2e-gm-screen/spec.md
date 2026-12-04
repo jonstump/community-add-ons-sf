@@ -202,7 +202,7 @@ Each entry MUST name the book below. The owner checked these books against their
 | Treat Wounds | *Starfinder Player Core* | 201–203 |
 | XP Awards | *Starfinder GM Core* | 56–57 |
 | Encounter Budget | *Starfinder GM Core* | 74–75 |
-| Monster Adjustments | *Alien Core* | 7–8, 204–206 |
+| Monster Adjustments | *Starfinder Alien Core* | 7–8, 204–206 |
 | Basic Actions | *Starfinder Player Core* | 408–410 |
 | Bonuses and Penalties | *Starfinder Player Core* | 391–392 |
 | Terrain and Cover | *Starfinder Player Core* | 415–417 |
@@ -238,7 +238,7 @@ Each entry MUST name the book below. The owner checked these books against their
 | Chases | *Starfinder GM Core* | 213–216 |
 | Infiltration | *Starfinder GM Core* | 217–220 |
 
-The books named are therefore *Starfinder Player Core* (25 pages), *Starfinder GM Core* (19) and *Alien Core* (1). No Pathfinder book is named.
+The books named are therefore *Starfinder Player Core* (25 pages), *Starfinder GM Core* (19) and *Starfinder Alien Core* (1). No Pathfinder book is named.
 
 These 13 pages MUST be left out:
 - the journal's index pages: GM Screen, Playing the Game, Running the Game, Subsystems and Variant Rules, Player Screen;
