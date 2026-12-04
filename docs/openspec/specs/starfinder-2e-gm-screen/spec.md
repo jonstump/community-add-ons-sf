@@ -188,6 +188,58 @@ At the pinned commit the list MUST hold these 45 pages, in this panel order:
 | Starfinder | Hacking, Cinematic Starship Scenes |
 | Subsystems | Victory Points, Influence, Attitudes, Research, Chases, Infiltration |
 
+Each entry MUST name the book below. The owner checked these books against their copies. Where a page's rules appear in two books, the book named is the one that holds the rules, and the other is given in brackets for reference only. Page numbers are the printed ones.
+
+| Page | Book | Pages |
+|------|------|-------|
+| Conditions | *Starfinder Player Core* | 435–441 |
+| Simple DCs | *Starfinder GM Core* | 52–53 (also *Player Core* 184) |
+| DCs by Level | *Starfinder GM Core* | 52–53 |
+| DC Adjustments | *Starfinder GM Core* | 52–53 |
+| Creature Identification | *Starfinder GM Core* | 53–54 (also *Player Core* 189–190) |
+| Death, Dying and Unconscious | *Starfinder Player Core* | 402–404, 436–437 |
+| Hero Points | *Starfinder Player Core* | 404–405 (also *GM Core* 57) |
+| Treat Wounds | *Starfinder Player Core* | 201–203 |
+| XP Awards | *Starfinder GM Core* | 56–57 |
+| Encounter Budget | *Starfinder GM Core* | 74–75 |
+| Monster Adjustments | *Alien Core* | 7–8, 204–206 |
+| Basic Actions | *Starfinder Player Core* | 408–410 |
+| Bonuses and Penalties | *Starfinder Player Core* | 391–392 |
+| Terrain and Cover | *Starfinder Player Core* | 415–417 |
+| Size and Reach | *Starfinder Player Core* | 413 |
+| Falling | *Starfinder Player Core* | 410, 413 |
+| Counteracting | *Starfinder Player Core* | 421–423 |
+| Special Battles | *Starfinder Player Core* | 428 (also *GM Core* 30–32) |
+| Summon Trait | *Starfinder Player Core* | 299, 369 |
+| Traits | *Starfinder Player Core* | 298–300 |
+| Light | *Starfinder Player Core* | 424 |
+| Senses | *Starfinder Player Core* | 424–425 |
+| Detecting Creatures | *Starfinder Player Core* | 424–426 |
+| Detecting and Stealth with Other Senses | *Starfinder Player Core* | 424–425 |
+| Exploration Activities | *Starfinder Player Core* | 429–431 |
+| Travel Speed | *Starfinder Player Core* | 430 (also *GM Core* 36) |
+| Resting | *Starfinder Player Core* | 431 (also *GM Core* 43–44) |
+| Weather Effects | *Starfinder GM Core* | 97–99 |
+| Environmental Damage | *Starfinder GM Core* | 92, 98–100 |
+| Structures and Force Open DCs | *Starfinder GM Core* | 95, 98 |
+| Skill Actions | *Starfinder Player Core* | 184–186 |
+| Bulk and Encumbered | *Starfinder Player Core* | 234–235, 436 |
+| Earn Income Tasks | *Starfinder Player Core* | 185–187 |
+| Downtime Events | *Starfinder GM Core* | 46–47 |
+| Cost of Living | *Starfinder GM Core* | 49–50 (also *Player Core* 243) |
+| Treasure | *Starfinder GM Core* | 58–59 |
+| Improving Equipment | *Starfinder Player Core* | 236–237, 268–269 |
+| Hacking | *Starfinder GM Core* | 221–224 (also *Player Core* 194–195) |
+| Cinematic Starship Scenes | *Starfinder GM Core* | 225–231 |
+| Victory Points | *Starfinder GM Core* | 205–207 |
+| Influence | *Starfinder GM Core* | 208–211 |
+| Attitudes | *Starfinder Player Core* | 199, 435–441 (also *GM Core* 31) |
+| Research | *Starfinder GM Core* | 211–213 |
+| Chases | *Starfinder GM Core* | 213–216 |
+| Infiltration | *Starfinder GM Core* | 217–220 |
+
+The books named are therefore *Starfinder Player Core* (25 pages), *Starfinder GM Core* (19) and *Alien Core* (1). No Pathfinder book is named.
+
 These 13 pages MUST be left out:
 - the journal's index pages: GM Screen, Playing the Game, Running the Game, Subsystems and Variant Rules, Player Screen;
 - its variant rules: Automatic Bonus Progression, Free Archetype, Gradual Attribute Boosts, Proficiency without Level, Ancestry Paragon, Skill Paragon, Level 0 Characters, Galactic Hero Points.
