@@ -271,13 +271,23 @@ Both the `sf2e` and the `pf2e` Reserved Material denylists in `scripts/foundry-p
 Each page's text MUST be produced from its `text.content` HTML. The result MUST contain no HTML tag and no `@` macro. The steps:
 
 1. **Localisation.** Every `@Localize[key]` MUST be replaced by the value of `key`. That value comes from Foundry's `static/lang/sf2e-overrides-en.json` when that file has it, and from `static/lang/en.json` otherwise. A label in braces after the macro wins.
-2. **Embeds.** Every `@Embed[...]` MUST be replaced by the embedded item's name: its label in braces when given, otherwise the last segment of its UUID.
-3. **Tables.** Every HTML `<table>` MUST become a GFM Markdown table, before cleaning:
-   - its first row is the header;
-   - every cell is cleaned by `text()`, with line breaks joined into single spaces and `|` written as `\|`;
-   - a cell with `colspan` is repeated across the columns it spans, and a cell with `rowspan` is repeated in the rows it spans;
-   - short rows are padded with empty cells.
-4. **Cleaning.** Everything else MUST go through the Foundry converter's own `text()` cleaning. That cleaning turns `@UUID`, `@Check`, `@Damage` and the rest of Foundry's HTML into plain paragraphs and lists, as it does for the packs.
+2. **Embeds.** Every `@Embed[...]` MUST be replaced by its label in braces when given, and otherwise removed. The embedded items are not read: at the pinned commit most of them are not in `packs/sf2e/actions`, so their books can't be checked, and the heading above each embed already names the action.
+3. **Journal markup.** Before cleaning:
+   - each heading becomes a `####` Markdown heading;
+   - bold text becomes `**bold**`;
+   - an action icon (`<span class="pf2-icon">`) becomes the converter's action text, such as `[one action]`;
+   - a superscript note marker becomes `(x)`;
+   - the page's closing footer (its section, and its source floated right) becomes one line, `*Source: <book> pg. <pages>*`.
+4. **Tables.** Every HTML `<table>` MUST be converted before cleaning:
+   - **one column**: each cell becomes a paragraph, since the journal uses these to box prose;
+   - **otherwise** a GFM Markdown table:
+     - the first row is the header when all its cells are header cells, and the header is otherwise left empty;
+     - every cell is cleaned by `text()`, with its paragraphs joined by `; ` (or a space after a full stop) and `|` written as `\|`;
+     - a cell with `colspan` is repeated across the columns it spans, and a cell with `rowspan` is repeated in the rows it spans;
+     - short rows are padded with empty cells;
+   - a row whose one cell spans the whole table (a footnote) becomes a paragraph after the table;
+   - a `<caption>` becomes a bold line before it.
+5. **Cleaning.** Everything else MUST go through the Foundry converter's own `text()` cleaning. That cleaning turns `@UUID`, `@Check`, `@Damage` and the rest of Foundry's HTML into plain paragraphs and lists, as it does for the packs. A line that then opens with `* ` is escaped as `\* `, so a footnote doesn't read as a list.
 
 A page whose cleaned text is empty MUST stop the generator with an error naming it.
 
@@ -296,6 +306,16 @@ A page whose cleaned text is empty MUST stop the generator with an error naming 
 - **WHEN** a table cell has `colspan="2"`
 - **THEN** its text appears in both columns of that row, and every row of the Markdown table has the same number of cells
 
+#### Scenario: A row pointing at another condition's rules
+
+- **WHEN** the generator reads the Conditions row for Dazzled, whose rules cell is `@Localize[PF2E.condition.concealed.rules]`
+- **THEN** its row holds Dazzled's own rules, and the run prints that it corrected Dazzled
+
+#### Scenario: A one-column table
+
+- **WHEN** the generator reads Hero Points, whose table has one column of boxed prose
+- **THEN** the section holds those cells as paragraphs, not as a Markdown table
+
 #### Scenario: Missing localisation
 
 - **WHEN** a page's `@Localize` key is in neither language file
@@ -305,7 +325,8 @@ A page whose cleaned text is empty MUST stop the generator with an error naming 
 
 The Conditions page's table MUST be written as two `reference` panels of one section each, in a two-column table `Condition | Rules`:
 - one row per row of the journal's table, in its order;
-- each condition's name taken from its `@UUID` label.
+- each condition's name taken from its `@UUID` label;
+- each row's rules being that condition's own. At the pinned commit the journal gives Dazzled the rules of concealed. When a row's `@Localize` key names another condition and the row's own key exists, the generator MUST use the row's own and report the correction.
 
 Rows are split alphabetically: the first panel takes the first half, rounded up, and the second takes the rest. Each panel's `title`, and the title of its one section, MUST be `Conditions X–Y`, where X and Y are the first letters of its first and last condition's names, joined by an en dash. Each half MUST repeat the table's header.
 
@@ -332,7 +353,7 @@ Every other listed page MUST go to the panel the page list names, in the list's 
 
 - **Untabbed panels** (Checks and DCs, Dying and Recovery, Building Encounters) MUST hold exactly one section, titled as the panel. Its text joins the panel's pages in order, each under a `### <page name>` heading. Grimoire shows a one-section panel with no buttons.
 - **Tabbed panels** (Combat, Senses and Exploration, Skills and Downtime, Starfinder, Subsystems) MUST hold one section per page, titled with the page's name.
-- **A page longer than 8,000 characters** MUST be split at its headings into consecutive sections titled `<page name> (1)`, `<page name> (2)` and so on. Each is filled with whole heading blocks up to 8,000 characters. At the pinned commit only Chases needs this. A single heading block over 8,000 characters MUST stop the generator with an error.
+- **A page longer than 8,000 characters** MUST be split at its headings into consecutive sections titled `<page name> (1)`, `<page name> (2)` and so on. Each is filled with whole heading blocks up to 8,000 characters. A heading block over 8,000 characters is cut between its paragraphs, and a table between its rows, each piece of a table repeating its header. At the pinned commit Traits and Chases need this. A single paragraph over 8,000 characters that is not a table MUST stop the generator with an error.
 
 No panel may hold more than 30 sections, or more than 60,000 characters of section text. An untabbed panel's one section MUST be at most 8,000 characters. A panel that would break a limit MUST stop the generator with an error rather than drop or cut text.
 
@@ -429,7 +450,7 @@ The generator MUST follow SPEC-0002 "Error Handling Standards", as the Foundry c
 - an unreadable or malformed Foundry or preset file;
 - a missing localisation key;
 - a listed page that is missing or empty;
-- a heading block, untabbed panel or conditions half over 8,000 characters;
+- a paragraph, untabbed panel or conditions half over 8,000 characters;
 - a panel over its limits;
 - a preset without exactly one of each owned panel.
 
