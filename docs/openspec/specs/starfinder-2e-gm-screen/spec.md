@@ -9,53 +9,56 @@ requires: [SPEC-0003]
 
 ## Graph Edges
 
-- **Implements:** [ADR-0002](../../../adrs/ADR-0002-starfinder-2e-gm-screen-preset.md) — a Starfinder 2E preset whose conditions reference is generated from Foundry's ORC data
-- **Requires:** [SPEC-0003](../starfinder-2e/spec.md) — the party panel reads the `starfinder-2e` sheet's fields and computed values, and the generator reuses SPEC-0003's Foundry converter
+- **Implements:** [ADR-0002](../../../adrs/ADR-0002-starfinder-2e-gm-screen-preset.md): a Starfinder 2E preset whose rules reference is generated from Foundry's Starfinder GM Screen journal
+- **Requires:** [SPEC-0003](../starfinder-2e/spec.md). Two dependencies:
+  - the party panel reads the `starfinder-2e` sheet's fields and computed values;
+  - the generator reuses SPEC-0003's Foundry converter.
 
 ## Overview
 
-Adds `starfinder-2e`, a GM screen preset for Grimoire's GM screen, as
-[ADR-0002](../../../adrs/ADR-0002-starfinder-2e-gm-screen-preset.md) decided.
-A GM running a Starfinder 2E campaign applies it from **GM screen → Board →
-Community presets** and gets:
+Adds `starfinder-2e`, a GM screen preset for Grimoire's GM screen, as [ADR-0002](../../../adrs/ADR-0002-starfinder-2e-gm-screen-preset.md) decided. A GM running a Starfinder 2E campaign applies it from **GM screen → Board → Community presets** and gets:
 
 - the party's key numbers, read from the `starfinder-2e` character sheet;
 - an initiative tracker;
-- every condition a Starfinder game uses, in its published ORC wording;
+- a condition summary table, in two side-by-side panels with nothing to click;
+- the rest of a GM screen's rules at a glance:
+  - checks and DCs, dying and recovery, and building encounters, in untabbed panels;
+  - combat, senses and exploration, skills and downtime, Starfinder's own rules and the subsystems, in themed tabbed panels;
 - a scratch note.
 
-The board's layout, party panel, initiative and scratch note are written by
-hand. The conditions panels are written by a generator that reads Foundry VTT's
-`pf2e` system data at the commit the Starfinder packs were built from, and
-reuses the Foundry converter's text cleaning and Reserved Material denylists
-(SPEC-0003 "One Foundry Converter for Both Systems", "Starfinder Rules Text
-Only"; SPEC-0002 for the pipeline those follow). The preset format is
-described in [`gm-screens/README.md`](../../../../gm-screens/README.md).
+The board's layout, party panel, initiative and scratch note are written by hand.
 
-Out of scope: a starship-combat board, random tables, rules reference beyond
-conditions, a Pathfinder 2E preset, and any change to Grimoire or to the
-upstream presets.
+The reference panels are written by a generator that reads the Starfinder GM Screen journal in Foundry VTT's `pf2e` system data. It reads it at the commit the Starfinder packs were built from. It reuses the Foundry converter's text cleaning and Reserved Material denylists:
+- SPEC-0003 "One Foundry Converter for Both Systems" and "Starfinder Rules Text Only";
+- SPEC-0002 for the pipeline those follow.
+
+The journal records no book or licence for its pages, so the generator takes only the pages in a list that names each page's book. The repository owner checks that list against the books.
+
+The preset format is described in [`gm-screens/README.md`](../../../../gm-screens/README.md).
+
+Out of scope:
+- a starship-combat board;
+- random tables;
+- the journal's variant rules;
+- a Pathfinder 2E preset;
+- any change to Grimoire, its reference panel styling included, or to the upstream presets.
 
 ## Requirements
 
 ### Requirement: Preset Identity
 
-The preset MUST be published as `gm-screens/starfinder-2e/starfinder-2e.json`
-and MUST validate against `schema/gm-screen.schema.json`, with:
+The preset MUST be published as `gm-screens/starfinder-2e/starfinder-2e.json` and MUST validate against `schema/gm-screen.schema.json`, with:
 
-- `format: grimoire://gm-screen/v1`, `id: starfinder-2e`, `version` in semver
-  form (`1.0.0` for the first release), `author: jonstump`;
-- `name` and `system` both `Starfinder 2e`, matching the `starfinder-2e`
-  sheet's own;
-- `grimoire_min_version: 1.11.0`, the version that introduced GM screen
-  presets;
-- a `description` of at most 1,000 characters that names what the board holds:
-  the party stats, the initiative tracker, the conditions panels and the
-  scratch note;
+- `format: grimoire://gm-screen/v1`;
+- `id: starfinder-2e`;
+- `version` in semver form (`1.0.0` for the first release);
+- `author: jonstump`;
+- `name` and `system` both `Starfinder 2e`, matching the `starfinder-2e` sheet's own;
+- `grimoire_min_version: 1.11.0`, the version that introduced GM screen presets;
+- a `description` of at most 1,000 characters that names what the board holds: the party stats, the initiative tracker, the conditions summary, the reference topics and the scratch note;
 - `license: ORC` and `license_url: https://paizo.com/orclicense`.
 
-The `id` MUST be `starfinder-2e`, because Grimoire's contract test reads the
-party panel's stats against `character-sheets/<preset id>/<preset id>.json`.
+The `id` MUST be `starfinder-2e`, because Grimoire's contract test reads the party panel's stats against `character-sheets/<preset id>/<preset id>.json`.
 
 #### Scenario: Applying the preset
 
@@ -69,33 +72,32 @@ party panel's stats against `character-sheets/<preset id>/<preset id>.json`.
 
 ### Requirement: Credits
 
-The `attribution` MUST be at most 1,000 characters, the schema's limit. It
-MUST contain the ORC Notice, MUST name *Pathfinder Player Core* (© 2023 Paizo
-Inc.) and *Starfinder Player Core* (© 2025 Paizo Inc.) as the Licensed
-Material, MUST state that Pathfinder, Starfinder and their trademarks are
-Paizo Inc.'s Reserved Material and that the preset is not published, endorsed
-or specifically approved by Paizo Inc., and MUST credit Foundry VTT's `pf2e`
-system as the source of the conditions text.
+The `attribution` MUST be at most 1,000 characters, the schema's limit. It MUST:
+- contain the ORC Notice;
+- name, as the Licensed Material, every book the page list ("Pages From the GM Screen Journal") names, each with its copyright year and Paizo Inc.;
+- state that Pathfinder, Starfinder and their trademarks are Paizo Inc.'s Reserved Material, and that the preset is not published, endorsed or specifically approved by Paizo Inc.;
+- credit Foundry VTT's `pf2e` system as the source of the reference text.
 
-`gm-screens/starfinder-2e/README.md` MUST carry the full attribution, as each
-book's ORC Notice gives it (its designers and authors included), the Foundry
-commit the conditions were generated at, the command that regenerates them,
-and the conditions left out and why.
+`gm-screens/starfinder-2e/README.md` MUST carry:
+- each named book's full attribution, as its ORC Notice gives it, designers and authors included;
+- the Foundry commit the panels were generated at;
+- the command that regenerates them;
+- the page list, with each page's book;
+- the journal pages left out, and why.
 
 #### Scenario: Attribution within the schema limit
 
 - **WHEN** `scripts/build_index.py --check` validates the preset
-- **THEN** the attribution passes the 1,000-character limit and names both Player Cores
+- **THEN** the attribution passes the 1,000-character limit and names every book in the page list
 
 #### Scenario: Full credits
 
 - **WHEN** a reader opens `gm-screens/starfinder-2e/README.md`
-- **THEN** it gives both books' full ORC attribution, the Foundry commit and the regeneration command
+- **THEN** it gives every named book's full ORC attribution, the Foundry commit, the regeneration command and the page list with books
 
 ### Requirement: Board Layout
 
-The preset MUST hold exactly these five panels, in this order, on Grimoire's
-twelve-column grid:
+The preset MUST hold exactly these thirteen panels, in this order, on Grimoire's twelve-column grid:
 
 | # | `kind` | `title` | `x` | `y` | `w` | `h` |
 |---|--------|---------|-----|-----|-----|-----|
@@ -103,22 +105,28 @@ twelve-column grid:
 | 2 | `initiative` | Initiative | 0 | 4 | 4 | 12 |
 | 3 | `reference` | Conditions (first half, generated title) | 4 | 4 | 4 | 12 |
 | 4 | `reference` | Conditions (second half, generated title) | 8 | 4 | 4 | 12 |
-| 5 | `scratch` | Scratch note | 0 | 16 | 4 | 6 |
+| 5 | `reference` | Checks and DCs | 0 | 16 | 4 | 10 |
+| 6 | `reference` | Dying and Recovery | 4 | 16 | 4 | 10 |
+| 7 | `reference` | Building Encounters | 8 | 16 | 4 | 10 |
+| 8 | `reference` | Combat | 0 | 26 | 4 | 12 |
+| 9 | `reference` | Senses and Exploration | 4 | 26 | 4 | 12 |
+| 10 | `reference` | Skills and Downtime | 8 | 26 | 4 | 12 |
+| 11 | `reference` | Starfinder | 0 | 38 | 4 | 12 |
+| 12 | `reference` | Subsystems | 4 | 38 | 4 | 12 |
+| 13 | `scratch` | Scratch note | 8 | 38 | 4 | 6 |
 
-Every panel MUST satisfy `x + w ≤ 12`, and no two panels may overlap. The
-preset MUST NOT contain `table`, `counter`, `clocks`, `pools` or `note`
-panels. Starfinder 2E has no table-wide resource counter, and random tables are
-left for a later version (ADR-0002).
+Every panel MUST satisfy `x + w ≤ 12`, and no two panels may overlap. The preset MUST NOT contain `table`, `counter`, `clocks`, `pools` or `note` panels:
+- Starfinder 2E has no table-wide resource counter;
+- random tables are left for a later version (ADR-0002).
 
 #### Scenario: Loads as laid out
 
 - **WHEN** Grimoire's contract test loads the preset as a board
-- **THEN** all five panels load with the positions above, and none is moved or dropped
+- **THEN** all thirteen panels load with the positions above, and none is moved or dropped
 
 ### Requirement: Party Panel
 
-The `party` panel MUST have `include_inactive: false` and exactly these
-eleven `stats`, in this order:
+The `party` panel MUST have `include_inactive: false` and exactly these eleven `stats`, in this order:
 
 | `label` | `value` | `max` | `style` |
 |---------|---------|-------|---------|
@@ -134,9 +142,7 @@ eleven `stats`, in this order:
 | Dying | `dying` | `4` | `pips` |
 | Wounded | `wounded` | `null` | `number` |
 
-Every `value`, and every `max` that is a name, MUST be a field or computed
-value of `character-sheets/starfinder-2e/starfinder-2e.json`. A numeric `max`
-MUST equal the `max` of that field on the sheet.
+Every `value`, and every `max` that is a name, MUST be a field or computed value of `character-sheets/starfinder-2e/starfinder-2e.json`. A numeric `max` MUST equal the `max` of that field on the sheet.
 
 #### Scenario: A renamed sheet field
 
@@ -150,138 +156,166 @@ MUST equal the `max` of that field on the sheet.
 
 ### Requirement: Initiative and Scratch Panels
 
-The `initiative` panel MUST have `mode: ordered` and `resets: scene`, because
-Starfinder 2E creatures act in order of their initiative rolls. The `scratch`
-panel MUST carry no `config` or `state`.
+The `initiative` panel MUST have `mode: ordered` and `resets: scene`, because Starfinder 2E creatures act in order of their initiative rolls. The `scratch` panel MUST carry no `config` or `state`.
 
 #### Scenario: Ending a scene
 
 - **WHEN** the GM presses **End scene**
-- **THEN** the initiative tracker clears, and the party, conditions and scratch panels are unchanged
+- **THEN** the initiative tracker clears, and the party, reference and scratch panels are unchanged
 
-### Requirement: Conditions From Foundry's ORC Data
+### Requirement: Pages From the GM Screen Journal
 
-The conditions panels MUST hold one section for each condition item in
-Foundry's `pf2e` system data at the pinned commit that is either:
+The reference panels MUST be generated from the pages of `packs/sf2e/journals/gm-screen.json` in Foundry's `pf2e` system data at the pinned commit (`6b1bc5fd06080261a9ace4ab31307a9173a65f33`).
 
-- in `packs/sf2e/conditions/`, with `system.publication.title` *Starfinder
-  Player Core* and `system.publication.license` `ORC`; or
-- in `packs/pf2e/conditions/`, with `system.publication.title` *Pathfinder
-  Player Core* and `system.publication.license` `ORC`.
+The generator MUST hold a **page list**. Each entry names a journal page, by its `name`, together with the book its text comes from and the panel it goes to. Rules for the list:
+- Every book it names MUST be published under the ORC License.
+- Each entry's book MUST be checked by the repository owner against that book before the list is merged. The PR that adds or changes an entry MUST say that this check was made.
+- The generator MUST take only listed pages.
+- It MUST report every journal page it skips, by name.
+- A listed page missing from the journal MUST stop it with an error.
 
-Items from any other book MUST be left out, even when ORC. At commit
-`6b1bc5fd06080261a9ace4ab31307a9173a65f33` this keeps 45 conditions: the 42
-of *Pathfinder Player Core*, plus Glitching, Suppressed and Untethered, and
-leaves out Cursebound (*Pathfinder Player Core 2*). Where the two directories
-hold a condition with the same name, the Starfinder item MUST be used.
+At the pinned commit the list MUST hold these 45 pages, in this panel order:
 
-Both the `sf2e` and the `pf2e` Reserved Material denylists in
-`scripts/foundry-pf2e/reserved/` MUST be applied, as SPEC-0003 "Starfinder
-Rules Text Only" applies them to the packs: a condition whose name matches
-either MUST be left out, and a sentence, list item or table row in a
-condition's text that matches either MUST be dropped.
+| Panel | Pages, in section order |
+|-------|-------------------------|
+| Conditions (both halves) | Conditions |
+| Checks and DCs | Simple DCs, DCs by Level, DC Adjustments, Creature Identification |
+| Dying and Recovery | Death, Dying and Unconscious; Hero Points; Treat Wounds |
+| Building Encounters | XP Awards, Encounter Budget, Monster Adjustments |
+| Combat | Basic Actions, Bonuses and Penalties, Terrain and Cover, Size and Reach, Falling, Counteracting, Special Battles, Summon Trait, Traits |
+| Senses and Exploration | Light, Senses, Detecting Creatures, Detecting and Stealth with Other Senses, Exploration Activities, Travel Speed, Resting, Weather Effects, Environmental Damage, Structures and Force Open DCs |
+| Skills and Downtime | Skill Actions, Bulk and Encumbered, Earn Income Tasks, Downtime Events, Cost of Living, Treasure, Improving Equipment |
+| Starfinder | Hacking, Cinematic Starship Scenes |
+| Subsystems | Victory Points, Influence, Attitudes, Research, Chases, Infiltration |
 
-#### Scenario: Starfinder's own conditions
+These 13 pages MUST be left out:
+- the journal's index pages: GM Screen, Playing the Game, Running the Game, Subsystems and Variant Rules, Player Screen;
+- its variant rules: Automatic Bonus Progression, Free Archetype, Gradual Attribute Boosts, Proficiency without Level, Ancestry Paragon, Skill Paragon, Level 0 Characters, Galactic Hero Points.
+
+Both the `sf2e` and the `pf2e` Reserved Material denylists in `scripts/foundry-pf2e/reserved/` MUST be applied, as SPEC-0003 "Starfinder Rules Text Only" applies them to the packs. A sentence, list item or table row that matches either MUST be dropped.
+
+#### Scenario: Only listed pages
 
 - **WHEN** the generator runs at the pinned commit
-- **THEN** the conditions panels include Glitching, Suppressed and Untethered with their Starfinder Player Core text
+- **THEN** it writes sections for the 45 listed pages, and reports the 13 others as skipped
 
-#### Scenario: A condition from another book
+#### Scenario: A page Foundry adds later
 
-- **WHEN** a condition item records *Pathfinder Player Core 2* as its book, as Cursebound does
-- **THEN** no section is written for it, and the README lists it as left out
+- **WHEN** a later commit adds a page "Vehicle Combat" that is not in the list
+- **THEN** no section is written for it, and the run reports it as skipped
 
-#### Scenario: A condition not marked ORC
+#### Scenario: A listed page is renamed
 
-- **WHEN** a condition item from *Pathfinder Player Core* has a `license` other than `ORC`
-- **THEN** no section is written for it
+- **WHEN** a later commit renames "Simple DCs" so that no page has that name
+- **THEN** the generator exits non-zero naming "Simple DCs", and writes nothing
 
-### Requirement: Condition Text
+#### Scenario: A Reserved Material row
 
-Each condition's section MUST have the condition's name as its `title` and
-its rules text as its `text`. The text MUST be produced from
-`system.description.value` by the Foundry converter's own `text()` cleaning,
-which turns Foundry's HTML and inline macros into plain paragraphs, lists and
-`|`-separated table rows. The text MUST contain no HTML tag.
+- **WHEN** a table row in a listed page names a setting term on either denylist
+- **THEN** that row is absent from the section
 
-Before cleaning, every `@Localize[key]` in a description MUST be replaced by
-the value of `key` from Foundry's `static/lang/sf2e-overrides-en.json` when
-that file has it, and from `static/lang/en.json` otherwise. Starfinder's own
-wording is used wherever Foundry gives one.
+### Requirement: Page Text
 
-Each section's text MUST be no longer than 8,000 characters. A condition whose
-cleaned text is empty, or longer than 8,000 characters, MUST stop the
-generator with an error naming it. It MUST NOT be written empty or cut short.
+Each page's text MUST be produced from its `text.content` HTML. The result MUST contain no HTML tag and no `@` macro. The steps:
+
+1. **Localisation.** Every `@Localize[key]` MUST be replaced by the value of `key`. That value comes from Foundry's `static/lang/sf2e-overrides-en.json` when that file has it, and from `static/lang/en.json` otherwise. A label in braces after the macro wins.
+2. **Embeds.** Every `@Embed[...]` MUST be replaced by the embedded item's name: its label in braces when given, otherwise the last segment of its UUID.
+3. **Tables.** Every HTML `<table>` MUST become a GFM Markdown table, before cleaning:
+   - its first row is the header;
+   - every cell is cleaned by `text()`, with line breaks joined into single spaces and `|` written as `\|`;
+   - a cell with `colspan` is repeated across the columns it spans, and a cell with `rowspan` is repeated in the rows it spans;
+   - short rows are padded with empty cells.
+4. **Cleaning.** Everything else MUST go through the Foundry converter's own `text()` cleaning. That cleaning turns `@UUID`, `@Check`, `@Damage` and the rest of Foundry's HTML into plain paragraphs and lists, as it does for the packs.
+
+A page whose cleaned text is empty MUST stop the generator with an error naming it.
 
 #### Scenario: Sickened in Starfinder's wording
 
-- **WHEN** the generator reads Sickened, whose description is `@Localize[PF2E.condition.sickened.rules]`
-- **THEN** its section holds the text from `sf2e-overrides-en.json`, which names serums, not elixirs and potions
+- **WHEN** the generator reads the Conditions page row for Sickened, whose rules cell is `@Localize[PF2E.condition.sickened.rules]`
+- **THEN** its row holds the text from `sf2e-overrides-en.json`, which names serums, not elixirs and potions
 
-#### Scenario: A link to another item
+#### Scenario: A table becomes a Markdown table
 
-- **WHEN** a condition's description links another condition with `@UUID[Compendium.pf2e.conditionitems.Item.Off-Guard]`
-- **THEN** the section's text reads "Off-Guard", with no macro left in it
+- **WHEN** the generator reads DCs by Level
+- **THEN** the section holds a GFM table with a header row and a separator row, which Grimoire draws as a table
+
+#### Scenario: A merged cell
+
+- **WHEN** a table cell has `colspan="2"`
+- **THEN** its text appears in both columns of that row, and every row of the Markdown table has the same number of cells
 
 #### Scenario: Missing localisation
 
-- **WHEN** a description's `@Localize` key is in neither language file
-- **THEN** the generator exits non-zero naming the condition and the key, and writes nothing
+- **WHEN** a page's `@Localize` key is in neither language file
+- **THEN** the generator exits non-zero naming the page and the key, and writes nothing
 
-### Requirement: Two Alphabetical Conditions Panels
+### Requirement: Conditions Summary Panels
 
-The conditions MUST be sorted by name and split into two `reference` panels:
-the first takes the first half, rounded up, and the second takes the rest.
-Each panel's `title` MUST be `Conditions X–Y`, where X and Y are the first
-letters of its first and last condition's names, joined by an en dash. At the
-pinned commit this gives "Conditions B–H" (23 sections, Blinded to Hostile)
-and "Conditions I–W" (22 sections, Immobilized to Wounded).
+The Conditions page's table MUST be written as two `reference` panels of one section each, in a two-column table `Condition | Rules`:
+- one row per row of the journal's table, in its order;
+- each condition's name taken from its `@UUID` label.
 
-Neither panel may hold more than 30 sections or more than 60,000 characters of
-section text. If more conditions than two panels can hold are ever selected,
-the generator MUST stop with an error rather than drop any.
+Rows are split alphabetically: the first panel takes the first half, rounded up, and the second takes the rest. Each panel's `title`, and the title of its one section, MUST be `Conditions X–Y`, where X and Y are the first letters of its first and last condition's names, joined by an en dash. Each half MUST repeat the table's header.
+
+The conditions the journal leaves out of its table appear on the pages that cover them:
+- dying, doomed, unconscious and wounded on Death, Dying and Unconscious;
+- the detection states on Detecting Creatures;
+- the attitudes on Attitudes.
+
+Each half MUST be at most 8,000 characters. A half over that limit MUST stop the generator with an error rather than be cut.
 
 #### Scenario: Split at the pinned commit
 
 - **WHEN** the generator runs against commit `6b1bc5fd06080261a9ace4ab31307a9173a65f33`
-- **THEN** panel 3 is "Conditions B–H" with 23 sections and panel 4 is "Conditions I–W" with 22, each in alphabetical order
+- **THEN** panels 3 and 4 each hold one section, a `Condition | Rules` table; together they have the journal's 29 rows, the first panel taking 15 and the second 14
 
-#### Scenario: Too many conditions
+#### Scenario: Starfinder's own conditions
 
-- **WHEN** a later commit adds conditions so that 61 are selected
-- **THEN** the generator exits non-zero saying two panels hold at most 60, and writes nothing
+- **WHEN** the generator runs at the pinned commit
+- **THEN** Glitching, Suppressed and Untethered each have a row
+
+### Requirement: Reference Panels
+
+Every other listed page MUST go to the panel the page list names, in the list's order:
+
+- **Untabbed panels** (Checks and DCs, Dying and Recovery, Building Encounters) MUST hold exactly one section, titled as the panel. Its text joins the panel's pages in order, each under a `### <page name>` heading. Grimoire shows a one-section panel with no buttons.
+- **Tabbed panels** (Combat, Senses and Exploration, Skills and Downtime, Starfinder, Subsystems) MUST hold one section per page, titled with the page's name.
+- **A page longer than 8,000 characters** MUST be split at its headings into consecutive sections titled `<page name> (1)`, `<page name> (2)` and so on. Each is filled with whole heading blocks up to 8,000 characters. At the pinned commit only Chases needs this. A single heading block over 8,000 characters MUST stop the generator with an error.
+
+No panel may hold more than 30 sections, or more than 60,000 characters of section text. An untabbed panel's one section MUST be at most 8,000 characters. A panel that would break a limit MUST stop the generator with an error rather than drop or cut text.
+
+#### Scenario: An untabbed panel
+
+- **WHEN** a GM looks at Checks and DCs on the board
+- **THEN** it shows the Simple DCs, DCs by Level, DC Adjustments and Creature Identification tables one after another, with no buttons
+
+#### Scenario: A long page
+
+- **WHEN** the generator writes Chases
+- **THEN** the Subsystems panel holds consecutive sections "Chases (1)", "Chases (2)" and so on, each at most 8,000 characters, with no text lost
 
 ### Requirement: Generator
 
-The conditions panels MUST be written by `scripts/foundry-pf2e/gm_screen.py`.
-It takes the path to a checkout of `foundryvtt/pf2e` as its argument, and it
-MUST import `text()` and `reserved()` from `import_pf2e.py` rather than copy
-them. The pack converter's command line and output MUST NOT change.
+The reference panels MUST be written by `scripts/foundry-pf2e/gm_screen.py`. It takes the path to a checkout of `foundryvtt/pf2e` as its argument. It MUST import `text()`, `scrub()` and `reserved()` from `import_pf2e.py` rather than copy them. The pack converter's command line and output MUST NOT change.
 
 The generator MUST:
 
-- read the preset already in `gm-screens/starfinder-2e/starfinder-2e.json` and
-  rewrite only the two `reference` panels whose titles begin with
-  `Conditions`: their `title` and `config.sections`, keeping their position and
-  size;
-- leave every other panel and every top-level field exactly as it found them;
-- stop with an error, writing nothing, when the preset does not hold exactly
-  two such panels;
-- write the JSON with two-space indentation, keys in the order it found them,
-  non-ASCII characters as themselves and a trailing newline, so that a run with
-  nothing changed in Foundry leaves the file byte-for-byte the same;
-- print how many conditions each panel holds and which conditions it left out,
-  with the reason.
+- read the preset already in `gm-screens/starfinder-2e/starfinder-2e.json`, and rewrite only the `reference` panels it owns:
+  - the two whose titles begin with `Conditions`;
+  - those titled exactly as the other panels in the page list.
 
-The sparse checkout it needs (`packs/pf2e/conditions`, `packs/sf2e/conditions`,
-`static/lang/en.json` and `static/lang/sf2e-overrides-en.json`) MUST be
-given in the script's docstring and in the preset README, with the pinned
-commit.
+  It rewrites their `title` (for the conditions panels only) and `config.sections`, keeping their position and size;
+- leave every other panel and every top-level field exactly as it found them;
+- stop with an error, writing nothing, when the preset lacks an owned panel or holds one twice;
+- write the JSON with two-space indentation, keys in the order it found them, non-ASCII characters as themselves and a trailing newline. A run with nothing changed in Foundry then leaves the file byte-for-byte the same;
+- print the section count for each panel it wrote, and every page it skipped.
+
+The sparse checkout it needs (`packs/sf2e/journals`, `static/lang/en.json` and `static/lang/sf2e-overrides-en.json`) MUST be given in the script's docstring and in the preset README, with the pinned commit.
 
 #### Scenario: Hand-written panels survive a run
 
-- **WHEN** the party panel's stats have been edited by hand and the generator runs
-- **THEN** the party panel is unchanged and only the two conditions panels are rewritten
+- **WHEN** the party panel's stats and a reference panel's position have been edited by hand and the generator runs
+- **THEN** both edits are kept, and only the owned panels' sections (and the conditions panels' titles) are rewritten
 
 #### Scenario: Regeneration is stable
 
@@ -295,10 +329,7 @@ commit.
 
 ### Requirement: Catalogue
 
-The change MUST regenerate and commit `gm-screens/index.json` with
-`scripts/build_index.py`. The root `README.md` GM screen preset table MUST
-gain a "Starfinder 2e" row linking `gm-screens/starfinder-2e/` and naming what
-the board holds, in the style of the existing rows.
+The change MUST regenerate and commit `gm-screens/index.json` with `scripts/build_index.py`. The root `README.md` GM screen preset table MUST gain a "Starfinder 2e" row linking `gm-screens/starfinder-2e/` and naming what the board holds, in the style of the existing rows.
 
 #### Scenario: Index is current
 
@@ -307,33 +338,31 @@ the board holds, in the style of the existing rows.
 
 ### Requirement: Tests
 
-`scripts/tests/test_starfinder_gm_screen.py` MUST check the committed preset:
+`scripts/tests/test_starfinder_gm_screen.py` MUST check the committed preset for:
 
-- the five panels, positions and party stats this spec lists;
-- 45 condition sections across the two panels, sorted by name and split as
-  "Two Alphabetical Conditions Panels" says;
-- Glitching, Suppressed and Untethered present and Cursebound absent;
-- no section longer than 8,000 characters, no panel over 30 sections or
-  60,000 characters, and no HTML tag or `@` macro left in any text.
+- the thirteen panels, positions and party stats this spec lists;
+- the two conditions panels: one `Condition | Rules` table each, 29 rows between them, with Glitching, Suppressed and Untethered present;
+- each owned panel's sections, in the page list's order;
+- no section longer than 8,000 characters, and no panel over 30 sections or 60,000 characters;
+- no HTML tag or `@` macro left in any text;
+- every Markdown table well formed: a separator row, and the same number of cells in every row.
 
-It MUST also run the generator against a small hand-built Foundry tree under
-`scripts/tests/fixtures/` and check that it:
+It MUST also run the generator against a small hand-built Foundry tree under `scripts/tests/fixtures/` and check that it:
 
-- keeps only *Starfinder Player Core* and *Pathfinder Player Core* ORC items;
+- takes only listed pages, reports the others, and fails on a missing listed page;
 - prefers `sf2e-overrides-en.json` for `@Localize`;
-- rewrites only the conditions panels;
+- converts tables, merged cells included, to Markdown;
+- splits an over-long page at its headings;
+- rewrites only the owned panels;
 - is byte-for-byte stable across two runs.
 
-The fixture MUST hold invented condition text, never Foundry's own. The tests
-run in the `validate` job's existing pytest step. This change MUST NOT add a
-CI job, step or workflow.
+The fixture MUST hold invented text, never Foundry's own. The tests run in the `validate` job's existing pytest step. This change MUST NOT add a CI job, step or workflow.
 
-Before the PR, the preset MUST be applied to a Starfinder campaign in Grimoire
-and its party, initiative and conditions panels read.
+Before the PR, the preset MUST be applied to a Starfinder campaign in Grimoire, and its panels read.
 
-#### Scenario: A condition panel over the limit
+#### Scenario: A panel over the limit
 
-- **WHEN** a hand edit puts 31 sections in one conditions panel
+- **WHEN** a hand edit puts 31 sections in one reference panel
 - **THEN** the test fails, naming the panel
 
 #### Scenario: Generator touches a hand-written panel
@@ -343,21 +372,23 @@ and its party, initiative and conditions panels read.
 
 ### Requirement: Error Handling Standards
 
-The generator MUST follow SPEC-0002 "Error Handling Standards", as the Foundry
-converter does (SPEC-0003). A missing checkout directory, an unreadable or
-malformed Foundry or preset file, a missing localisation key, an empty or
-over-long condition, too many conditions, or a preset without exactly two
-conditions panels MUST stop it with a non-zero exit and one line naming the
-problem and the file or condition concerned, before it writes the preset. No
-error may be ignored. An item that is skipped on purpose (another book, not
-ORC, a reserved name) is reported in the run's output, not silently dropped.
+The generator MUST follow SPEC-0002 "Error Handling Standards", as the Foundry converter does (SPEC-0003). These failures MUST stop it, before it writes the preset:
+- a missing checkout or journal file;
+- an unreadable or malformed Foundry or preset file;
+- a missing localisation key;
+- a listed page that is missing or empty;
+- a heading block, untabbed panel or conditions half over 8,000 characters;
+- a panel over its limits;
+- a preset without exactly one of each owned panel.
+
+Each failure exits non-zero with one line naming the problem and the file, page or panel concerned. No error may be ignored. A page skipped on purpose (not in the list) is reported in the run's output, not silently dropped.
 
 #### Scenario: Wrong checkout
 
-- **WHEN** the generator is run against a checkout without `packs/sf2e/conditions/`
-- **THEN** it exits non-zero naming the missing directory, and the preset file is unchanged
+- **WHEN** the generator is run against a checkout without `packs/sf2e/journals/gm-screen.json`
+- **THEN** it exits non-zero naming the missing file, and the preset file is unchanged
 
-#### Scenario: Malformed condition file
+#### Scenario: Malformed journal
 
-- **WHEN** one condition's JSON file fails to parse
-- **THEN** the generator exits non-zero naming that file, and the preset file is unchanged
+- **WHEN** the journal's JSON fails to parse, or a page has no `name`
+- **THEN** the generator exits non-zero naming the file, and the preset file is unchanged
