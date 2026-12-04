@@ -196,7 +196,9 @@ def sections(items: list[dict], en: dict, overrides: dict) -> list[dict]:
     """One panel section per condition, cleaned the way the packs' text is.
 
     Empty or over-long text stops the run: a section is never written empty
-    or cut short.
+    or cut short. Grimoire gives a section without an id a random one, so a
+    preset it loaded could never match its file and regenerating would not be
+    stable; the slug ids match the hand-written presets.
     """
     # Governing: SPEC-0006 REQ "Condition Text"
     result = []
@@ -209,7 +211,7 @@ def sections(items: list[dict], en: dict, overrides: dict) -> list[dict]:
         if len(body) > MAX_SECTION_TEXT:
             import_pf2e.fail(f"error: {name}: text is {len(body)} characters, "
                              f"over the {MAX_SECTION_TEXT}-character limit")
-        result.append({"title": name, "text": body})
+        result.append({"id": import_pf2e.slug(name), "title": name, "text": body})
     return result
 
 
