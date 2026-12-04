@@ -37,7 +37,7 @@ These facts constrain the design:
     - Three use `@Embed`.
     - The rest use `@UUID`, `@Localize`, `@Check` and `@Damage`, which the converter already handles.
   - **Denylists.** The denylists match only a few words (in Earn Income Tasks and Cinematic Starship Scenes). Scrubbing drops those rows or sentences.
-- **Books.** Foundry records *Starfinder GM Core* as an ORC book on Starfinder action items. The journal's GM material most likely comes from it and from *Starfinder Player Core*, but that has to be checked page by page.
+- **Books.** The owner checked each listed page against their copies of the books. The 45 pages come from *Starfinder Player Core* (25), *Starfinder GM Core* (19) and *Alien Core* (1, Monster Adjustments: Starfinder has no Monster Core, and GM Core has no elite or weak tables). No page needs a Pathfinder book. SPEC-0006 lists each page's book.
 
 ## Goals / Non-Goals
 
@@ -240,14 +240,11 @@ The preset has not been released (PR #39 is held as a draft), so nothing install
 - The epic's stories are re-planned from this revision:
   - #34 (generator) needs a follow-up story for the rework;
   - #35 (preset) and #36 (tests) change scope.
-- Before the generator story starts, the owner supplies:
-  - each listed page's book;
-  - the full credits text of any book not already in the repository. *Pathfinder Player Core* and *Starfinder Player Core* are in `content-packs/*/_meta.json`; *Starfinder GM Core* is not.
+- Each listed page's book is settled (see SPEC-0006). Before the generator story starts, the owner supplies the full credits text of each named book not already in the repository. *Starfinder Player Core* is in `content-packs/*/_meta.json`. The owner has supplied *Starfinder GM Core*'s; *Alien Core*'s is still needed.
 
 ## Open Questions
 
-- **Each page's book**: to be confirmed by the owner against the books, for all 45 listed pages, before the page list is written.
-- **Starfinder GM Core credits**: its ORC attribution text, if any page comes from it.
+- **Alien Core credits**: its ORC attribution text, for the one page it supplies (Monster Adjustments).
 - **Starship board**: a `starfinder-2e-starship` preset reading the starship sheet is left for its own ADR.
 
 ## Clarification Log
