@@ -53,6 +53,7 @@ JOURNAL = pathlib.Path("packs") / "sf2e" / "journals" / "gm-screen.json"
 MAX_SECTIONS = 30
 MAX_SECTION_TEXT = 8_000
 MAX_PANEL_TEXT = 60_000
+PAGE_HEADING = "##"  # Grimoire draws `##` larger than the journal's `####` sub-headings
 
 PLAYER_CORE = "Starfinder Player Core"
 GM_CORE = "Starfinder GM Core"
@@ -369,6 +370,30 @@ def markdown_table(match: re.Match) -> str:
     return "".join(parts)
 
 
+_FIRST_CELL = re.compile(r"(?m)^(\| )((?:[^|\\\n]|\\.)+?)( \|)")
+MAX_UNBROKEN = 40  # a first cell longer than this may still wrap
+NBSP = " "
+WORD_JOINER = "⁠"
+
+
+def unbroken_first_column(text: str) -> str:
+    """Every Markdown table's first cells kept on one line.
+
+    Grimoire sizes a table's columns to fit, so a long rules column squeezes
+    the name column down to its longest word. A non-breaking space between the
+    words, and a word joiner after each hyphen, make the browser give the
+    column the whole name.
+    """
+    # Governing: SPEC-0006 REQ "Page Text" (first column on one line)
+    def keep(match: re.Match) -> str:
+        cell = match.group(2)
+        if len(cell) > MAX_UNBROKEN or set(cell) <= {"-", " "}:
+            return match.group(0)
+        cell = cell.replace(" ", NBSP).replace("-", "-" + WORD_JOINER)
+        return match.group(1) + cell + match.group(3)
+    return _FIRST_CELL.sub(keep, text)
+
+
 def headings(markup: str) -> str:
     """Journal headings as `####` Markdown headings, under the page's `###`."""
     return _HEADING.sub(lambda match: f"<p>#### {inline(match.group(2).replace('**', ''))}</p>"
@@ -386,7 +411,7 @@ def page_text(name: str, markup: str, en: dict, overrides: dict) -> str:
     body = re.sub(r"\*\*\s*\*\*", "", body)
     # A footnote line opening with "* " would read as a Markdown bullet.
     body = re.sub(r"(?m)^\* ", r"\\* ", body)
-    body = import_pf2e.scrub(body)
+    body = unbroken_first_column(import_pf2e.scrub(body))
     if not body.strip():
         import_pf2e.fail(f'error: "{name}": no text after cleaning')
     return body.strip()
@@ -453,7 +478,7 @@ def blocks(body: str) -> list[str]:
     return [part.strip() for part in parts if part.strip()]
 
 
-def table_chunks(table: str) -> list[str]:
+def table_chunks(table: str, limit: int = MAX_SECTION_TEXT) -> list[str]:
     """A Markdown table too long for one section, cut between rows.
 
     Every chunk repeats the header and separator rows, so each reads as a
@@ -463,14 +488,14 @@ def table_chunks(table: str) -> list[str]:
     head, rows = lines[:2], lines[2:]
     chunks: list[list[str]] = []
     for row in rows:
-        if chunks and len("\n".join(head + chunks[-1] + [row])) <= MAX_SECTION_TEXT:
+        if chunks and len("\n".join(head + chunks[-1] + [row])) <= limit:
             chunks[-1].append(row)
         else:
             chunks.append([row])
     return ["\n".join(head + chunk) for chunk in chunks]
 
 
-def units(name: str, block: str) -> list[str]:
+def units(name: str, block: str, limit: int = MAX_SECTION_TEXT) -> list[str]:
     """A heading block too long for one section, as pieces that each fit.
 
     It is cut between paragraphs, and a table between rows; a single
@@ -478,15 +503,20 @@ def units(name: str, block: str) -> list[str]:
     """
     result: list[str] = []
     for paragraph in block.split("\n\n"):
-        if len(paragraph) <= MAX_SECTION_TEXT:
+        if len(paragraph) <= limit:
             result.append(paragraph)
         elif paragraph.startswith("| ") and "\n| --- " in paragraph:
-            result.extend(table_chunks(paragraph))
+            result.extend(table_chunks(paragraph, limit))
         else:
             # Governing: SPEC-0006 REQ "Error Handling Standards"
             import_pf2e.fail(f'error: "{name}": a paragraph of {len(paragraph)} '
-                             f"characters is over the {MAX_SECTION_TEXT}-character limit")
+                             f"characters is over the {limit}-character limit")
     return result
+
+
+def page_heading(title: str) -> str:
+    """The heading a page or tab section opens with, and the blank line after it."""
+    return f"{PAGE_HEADING} {title}\n\n"
 
 
 def split_long(name: str, body: str) -> list[dict]:
@@ -496,18 +526,20 @@ def split_long(name: str, body: str) -> list[dict]:
     is cut between its paragraphs, and a table between its rows.
     """
     # Governing: SPEC-0006 REQ "Reference Panels" (a page longer than 8,000 characters)
-    if len(body) <= MAX_SECTION_TEXT:
+    # Room is kept for the section's own heading, which panel_sections() adds.
+    limit = MAX_SECTION_TEXT - len(page_heading(f"{name} (99)"))
+    if len(body) <= limit:
         return [{"title": name, "text": body}]
     pieces: list[str] = []
     for block in blocks(body):
-        if len(block) > MAX_SECTION_TEXT:
-            for unit in units(name, block):
-                if pieces and len(pieces[-1]) + 2 + len(unit) <= MAX_SECTION_TEXT:
+        if len(block) > limit:
+            for unit in units(name, block, limit):
+                if pieces and len(pieces[-1]) + 2 + len(unit) <= limit:
                     pieces[-1] += "\n\n" + unit
                 else:
                     pieces.append(unit)
             continue
-        if pieces and len(pieces[-1]) + 2 + len(block) <= MAX_SECTION_TEXT:
+        if pieces and len(pieces[-1]) + 2 + len(block) <= limit:
             pieces[-1] += "\n\n" + block
         else:
             pieces.append(block)
@@ -526,11 +558,12 @@ def conditions_halves(rows: list[tuple[str, str]]) -> list[dict]:
         title = f"{CONDITIONS} {half[0][0][0]}–{half[-1][0][0]}"
         lines = ["| Condition | Rules |", "| --- | --- |"]
         lines += [f"| {name} | {rules} |" for name, rules in half]
-        text = import_pf2e.scrub("\n".join(lines))
+        text = unbroken_first_column(import_pf2e.scrub("\n".join(lines)))
         if len(text) > MAX_SECTION_TEXT:
             import_pf2e.fail(f"error: {title}: {len(text)} characters, over the "
                              f"{MAX_SECTION_TEXT}-character limit")
-        halves.append({"title": title, "sections": [{"title": title, "text": text}]})
+        # The section is untitled: Grimoire would repeat the panel's title above it.
+        halves.append({"title": title, "sections": [{"title": "", "text": text}]})
     return halves
 
 
@@ -542,9 +575,12 @@ def panel_sections(texts: dict[str, str]) -> dict[str, list[dict]]:
         if panel == CONDITIONS:
             continue
         if PANELS[panel]:
-            result[panel].extend(split_long(name, texts[name]))
+            # Grimoire shows a tab's title only on its button, so the text names it too.
+            result[panel].extend({"title": section["title"],
+                                  "text": page_heading(section["title"]) + section["text"]}
+                                 for section in split_long(name, texts[name]))
         else:
-            result[panel].append({"title": name, "text": f"### {name}\n\n{texts[name]}"})
+            result[panel].append({"title": name, "text": page_heading(name) + texts[name]})
     for panel, tabbed in PANELS.items():
         sections = result[panel]
         if not tabbed:
@@ -552,7 +588,8 @@ def panel_sections(texts: dict[str, str]) -> dict[str, list[dict]]:
             if len(joined) > MAX_SECTION_TEXT:
                 import_pf2e.fail(f"error: {panel}: {len(joined)} characters in its one "
                                  f"section, over the {MAX_SECTION_TEXT}-character limit")
-            sections = result[panel] = [{"title": panel, "text": joined}]
+            # Untitled: Grimoire would repeat the panel's title above a lone section.
+            sections = result[panel] = [{"title": "", "text": joined}]
         check_panel(panel, sections)
     return result
 
@@ -573,6 +610,22 @@ def check_panel(title: str, sections: list[dict]) -> None:
                              f"{MAX_SECTION_TEXT}-character limit")
 
 
+def with_ids(sections: list[dict], panel: str) -> list[dict]:
+    """Each section with an `id` made from its title, placed first.
+
+    Grimoire keeps a section's id only when it is a plain token of at most 40
+    characters, and makes one up otherwise; a slug of the title is stable from
+    run to run, so the board Grimoire loads is the file as written. An untitled
+    section takes its panel's title instead.
+    """
+    # Governing: SPEC-0006 REQ "Reference Panels" (section ids)
+    result = []
+    for section in sections:
+        token = import_pf2e.slug(section["title"] or panel)[:40].strip("-") or "section"
+        result.append({"id": token, "title": section["title"], "text": section["text"]})
+    return result
+
+
 def write(preset: dict, conditions: list[int], halves: list[dict], others: dict[str, int],
           sections: dict[str, list[dict]], path: pathlib.Path) -> None:
     """Set the owned panels' sections (and the conditions panels' titles), once."""
@@ -580,9 +633,10 @@ def write(preset: dict, conditions: list[int], halves: list[dict], others: dict[
     for index, half in zip(conditions, halves):
         panel = preset["panels"][index]
         panel["title"] = half["title"]
-        panel.setdefault("config", {})["sections"] = half["sections"]
+        panel.setdefault("config", {})["sections"] = with_ids(half["sections"], half["title"])
     for title, index in others.items():
-        preset["panels"][index].setdefault("config", {})["sections"] = sections[title]
+        preset["panels"][index].setdefault("config", {})["sections"] = with_ids(sections[title],
+                                                                                 title)
     path.write_text(json.dumps(preset, indent=2, ensure_ascii=False) + "\n",
                     encoding="utf-8")
 

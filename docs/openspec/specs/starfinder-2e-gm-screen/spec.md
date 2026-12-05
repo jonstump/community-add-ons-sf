@@ -288,6 +288,7 @@ Each page's text MUST be produced from its `text.content` HTML. The result MUST 
    - a row whose one cell spans the whole table (a footnote) becomes a paragraph after the table;
    - a `<caption>` becomes a bold line before it.
 5. **Cleaning.** Everything else MUST go through the Foundry converter's own `text()` cleaning. That cleaning turns `@UUID`, `@Check`, `@Damage` and the rest of Foundry's HTML into plain paragraphs and lists, as it does for the packs. A line that then opens with `* ` is escaped as `\* `, so a footnote doesn't read as a list.
+6. **First column on one line.** Grimoire sizes a table's columns to fit, so a long rules column squeezes the first column down to its longest word. After cleaning, the first cell of every Markdown table row, the conditions summary tables included, MUST have its spaces written as non-breaking spaces (U+00A0) and a word joiner (U+2060) after each hyphen, so a name such as `Persistent Damage` or `Off-Guard` stays on one line. A first cell over 40 characters is left as it is, so it can still wrap.
 
 A page whose cleaned text is empty MUST stop the generator with an error naming it.
 
@@ -316,6 +317,11 @@ A page whose cleaned text is empty MUST stop the generator with an error naming 
 - **WHEN** the generator reads Hero Points, whose table has one column of boxed prose
 - **THEN** the section holds those cells as paragraphs, not as a Markdown table
 
+#### Scenario: A name kept on one line
+
+- **WHEN** the generator writes the Conditions G–U row for Persistent Damage
+- **THEN** its first cell is `Persistent` and `Damage` joined by a non-breaking space, so Grimoire gives the column room for the whole name
+
 #### Scenario: Missing localisation
 
 - **WHEN** a page's `@Localize` key is in neither language file
@@ -328,7 +334,7 @@ The Conditions page's table MUST be written as two `reference` panels of one sec
 - each condition's name taken from its `@UUID` label;
 - each row's rules being that condition's own. At the pinned commit the journal gives Dazzled the rules of concealed. When a row's `@Localize` key names another condition and the row's own key exists, the generator MUST use the row's own and report the correction.
 
-Rows are split alphabetically: the first panel takes the first half, rounded up, and the second takes the rest. Each panel's `title`, and the title of its one section, MUST be `Conditions X–Y`, where X and Y are the first letters of its first and last condition's names, joined by an en dash. Each half MUST repeat the table's header.
+Rows are split alphabetically: the first panel takes the first half, rounded up, and the second takes the rest. Each panel's `title` MUST be `Conditions X–Y`, where X and Y are the first letters of its first and last condition's names, joined by an en dash. Each half MUST repeat the table's header. Its one section MUST be untitled, since Grimoire shows a lone section's title above its text and would repeat the panel's title.
 
 The conditions the journal leaves out of its table appear on the pages that cover them:
 - dying, doomed, unconscious and wounded on Death, Dying and Unconscious;
@@ -351,9 +357,13 @@ Each half MUST be at most 8,000 characters. A half over that limit MUST stop the
 
 Every other listed page MUST go to the panel the page list names, in the list's order:
 
-- **Untabbed panels** (Checks and DCs, Dying and Recovery, Building Encounters) MUST hold exactly one section, titled as the panel. Its text joins the panel's pages in order, each under a `### <page name>` heading. Grimoire shows a one-section panel with no buttons.
-- **Tabbed panels** (Combat, Senses and Exploration, Skills and Downtime, Starfinder, Subsystems) MUST hold one section per page, titled with the page's name.
-- **A page longer than 8,000 characters** MUST be split at its headings into consecutive sections titled `<page name> (1)`, `<page name> (2)` and so on. Each is filled with whole heading blocks up to 8,000 characters. A heading block over 8,000 characters is cut between its paragraphs, and a table between its rows, each piece of a table repeating its header. At the pinned commit Traits and Chases need this. A single paragraph over 8,000 characters that is not a table MUST stop the generator with an error.
+- **Untabbed panels** (Checks and DCs, Dying and Recovery, Building Encounters) MUST hold exactly one section, untitled so that Grimoire doesn't repeat the panel's title above it. Its text joins the panel's pages in order, each under a `## <page name>` heading. Grimoire shows a one-section panel with no buttons.
+- **Tabbed panels** (Combat, Senses and Exploration, Skills and Downtime, Starfinder, Subsystems) MUST hold one section per page, titled with the page's name. Grimoire shows a tab's title only on its button, so each section's text MUST open with a `## <section title>` heading.
+- **A page longer than 8,000 characters** MUST be split at its headings into consecutive sections titled `<page name> (1)`, `<page name> (2)` and so on. Each is filled with whole heading blocks up to 8,000 characters, its `##` heading included. A heading block over 8,000 characters is cut between its paragraphs, and a table between its rows, each piece of a table repeating its header. At the pinned commit Traits and Chases need this. A single paragraph over 8,000 characters that is not a table MUST stop the generator with an error.
+
+`##` is used for these page headings because Grimoire draws it larger than the `####` the journal's own headings become, so a page's title reads as the parent of its sub-headings.
+
+Every section MUST carry an `id`: its title (an untitled section's panel title) as a lowercase slug of letters, digits and hyphens, at most 40 characters. Grimoire keeps a section's id only when it is such a token, and makes up a new one otherwise, so without it the board Grimoire loads would differ from the file.
 
 No panel may hold more than 30 sections, or more than 60,000 characters of section text. An untabbed panel's one section MUST be at most 8,000 characters. A panel that would break a limit MUST stop the generator with an error rather than drop or cut text.
 
@@ -361,6 +371,11 @@ No panel may hold more than 30 sections, or more than 60,000 characters of secti
 
 - **WHEN** a GM looks at Checks and DCs on the board
 - **THEN** it shows the Simple DCs, DCs by Level, DC Adjustments and Creature Identification tables one after another, with no buttons
+
+#### Scenario: A tab names itself
+
+- **WHEN** a GM opens the Hacking tab of the Starfinder panel
+- **THEN** its text opens with a `## Hacking` heading, though the journal page opens with a paragraph
 
 #### Scenario: A long page
 
