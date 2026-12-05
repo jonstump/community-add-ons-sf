@@ -1,0 +1,85 @@
+{
+  "name": "GM Screen",
+  "pages": [
+    {
+      "name": "Conditions",
+      "sort": 0,
+      "text": {
+        "format": 1,
+        "content": "<p>The table below summarises every condition a crew member can take. The full rules for each condition sit in the book named in the journal's page list.</p>\n<table>\n<tbody>\n<tr><td>@UUID[Compendium.sf2e.conditions.Item.Blistered]{Blistered}</td><td>@Localize[PF2E.condition.blistered.rules]</td></tr>\n<tr><td>@UUID[Compendium.sf2e.conditions.Item.Chilled]{Chilled}</td><td>@Localize[PF2E.condition.chilled.rules]</td></tr>\n<tr><td>@UUID[Compendium.sf2e.conditions.Item.Dampened]</td><td>@Localize[PF2E.condition.soggy.rules]</td></tr>\n<tr><td>@UUID[Compendium.sf2e.conditions.Item.Eclipsed]{Eclipsed}</td><td>@Localize[PF2E.condition.eclipsed.rules]</td></tr>\n<tr><td>@UUID[Compendium.sf2e.conditions.Item.Frazzled]{Frazzled}</td><td>@Localize[PF2E.condition.frazzled.rules]</td></tr>\n</tbody>\n</table>"
+      }
+    },
+    {
+      "name": "Simple Checks",
+      "sort": 1,
+      "text": {
+        "format": 1,
+        "content": "<p>Every check in the game is set against one number. The rulebooks call it @Localize[Fixture.gauge], and each check names its @Localize[Fixture.difficulty] read from that same gauge.</p>\n<table>\n<thead>\n<tr><th>Task</th><th>Difficulty</th></tr>\n</thead>\n<tbody>\n<tr><td>Easy job</td><td>12</td></tr>\n<tr><td>Hard job</td><td>20</td></tr>\n<tr><td>Heroic job</td><td>30</td></tr>\n</tbody>\n</table>"
+      }
+    },
+    {
+      "name": "Wound Care",
+      "sort": 2,
+      "text": {
+        "format": 1,
+        "content": "<p>Field medicine keeps a crew member in the fight. @Embed[Compendium.sf2e.actions.Item.PatchUp]{Patch Up} an injured ally as a single action, and @Embed[Compendium.sf2e.actions.Item.DeepBreathing] the rest when the danger has passed.</p>\n<p>A creature at 0 Hit Points is dying; the full rules sit in the book's wound chapter.</p>"
+      }
+    },
+    {
+      "name": "Encounter Cost",
+      "sort": 3,
+      "text": {
+        "format": 1,
+        "content": "<p>Before the fight, tally what the opposition brings: every creature, every hazard, and every trap the crew has not yet seen. The total tells the GM whether the encounter is fair, deadly, or one the party should talk their way past.</p>\n<p>Adjust the tally up or down for terrain the party chose, and for the time the party spent preparing.</p>"
+      }
+    },
+    {
+      "name": "Maneuvers",
+      "sort": 4,
+      "text": {
+        "format": 1,
+        "content": "<h2>Repair Maneuvers</h2>\n<p>A repair crew can attempt these maneuvers to keep a ship in the fight. The table shows each maneuver's cost and effect.</p>\n<table>\n<thead>\n<tr><th>Maneuver</th><th>Cost</th><th>Effect</th></tr>\n</thead>\n<tbody>\n<tr><td rowspan=\"2\">Lock</td><td>1 action</td><td>Hold one door shut.</td></tr>\n<tr><td>2 actions</td><td>Hold two doors shut.</td></tr>\n<tr><td colspan=\"2\">Brace</td><td>Stop the deck from sliding.</td></tr>\n<tr><td>Steady</td><td>1 reaction</td><td>Resist one shove.</td></tr>\n</tbody>\n</table>"
+      }
+    },
+    {
+      "name": "Long Watch",
+      "sort": 5,
+      "text": {
+        "format": 1,
+        "content": "<p>Fresh coffee waits by the engineering bench for whoever stands the longest. The botanists water the tomato vines whether or not anyone is watching. A spare pressure suit hangs ready behind the clinic door, tagged and dated. Gravity plating hums a half-tone flat near the number four airlock. Each crew member signs the watch log before taking up their station.</p>\n<h2>The Shape of a Night</h2>\n<p>A quiet hour on the observation deck is the only hour nobody interrupt. The life-support officers check the air scrubbers twice before the mid-watch. Fresh coffee waits by the engineering bench for whoever stands the longest. The cargo lifts run slower at night, so the deckhands plan around them. A hull scan every hour keeps the repair drones from missing a hairline crack. The station commander keeps a private ledger of every borrowed tool. Night shifts trade a few hours of rest for a whole corridor of quiet. The botanists water the tomato vines whether or not anyone is watching.</p>\n<p>Standard procedure says report every flicker, however small, in writing. The mess hall doors lock at the end of the third hour for cleaning. A spare pressure suit hangs ready behind the clinic door, tagged and dated. The comms officer logs every burst transmission, however brief, in the reel. Watch bells sound on the hour, and the relieving crew answers with a nod. The library terminal plays the same three choral albums all night long. Gravity plating hums a half-tone flat near the number four airlock. Someone has begun leaving bad poetry in the break room, unsigned.</p>\n<p>The rotation chief posts the new watch schedule at the end of every shift. Each crew member signs the watch log before taking up their station. A quiet hour on the observation deck is the only hour nobody interrupt. The life-support officers check the air scrubbers twice before the mid-watch. Fresh coffee waits by the engineering bench for whoever stands the longest. The cargo lifts run slower at night, so the deckhands plan around them. A hull scan every hour keeps the repair drones from missing a hairline crack. The station commander keeps a private ledger of every borrowed tool.</p>\n<h2>The First Watch</h2>\n<p>The cargo lifts run slower at night, so the deckhands plan around them. A hull scan every hour keeps the repair drones from missing a hairline crack. The station commander keeps a private ledger of every borrowed tool. Night shifts trade a few hours of rest for a whole corridor of quiet. The botanists water the tomato vines whether or not anyone is watching. Standard procedure says report every flicker, however small, in writing. The mess hall doors lock at the end of the third hour for cleaning. A spare pressure suit hangs ready behind the clinic door, tagged and dated.</p>\n<p>The comms officer logs every burst transmission, however brief, in the reel. Watch bells sound on the hour, and the relieving crew answers with a nod. The library terminal plays the same three choral albums all night long. Gravity plating hums a half-tone flat near the number four airlock. Someone has begun leaving bad poetry in the break room, unsigned. The rotation chief posts the new watch schedule at the end of every shift. Each crew member signs the watch log before taking up their station. A quiet hour on the observation deck is the only hour nobody interrupt.</p>\n<p>The life-support officers check the air scrubbers twice before the mid-watch. Fresh coffee waits by the engineering bench for whoever stands the longest. The cargo lifts run slower at night, so the deckhands plan around them. A hull scan every hour keeps the repair drones from missing a hairline crack. The station commander keeps a private ledger of every borrowed tool. Night shifts trade a few hours of rest for a whole corridor of quiet. The botanists water the tomato vines whether or not anyone is watching. Standard procedure says report every flicker, however small, in writing.</p>\n<h2>The Middle Watch</h2>\n<p>Night shifts trade a few hours of rest for a whole corridor of quiet. The botanists water the tomato vines whether or not anyone is watching. Standard procedure says report every flicker, however small, in writing. The mess hall doors lock at the end of the third hour for cleaning. A spare pressure suit hangs ready behind the clinic door, tagged and dated. The comms officer logs every burst transmission, however brief, in the reel. Watch bells sound on the hour, and the relieving crew answers with a nod. The library terminal plays the same three choral albums all night long.</p>\n<p>Gravity plating hums a half-tone flat near the number four airlock. Someone has begun leaving bad poetry in the break room, unsigned. The rotation chief posts the new watch schedule at the end of every shift. Each crew member signs the watch log before taking up their station. A quiet hour on the observation deck is the only hour nobody interrupt. The life-support officers check the air scrubbers twice before the mid-watch. Fresh coffee waits by the engineering bench for whoever stands the longest. The cargo lifts run slower at night, so the deckhands plan around them.</p>\n<p>A hull scan every hour keeps the repair drones from missing a hairline crack. The station commander keeps a private ledger of every borrowed tool. Night shifts trade a few hours of rest for a whole corridor of quiet. The botanists water the tomato vines whether or not anyone is watching. Standard procedure says report every flicker, however small, in writing. The mess hall doors lock at the end of the third hour for cleaning. A spare pressure suit hangs ready behind the clinic door, tagged and dated. The comms officer logs every burst transmission, however brief, in the reel.</p>\n<h2>The Late Watch</h2>\n<p>The mess hall doors lock at the end of the third hour for cleaning. A spare pressure suit hangs ready behind the clinic door, tagged and dated. The comms officer logs every burst transmission, however brief, in the reel. Watch bells sound on the hour, and the relieving crew answers with a nod. The library terminal plays the same three choral albums all night long. Gravity plating hums a half-tone flat near the number four airlock. Someone has begun leaving bad poetry in the break room, unsigned. The rotation chief posts the new watch schedule at the end of every shift.</p>\n<p>Each crew member signs the watch log before taking up their station. A quiet hour on the observation deck is the only hour nobody interrupt. The life-support officers check the air scrubbers twice before the mid-watch. Fresh coffee waits by the engineering bench for whoever stands the longest. The cargo lifts run slower at night, so the deckhands plan around them. A hull scan every hour keeps the repair drones from missing a hairline crack. The station commander keeps a private ledger of every borrowed tool. Night shifts trade a few hours of rest for a whole corridor of quiet.</p>\n<p>The botanists water the tomato vines whether or not anyone is watching. Standard procedure says report every flicker, however small, in writing. The mess hall doors lock at the end of the third hour for cleaning. A spare pressure suit hangs ready behind the clinic door, tagged and dated. The comms officer logs every burst transmission, however brief, in the reel. Watch bells sound on the hour, and the relieving crew answers with a nod. The library terminal plays the same three choral albums all night long. Gravity plating hums a half-tone flat near the number four airlock.</p>\n<h2>The Dawn Watch</h2>\n<p>Watch bells sound on the hour, and the relieving crew answers with a nod. The library terminal plays the same three choral albums all night long. Gravity plating hums a half-tone flat near the number four airlock. Someone has begun leaving bad poetry in the break room, unsigned. The rotation chief posts the new watch schedule at the end of every shift. Each crew member signs the watch log before taking up their station. A quiet hour on the observation deck is the only hour nobody interrupt. The life-support officers check the air scrubbers twice before the mid-watch.</p>\n<p>Fresh coffee waits by the engineering bench for whoever stands the longest. The cargo lifts run slower at night, so the deckhands plan around them. A hull scan every hour keeps the repair drones from missing a hairline crack. The station commander keeps a private ledger of every borrowed tool. Night shifts trade a few hours of rest for a whole corridor of quiet. The botanists water the tomato vines whether or not anyone is watching. Standard procedure says report every flicker, however small, in writing. The mess hall doors lock at the end of the third hour for cleaning.</p>\n<p>A spare pressure suit hangs ready behind the clinic door, tagged and dated. The comms officer logs every burst transmission, however brief, in the reel. Watch bells sound on the hour, and the relieving crew answers with a nod. The library terminal plays the same three choral albums all night long. Gravity plating hums a half-tone flat near the number four airlock. Someone has begun leaving bad poetry in the break room, unsigned. The rotation chief posts the new watch schedule at the end of every shift. Each crew member signs the watch log before taking up their station.</p>\n<h2>Closing the Watch</h2>\n<p>Someone has begun leaving bad poetry in the break room, unsigned. The rotation chief posts the new watch schedule at the end of every shift. Each crew member signs the watch log before taking up their station. A quiet hour on the observation deck is the only hour nobody interrupt. The life-support officers check the air scrubbers twice before the mid-watch. Fresh coffee waits by the engineering bench for whoever stands the longest. The cargo lifts run slower at night, so the deckhands plan around them. A hull scan every hour keeps the repair drones from missing a hairline crack.</p>\n<p>The station commander keeps a private ledger of every borrowed tool. Night shifts trade a few hours of rest for a whole corridor of quiet. The botanists water the tomato vines whether or not anyone is watching. Standard procedure says report every flicker, however small, in writing. The mess hall doors lock at the end of the third hour for cleaning. A spare pressure suit hangs ready behind the clinic door, tagged and dated. The comms officer logs every burst transmission, however brief, in the reel. Watch bells sound on the hour, and the relieving crew answers with a nod.</p>"
+      }
+    },
+    {
+      "name": "Crafting",
+      "sort": 6,
+      "text": {
+        "format": 1,
+        "content": "<p>Between missions, a crew can craft gear, upgrade it, or trade parts for scrap. <strong>Downtime</strong> turns the ship's holds into a workshop.</p>\n<p>The crafting rules cap what one character can attempt in a week; the GM sets the exact deadline.</p>"
+      }
+    },
+    {
+      "name": "Signal Work",
+      "sort": 7,
+      "text": {
+        "format": 1,
+        "content": "<p>Opening a locked console takes a series of checks, each one harder than the last. A failed check trips an alarm unless the operator retreats cleanly.</p>\n<p>The table of ports and their difficulties sits in the book's signal chapter.</p>"
+      }
+    },
+    {
+      "name": "Pursuits",
+      "sort": 8,
+      "text": {
+        "format": 1,
+        "content": "<p>A chase runs in rounds, with each side rolling the same check and the winner gaining ground. The pursuer who closes to short range may attempt the finishing maneuver.</p>"
+      }
+    },
+    {
+      "name": "Garage Notes",
+      "sort": 9,
+      "text": {
+        "format": 1,
+        "content": "<p>Spare parts live in the locker behind the engineering bench. Sign them out in the log.</p>"
+      }
+    }
+  ]
+}

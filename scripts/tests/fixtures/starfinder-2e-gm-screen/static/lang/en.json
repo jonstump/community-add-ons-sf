@@ -1,0 +1,22 @@
+{
+  "PF2E": {
+    "condition": {
+      "blistered": {
+        "rules": "You take a -1 status penalty to Perception checks while blistered."
+      },
+      "chilled": {
+        "rules": "You take a -1 status penalty to Reflex checks while chilled."
+      },
+      "dampened": {
+        "rules": "You take a -1 status penalty to saving throws while dampened."
+      },
+      "eclipsed": {
+        "rules": "You take a -2 status penalty to visual Perception checks while eclipsed."
+      }
+    }
+  },
+  "Fixture": {
+    "gauge": "the base value",
+    "difficulty": "a target number"
+  }
+}

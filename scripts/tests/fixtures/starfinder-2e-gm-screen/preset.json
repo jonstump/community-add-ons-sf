@@ -1,0 +1,223 @@
+{
+  "format": "grimoire://gm-screen/v1",
+  "id": "starfinder-2e",
+  "name": "Starfinder 2e",
+  "version": "0.0.1",
+  "system": "Starfinder 2e",
+  "description": "A fixture board for the generator tests: hand-written party and scratch panels around placeholder reference panels.",
+  "author": "jonstump",
+  "license": "ORC",
+  "license_url": "https://paizo.com/orclicense",
+  "grimoire_min_version": "1.11.0",
+  "panels": [
+    {
+      "kind": "party",
+      "title": "Party",
+      "x": 0,
+      "y": 0,
+      "w": 12,
+      "h": 4,
+      "config": {
+        "include_inactive": false,
+        "stats": [
+          {
+            "label": "HP",
+            "value": "hp_current",
+            "max": "hp_max",
+            "style": "number"
+          },
+          {
+            "label": "AC",
+            "value": "armor_class",
+            "max": null,
+            "style": "number"
+          },
+          {
+            "label": "Perception",
+            "value": "perception",
+            "max": null,
+            "style": "number"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reference",
+      "title": "Conditions A–Z",
+      "x": 4,
+      "y": 4,
+      "w": 4,
+      "h": 12,
+      "config": {
+        "sections": [
+          {
+            "id": "placeholder",
+            "title": "Placeholder",
+            "text": "Placeholder text the generator must replace."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reference",
+      "title": "Conditions Y–Z",
+      "x": 8,
+      "y": 4,
+      "w": 4,
+      "h": 12,
+      "config": {
+        "sections": [
+          {
+            "id": "placeholder",
+            "title": "Placeholder",
+            "text": "Placeholder text the generator must replace."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reference",
+      "title": "Checks and DCs",
+      "x": 0,
+      "y": 16,
+      "w": 4,
+      "h": 10,
+      "config": {
+        "sections": [
+          {
+            "id": "placeholder",
+            "title": "Placeholder",
+            "text": "Placeholder text the generator must replace."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reference",
+      "title": "Dying and Recovery",
+      "x": 4,
+      "y": 16,
+      "w": 4,
+      "h": 10,
+      "config": {
+        "sections": [
+          {
+            "id": "placeholder",
+            "title": "Placeholder",
+            "text": "Placeholder text the generator must replace."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reference",
+      "title": "Building Encounters",
+      "x": 8,
+      "y": 16,
+      "w": 4,
+      "h": 10,
+      "config": {
+        "sections": [
+          {
+            "id": "placeholder",
+            "title": "Placeholder",
+            "text": "Placeholder text the generator must replace."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reference",
+      "title": "Combat",
+      "x": 0,
+      "y": 26,
+      "w": 4,
+      "h": 12,
+      "config": {
+        "sections": [
+          {
+            "id": "placeholder",
+            "title": "Placeholder",
+            "text": "Placeholder text the generator must replace."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reference",
+      "title": "Senses and Exploration",
+      "x": 4,
+      "y": 26,
+      "w": 4,
+      "h": 12,
+      "config": {
+        "sections": [
+          {
+            "id": "placeholder",
+            "title": "Placeholder",
+            "text": "Placeholder text the generator must replace."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reference",
+      "title": "Skills and Downtime",
+      "x": 8,
+      "y": 26,
+      "w": 4,
+      "h": 12,
+      "config": {
+        "sections": [
+          {
+            "id": "placeholder",
+            "title": "Placeholder",
+            "text": "Placeholder text the generator must replace."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reference",
+      "title": "Starfinder",
+      "x": 0,
+      "y": 38,
+      "w": 4,
+      "h": 12,
+      "config": {
+        "sections": [
+          {
+            "id": "placeholder",
+            "title": "Placeholder",
+            "text": "Placeholder text the generator must replace."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reference",
+      "title": "Subsystems",
+      "x": 4,
+      "y": 38,
+      "w": 4,
+      "h": 12,
+      "config": {
+        "sections": [
+          {
+            "id": "placeholder",
+            "title": "Placeholder",
+            "text": "Placeholder text the generator must replace."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "scratch",
+      "title": "Scratch note",
+      "x": 8,
+      "y": 38,
+      "w": 4,
+      "h": 6
+    }
+  ]
+}
