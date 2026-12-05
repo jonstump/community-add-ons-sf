@@ -409,6 +409,10 @@ def test_the_over_long_page_is_split_at_its_headings(generated):
     # No text lost: the pieces, heading stripped, are the cleaned page again.
     pieces = [section["text"][len(gm_screen.page_heading(section["title"])):] for section in sections]
     assert "\n\n".join(pieces) == body
+    # The split runs at the page's own headings, not mid-paragraph: every piece
+    # after the first opens at a `####` heading. (The first piece keeps the lead
+    # text that sits before the page's first heading.)
+    assert all(piece.startswith("#### ") for piece in pieces[1:])
 
 
 def test_only_the_owned_panels_are_rewritten(generated):
