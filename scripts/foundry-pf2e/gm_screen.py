@@ -369,6 +369,30 @@ def markdown_table(match: re.Match) -> str:
     return "".join(parts)
 
 
+_FIRST_CELL = re.compile(r"(?m)^(\| )((?:[^|\\\n]|\\.)+?)( \|)")
+MAX_UNBROKEN = 40  # a first cell longer than this may still wrap
+NBSP = " "
+WORD_JOINER = "⁠"
+
+
+def unbroken_first_column(text: str) -> str:
+    """Every Markdown table's first cells kept on one line.
+
+    Grimoire sizes a table's columns to fit, so a long rules column squeezes
+    the name column down to its longest word. A non-breaking space between the
+    words, and a word joiner after each hyphen, make the browser give the
+    column the whole name.
+    """
+    # Governing: SPEC-0006 REQ "Page Text" (first column on one line)
+    def keep(match: re.Match) -> str:
+        cell = match.group(2)
+        if len(cell) > MAX_UNBROKEN or set(cell) <= {"-", " "}:
+            return match.group(0)
+        cell = cell.replace(" ", NBSP).replace("-", "-" + WORD_JOINER)
+        return match.group(1) + cell + match.group(3)
+    return _FIRST_CELL.sub(keep, text)
+
+
 def headings(markup: str) -> str:
     """Journal headings as `####` Markdown headings, under the page's `###`."""
     return _HEADING.sub(lambda match: f"<p>#### {inline(match.group(2).replace('**', ''))}</p>"
@@ -386,7 +410,7 @@ def page_text(name: str, markup: str, en: dict, overrides: dict) -> str:
     body = re.sub(r"\*\*\s*\*\*", "", body)
     # A footnote line opening with "* " would read as a Markdown bullet.
     body = re.sub(r"(?m)^\* ", r"\\* ", body)
-    body = import_pf2e.scrub(body)
+    body = unbroken_first_column(import_pf2e.scrub(body))
     if not body.strip():
         import_pf2e.fail(f'error: "{name}": no text after cleaning')
     return body.strip()
@@ -526,7 +550,7 @@ def conditions_halves(rows: list[tuple[str, str]]) -> list[dict]:
         title = f"{CONDITIONS} {half[0][0][0]}–{half[-1][0][0]}"
         lines = ["| Condition | Rules |", "| --- | --- |"]
         lines += [f"| {name} | {rules} |" for name, rules in half]
-        text = import_pf2e.scrub("\n".join(lines))
+        text = unbroken_first_column(import_pf2e.scrub("\n".join(lines)))
         if len(text) > MAX_SECTION_TEXT:
             import_pf2e.fail(f"error: {title}: {len(text)} characters, over the "
                              f"{MAX_SECTION_TEXT}-character limit")

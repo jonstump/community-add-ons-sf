@@ -288,6 +288,7 @@ Each page's text MUST be produced from its `text.content` HTML. The result MUST 
    - a row whose one cell spans the whole table (a footnote) becomes a paragraph after the table;
    - a `<caption>` becomes a bold line before it.
 5. **Cleaning.** Everything else MUST go through the Foundry converter's own `text()` cleaning. That cleaning turns `@UUID`, `@Check`, `@Damage` and the rest of Foundry's HTML into plain paragraphs and lists, as it does for the packs. A line that then opens with `* ` is escaped as `\* `, so a footnote doesn't read as a list.
+6. **First column on one line.** Grimoire sizes a table's columns to fit, so a long rules column squeezes the first column down to its longest word. After cleaning, the first cell of every Markdown table row, the conditions summary tables included, MUST have its spaces written as non-breaking spaces (U+00A0) and a word joiner (U+2060) after each hyphen, so a name such as `Persistent Damage` or `Off-Guard` stays on one line. A first cell over 40 characters is left as it is, so it can still wrap.
 
 A page whose cleaned text is empty MUST stop the generator with an error naming it.
 
@@ -315,6 +316,11 @@ A page whose cleaned text is empty MUST stop the generator with an error naming 
 
 - **WHEN** the generator reads Hero Points, whose table has one column of boxed prose
 - **THEN** the section holds those cells as paragraphs, not as a Markdown table
+
+#### Scenario: A name kept on one line
+
+- **WHEN** the generator writes the Conditions G–U row for Persistent Damage
+- **THEN** its first cell is `Persistent` and `Damage` joined by a non-breaking space, so Grimoire gives the column room for the whole name
 
 #### Scenario: Missing localisation
 
