@@ -573,6 +573,21 @@ def check_panel(title: str, sections: list[dict]) -> None:
                              f"{MAX_SECTION_TEXT}-character limit")
 
 
+def with_ids(sections: list[dict]) -> list[dict]:
+    """Each section with an `id` made from its title, placed first.
+
+    Grimoire keeps a section's id only when it is a plain token of at most 40
+    characters, and makes one up otherwise; a slug of the title is stable from
+    run to run, so the board Grimoire loads is the file as written.
+    """
+    # Governing: SPEC-0006 REQ "Reference Panels" (section ids)
+    result = []
+    for section in sections:
+        token = import_pf2e.slug(section["title"])[:40].strip("-") or "section"
+        result.append({"id": token, "title": section["title"], "text": section["text"]})
+    return result
+
+
 def write(preset: dict, conditions: list[int], halves: list[dict], others: dict[str, int],
           sections: dict[str, list[dict]], path: pathlib.Path) -> None:
     """Set the owned panels' sections (and the conditions panels' titles), once."""
@@ -580,9 +595,9 @@ def write(preset: dict, conditions: list[int], halves: list[dict], others: dict[
     for index, half in zip(conditions, halves):
         panel = preset["panels"][index]
         panel["title"] = half["title"]
-        panel.setdefault("config", {})["sections"] = half["sections"]
+        panel.setdefault("config", {})["sections"] = with_ids(half["sections"])
     for title, index in others.items():
-        preset["panels"][index].setdefault("config", {})["sections"] = sections[title]
+        preset["panels"][index].setdefault("config", {})["sections"] = with_ids(sections[title])
     path.write_text(json.dumps(preset, indent=2, ensure_ascii=False) + "\n",
                     encoding="utf-8")
 

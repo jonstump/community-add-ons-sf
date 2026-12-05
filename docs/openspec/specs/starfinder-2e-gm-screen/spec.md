@@ -355,6 +355,8 @@ Every other listed page MUST go to the panel the page list names, in the list's 
 - **Tabbed panels** (Combat, Senses and Exploration, Skills and Downtime, Starfinder, Subsystems) MUST hold one section per page, titled with the page's name.
 - **A page longer than 8,000 characters** MUST be split at its headings into consecutive sections titled `<page name> (1)`, `<page name> (2)` and so on. Each is filled with whole heading blocks up to 8,000 characters. A heading block over 8,000 characters is cut between its paragraphs, and a table between its rows, each piece of a table repeating its header. At the pinned commit Traits and Chases need this. A single paragraph over 8,000 characters that is not a table MUST stop the generator with an error.
 
+Every section MUST carry an `id`: its title as a lowercase slug of letters, digits and hyphens, at most 40 characters. Grimoire keeps a section's id only when it is such a token, and makes up a new one otherwise, so without it the board Grimoire loads would differ from the file.
+
 No panel may hold more than 30 sections, or more than 60,000 characters of section text. An untabbed panel's one section MUST be at most 8,000 characters. A panel that would break a limit MUST stop the generator with an error rather than drop or cut text.
 
 #### Scenario: An untabbed panel
