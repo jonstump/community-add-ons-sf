@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-13T03:50:30Z",
+  "generated": "2026-12-05T19:45:44Z",
   "screens": [
     {
       "id": "daggerheart",
@@ -46,6 +46,22 @@
       "license": "Draw Steel Creator License",
       "license_url": "https://www.mcdmproductions.com/draw-steel-creator-license",
       "attribution": "Grimoire is an independent product published under the DRAW STEEL Creator License and is not affiliated with MCDM Productions, LLC. DRAW STEEL \u00a9 2026 MCDM Productions, LLC.",
+      "grimoire_min_version": "1.11.0"
+    },
+    {
+      "id": "starfinder-2e",
+      "name": "Starfinder 2e",
+      "version": "1.0.0",
+      "panel_count": 13,
+      "path": "gm-screens/starfinder-2e/starfinder-2e.json",
+      "sha256": "7a5ecf9079af5637882f1268b6aaa6f376040bfc7c783b3b327fe64cf4eaab6e",
+      "system": "Starfinder 2e",
+      "description": "A GM screen for Starfinder Second Edition: the party's hit points, temporary hit points, AC, Perception, saving throws, class DC, hero points, dying and wounded from the Starfinder 2e sheet; an initiative tracker; every condition in a two-panel summary table; checks and DCs, dying and recovery, and building encounters at a glance; combat, senses and exploration, skills and downtime, hacking and starship scenes, and the victory point, influence, research, chase and infiltration subsystems in tabbed panels; and a scratch note.",
+      "author": "jonstump",
+      "homepage": "https://paizo.com/orclicense",
+      "license": "ORC",
+      "license_url": "https://paizo.com/orclicense",
+      "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Starfinder Player Core \u00a9 2025 Paizo Inc., Starfinder GM Core \u00a9 2025 Paizo Inc., and Starfinder Alien Core \u00a9 2025 Paizo Inc.; full author credits are in this preset's README. Reserved Material: Pathfinder, Starfinder and their trademarks are Paizo Inc.'s, and this preset is not published, endorsed, or specifically approved by Paizo Inc. The reference text is converted from the Starfinder GM Screen journal of the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
       "grimoire_min_version": "1.11.0"
     }
   ]

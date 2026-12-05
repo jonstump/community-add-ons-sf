@@ -369,6 +369,30 @@ def markdown_table(match: re.Match) -> str:
     return "".join(parts)
 
 
+_FIRST_CELL = re.compile(r"(?m)^(\| )((?:[^|\\\n]|\\.)+?)( \|)")
+MAX_UNBROKEN = 40  # a first cell longer than this may still wrap
+NBSP = " "
+WORD_JOINER = "⁠"
+
+
+def unbroken_first_column(text: str) -> str:
+    """Every Markdown table's first cells kept on one line.
+
+    Grimoire sizes a table's columns to fit, so a long rules column squeezes
+    the name column down to its longest word. A non-breaking space between the
+    words, and a word joiner after each hyphen, make the browser give the
+    column the whole name.
+    """
+    # Governing: SPEC-0006 REQ "Page Text" (first column on one line)
+    def keep(match: re.Match) -> str:
+        cell = match.group(2)
+        if len(cell) > MAX_UNBROKEN or set(cell) <= {"-", " "}:
+            return match.group(0)
+        cell = cell.replace(" ", NBSP).replace("-", "-" + WORD_JOINER)
+        return match.group(1) + cell + match.group(3)
+    return _FIRST_CELL.sub(keep, text)
+
+
 def headings(markup: str) -> str:
     """Journal headings as `####` Markdown headings, under the page's `###`."""
     return _HEADING.sub(lambda match: f"<p>#### {inline(match.group(2).replace('**', ''))}</p>"
@@ -386,7 +410,7 @@ def page_text(name: str, markup: str, en: dict, overrides: dict) -> str:
     body = re.sub(r"\*\*\s*\*\*", "", body)
     # A footnote line opening with "* " would read as a Markdown bullet.
     body = re.sub(r"(?m)^\* ", r"\\* ", body)
-    body = import_pf2e.scrub(body)
+    body = unbroken_first_column(import_pf2e.scrub(body))
     if not body.strip():
         import_pf2e.fail(f'error: "{name}": no text after cleaning')
     return body.strip()
@@ -526,7 +550,7 @@ def conditions_halves(rows: list[tuple[str, str]]) -> list[dict]:
         title = f"{CONDITIONS} {half[0][0][0]}–{half[-1][0][0]}"
         lines = ["| Condition | Rules |", "| --- | --- |"]
         lines += [f"| {name} | {rules} |" for name, rules in half]
-        text = import_pf2e.scrub("\n".join(lines))
+        text = unbroken_first_column(import_pf2e.scrub("\n".join(lines)))
         if len(text) > MAX_SECTION_TEXT:
             import_pf2e.fail(f"error: {title}: {len(text)} characters, over the "
                              f"{MAX_SECTION_TEXT}-character limit")
@@ -573,6 +597,21 @@ def check_panel(title: str, sections: list[dict]) -> None:
                              f"{MAX_SECTION_TEXT}-character limit")
 
 
+def with_ids(sections: list[dict]) -> list[dict]:
+    """Each section with an `id` made from its title, placed first.
+
+    Grimoire keeps a section's id only when it is a plain token of at most 40
+    characters, and makes one up otherwise; a slug of the title is stable from
+    run to run, so the board Grimoire loads is the file as written.
+    """
+    # Governing: SPEC-0006 REQ "Reference Panels" (section ids)
+    result = []
+    for section in sections:
+        token = import_pf2e.slug(section["title"])[:40].strip("-") or "section"
+        result.append({"id": token, "title": section["title"], "text": section["text"]})
+    return result
+
+
 def write(preset: dict, conditions: list[int], halves: list[dict], others: dict[str, int],
           sections: dict[str, list[dict]], path: pathlib.Path) -> None:
     """Set the owned panels' sections (and the conditions panels' titles), once."""
@@ -580,9 +619,9 @@ def write(preset: dict, conditions: list[int], halves: list[dict], others: dict[
     for index, half in zip(conditions, halves):
         panel = preset["panels"][index]
         panel["title"] = half["title"]
-        panel.setdefault("config", {})["sections"] = half["sections"]
+        panel.setdefault("config", {})["sections"] = with_ids(half["sections"])
     for title, index in others.items():
-        preset["panels"][index].setdefault("config", {})["sections"] = sections[title]
+        preset["panels"][index].setdefault("config", {})["sections"] = with_ids(sections[title])
     path.write_text(json.dumps(preset, indent=2, ensure_ascii=False) + "\n",
                     encoding="utf-8")
 
