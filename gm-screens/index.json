@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-05T19:45:44Z",
+  "generated": "2026-12-05T21:00:12Z",
   "screens": [
     {
       "id": "daggerheart",
@@ -54,7 +54,7 @@
       "version": "1.0.0",
       "panel_count": 13,
       "path": "gm-screens/starfinder-2e/starfinder-2e.json",
-      "sha256": "7a5ecf9079af5637882f1268b6aaa6f376040bfc7c783b3b327fe64cf4eaab6e",
+      "sha256": "5fd8b93d50292fc4fe6c8dcb5c2fdecf7eb0b7eee0e5990332383ab4dd1049bb",
       "system": "Starfinder 2e",
       "description": "A GM screen for Starfinder Second Edition: the party's hit points, temporary hit points, AC, Perception, saving throws, class DC, hero points, dying and wounded from the Starfinder 2e sheet; an initiative tracker; every condition in a two-panel summary table; checks and DCs, dying and recovery, and building encounters at a glance; combat, senses and exploration, skills and downtime, hacking and starship scenes, and the victory point, influence, research, chase and infiltration subsystems in tabbed panels; and a scratch note.",
       "author": "jonstump",
