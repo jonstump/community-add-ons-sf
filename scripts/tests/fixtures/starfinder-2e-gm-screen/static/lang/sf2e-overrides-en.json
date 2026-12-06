@@ -1,0 +1,15 @@
+{
+  "PF2E": {
+    "condition": {
+      "chilled": {
+        "rules": "You take a -2 status penalty to Reflex checks and cannot run while chilled."
+      },
+      "frazzled": {
+        "rules": "You take a -1 status penalty to skill checks while frazzled."
+      }
+    }
+  },
+  "Fixture": {
+    "gauge": "the override value"
+  }
+}
