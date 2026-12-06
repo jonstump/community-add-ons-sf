@@ -549,6 +549,18 @@ def build_sheets() -> tuple[dict, list[str]]:
     return index, errors
 
 
+def schema_registry():
+    """Every schema in schema/, under its $id, so one can $ref another."""
+    from referencing import Registry, Resource
+
+    resources = []
+    for path in sorted((ROOT / "schema").glob("*.schema.json")):
+        contents = json.loads(path.read_text())
+        if contents.get("$id"):
+            resources.append((contents["$id"], Resource.from_contents(contents)))
+    return Registry().with_resources(resources)
+
+
 def build_content_packs() -> tuple[dict, list[str]]:
     """Validate every content pack and build the catalogue Grimoire browses.
 
@@ -573,7 +585,9 @@ def build_content_packs() -> tuple[dict, list[str]]:
         return index, errors
 
     schema = json.loads((ROOT / "schema" / "content-pack.schema.json").read_text())
-    validator = jsonschema.Draft202012Validator(schema)
+    # A pack's own content types are a sheet's, so its schema borrows the
+    # sheet schema's definition by reference, resolved from this checkout.
+    validator = jsonschema.Draft202012Validator(schema, registry=schema_registry())
     # A server installs every pack for a sheet together, and a character stores
     # a pick as its id alone, so an id must be unique across all the packs that
     # share a schema_id, not only within one pack.
@@ -612,13 +626,16 @@ def build_content_packs() -> tuple[dict, list[str]]:
         total = 0
         schema_id = meta.get("schema_id", "")
         pack_id = meta.get("pack_id", directory.name)
-        # The content types the sheet declares, when the sheet is in this repo.
-        # schema_id is not a hard reference, so a pack for a sheet hosted
-        # elsewhere is not checked.
+        # The content types the sheet declares, when the sheet is in this repo,
+        # plus any the pack declares for itself in its own _meta.json: a pack
+        # may carry reference material no sheet picks from, such as conditions,
+        # rules and monsters. schema_id is not a hard reference, so a pack for
+        # a sheet hosted elsewhere is not checked.
         sheet_path = SHEET_DIR / schema_id / f"{schema_id}.json"
         declared = None
         if schema_id and sheet_path.is_file():
             declared = set(json.loads(sheet_path.read_text()).get("content_types") or {})
+            declared |= set(meta.get("content_types") or {})
         in_pack: dict[str, str] = {}
 
         for content_file in sorted(directory.glob("*.json")):
@@ -660,7 +677,7 @@ def build_content_packs() -> tuple[dict, list[str]]:
             if declared is not None and content_file.stem not in declared:
                 errors.append(
                     f"{crel}: {content_file.stem!r} is not a content type the "
-                    f"{schema_id!r} sheet declares"
+                    f"{schema_id!r} sheet or the pack's _meta.json declares"
                 )
 
             content_types.append(content_file.stem)
