@@ -172,3 +172,42 @@ def test_the_values_left_to_the_sheet_are_not_set():
 
 def test_every_mapped_field_exists_on_the_sheet():
     assert set(mapping(build())) <= set(sheet_fields)
+
+
+# A real export from Pathbuilder 2e's Starfinder mode (Export JSON). It is the
+# same format Hephaistos writes, so the same importer must read it.
+PATHBUILDER_FIXTURE = (REPO / "scripts" / "tests" / "fixtures"
+                       / "pathbuilder-2e-starfinder" / "character.json")
+pathbuilder = json.loads(PATHBUILDER_FIXTURE.read_text(encoding="utf-8"))
+
+
+def test_a_pathbuilder_starfinder_export_is_detected():
+    # Computers is 0 here, which Grimoire reads as absent; Piloting is 2.
+    assert pathbuilder["build"]["proficiencies"]["computers"] == 0
+    assert importer.detects(spec, copy.deepcopy(pathbuilder))
+
+
+def test_a_pathbuilder_starfinder_export_lands_on_the_sheet():
+    fields = mapping(copy.deepcopy(pathbuilder))
+    expected = {
+        "hero_name": "Lars Dulan",
+        "level": "5",
+        "klass": "Soldier",
+        "ancestry": "Human",
+        "heritage": "Skilled Human",
+        "background": "Bounty Hunter",
+        "constitution": "3",
+        "key_ability": "constitution",
+        "class_dc_prof": "2",
+        "lore_1_name": "Underworld",
+        "lore_1_prof": "2",
+    }
+    for name, value in expected.items():
+        assert [str(v) for v in fields.get(name, [])] == [value], name
+    assert "Piloting" in landed(fields, "skills_trained")
+    assert "Survival" in landed(fields, "skills_expert")
+    assert "Skilled Human" not in fields["feats"]
+    assert "Untrained Improvisation" in fields["feats"]
+    assert [row["name"] for row in fields["strikes"]] == [
+        "Commercial Laser Rifle", "Commercial Talon"]
+    assert set(fields) <= set(sheet_fields)

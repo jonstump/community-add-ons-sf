@@ -5,10 +5,13 @@ name: Hephaistos 2E
 kind: character-importer
 version: 1.0.0
 description: >-
-  Starfinder 2e characters from Hephaistos 2E. In Hephaistos open the menu at
-  the top left and download the character's JSON, then upload that file.
-  Builds the character on the starfinder-2e sheet. If Grimoire offers both
-  "Hephaistos 2E" and "Pathbuilder 2e" for the file, pick "Hephaistos 2E".
+  Starfinder 2e characters from Hephaistos 2E or Pathbuilder 2e's Starfinder
+  mode, which write the same JSON. In Hephaistos open the menu at the top left
+  and download the character's JSON; in Pathbuilder choose Menu → Export →
+  Export JSON, open the link it gives you and save the page as a .json file.
+  Upload that file. Builds the character on the starfinder-2e sheet. If
+  Grimoire offers both "Hephaistos 2E" and "Pathbuilder 2e" for the file, pick
+  "Hephaistos 2E".
 homepage: https://sf2e.hephaistos.online
 author: jonstump
 attribution: Hephaistos 2E (sf2e.hephaistos.online)
