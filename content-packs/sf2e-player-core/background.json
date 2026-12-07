@@ -28,20 +28,6 @@
   "description": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost.\n\nYou're trained in the Survival skill and the Underworld Lore skill. You gain the Experienced Tracker skill feat."
  },
  {
-  "_id": "brutaris-player",
-  "name": "Brutaris Player",
-  "boosts": "Constitution or Strength, Free",
-  "skills": [
-   "Athletics"
-  ],
-  "either_skills": [],
-  "lore": "Sports Lore",
-  "feat": "{item|flags.system.rulesSelections.feat}",
-  "feat_id": "",
-  "rarity": "Common",
-  "description": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost.\n\nYou're trained in the Athletics skill and the Sports Lore skill. You gain the Quick Jump or Titan Wrestler skill feat."
- },
- {
   "_id": "city-slicker",
   "name": "City Slicker",
   "boosts": "Charisma or Dexterity, Free",

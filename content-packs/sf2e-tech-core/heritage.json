@@ -5,7 +5,7 @@
   "ancestry": "Living Hologram",
   "rarity": "Common",
   "traits": "",
-  "description": "Your appearance must be a Medium Azlanti human. You gain Azlanti as a bonus language, and you can select ancestry feats from the human ancestry, in addition to the living hologram ancestry, as long as the feat doesn't require any physiological feature that you lack. Whenever you invest an aeon stone, you gain its resonant power."
+  "description": "Whenever you invest an aeon stone, you gain its resonant power."
  },
  {
   "_id": "aetherkin-verthani",
@@ -53,7 +53,7 @@
   "ancestry": "Verthani",
   "rarity": "Common",
   "traits": "",
-  "description": "You've dedicated much of your life to gaining a deeper understanding of a god or philosophy. You gain the Additional Lore skill feat for one Lore skill tied to a deity, faith, or philosophy of your choice, such as Oras Lore or Green Faith Lore. The religious symbol of this deity or philosophy is permanently marked onto your flesh, either as a birthmark, intentional pattern choice, or a devotional branding.\n\nThis religious symbol sheds bright light in a 20-foot radius around you (and dim light to the next 20 feet). You can extinguish or rekindle this light as a single action that has the concentrate trait."
+  "description": "You've dedicated much of your life to gaining a deeper understanding of a god or philosophy. The religious symbol of this deity or philosophy is permanently marked onto your flesh, either as a birthmark, intentional pattern choice, or a devotional branding.\n\nThis religious symbol sheds bright light in a 20-foot radius around you (and dim light to the next 20 feet). You can extinguish or rekindle this light as a single action that has the concentrate trait."
  },
  {
   "_id": "educator-living-hologram",

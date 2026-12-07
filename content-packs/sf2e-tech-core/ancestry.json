@@ -38,10 +38,10 @@
   "boosts": "Constitution, Intelligence, Free",
   "flaws": "Strength",
   "rarity": "Common",
-  "languages": "Common, Vercite",
+  "languages": "Common",
   "vision": "Low Light Vision",
   "feature_ids": "skin-artistry",
   "feature_names": "Skin Artistry",
-  "description": "Hit Points: 8. Size: Medium. Speed: 30 feet.\n\nAttribute boosts: Constitution, Intelligence, Free. Attribute flaw: Strength.\n\nLanguages: Common, Vercite.\n\nLow Light Vision.\n\nTraits: Humanoid, Verthani."
+  "description": "Hit Points: 8. Size: Medium. Speed: 30 feet.\n\nAttribute boosts: Constitution, Intelligence, Free. Attribute flaw: Strength.\n\nLanguages: Common.\n\nLow Light Vision.\n\nTraits: Humanoid, Verthani."
  }
 ]

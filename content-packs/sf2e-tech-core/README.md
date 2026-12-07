@@ -14,7 +14,7 @@ each other's companions, never duplicates.
 | `background.json` | 15 | Boosts, trained skills, lore and skill feat |
 | `class.json` | 2 | HP a level, key attribute, starting proficiencies, trained and additional skills, spellcasting, level 1 features - Mechanic and Technomancer |
 | `feature.json` | 41 | Class features by level, and ancestry features |
-| `feat.json` | 322 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
+| `feat.json` | 321 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
 | `spell.json` | 97 | Spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
 
 ## Where it comes from
@@ -60,7 +60,8 @@ deities, the Drift - as Reserved Material. So the pack carries rules text only:
   any entry named after a reserved term is left out entirely. The terms live in
   [`scripts/foundry-pf2e/reserved/sf2e.txt`](../../scripts/foundry-pf2e/reserved/sf2e.txt),
   seeded from the Reserved Material notices of the two books and from setting terms
-  in Foundry's data at the commit above.
+  in Foundry's data at the commit above, then extended with what upstream review
+  and a sweep of the packs' output found still getting through.
 
 Left out by name (a name matching a reserved term):
 
@@ -69,7 +70,33 @@ Left out by name (a name matching a reserved term):
 | Akitonian Activist | background | Akitonian |
 | Akiton Battery Hack | feat | Akiton |
 | Drift Racer | feat | Drift |
+| Tashtari Cluster | feat | Tashtari |
 | Summon Drift Prophet | spell | Drift |
+
+The follow-up review added one term to this pack - *Tashtari*, a species of the
+setting, the laser wolves of the bestiary - and left one entry out by it: the
+Technomancer feat *Tashtari Cluster*, whose rules description never mentions the
+species, so the name was all it carried. Four other capitalised candidates were
+looked at and kept: *FORTRUN*, one of the Technomancer's four programming-language
+mechanics - a class option's label, its in-world backstory (designed by AbadarCorp)
+already trimmed or scrubbed by the *Abadar* term; *GG-OS Frame*, one of the
+cyborg's three frame-lineage feats, a model designation naming no setting entity,
+the pack carrying only its rules; and the coined feat names *Naknight Form* - a
+nanite-armour portmanteau - and *Alakablam* - an incantation - with no in-world
+referent in the data. Three entries kept their names but lost the sentences
+naming the setting, and one lost a field: the Verthani ancestry's languages are
+Common, without *Vercite*, the language named after the planet Verces. The
+Aeonheart Living Hologram heritage keeps its resonant-power rule but loses the two
+sentences naming the Azlanti - one of them also carried the rule to pick human
+ancestry feats, which goes with it. The Devotional Verthani heritage keeps its
+religious-symbol rule but loses the sentence offering *Oras Lore* and *Green
+Faith Lore* as examples of the Lore it grants. And Keeper of Traditions loses
+every one of its sentences, each naming Verces or the Pure Ones, so its
+description is empty. The borderline calls upstream review asked about - *Skyfire
+Wings*, the *Song of the Spheres* in the Remix spell, and Brutaris Player - are
+all entries of the other pack and are recorded in its README, along with the
+sweep term *Meyel*, the pahtra ancestral goddess, and the *Akashic Record* and
+*Grandmother's* keeps.
 
 ## Licence
 

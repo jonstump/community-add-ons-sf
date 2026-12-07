@@ -209,17 +209,6 @@
   "description": "You can use Diplomacy to Make an Impression on creatures with whom you don't share a language and to make simple Requests of them. This could include getting directions or getting the target to pick a specific individual out from a crowd. When you do, Make an Impression and Request lose the linguistic trait and gain the olfactory trait."
  },
  {
-  "_id": "always-on-alert",
-  "name": "Always on Alert",
-  "level": 6,
-  "category": "Class",
-  "actions": "",
-  "traits": "Archetype",
-  "rarity": "Common",
-  "prerequisites": "Starfinder Field Agent Dedication",
-  "description": "You can perform the Scout exploration activity at the same time as the Avoid Notice, Investigate, or Search exploration activity. The bonus to initiative you grant when you Scout is +2 instead of +1."
- },
- {
   "_id": "ammo-hoarder",
   "name": "Ammo Hoarder",
   "level": 8,
@@ -1625,7 +1614,7 @@
   "traits": "Kasatha",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "While it pales in comparison to the powers of a true solarian, you are a devoted disciple of the Cycle and can temporarily manifest control over the powers of the cosmos. You gain Entropy Strike and Skyfire Wings as 3rd-rank occult innate spells. You can cast each of these occult innate spells once per day."
+  "description": "While it pales in comparison to the powers of a true solarian, you are a devoted disciple of the Cycle and can temporarily manifest control over the powers of the cosmos. You can cast each of these occult innate spells once per day."
  },
  {
   "_id": "distant-feint",
@@ -3190,17 +3179,6 @@
   "description": "Through careful experimentation and selective adaptation, you've manipulated your immune system and internal chemistry to better fight off illness and infection. You gain the Fast Recovery skill feat and the Targeted Immunization action."
  },
  {
-  "_id": "meyels-melody",
-  "name": "Meyel's Melody",
-  "level": 9,
-  "category": "Ancestry",
-  "actions": "",
-  "traits": "Pahtra",
-  "rarity": "Common",
-  "prerequisites": "Meyel's chosen pahtra heritage",
-  "description": "You gain a +2 status bonus to Performance checks. In addition, you can use Performance to Create a Diversion, Demoralize, or Make an Impression. If you listen to music while resting, you regain a number of additional Hit Points equal to your level."
- },
- {
   "_id": "mindward-shield",
   "name": "Mindward Shield",
   "level": 8,
@@ -3210,17 +3188,6 @@
   "rarity": "Common",
   "prerequisites": "Solar Shield",
   "description": "When your Raise your solar Shield, you gain the shield's circumstance bonus to Will saves. In addition, while you have your solar shield raised, you can Shield Block when you take damage as a result of a failed Will save, in addition to its usual trigger. If you do, the triggering damage bypasses your solar shield's object immunities."
- },
- {
-  "_id": "mission-briefing",
-  "name": "Mission Briefing",
-  "level": 4,
-  "category": "Class",
-  "actions": "",
-  "traits": "Archetype",
-  "rarity": "Common",
-  "prerequisites": "Starfinder Field Agent Dedication",
-  "description": "You are trained in Mission Lore, a special Lore skill that can be used only to Recall Knowledge, but on any topic related to an assignment, mission, or quest performed on behalf of another individual or organization. If you fail a check to Recall Knowledge with Mission Lore, you get the effects of the Dubious Knowledge skill feat unless the question was already answered during a mission briefing. If you have legendary proficiency in Society, you gain expert proficiency in Mission Lore, but you can't increase your proficiency rank in Mission Lore by any other means."
  },
  {
   "_id": "mobile-aim",
@@ -4265,7 +4232,7 @@
   "traits": "Pahtra",
   "rarity": "Common",
   "prerequisites": "expert in Performance",
-  "description": "Whether through intense musical training, magical insight, or Meyel's divine blessing, you can feel the rhythm of the world around you and tug on time's chords to manipulate its melody and flow. You gain Haste and Slow as 3rd-rank primal innate spells. You can cast each of these spells once per day."
+  "description": "You gain Haste and Slow as 3rd-rank primal innate spells. You can cast each of these spells once per day."
  },
  {
   "_id": "remote-access",
@@ -4398,17 +4365,6 @@
   "rarity": "Common",
   "prerequisites": "",
   "description": "With a thought, you can infect a technological creature or device with a short-lived virus, causing the object to glitch and malfunction. You can cast Discharge as a 3rd-rank divine innate spell twice per day."
- },
- {
-  "_id": "scrub-psyche",
-  "name": "Scrub Psyche",
-  "level": 2,
-  "category": "Class",
-  "actions": "[reaction]",
-  "traits": "Fortune, Mental, Witchwarper",
-  "rarity": "Common",
-  "prerequisites": "gap influenced paradox",
-  "description": "Trigger You or an ally fail a save against a mental effect while within your quantum field.\n\nYou scrub all traces of the triggering effect from the target's mind. The target rerolls their saving throw against the triggering effect and must use the second result, even if it's worse."
  },
  {
   "_id": "scrupulous-stalker",
@@ -4914,7 +4870,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Crafting",
-  "description": "Select one of the specialties listed below; you gain a +1 circumstance bonus to Crafting checks to Craft items of that type. If you are a master in Crafting, this bonus increases to +2. If it's unclear whether the specialty applies, the GM decides. Some specialties might apply only partially. For example, if you were making an Abadarcorp travel suit and had specialty in textiles, the GM might give you half your bonus because the item requires both armorsmithing and textiles to craft.\n\nSpecialty | Applicable Items |\n\nArmorsmithing | Armor, shields and upgrades |\n\nArtistry | Fine art, including jewelry and solarian crystals |\n\nAutomotives | Vehicles, including spaceships |\n\nChemicals | Alcohol, ammunition, explosives, and fuel |\n\nComputer | Comm units, datapads, and virtual items |\n\nEngineering | Tech gadgets and accessories |\n\nGunsmithing | Firearms and firearm upgrades |\n\nLife Science | Biotechnology and some pharmaceuticals |\n\nRobotics | Drones, mechs, and robots |\n\nTextiles | Clothing, leather, and polymer armor |"
+  "description": "Select one of the specialties listed below; you gain a +1 circumstance bonus to Crafting checks to Craft items of that type. If you are a master in Crafting, this bonus increases to +2. If it's unclear whether the specialty applies, the GM decides. Some specialties might apply only partially.\n\nSpecialty | Applicable Items |\n\nArmorsmithing | Armor, shields and upgrades |\n\nArtistry | Fine art, including jewelry and solarian crystals |\n\nAutomotives | Vehicles, including spaceships |\n\nChemicals | Alcohol, ammunition, explosives, and fuel |\n\nComputer | Comm units, datapads, and virtual items |\n\nEngineering | Tech gadgets and accessories |\n\nGunsmithing | Firearms and firearm upgrades |\n\nLife Science | Biotechnology and some pharmaceuticals |\n\nRobotics | Drones, mechs, and robots |\n\nTextiles | Clothing, leather, and polymer armor |"
  },
  {
   "_id": "spectra-ascendant",
@@ -5003,28 +4959,6 @@
   "rarity": "Common",
   "prerequisites": "",
   "description": "Requirements Your last action was a successful solar flare or solar weapon Strike against a creature.\n\nYou brand the creature with potent solar energy that keeps it visible and attracts your solar flare. When targeting the branded creature, increase the range increment of your solar flare by 60 feet. If the branded creature is Invisible, or later becomes invisible, it's Concealed instead. If the branded creature was already concealed for any other reason, it's no longer concealed.\n\nThe brand lasts 10 minutes but ends immediately if the branded creature is slain or you Star Brand a different creature."
- },
- {
-  "_id": "starfinder-field-agent-dedication",
-  "name": "Starfinder Field Agent Dedication",
-  "level": 2,
-  "category": "Class",
-  "actions": "",
-  "traits": "Archetype, Dedication",
-  "rarity": "Common",
-  "prerequisites": "trained in Society",
-  "description": "You become an expert in Society.\n\nSpecial You can take this feat if you have the Xenoarchaeologist Archetype Dedication feat even if you haven't taken two additional xenoarchaeologist feats. Xenoarchaeologist archetype feats count as Starfinder field agent feats, and vice-versa, for purposes of completing the archetypes."
- },
- {
-  "_id": "starfinder-provisions",
-  "name": "Starfinder Provisions",
-  "level": 8,
-  "category": "Class",
-  "actions": "",
-  "traits": "Archetype",
-  "rarity": "Common",
-  "prerequisites": "Starfinder Field Agent Dedication",
-  "description": "If you receive a subsequent delivery and have items remaining from the prior delivery, you must return any unused consumables to the drone before receiving new stock."
  },
  {
   "_id": "stellar-rush",
@@ -5124,17 +5058,6 @@
   "rarity": "Common",
   "prerequisites": "trained in Survival",
   "description": "You can spend 10 minutes assessing the area around you for signs of creatures. Attempt a Survival check against a DC determined by the GM based on how obvious the signs are. On a success, you can attempt a Recall Knowledge check with a –2 penalty to learn more about the creatures just from these signs. If you're a master in Survival, you don't take the penalty."
- },
- {
-  "_id": "swap-upgrades",
-  "name": "Swap Upgrades",
-  "level": 10,
-  "category": "Class",
-  "actions": "[one action]",
-  "traits": "Archetype",
-  "rarity": "Common",
-  "prerequisites": "Starfinder Field Agent Dedication",
-  "description": "Frequency once per day\n\nRequirements You are holding a repair kit, or you are wearing it and have a hand free.\n\nYou've meticulously prepared your gear to allow for quick adjustments in the field without damaging any delicate components. You draw and Install an Upgrade into a wielded weapon or worn armor. You can uninstall and stow an upgrade as part of this activity. If you have master proficiency in Crafting, you can Install two upgrades."
  },
  {
   "_id": "swift-reposition",
@@ -5619,17 +5542,6 @@
   "rarity": "Common",
   "prerequisites": "",
   "description": "You're trained with all doshkos. In addition, you gain access to all uncommon weapons with the vesk trait. For the purposes of proficiency, you treat any of these that are martial weapons as simple weapons and any that are advanced weapons as martial weapons.\n\nAt 5th level, whenever you get a critical hit with one of these weapons, you get its critical specialization effect."
- },
- {
-  "_id": "veteran-trap-finder",
-  "name": "Veteran Trap Finder",
-  "level": 8,
-  "category": "Class",
-  "actions": "",
-  "traits": "Archetype",
-  "rarity": "Common",
-  "prerequisites": "Danger Awareness; Mission Briefing",
-  "description": "You can use Mission Lore instead of Computers or Thievery to disable traps in locations you researched using Mission Briefing. You can disable traps that require a proficiency rank of master in Computers or Thievery. If you have master proficiency in Computers or Thievery, you can disable traps that require a proficiency rank of legendary in that skill instead, and increase the circumstance bonus you gain from Danger Awareness to +2."
  },
  {
   "_id": "virtuosic-performer",
