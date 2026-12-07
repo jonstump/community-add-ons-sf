@@ -66,6 +66,18 @@ These comments help future sessions (and `/sdd:check`) trace implementation back
 
 When orchestrating multiple SDD plugin skills in a single session (e.g., running `/sdd:work` on several issues), use `TeamCreate` to coordinate agents. Do not spawn ad-hoc background agents for work that requires coordination — `SendMessage` only works within a Team, and isolated agents cannot see sibling file claims or type creations.
 
+### Fork-only files (strip before any upstream PR)
+
+This fork carries SDD and agent material that does **not** go upstream. When working up a PR to `grimoire-codex/community-add-ons`, remove all of it from the PR branch (upstream maintainers asked for this on upstream issue 43):
+
+- `CLAUDE.md`
+- `docs/adrs/` and `docs/openspec/`
+- the `paths-ignore` block and its "Fork only" comment in `.github/workflows/validate.yml`
+- every `# Governing: SPEC-… / ADR-…` comment in scripts, tests and manifests (`grep -rn "Governing:" scripts importers character-sheets content-packs gm-screens`)
+- `.sdd/` is gitignored and is never committed
+
+Upstream wants one PR per concern: the Starfinder sheet and importer (fork issue 58 and related) is separate from the content packs (fork issue 59). Keep `Governing:` comments on this fork's `main`; strip them only on the upstream PR branch.
+
 ### SDD Configuration
 
 #### Tracker
