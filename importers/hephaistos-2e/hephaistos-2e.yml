@@ -9,9 +9,7 @@ description: >-
   mode, which write the same JSON. In Hephaistos open the menu at the top left
   and download the character's JSON; in Pathbuilder choose Menu → Export →
   Export JSON, open the link it gives you and save the page as a .json file.
-  Upload that file. Builds the character on the starfinder-2e sheet. If
-  Grimoire offers both "Hephaistos 2E" and "Pathbuilder 2e" for the file, pick
-  "Hephaistos 2E".
+  Upload that file. Builds the character on the starfinder-2e sheet.
 homepage: https://sf2e.hephaistos.online
 author: jonstump
 attribution: Hephaistos 2E (sf2e.hephaistos.online)
