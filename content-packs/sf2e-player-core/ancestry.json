@@ -23,11 +23,11 @@
   "boosts": "Constitution, Wisdom, Free",
   "flaws": "Dexterity",
   "rarity": "Common",
-  "languages": "Common, Brethedan",
+  "languages": "Common",
   "vision": "Normal",
   "feature_ids": "limited-telepathy, genetic-adaptation",
   "feature_names": "Limited Telepathy, Genetic Adaptation",
-  "description": "Hit Points: 8. Size: Medium. Speed: 5 feet.\n\nAttribute boosts: Constitution, Wisdom, Free. Attribute flaw: Dexterity.\n\nLanguages: Common, Brethedan.\n\nTraits: Aberration, Barathu."
+  "description": "Hit Points: 8. Size: Medium. Speed: 5 feet.\n\nAttribute boosts: Constitution, Wisdom, Free. Attribute flaw: Dexterity.\n\nLanguages: Common.\n\nTraits: Aberration, Barathu."
  },
  {
   "_id": "human",
@@ -68,11 +68,11 @@
   "boosts": "Charisma, Free",
   "flaws": "Charisma, Constitution, Dexterity, Intelligence, Strength, Wisdom",
   "rarity": "Common",
-  "languages": "Common, Castrovelian",
+  "languages": "Common",
   "vision": "Normal",
   "feature_ids": "limited-telepathy",
   "feature_names": "Limited Telepathy",
-  "description": "Hit Points: 6. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Charisma, Free. Attribute flaw: Charisma, Constitution, Dexterity, Intelligence, Strength, Wisdom.\n\nLanguages: Common, Castrovelian.\n\nTraits: Humanoid, Lashunta."
+  "description": "Hit Points: 6. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Charisma, Free. Attribute flaw: Charisma, Constitution, Dexterity, Intelligence, Strength, Wisdom.\n\nLanguages: Common.\n\nTraits: Humanoid, Lashunta."
  },
  {
   "_id": "pahtra",

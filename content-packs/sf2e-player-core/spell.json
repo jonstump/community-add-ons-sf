@@ -1467,7 +1467,7 @@
   "targets": "1 bonded creature",
   "defense": "",
   "duration": "sustained up to 1 minute",
-  "description": "You remix the Song of the Spheres into a catchy dance beat. The target becomes Quickened and can use the extra action to Interact, Stride, or Step.\n\nHeightened (7th) You can target up to 6 bonded creatures."
+  "description": "The target becomes Quickened and can use the extra action to Interact, Stride, or Step.\n\nHeightened (7th) You can target up to 6 bonded creatures."
  },
  {
   "_id": "reorient",
@@ -1708,21 +1708,6 @@
   "defense": "",
   "duration": "",
   "description": "You touch one object and concentrate on a dataset contained within it, such as a story, message, file, infosphere site, audio recording, or video. You understand the gist of the dataset and can quickly locate the most relevant pages or sections to your search. If the dataset is written or otherwise communicated in a language you don't know, or you attempt to gain information from a computer you don't have access to (such as one with a password you don't know), the spell fails.\n\nIf you Cast this Spell as part of a Research activity, you treat a critical failure as a failure instead."
- },
- {
-  "_id": "skyfire-wings",
-  "name": "Skyfire Wings",
-  "rank": 3,
-  "traditions": "Arcane, Divine, Occult, Primal",
-  "traits": "Concentrate, Electricity, Fire, Manipulate, Morph",
-  "rarity": "Common",
-  "cast": "[two actions]",
-  "range": "",
-  "area": "",
-  "targets": "",
-  "defense": "",
-  "duration": "1 minute",
-  "description": "Wings of plasma grow from your body that propel you to soar high above your enemies, or scorch them for getting too close. You gain a fly Speed equal to your Speed or 20 feet, whichever is greater. Your arms (or primary set of arms) turn into wings that can't hold items or wield weapons. You drop any held equipment in those arms. You gain a wing unarmed attack that deals 1d8 fire damage and has the backswing, reach, and unarmed traits. On a critical hit, a target of your wing attack takes 2 persistent electricity damage.\n\nSpell Effect: Skyfire Wings (3rd-Rank)\n\nHeightened (5th) Your wings deal 2d8 fire damage and 4 persistent electricity damage on a critical hit. The duration increases to 5 minutes.\n\nSpell Effect: Skyfire Wings (5th-Rank)\n\nHeightened (7th) Your wings deal 3d8 fire damage and 6 persistent electricity damage on a critical hit. The duration increases to 1 hour.\n\nSpell Effect: Skyfire Wings (7th-Rank)\n\nHeightened (9th) Your wings deal 4d8 fire damage and 8 persistent electricity damage on a critical hit. The duration increases to 8 hours.\n\nSpell Effect: Skyfire Wings (9th-Rank)"
  },
  {
   "_id": "slice-reality",

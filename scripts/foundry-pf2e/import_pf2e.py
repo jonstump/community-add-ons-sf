@@ -281,15 +281,16 @@ def lead_trimmed(body: str, whole_paragraphs: bool = False) -> str:
 
 
 def load(source: str, system: str, book: str, directory: str,
-         reserved_re: re.Pattern) -> tuple[list[dict], int]:
+         reserved_re: re.Pattern) -> tuple[list[dict], int, list[str]]:
     """One Foundry pack directory's items that `book` published under ORC.
 
-    Returns them sorted by name, and how many of the directory's items that
-    book published at all, counting the ones whose names are Reserved Material
-    and so are left out.
+    Returns them sorted by name, how many of the directory's items that book
+    published at all, counting the ones whose names are Reserved Material and
+    so are left out, and the names of those left out.
     """
     items = []
     matched = 0
+    dropped: list[str] = []
     for path in sorted(glob.glob(os.path.join(source, "packs", system, directory, "**", "*.json"),
                                  recursive=True)):
         try:
@@ -307,9 +308,10 @@ def load(source: str, system: str, book: str, directory: str,
         # An entry named after the setting (First World Magic) is Reserved
         # Material in its name, so it is left out whole.
         if reserved_re.search(item["name"]):
+            dropped.append(item["name"])
             continue
         items.append(item)
-    return sorted(items, key=lambda i: i["name"]), matched
+    return sorted(items, key=lambda i: i["name"]), matched, dropped
 
 
 def item_name(uuid: str) -> str:
@@ -396,11 +398,15 @@ def build(source: str, system: str, book: str, cfg: dict,
     out: dict[str, list[dict]] = {k: [] for k in (
         "ancestry", "heritage", "background", "class", "feature", "feat", "spell")}
     matched = 0
+    # The names left out by their own name so far; the feats loop below also
+    # puts the names of feats that require one of them.
+    left_out: set[str] = set()
 
     def load_all(directory: str) -> list[dict]:
         nonlocal matched
-        items, count = load(source, system, book, directory, RESERVED)
+        items, count, dropped = load(source, system, book, directory, RESERVED)
         matched += count
+        left_out.update(dropped)
         return items
 
     def claim(name: str, kind: str) -> str:
@@ -415,7 +421,27 @@ def build(source: str, system: str, book: str, cfg: dict,
     by_name: dict[tuple[str, str], str] = {}
 
     # Feats first, so a feat keeps the plain id that backgrounds point at.
-    for f in load_all("feats"):
+    feats = load_all("feats")
+    # A feat that requires an entry left out goes with it, so a whole
+    # archetype leaves when its dedication's name is Reserved Material: the
+    # Starfinder Field Agent feats all require the dedication, and Veteran
+    # Trap Finder requires one of those. Each pass over the feats adds the
+    # next link of the chain, until no requirement names anything left out.
+    changed = True
+    while changed:
+        changed = False
+        for f in feats:
+            if f["name"] in left_out:
+                continue
+            required = [p.get("value", "")
+                        for p in (f["system"].get("prerequisites") or {}).get("value") or []]
+            if any(re.search(r"\b" + re.escape(gone) + r"\b", value)
+                   for gone in left_out for value in required):
+                left_out.add(f["name"])
+                changed = True
+    for f in feats:
+        if f["name"] in left_out:
+            continue
         s = f["system"]
         entry_id = claim(f["name"], "feat")
         by_name[("feat", f["name"])] = entry_id

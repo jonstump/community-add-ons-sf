@@ -104,14 +104,6 @@
   "description": "You can Feint at a range of 10 feet, rather than solely while within melee reach of your intended target. You also gain the Shimmering Dazzle action."
  },
  {
-  "_id": "kasath-survivalist",
-  "name": "Kasath Survivalist",
-  "ancestry": "Kasatha",
-  "rarity": "Common",
-  "traits": "",
-  "description": "You can Hustle twice as long while exploring before you have to stop. If you're in a group that's Hustling, you increase the total number of minutes the group can Hustle by 10 minutes, or by 20 minutes if you're 13th level or higher. You gain the Feather Step feat."
- },
- {
   "_id": "korasha-lashunta",
   "name": "Korasha Lashunta",
   "ancestry": "Lashunta",
@@ -142,14 +134,6 @@
   "rarity": "Common",
   "traits": "",
   "description": "You're Large instead of Medium. You gain 10 Hit Points from your ancestry instead of 8, and you gain a +1 circumstance bonus to saving throws against emotion effects."
- },
- {
-  "_id": "meyels-chosen-pahtra",
-  "name": "Meyel's Chosen Pahtra",
-  "ancestry": "Pahtra",
-  "rarity": "Common",
-  "traits": "",
-  "description": "Most of Meyel's chosen can point to at least one past event when their goddess might have intervened to save them from death or some other awful fate. Whether metaphorically or literally, you always seem to land on your feet. The first time each day that you critically fail a saving throw, you immediately reroll the saving throw as a free action; this is a fortune effect."
  },
  {
   "_id": "mod-fanatic-android",

@@ -60,7 +60,8 @@ deities, the Drift - as Reserved Material. So the pack carries rules text only:
   any entry named after a reserved term is left out entirely. The terms live in
   [`scripts/foundry-pf2e/reserved/sf2e.txt`](../../scripts/foundry-pf2e/reserved/sf2e.txt),
   seeded from the Reserved Material notices of the two books and from setting terms
-  in Foundry's data at the commit above.
+  in Foundry's data at the commit above, then extended with what upstream review
+  and a sweep of the packs' output found still getting through.
 
 Left out by name (a name matching a reserved term):
 
@@ -70,6 +71,21 @@ Left out by name (a name matching a reserved term):
 | Akiton Battery Hack | feat | Akiton |
 | Drift Racer | feat | Drift |
 | Summon Drift Prophet | spell | Drift |
+
+No entry was left out of this pack by the terms added after upstream review;
+three kept entries lost the sentences naming the setting instead, and one lost a
+field. The Verthani ancestry's languages are Common, without *Vercite*, the
+language named after the planet Verces. The Aeonheart Living Hologram heritage
+keeps its resonant-power rule but loses the two sentences naming the Azlanti -
+one of them also carried the rule to pick human ancestry feats, which goes with
+it. The Devotional Verthani heritage keeps its religious-symbol rule but loses
+the sentence offering *Oras Lore* and *Green Faith Lore* as examples of the Lore
+it grants. And Keeper of Traditions loses every one of its sentences, each
+naming Verces or the Pure Ones, so its description is empty. The borderline calls
+upstream review asked about - *Skyfire Wings*, the *Song of the Spheres* in the
+Remix spell, and Brutaris Player - are all entries of the other pack and are
+recorded in its README, along with the sweep term *Meyel*, the pahtra ancestral
+goddess.
 
 ## Licence
 
