@@ -420,13 +420,26 @@ def build(source: str, system: str, book: str, cfg: dict,
 
     by_name: dict[tuple[str, str], str] = {}
 
-    # Feats first, so a feat keeps the plain id that backgrounds point at.
+    # Load every directory before any output: the chain check below matches
+    # requirements against the entries left out of every kind, not only the
+    # feats - a feat can require a class feature or a heritage just as it can
+    # a feat.
     feats = load_all("feats")
+    classes = load_all("classes")
+    class_features = load_all("class-features")
+    ancestry_features = load_all("ancestry-features")
+    spells = load_all("spells")
+    ancestries = load_all("ancestries")
+    heritages = load_all("heritages")
+    backgrounds = load_all("backgrounds")
+
     # A feat that requires an entry left out goes with it, so a whole
     # archetype leaves when its dedication's name is Reserved Material: the
     # Starfinder Field Agent feats all require the dedication, and Veteran
-    # Trap Finder requires one of those. Each pass over the feats adds the
-    # next link of the chain, until no requirement names anything left out.
+    # Trap Finder requires one of those. Scrub Psyche requires the Gap
+    # Influenced paradox, which Foundry writes in lower case, so the match
+    # ignores case. Each pass adds the next link of the chain, until no
+    # requirement names anything left out.
     changed = True
     while changed:
         changed = False
@@ -435,10 +448,12 @@ def build(source: str, system: str, book: str, cfg: dict,
                 continue
             required = [p.get("value", "")
                         for p in (f["system"].get("prerequisites") or {}).get("value") or []]
-            if any(re.search(r"\b" + re.escape(gone) + r"\b", value)
+            if any(re.search(r"\b" + re.escape(gone) + r"\b", value, re.IGNORECASE)
                    for gone in left_out for value in required):
                 left_out.add(f["name"])
                 changed = True
+    # Feats come first in the output, so a feat keeps the plain id that
+    # backgrounds point at.
     for f in feats:
         if f["name"] in left_out:
             continue
@@ -452,9 +467,8 @@ def build(source: str, system: str, book: str, cfg: dict,
             "prerequisites": "; ".join(kept(scrub_clause(p.get("value", "")) for p in (s.get("prerequisites") or {}).get("value") or [])),
             "description": lead_trimmed(rules(s["description"]["value"]))})
 
-    classes = load_all("classes")
     class_names = {c["name"].lower(): c["name"] for c in classes}
-    for f in load_all("class-features"):
+    for f in class_features:
         s = f["system"]
         entry_id = claim(f["name"], "feature")
         by_name[("feature", f["name"])] = entry_id
@@ -464,7 +478,7 @@ def build(source: str, system: str, book: str, cfg: dict,
             "level": (s.get("level") or {}).get("value", 1), "actions": actions(s),
             "traits": traits(s),
             "description": lead_trimmed(rules(s["description"]["value"]), whole_paragraphs=True)})
-    for f in load_all("ancestry-features"):
+    for f in ancestry_features:
         s = f["system"]
         entry_id = claim(f["name"], "feature")
         by_name[("feature", f["name"])] = entry_id
@@ -472,7 +486,7 @@ def build(source: str, system: str, book: str, cfg: dict,
             "_id": entry_id, "name": f["name"], "origin": "Ancestry", "level": 0,
             "actions": actions(s), "traits": traits(s), "description": rules(s["description"]["value"])})
 
-    for sp in load_all("spells"):
+    for sp in spells:
         s = sp["system"]
         kinds = (s.get("traits") or {}).get("value") or []
         area = s.get("area") or {}
@@ -496,7 +510,7 @@ def build(source: str, system: str, book: str, cfg: dict,
             "duration": ("sustained up to " if duration.get("sustained") else "") + (duration.get("value") or ""),
             "description": rules(s["description"]["value"])})
 
-    for a in load_all("ancestries"):
+    for a in ancestries:
         s = a["system"]
         features = [i["name"] for i in (s.get("items") or {}).values()
                     if ("feature", i["name"]) in by_name]
@@ -511,7 +525,7 @@ def build(source: str, system: str, book: str, cfg: dict,
             "feature_names": ", ".join(n.replace(",", "") for n in features),
             "description": ancestry_rules(s)})
 
-    for h in load_all("heritages"):
+    for h in heritages:
         s = h["system"]
         out["heritage"].append({
             "_id": claim(h["name"], "heritage"), "name": h["name"],
@@ -520,7 +534,7 @@ def build(source: str, system: str, book: str, cfg: dict,
             "rarity": rarity(s), "traits": traits(s),
             "description": lead_trimmed(rules(s["description"]["value"]), whole_paragraphs=True)})
 
-    for b in load_all("backgrounds"):
+    for b in backgrounds:
         s = b["system"]
         automation = s.get("rules") or []
         feats = [item_name(i["uuid"]) for i in (s.get("items") or {}).values()]

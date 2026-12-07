@@ -3223,17 +3223,6 @@
   "description": "Whether it springs from a love of exploration, a desire for freedom, or a need for speed, you're never happier than when you're behind the wheel of a vehicle or at the helm of a starship. You become trained in Piloting, or if you're already trained in Piloting, you instead become expert in Piloting. You gain a +1 circumstance bonus on Piloting checks to Navigate, Plot Course, Stunt, and perform starship actions at the piloting station. When you roll a success on a check to Navigate or Plot Course, you get a critical success instead."
  },
  {
-  "_id": "tashtari-cluster",
-  "name": "Tashtari Cluster",
-  "level": 14,
-  "category": "Class",
-  "actions": "",
-  "traits": "Technomancer",
-  "rarity": "Common",
-  "prerequisites": "",
-  "description": "You apply the outdated technique of clustering identical systems to form a parallel computing cluster to your magic, allowing you to manage more than one piece of overclocked gear at once. You can have up to two pieces of overclocked gear at once, and you overclock up to two pieces of gear whenever you Overclock Gear. Only one piece of overclocked gear is no longer overclocked when you use Jailbreak Spell."
- },
- {
   "_id": "tech-talk",
   "name": "Tech Talk",
   "level": 1,

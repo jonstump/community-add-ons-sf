@@ -17,7 +17,7 @@ Golarion
 Starfinder Society
 Idari
 Damoritosh
-Abadar
+Abadar\w*
 Akiton\w*
 Lao Shu Po
 Pharasma
@@ -41,3 +41,6 @@ Brutaris
 Starfinder
 # a deity's epithet, and the name of the cosmic force a Mystic channels
 Song of the Spheres
+# the follow-up review's find: tashtari, a species of the setting, named in
+# one Technomancer feat's title alone
+Tashtari\w*

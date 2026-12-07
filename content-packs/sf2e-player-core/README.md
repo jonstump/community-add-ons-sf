@@ -10,7 +10,7 @@ Content for the [`starfinder-2e`](../../character-sheets/starfinder-2e/) sheet, 
 | `background.json` | 33 | Boosts, trained skills, lore and skill feat |
 | `class.json` | 6 | HP a level, key attribute, starting proficiencies, trained and additional skills, spellcasting, level 1 features - Envoy, Mystic, Operative, Solarian, Soldier and Witchwarper |
 | `feature.json` | 123 | Class features by level, and ancestry features |
-| `feat.json` | 526 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
+| `feat.json` | 525 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
 | `spell.json` | 152 | Spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
 
 ## Where it comes from
@@ -88,7 +88,10 @@ Left out by name (a name matching a reserved term):
 | Skyfire Wings | spell | Skyfire |
 
 Left out by requirement - an entry that requires one left out above goes with it,
-so the whole Starfinder Field Agent archetype leaves, not just its dedication:
+so the whole Starfinder Field Agent archetype leaves, not just its dedication.
+Scrub Psyche leaves with it too: its prerequisite, the Gap Influenced paradox,
+was left out by name, and Foundry writes that prerequisite in lower case, which
+the requirement match now ignores:
 
 | Entry | Kind | Requires |
 | --- | --- | --- |
@@ -96,6 +99,7 @@ so the whole Starfinder Field Agent archetype leaves, not just its dedication:
 | Mission Briefing | feat | Starfinder Field Agent Dedication |
 | Swap Upgrades | feat | Starfinder Field Agent Dedication |
 | Veteran Trap Finder | feat | Mission Briefing |
+| Scrub Psyche | feat | Gap Influenced paradox |
 
 Entries were kept even though a field named the setting, and lost that field or
 sentence instead: the Ysoki's languages are Common and Ysoki, without *Akitonian*,
@@ -108,14 +112,16 @@ Scatter Thoughts keeps its rule without the Swarm lead-in. The Remix spell keeps
 its Quickened rule without the *Song of the Spheres* lead-in, and Disciple of the
 Cycle keeps its rule without the sentence granting it *Skyfire Wings* and
 *Entropy Strike* - its "each of these occult innate spells" is left pointing at
-nothing.
+nothing. The Specialty Crafting feat keeps its specialties table and rules
+without its *Abadarcorp* travel-suit example, now that the term covers the
+corporation's name as well as the deity's.
 
 Upstream review flagged three terms as borderline, and each was looked at in the
 books and the setting behind them. *Skyfire Wings* is left out: *Skyfire* is the
 Skyfire Legion's - a mercenary faction of the setting since the first Starfinder
 core rulebook - and the spell name takes that word the way the Swarm and Drift
-entries do, no ordinary use of the word appearing anywhere else in Foundry's
-data. *The Song of the Spheres* is reserved - it is the goddess Desna's epithet
+entries do, no ordinary use of the word appearing elsewhere in the two ORC books
+the converter reads. *The Song of the Spheres* is reserved - it is the goddess Desna's epithet
 and the name of the cosmic force the Rhythm connection channels - while the Remix
 spell itself stays, its name naming no reserved term. The Brutaris Player
 background is left out: *brutaris* is a sport invented for the setting, and the
@@ -126,7 +132,17 @@ in ordinary use - a mechanic of the class, not the kasathan philosophy of the sa
 name; the *infosphere*, the setting's net, used as a common noun and naming the
 Infosphere Director class feature and the Infosphere Lore skill; *damaya* and
 *Korasha*, the lashunta heritages' subtype labels; and the *aeon stone*, an item
-of the living hologram rules. The bare *Starfinder* term, finally, matches the
+of the living hologram rules. The follow-up review's candidates were looked at
+one by one too. *Grandmother's Lore* and *Grandmother's Favorite* keep their
+names - the owner ruled that *grandmother* is a standard dictionary word, harder
+to argue is specific to any system. The *Akashic Record* stays as well: it is
+the public-domain theosophical repository of all knowledge the Akashic connection
+draws on, and the sentences naming it are the connection's own rules - its
+Harmony and the effects of four spells - so denying it would take rules out
+rather than setting; the Starfinder-specific dressing (a library on the Astral
+Plane, the Akashic Society) belongs to books the converter does not read. The
+five Tech Core candidates are recorded in that pack's README. The bare
+*Starfinder* term, finally, matches the
 trademark's uses in entry names and nowhere else: the two books carry the word in
 no other entry name or sentence, and the book titles the converter filters on are
 not copied into the packs.

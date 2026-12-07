@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-07T21:18:32+00:00",
+  "generated": "2026-12-07T22:51:38+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -452,8 +452,8 @@
         {
           "name": "feat.json",
           "path": "content-packs/sf2e-player-core/feat.json",
-          "sha256": "e37404f65b9d3c901fa37accbb0b7e7c080f95cebdbefbbc8b7315ed03f6711f",
-          "bytes": 293275
+          "sha256": "3be9b1b0a463f42c4bfd384ce72e675a35c043352f02ef9bc3c889da19f5af55",
+          "bytes": 292543
         },
         {
           "name": "feature.json",
@@ -474,7 +474,7 @@
           "bytes": 170769
         }
       ],
-      "entry_count": 889,
+      "entry_count": 888,
       "content_types": [
         "ancestry",
         "background",
@@ -523,8 +523,8 @@
         {
           "name": "feat.json",
           "path": "content-packs/sf2e-tech-core/feat.json",
-          "sha256": "d849d4e86e5eb48e5367164f7c863306f4e2832c16d49e6b3a296e219e9d611c",
-          "bytes": 184940
+          "sha256": "732a9ae44648e755b5b4bf9e46ec763199e455b8e625265cc400aad11b1636be",
+          "bytes": 184317
         },
         {
           "name": "feature.json",
@@ -545,7 +545,7 @@
           "bytes": 88082
         }
       ],
-      "entry_count": 499,
+      "entry_count": 498,
       "content_types": [
         "ancestry",
         "background",

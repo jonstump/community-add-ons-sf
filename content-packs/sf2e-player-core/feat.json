@@ -4367,17 +4367,6 @@
   "description": "With a thought, you can infect a technological creature or device with a short-lived virus, causing the object to glitch and malfunction. You can cast Discharge as a 3rd-rank divine innate spell twice per day."
  },
  {
-  "_id": "scrub-psyche",
-  "name": "Scrub Psyche",
-  "level": 2,
-  "category": "Class",
-  "actions": "[reaction]",
-  "traits": "Fortune, Mental, Witchwarper",
-  "rarity": "Common",
-  "prerequisites": "gap influenced paradox",
-  "description": "Trigger You or an ally fail a save against a mental effect while within your quantum field.\n\nYou scrub all traces of the triggering effect from the target's mind. The target rerolls their saving throw against the triggering effect and must use the second result, even if it's worse."
- },
- {
   "_id": "scrupulous-stalker",
   "name": "Scrupulous Stalker",
   "level": 13,
@@ -4881,7 +4870,7 @@
   "traits": "General, Skill",
   "rarity": "Common",
   "prerequisites": "trained in Crafting",
-  "description": "Select one of the specialties listed below; you gain a +1 circumstance bonus to Crafting checks to Craft items of that type. If you are a master in Crafting, this bonus increases to +2. If it's unclear whether the specialty applies, the GM decides. Some specialties might apply only partially. For example, if you were making an Abadarcorp travel suit and had specialty in textiles, the GM might give you half your bonus because the item requires both armorsmithing and textiles to craft.\n\nSpecialty | Applicable Items |\n\nArmorsmithing | Armor, shields and upgrades |\n\nArtistry | Fine art, including jewelry and solarian crystals |\n\nAutomotives | Vehicles, including spaceships |\n\nChemicals | Alcohol, ammunition, explosives, and fuel |\n\nComputer | Comm units, datapads, and virtual items |\n\nEngineering | Tech gadgets and accessories |\n\nGunsmithing | Firearms and firearm upgrades |\n\nLife Science | Biotechnology and some pharmaceuticals |\n\nRobotics | Drones, mechs, and robots |\n\nTextiles | Clothing, leather, and polymer armor |"
+  "description": "Select one of the specialties listed below; you gain a +1 circumstance bonus to Crafting checks to Craft items of that type. If you are a master in Crafting, this bonus increases to +2. If it's unclear whether the specialty applies, the GM decides. Some specialties might apply only partially.\n\nSpecialty | Applicable Items |\n\nArmorsmithing | Armor, shields and upgrades |\n\nArtistry | Fine art, including jewelry and solarian crystals |\n\nAutomotives | Vehicles, including spaceships |\n\nChemicals | Alcohol, ammunition, explosives, and fuel |\n\nComputer | Comm units, datapads, and virtual items |\n\nEngineering | Tech gadgets and accessories |\n\nGunsmithing | Firearms and firearm upgrades |\n\nLife Science | Biotechnology and some pharmaceuticals |\n\nRobotics | Drones, mechs, and robots |\n\nTextiles | Clothing, leather, and polymer armor |"
  },
  {
   "_id": "spectra-ascendant",
