@@ -16,11 +16,9 @@ a script is installed by an admin, for everyone, under **Settings → Add-ons**.
 | [`dicecloud-v1`](dicecloud-v1/dicecloud-v1.yml) | A DiceCloud v1 character's link - a private one with your API key - or its API JSON (script) | [`dnd-5e-2024`](../character-sheets/dnd-5e-2024/) |
 
 Hephaistos 2E exports in Pathbuilder 2e's format, and Pathbuilder 2e's own
-Starfinder mode writes the same thing, so Grimoire recognises a Starfinder file
-from either tool as both "Hephaistos 2E" and "Pathbuilder 2e". Pick
-**Hephaistos 2E**, because "Pathbuilder 2e" builds the character on the
-Pathfinder sheet. A Pathfinder export has no Computers or Piloting skill, so
-only "Pathbuilder 2e" claims it.
+Starfinder mode writes the same thing. "Hephaistos 2E" claims a Starfinder
+file because it carries the Computers and Piloting skills; a Pathfinder
+export has neither, so only "Pathbuilder 2e" claims it.
 
 An importer is a directory named after its `id`, holding `<id>.yml`:
 

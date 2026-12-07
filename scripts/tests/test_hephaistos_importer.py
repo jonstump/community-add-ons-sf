@@ -9,6 +9,12 @@ carries. This runs Grimoire's `detects` and `map_document` over a hand-built
 fixture, kept in this repository's own shape of a Hephaistos 2E export, for
 exactly that.
 
+The decision has two halves: hephaistos-2e claims the Starfinder files, and
+pathbuilder-2e - which reads the same Pathbuilder-format JSON - must not. The
+tests at the end of this module run both manifests' ``detect`` over a
+Pathfinder export and the Starfinder exports, so exactly one importer claims
+each file.
+
 Grimoire is not a dependency of this repository, so the module skips with a
 reason when its backend cannot be imported. The `grimoire-contract` CI job
 sets `GRIMOIRE_PATH` to its Grimoire checkout and `REQUIRE_GRIMOIRE=true`, so
@@ -211,3 +217,54 @@ def test_a_pathbuilder_starfinder_export_lands_on_the_sheet():
     assert [row["name"] for row in fields["strikes"]] == [
         "Commercial Laser Rifle", "Commercial Talon"]
     assert set(fields) <= set(sheet_fields)
+
+
+# --- one importer claims each file -------------------------------------------
+
+# Both importers read the same Pathbuilder-format JSON: hephaistos-2e claims
+# the Starfinder files in it, pathbuilder-2e the Pathfinder ones. Each case
+# below must leave exactly one importer detecting the file, including a
+# Starfinder export with both skills at rank 0, which Grimoire reads as
+# absent.
+PATHBUILDER_MANIFEST = REPO / "importers" / "pathbuilder-2e" / "pathbuilder-2e.yml"
+PATHFINDER_FIXTURE = (REPO / "scripts" / "tests" / "fixtures"
+                      / "pathbuilder-2e-pathfinder" / "character.json")
+pathbuilder_manifest = AddonManifest.model_validate(
+    yaml.safe_load(PATHBUILDER_MANIFEST.read_text(encoding="utf-8")))
+pathbuilder_spec = importer.spec_of(pathbuilder_manifest)
+pathfinder = json.loads(PATHFINDER_FIXTURE.read_text(encoding="utf-8"))
+
+
+def test_both_manifests_validate_against_the_addon_schema():
+    import jsonschema
+
+    schema = json.loads((REPO / "schema" / "addon.schema.json")
+                        .read_text(encoding="utf-8"))
+    validator = jsonschema.Draft202012Validator(schema)
+    for manifest_path in (MANIFEST, PATHBUILDER_MANIFEST):
+        data = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+        errors = sorted(validator.iter_errors(data), key=lambda e: list(e.path))
+        assert not errors, (manifest_path.name, [e.message for e in errors])
+
+
+def test_a_pathfinder_export_is_detected_by_pathbuilder_only():
+    assert importer.detects(pathbuilder_spec, copy.deepcopy(pathfinder))
+    assert not importer.detects(spec, copy.deepcopy(pathfinder))
+
+
+def test_a_hephaistos_starfinder_export_is_detected_by_hephaistos_only():
+    assert importer.detects(spec, build())
+    assert not importer.detects(pathbuilder_spec, build())
+
+
+def test_a_pathbuilder_starfinder_export_is_detected_by_hephaistos_only():
+    assert importer.detects(spec, copy.deepcopy(pathbuilder))
+    assert not importer.detects(pathbuilder_spec, copy.deepcopy(pathbuilder))
+
+
+def test_starfinder_skills_at_rank_zero_leave_the_file_to_hephaistos():
+    doc = build()
+    doc["build"]["proficiencies"]["computers"] = 0
+    doc["build"]["proficiencies"]["piloting"] = 0
+    assert importer.detects(spec, doc)
+    assert not importer.detects(pathbuilder_spec, doc)
