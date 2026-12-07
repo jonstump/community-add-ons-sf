@@ -71,7 +71,7 @@ Iomedae
 Pharasma
 Desna
 Gozreh
-Abadar
+Abadar\w*
 Cayden Cailean
 Erastil
 Gorum
