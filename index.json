@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-06T06:55:37Z",
+  "generated": "2026-12-07T20:19:39Z",
   "addons": [
     {
       "id": "dicecloud-v1",
@@ -127,7 +127,7 @@
       "version": "1.0.0",
       "path": "importers/pathbuilder-2e/pathbuilder-2e.yml",
       "requires_script": false,
-      "sha256": "76d61a70f6e74822faab96525373eede6586619323033f14945c259f20092b0e",
+      "sha256": "b2f93bc0c29e41f5f513ff55c44dd812ab4eb3c981f9768a237de2198ea1fefd",
       "description": "Pathfinder 2e characters from Pathbuilder 2e. In Pathbuilder choose Menu \u2192 Export \u2192 Export JSON, open the link it gives you, save the page as a .json file, and upload that. Builds the character on the pathfinder-2e sheet.",
       "homepage": "https://pathbuilder2e.com",
       "author": "hunter-read",
