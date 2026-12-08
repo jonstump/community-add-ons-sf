@@ -1,0 +1,4 @@
+# Display name for this folder in Grimoire's template browser. Without it the
+# browser falls back to the directory name.
+# Governing: ADR-0003, SPEC-0007 REQ "Folder and Identity"
+name: Starfinder 2e
