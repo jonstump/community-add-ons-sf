@@ -109,3 +109,4 @@ Upstream wants one PR per concern: the Starfinder sheet and importer (fork issue
 - **SPEC-0004 Project**: 47 (https://github.com/users/jonstump/projects/47)
 - **SPEC-0005 Project**: 48 (https://github.com/users/jonstump/projects/48)
 - **SPEC-0006 Project**: 49 (https://github.com/users/jonstump/projects/49)
+- **SPEC-0008 Project**: 51 (https://github.com/users/jonstump/projects/51)
