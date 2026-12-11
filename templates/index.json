@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-11T04:44:48Z",
+  "generated": "2026-12-11T04:46:20Z",
   "folders": [
     {
       "path": "dnd-5e",
@@ -164,6 +164,21 @@
       "category": "Sessions",
       "description": "A recap of what happened, who was there, and what comes next.",
       "author": "hunter-read",
+      "grimoire_min_version": "1.5.6"
+    },
+    {
+      "id": "sf2e-creature",
+      "name": "Creature / NPC",
+      "version": "1.0.0",
+      "folder": "starfinder-2e",
+      "path": "templates/starfinder-2e/sf2e-creature/sf2e-creature.yml",
+      "body_path": "templates/starfinder-2e/sf2e-creature/sf2e-creature.md",
+      "sha256": "78e3bec480759156b083d9c5f21963f5288eeb1741a81b57b83a7c62a9a45c9e",
+      "body_sha256": "f9524804a15be52f79723098887c5026c49fef51092deed5acf8badb23b50f42",
+      "system": "Starfinder 2e",
+      "category": "Characters",
+      "description": "A Starfinder 2e creature or NPC with defenses, attacks, actions, motivation, and hooks.",
+      "author": "jonstump",
       "grimoire_min_version": "1.5.6"
     },
     {

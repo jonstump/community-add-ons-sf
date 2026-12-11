@@ -48,3 +48,4 @@ reference.
 | [Star System / Planet](starfinder-2e/sf2e-star-system/) | Starfinder 2e | Locations | Bodies, inhabitants, points of interest, travel, hooks |
 | [Station / Starport](starfinder-2e/sf2e-station/) | Starfinder 2e | Locations | Services, security and docking, NPCs, factions, rumours |
 | [Item](starfinder-2e/sf2e-item/) | Starfinder 2e | Items | Level, price and Bulk, usage, activation, effect, upgrades |
+| [Creature / NPC](starfinder-2e/sf2e-creature/) | Starfinder 2e | Characters | Defenses, attacks, actions, motivation, hooks |
