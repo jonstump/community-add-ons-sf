@@ -1,0 +1,10 @@
+# Governing: ADR-0003, SPEC-0007 REQ "Folder and Identity", REQ "Template Contents"
+id: sf2e-hazard
+name: Hazard
+version: 1.0.0
+kind: note-template
+system: Starfinder 2e
+category: Encounters
+description: A Starfinder 2e trap or environmental hazard with disable checks, defenses, and routine.
+author: jonstump
+grimoire_min_version: 1.5.6
