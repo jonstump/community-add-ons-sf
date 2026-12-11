@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-11T04:42:49Z",
+  "generated": "2026-12-11T04:44:48Z",
   "folders": [
     {
       "path": "dnd-5e",
@@ -193,6 +193,21 @@
       "system": "Starfinder 2e",
       "category": "Encounters",
       "description": "A Starfinder 2e trap or environmental hazard with disable checks, defenses, and routine.",
+      "author": "jonstump",
+      "grimoire_min_version": "1.5.6"
+    },
+    {
+      "id": "sf2e-item",
+      "name": "Item",
+      "version": "1.0.0",
+      "folder": "starfinder-2e",
+      "path": "templates/starfinder-2e/sf2e-item/sf2e-item.yml",
+      "body_path": "templates/starfinder-2e/sf2e-item/sf2e-item.md",
+      "sha256": "d263a957c948a50200ff9c995c40aa3372d490a999fb86756012815c6ec85878",
+      "body_sha256": "28b470270fa21bd03b9f8010399564f10d1f4b3e3d501bf14a3da1f9a05da5cf",
+      "system": "Starfinder 2e",
+      "category": "Items",
+      "description": "A Starfinder 2e tech item or augmentation with level, usage, activation, effect, and upgrades.",
       "author": "jonstump",
       "grimoire_min_version": "1.5.6"
     },

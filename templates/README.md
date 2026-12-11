@@ -47,3 +47,4 @@ reference.
 | [Hazard](starfinder-2e/sf2e-hazard/) | Starfinder 2e | Encounters | Stealth DC, disable, defenses, routine, effects |
 | [Star System / Planet](starfinder-2e/sf2e-star-system/) | Starfinder 2e | Locations | Bodies, inhabitants, points of interest, travel, hooks |
 | [Station / Starport](starfinder-2e/sf2e-station/) | Starfinder 2e | Locations | Services, security and docking, NPCs, factions, rumours |
+| [Item](starfinder-2e/sf2e-item/) | Starfinder 2e | Items | Level, price and Bulk, usage, activation, effect, upgrades |

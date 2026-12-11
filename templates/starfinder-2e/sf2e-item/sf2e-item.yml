@@ -1,0 +1,10 @@
+# Governing: ADR-0003, SPEC-0007 REQ "Folder and Identity", REQ "Template Contents"
+id: sf2e-item
+name: Item
+version: 1.0.0
+kind: note-template
+system: Starfinder 2e
+category: Items
+description: A Starfinder 2e tech item or augmentation with level, usage, activation, effect, and upgrades.
+author: jonstump
+grimoire_min_version: 1.5.6
