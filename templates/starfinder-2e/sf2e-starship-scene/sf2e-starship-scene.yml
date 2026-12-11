@@ -1,0 +1,10 @@
+# Governing: ADR-0003, SPEC-0007 REQ "Folder and Identity", REQ "Template Contents"
+id: sf2e-starship-scene
+name: Starship Scene
+version: 1.0.0
+kind: note-template
+system: Starfinder 2e
+category: Encounters
+description: A Starfinder 2e starship scene with the player ship, enemy ships, crew roles, and phases.
+author: jonstump
+grimoire_min_version: 1.5.6

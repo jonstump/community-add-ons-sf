@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-11T04:15:29Z",
+  "generated": "2026-12-11T04:18:25Z",
   "folders": [
     {
       "path": "dnd-5e",
@@ -178,6 +178,21 @@
       "system": "Starfinder 2e",
       "category": "Encounters",
       "description": "A Starfinder 2e combat encounter with threat, terrain, creature roster, and scaling.",
+      "author": "jonstump",
+      "grimoire_min_version": "1.5.6"
+    },
+    {
+      "id": "sf2e-starship-scene",
+      "name": "Starship Scene",
+      "version": "1.0.0",
+      "folder": "starfinder-2e",
+      "path": "templates/starfinder-2e/sf2e-starship-scene/sf2e-starship-scene.yml",
+      "body_path": "templates/starfinder-2e/sf2e-starship-scene/sf2e-starship-scene.md",
+      "sha256": "07386b04842ea932afe9df25cbdfdf38ab28b34c9e1435d6db6b8eab5cd7bf3c",
+      "body_sha256": "4c3f59815aa373a3a1b3ece17dd62e523573a719fc50e2e93846b2fa7e77a9f9",
+      "system": "Starfinder 2e",
+      "category": "Encounters",
+      "description": "A Starfinder 2e starship scene with the player ship, enemy ships, crew roles, and phases.",
       "author": "jonstump",
       "grimoire_min_version": "1.5.6"
     },
