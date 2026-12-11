@@ -1,0 +1,10 @@
+# Governing: ADR-0003, SPEC-0007 REQ "Folder and Identity", REQ "Template Contents"
+id: sf2e-creature
+name: Creature / NPC
+version: 1.0.0
+kind: note-template
+system: Starfinder 2e
+category: Characters
+description: A Starfinder 2e creature or NPC with defenses, attacks, actions, motivation, and hooks.
+author: jonstump
+grimoire_min_version: 1.5.6
