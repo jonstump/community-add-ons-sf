@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-11T04:32:22Z",
+  "generated": "2026-12-11T04:37:41Z",
   "folders": [
     {
       "path": "dnd-5e",
@@ -193,6 +193,21 @@
       "system": "Starfinder 2e",
       "category": "Encounters",
       "description": "A Starfinder 2e trap or environmental hazard with disable checks, defenses, and routine.",
+      "author": "jonstump",
+      "grimoire_min_version": "1.5.6"
+    },
+    {
+      "id": "sf2e-star-system",
+      "name": "Star System / Planet",
+      "version": "1.0.0",
+      "folder": "starfinder-2e",
+      "path": "templates/starfinder-2e/sf2e-star-system/sf2e-star-system.yml",
+      "body_path": "templates/starfinder-2e/sf2e-star-system/sf2e-star-system.md",
+      "sha256": "b076650814023bf6f81d26a930a584387d05fae0739f48cfa08045b403bb63bb",
+      "body_sha256": "aeb59758bd2ff901ff649dc185ff763b04273dd225dc972992c10cd8e9071881",
+      "system": "Starfinder 2e",
+      "category": "Locations",
+      "description": "A Starfinder 2e star system or single world with bodies, inhabitants, points of interest, and hooks.",
       "author": "jonstump",
       "grimoire_min_version": "1.5.6"
     },
