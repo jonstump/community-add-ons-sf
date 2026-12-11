@@ -46,3 +46,4 @@ reference.
 | [Starship Scene](starfinder-2e/sf2e-starship-scene/) | Starfinder 2e | Encounters | Objective, player ship, enemy ships, crew roles, phases |
 | [Hazard](starfinder-2e/sf2e-hazard/) | Starfinder 2e | Encounters | Stealth DC, disable, defenses, routine, effects |
 | [Star System / Planet](starfinder-2e/sf2e-star-system/) | Starfinder 2e | Locations | Bodies, inhabitants, points of interest, travel, hooks |
+| [Station / Starport](starfinder-2e/sf2e-station/) | Starfinder 2e | Locations | Services, security and docking, NPCs, factions, rumours |
