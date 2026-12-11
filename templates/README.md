@@ -44,3 +44,4 @@ reference.
 | [Victory Point Subsystem](starfinder-2e/sf2e-victory-point-subsystem/) | Starfinder 2e | Encounters | Victory Points, skills and DCs, complications, outcomes |
 | [Encounter](starfinder-2e/sf2e-encounter/) | Starfinder 2e | Encounters | Threat, terrain, creature roster, tactics, scaling |
 | [Starship Scene](starfinder-2e/sf2e-starship-scene/) | Starfinder 2e | Encounters | Objective, player ship, enemy ships, crew roles, phases |
+| [Hazard](starfinder-2e/sf2e-hazard/) | Starfinder 2e | Encounters | Stealth DC, disable, defenses, routine, effects |

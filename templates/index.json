@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-11T04:18:25Z",
+  "generated": "2026-12-11T04:32:22Z",
   "folders": [
     {
       "path": "dnd-5e",
@@ -178,6 +178,21 @@
       "system": "Starfinder 2e",
       "category": "Encounters",
       "description": "A Starfinder 2e combat encounter with threat, terrain, creature roster, and scaling.",
+      "author": "jonstump",
+      "grimoire_min_version": "1.5.6"
+    },
+    {
+      "id": "sf2e-hazard",
+      "name": "Hazard",
+      "version": "1.0.0",
+      "folder": "starfinder-2e",
+      "path": "templates/starfinder-2e/sf2e-hazard/sf2e-hazard.yml",
+      "body_path": "templates/starfinder-2e/sf2e-hazard/sf2e-hazard.md",
+      "sha256": "7cf280476ec2b070af9d12a1dde2e65e1b012ce380fc28832efe0979b8810558",
+      "body_sha256": "9a527f21bf267158226f0c038ac4988501d57ed641bb748cd1754f4ceb7ca60b",
+      "system": "Starfinder 2e",
+      "category": "Encounters",
+      "description": "A Starfinder 2e trap or environmental hazard with disable checks, defenses, and routine.",
       "author": "jonstump",
       "grimoire_min_version": "1.5.6"
     },
