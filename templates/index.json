@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-06T01:51:40Z",
+  "generated": "2026-12-08T20:12:36Z",
   "folders": [
     {
       "path": "dnd-5e",
@@ -13,6 +13,10 @@
     {
       "path": "generic",
       "name": "Generic"
+    },
+    {
+      "path": "starfinder-2e",
+      "name": "Starfinder 2e"
     }
   ],
   "templates": [
@@ -160,6 +164,21 @@
       "category": "Sessions",
       "description": "A recap of what happened, who was there, and what comes next.",
       "author": "hunter-read",
+      "grimoire_min_version": "1.5.6"
+    },
+    {
+      "id": "sf2e-victory-point-subsystem",
+      "name": "Victory Point Subsystem",
+      "version": "1.0.0",
+      "folder": "starfinder-2e",
+      "path": "templates/starfinder-2e/sf2e-victory-point-subsystem/sf2e-victory-point-subsystem.yml",
+      "body_path": "templates/starfinder-2e/sf2e-victory-point-subsystem/sf2e-victory-point-subsystem.md",
+      "sha256": "a79478382bee7ba5f7e1f951a8c58e0ef9bdea7af3d502af1abb96062fb74e2a",
+      "body_sha256": "889f7960bf7f506cb6f5fb0562206f10cd4253b1ff35b3ff70dded4f1e3e7c95",
+      "system": "Starfinder 2e",
+      "category": "Encounters",
+      "description": "A Starfinder 2e Victory Point subsystem with skills, DCs, complications, and outcomes.",
+      "author": "jonstump",
       "grimoire_min_version": "1.5.6"
     }
   ]
