@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-08T20:12:36Z",
+  "generated": "2026-12-11T04:15:29Z",
   "folders": [
     {
       "path": "dnd-5e",
@@ -164,6 +164,21 @@
       "category": "Sessions",
       "description": "A recap of what happened, who was there, and what comes next.",
       "author": "hunter-read",
+      "grimoire_min_version": "1.5.6"
+    },
+    {
+      "id": "sf2e-encounter",
+      "name": "Encounter",
+      "version": "1.0.0",
+      "folder": "starfinder-2e",
+      "path": "templates/starfinder-2e/sf2e-encounter/sf2e-encounter.yml",
+      "body_path": "templates/starfinder-2e/sf2e-encounter/sf2e-encounter.md",
+      "sha256": "ccb9a1168578383112e4ac496e56a4240bdfbeb00bb6dcefd39f30d5d0c49e2d",
+      "body_sha256": "701dc9aed88d50c7e91ccf15fb7308c012c44d071ff5199b38eb5c46e816c1a7",
+      "system": "Starfinder 2e",
+      "category": "Encounters",
+      "description": "A Starfinder 2e combat encounter with threat, terrain, creature roster, and scaling.",
+      "author": "jonstump",
       "grimoire_min_version": "1.5.6"
     },
     {
