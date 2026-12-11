@@ -42,3 +42,4 @@ reference.
 | [Montage Test](draw-steel/ds-montage-test/) | Draw Steel | Encounters | Objective, challenges, outcomes |
 | [Negotiation](draw-steel/ds-negotiation/) | Draw Steel | Encounters | Interest, patience, motivations, pitfalls |
 | [Victory Point Subsystem](starfinder-2e/sf2e-victory-point-subsystem/) | Starfinder 2e | Encounters | Victory Points, skills and DCs, complications, outcomes |
+| [Encounter](starfinder-2e/sf2e-encounter/) | Starfinder 2e | Encounters | Threat, terrain, creature roster, tactics, scaling |
