@@ -1,0 +1,10 @@
+# Governing: ADR-0003, SPEC-0007 REQ "Folder and Identity", REQ "Template Contents"
+id: sf2e-station
+name: Station / Starport
+version: 1.0.0
+kind: note-template
+system: Starfinder 2e
+category: Locations
+description: A Starfinder 2e space station or starport with services, security, notable NPCs, and rumours.
+author: jonstump
+grimoire_min_version: 1.5.6

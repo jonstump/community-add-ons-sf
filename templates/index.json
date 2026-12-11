@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-11T04:37:41Z",
+  "generated": "2026-12-11T04:42:49Z",
   "folders": [
     {
       "path": "dnd-5e",
@@ -223,6 +223,21 @@
       "system": "Starfinder 2e",
       "category": "Encounters",
       "description": "A Starfinder 2e starship scene with the player ship, enemy ships, crew roles, and phases.",
+      "author": "jonstump",
+      "grimoire_min_version": "1.5.6"
+    },
+    {
+      "id": "sf2e-station",
+      "name": "Station / Starport",
+      "version": "1.0.0",
+      "folder": "starfinder-2e",
+      "path": "templates/starfinder-2e/sf2e-station/sf2e-station.yml",
+      "body_path": "templates/starfinder-2e/sf2e-station/sf2e-station.md",
+      "sha256": "23f18cbf529f256ea5590286e5ceca2a8352b4d2001c95ff5e65e62615c11fbc",
+      "body_sha256": "83b648ce5f17ead9f0b4a87dcae07e54e1f5d6ec53f832b63092bfdde6563669",
+      "system": "Starfinder 2e",
+      "category": "Locations",
+      "description": "A Starfinder 2e space station or starport with services, security, notable NPCs, and rumours.",
       "author": "jonstump",
       "grimoire_min_version": "1.5.6"
     },
