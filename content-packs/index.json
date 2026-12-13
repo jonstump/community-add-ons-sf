@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-07T22:51:38+00:00",
+  "generated": "2026-12-13T21:26:25+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -363,14 +363,14 @@
         {
           "name": "ancestry.json",
           "path": "content-packs/pf2e-player-core/ancestry.json",
-          "sha256": "f8960a24858965ee7c598abf1d4d945e7aaa33c3e877ce047a2eec7e39667d7a",
-          "bytes": 4867
+          "sha256": "3a1def2f5041743a74903a0238d079bf54ad0b574093c15a81c72d726faa2b06",
+          "bytes": 4831
         },
         {
           "name": "background.json",
           "path": "content-packs/pf2e-player-core/background.json",
-          "sha256": "68bc65cd077cb725476980092c698b133a7d844b8af2b5fe3b66e59246a038f6",
-          "bytes": 20358
+          "sha256": "26cc8f9e043101d78bbcc7224e9327a6dd896b65c00bceda8ef61d39161c255a",
+          "bytes": 20503
         },
         {
           "name": "class.json",
@@ -381,26 +381,26 @@
         {
           "name": "feat.json",
           "path": "content-packs/pf2e-player-core/feat.json",
-          "sha256": "5e50bb1613cfe8376c25988fa887220e16b214f9d04f21c15d4e2135b13e7d9b",
-          "bytes": 477881
+          "sha256": "19ce762e3709aa8a85db1bd4d81a2fd2b321295e31d5989af2885651775fa974",
+          "bytes": 476951
         },
         {
           "name": "feature.json",
           "path": "content-packs/pf2e-player-core/feature.json",
-          "sha256": "f16e01169b0d885c62262a903f8936e9eeca41dde926ddfe4c87b57dba9bb22a",
-          "bytes": 109206
+          "sha256": "01b4f4c5b734b12d1603658fb3a7b91152bfdd0be36eac8b9b89eece2f8d1350",
+          "bytes": 109219
         },
         {
           "name": "heritage.json",
           "path": "content-packs/pf2e-player-core/heritage.json",
-          "sha256": "ea755377aa1b4c7fd6d77076e3cd37224547fd4bf97eee9d38aaf5f72bd6afc5",
-          "bytes": 19000
+          "sha256": "a02e30bc2a18f04c51e67e47341ce847d75ae1931c25ba2205294744d83fe5a8",
+          "bytes": 19149
         },
         {
           "name": "spell.json",
           "path": "content-packs/pf2e-player-core/spell.json",
-          "sha256": "cef3ecc63bded2b99b63dcc375098c3b33c012d867957ddaba8d4a5837632bf0",
-          "bytes": 479827
+          "sha256": "8e5e00d43990019e9ff758f130cf0af1e93f7fbe09189b76626a03096f9f595b",
+          "bytes": 477099
         }
       ],
       "entry_count": 1606,
@@ -434,14 +434,14 @@
         {
           "name": "ancestry.json",
           "path": "content-packs/sf2e-player-core/ancestry.json",
-          "sha256": "f5f5d1488b80463dc98eeada1381c56d8340210f19ecf82ae5fdfb7f4c977c79",
-          "bytes": 5127
+          "sha256": "ebad34e658776e8436473d34437dfe36d7ac1eedee8522abd67dcc2f51db47c5",
+          "bytes": 5109
         },
         {
           "name": "background.json",
           "path": "content-packs/sf2e-player-core/background.json",
-          "sha256": "c8c4eb9febe3b25f4ac396f92205a00de439752ad337b914a5eeb3020e2406de",
-          "bytes": 16084
+          "sha256": "dcf55b4112f3b2d65282b3c6dcc943ca2140504bc45509eb925a4a5919ecd9a5",
+          "bytes": 16272
         },
         {
           "name": "class.json",
@@ -452,29 +452,29 @@
         {
           "name": "feat.json",
           "path": "content-packs/sf2e-player-core/feat.json",
-          "sha256": "3be9b1b0a463f42c4bfd384ce72e675a35c043352f02ef9bc3c889da19f5af55",
-          "bytes": 292543
+          "sha256": "03429dab0cd84b0bbe5b14797b1886f719e3dd4ceac61ab6cec8efc6b2a1b4ed",
+          "bytes": 290542
         },
         {
           "name": "feature.json",
           "path": "content-packs/sf2e-player-core/feature.json",
-          "sha256": "0733761809c4fe498221fc4f27f58eafb7cd05abcc967ffa54a1ca0318aa9b9e",
-          "bytes": 76722
+          "sha256": "a6047d2fbe8f30c8aec39ff1b7259031dc282b0e29f5597985d0c64f61a2403e",
+          "bytes": 76652
         },
         {
           "name": "heritage.json",
           "path": "content-packs/sf2e-player-core/heritage.json",
-          "sha256": "7c8edab916cac85640c4ea5e6e3c2a876567372acbfeeab63e3ddb0b834154f8",
-          "bytes": 14789
+          "sha256": "1648ab61657eea450a7c6c5029897ebbcbfc58aea02d1874d1057af68551d846",
+          "bytes": 14613
         },
         {
           "name": "spell.json",
           "path": "content-packs/sf2e-player-core/spell.json",
-          "sha256": "a88e3746d85311ad83734f901fcac689ab34dc6723c8c7d3d8acb00aa49774ce",
-          "bytes": 170769
+          "sha256": "b4d5d3fcb972e328bb70d4d4ede0239fa856685a492578c5af9c14e64f872559",
+          "bytes": 169825
         }
       ],
-      "entry_count": 888,
+      "entry_count": 882,
       "content_types": [
         "ancestry",
         "background",
@@ -523,29 +523,29 @@
         {
           "name": "feat.json",
           "path": "content-packs/sf2e-tech-core/feat.json",
-          "sha256": "732a9ae44648e755b5b4bf9e46ec763199e455b8e625265cc400aad11b1636be",
-          "bytes": 184317
+          "sha256": "4b4218e2f3f9bb579cf5cfdfe7676edc93a252fad6a21883cea40c5a8a1c25c1",
+          "bytes": 184007
         },
         {
           "name": "feature.json",
           "path": "content-packs/sf2e-tech-core/feature.json",
-          "sha256": "08e014a1b19c23b5422f63977e55327a3b0144ac5cf5e2c4e2ec807cf8cff26d",
-          "bytes": 37868
+          "sha256": "b1c772ed99eb8f8fbfbc68487fc4c5f830fb337da64525fad40187f9eb631753",
+          "bytes": 37894
         },
         {
           "name": "heritage.json",
           "path": "content-packs/sf2e-tech-core/heritage.json",
-          "sha256": "eb6c6d271bc14c0305cf9e9a6865f0fccc1b654e33f97cfea5ab17174a744fba",
-          "bytes": 7222
+          "sha256": "86add4c25cbd3e14d4a1a9e05d61d3af99f9fad05002337e5ffd82a2f04ffa14",
+          "bytes": 7097
         },
         {
           "name": "spell.json",
           "path": "content-packs/sf2e-tech-core/spell.json",
-          "sha256": "f0eed7a487fcb7fbf4afdb119ef8e9dc68bc85efd9c9abbd6634ba3a6c501d74",
-          "bytes": 88082
+          "sha256": "ca8fc7a47870310f774e8f65334790e270684d8d13184342343d7c63ad423d67",
+          "bytes": 87404
         }
       ],
-      "entry_count": 498,
+      "entry_count": 496,
       "content_types": [
         "ancestry",
         "background",
