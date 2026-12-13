@@ -304,7 +304,8 @@ def test_an_ancestry_without_a_flaw_says_none():
 
 # --- the converted packs --------------------------------------------------------------
 
-PACKS = ("pf2e-player-core", "sf2e-player-core", "sf2e-tech-core")
+# Governing: SPEC-0009 REQ "One Book, ORC Only" (pf2e-player-core-2 held to the same text checks)
+PACKS = ("pf2e-player-core", "pf2e-player-core-2", "sf2e-player-core", "sf2e-tech-core")
 
 
 def pack_entries(pack: str):

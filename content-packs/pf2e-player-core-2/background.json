@@ -1,0 +1,317 @@
+[
+ {
+  "_id": "amnesiac",
+  "name": "Amnesiac",
+  "boosts": "Free, Free, Free",
+  "skills": [],
+  "either_skills": [],
+  "lore": "",
+  "feat": "",
+  "feat_id": "",
+  "rarity": "Rare",
+  "description": "You gain three free attribute boosts. You choose two, and the GM chooses the third based on their first inklings of your character's possible history."
+ },
+ {
+  "_id": "astrologer",
+  "name": "Astrologer",
+  "boosts": "Intelligence or Wisdom, Free",
+  "skills": [
+   "Occultism"
+  ],
+  "either_skills": [],
+  "lore": "Astrology Lore",
+  "feat": "Oddity Identification",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in Occultism and Astrology Lore. You gain the Oddity Identification skill feat."
+ },
+ {
+  "_id": "barber",
+  "name": "Barber",
+  "boosts": "Dexterity or Wisdom, Free",
+  "skills": [
+   "Medicine"
+  ],
+  "either_skills": [],
+  "lore": "Surgery Lore",
+  "feat": "Risky Surgery",
+  "feat_id": "risky-surgery",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Medicine skill and the Surgery Lore skill. You gain the Risky Surgery skill feat."
+ },
+ {
+  "_id": "blessed",
+  "name": "Blessed",
+  "boosts": "Charisma or Wisdom, Free",
+  "skills": [],
+  "either_skills": [],
+  "lore": "",
+  "feat": "",
+  "feat_id": "",
+  "rarity": "Rare",
+  "description": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou are trained in a Lore skill associated with the deity who blessed you if you know their identity, or else in a Lore skill of the GM's choice if you don't. Either you can cast Guidance as a divine innate spell at will, or you gain a similar blessing determined by the GM."
+ },
+ {
+  "_id": "bookkeeper",
+  "name": "Bookkeeper",
+  "boosts": "Intelligence or Wisdom, Free",
+  "skills": [
+   "Society"
+  ],
+  "either_skills": [],
+  "lore": "Accounting Lore",
+  "feat": "Eye for Numbers",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Society skill and the Accounting Lore skill. You gain the Eye for Numbers skill feat."
+ },
+ {
+  "_id": "courier",
+  "name": "Courier",
+  "boosts": "Dexterity or Intelligence, Free",
+  "skills": [
+   "Society"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Glean Contents",
+  "feat_id": "glean-contents",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Society skill and the Lore skill for the city in which you were raised. You gain the Glean Contents skill feat."
+ },
+ {
+  "_id": "cursed",
+  "name": "Cursed",
+  "boosts": "Charisma or Intelligence, Free",
+  "skills": [
+   "Occultism"
+  ],
+  "either_skills": [],
+  "lore": "Curse Lore",
+  "feat": "Warding Sign",
+  "feat_id": "",
+  "rarity": "Rare",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou are trained in Occultism and Curse Lore. You gain the Warding Sign reaction. You and the GM should determine the full effects of the curse, though you've staved most of them off for now. The GM determines the curse's lingering manifestations on you, which usually include at least a constant or very frequent thematic effect and occasional more dangerous effects."
+ },
+ {
+  "_id": "feral-child",
+  "name": "Feral Child",
+  "boosts": "Constitution or Dexterity or Strength",
+  "skills": [
+   "Nature",
+   "Survival"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Forager",
+  "feat_id": "",
+  "rarity": "Rare",
+  "description": "You spent your youth in the wilderness, living close to or perhaps raised by animals. You have a close, mystical connection with these animals and gained certain abilities from them, though this limited your well-roundedness in mental pursuits.\n\nChoose one ability boost. It must be Strength, Dexterity, or Constitution.\n\nYou are trained in Nature and Survival. You gain low-light vision (or darkvision if you already had low-light vision), imprecise scent with a range of 30 feet, and the Forager skill feat."
+ },
+ {
+  "_id": "feybound",
+  "name": "Feybound",
+  "boosts": "Charisma or Dexterity, Free",
+  "skills": [],
+  "either_skills": [],
+  "lore": "Fey Lore",
+  "feat": "Fey's Fortune",
+  "feat_id": "",
+  "rarity": "Rare",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou are trained in Fey Lore and gain the Fey's Fortune free action. You must follow some rule or limitation as part of your pact with the fey. If you violate the rule, you lose Fey's Fortune until you receive the effects of a successful Atone ritual using the Nature skill. The exact limitation is up to you and the GM, but the most common requirement is that you must fulfill a single request from any fey who knows your name."
+ },
+ {
+  "_id": "haunted",
+  "name": "Haunted",
+  "boosts": "Charisma or Wisdom, Free",
+  "skills": [
+   "Occultism"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "",
+  "feat_id": "",
+  "rarity": "Rare",
+  "description": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou are trained in Occultism and an additional skill in which the haunting entity is well-versed, determined by the GM. Any time you attempt a skill check for the entity's skill, the GM can offer you a +1 circumstance bonus to the check, as though the entity were Aiding you. If you accept but fail the check, you are Frightened 2 (Frightened 4 on a critical failure). The initial Frightened value can't be reduced by effects that would reduce or prevent the condition (such as a fighter's bravery)."
+ },
+ {
+  "_id": "insurgent",
+  "name": "Insurgent",
+  "boosts": "Strength or Wisdom, Free",
+  "skills": [
+   "Deception"
+  ],
+  "either_skills": [],
+  "lore": "Warfare Lore",
+  "feat": "Lengthy Diversion",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Deception skill and the Warfare Lore skill. You gain the Lengthy Diversion skill feat."
+ },
+ {
+  "_id": "outrider",
+  "name": "Outrider",
+  "boosts": "Constitution or Wisdom, Free",
+  "skills": [
+   "Nature"
+  ],
+  "either_skills": [],
+  "lore": "Plains Lore",
+  "feat": "Express Rider",
+  "feat_id": "express-rider",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Nature skill and the Plains Lore skill. You gain the Express Rider skill feat."
+ },
+ {
+  "_id": "pilgrim",
+  "name": "Pilgrim",
+  "boosts": "Charisma or Wisdom, Free",
+  "skills": [
+   "Religion"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Pilgrim's Token",
+  "feat_id": "pilgrims-token",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou're trained in the Religion skill and the Lore skill for your patron deity. You gain the Pilgrim's Token skill feat."
+ },
+ {
+  "_id": "refugee",
+  "name": "Refugee",
+  "boosts": "Constitution or Wisdom, Free",
+  "skills": [
+   "Society"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Streetwise",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Society skill and a Lore skill related to the settlement you came from. You gain the Streetwise skill feat."
+ },
+ {
+  "_id": "returned",
+  "name": "Returned",
+  "boosts": "Constitution or Wisdom, Free",
+  "skills": [],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Diehard",
+  "feat_id": "",
+  "rarity": "Rare",
+  "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou gain the Diehard feat."
+ },
+ {
+  "_id": "root-worker",
+  "name": "Root Worker",
+  "boosts": "Intelligence or Wisdom, Free",
+  "skills": [
+   "Occultism"
+  ],
+  "either_skills": [],
+  "lore": "Herbalism Lore",
+  "feat": "Root Magic",
+  "feat_id": "root-magic",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Occultism skill and the Herbalism Lore skill. You gain the Root Magic skill feat."
+ },
+ {
+  "_id": "royalty",
+  "name": "Royalty",
+  "boosts": "Charisma or Intelligence, Free",
+  "skills": [
+   "Society"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Courtly Graces",
+  "feat_id": "",
+  "rarity": "Rare",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou are trained in Society. You gain the Courtly Graces skill feat and can influence commoners in your family's territory, as well as nobility anywhere. If you later gain the Leverage Connections skill feat, you automatically have common and noble connections within any community in your royal family's territory and have noble connections in large communities outside your territory."
+ },
+ {
+  "_id": "saboteur",
+  "name": "Saboteur",
+  "boosts": "Dexterity or Strength, Free",
+  "skills": [
+   "Thievery"
+  ],
+  "either_skills": [],
+  "lore": "Engineering Lore",
+  "feat": "Concealing Legerdemain",
+  "feat_id": "concealing-legerdemain",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Dexterity, and one is a free attribute boost.\n\nYou're trained in the Thievery skill and the Engineering Lore skill. You gain the Concealing Legerdemain skill feat."
+ },
+ {
+  "_id": "scavenger",
+  "name": "Scavenger",
+  "boosts": "Intelligence or Wisdom, Free",
+  "skills": [
+   "Survival"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Forager",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Survival skill and the Lore skill for the settlement you grew up scavenging in. You gain the Forager skill feat."
+ },
+ {
+  "_id": "servant",
+  "name": "Servant",
+  "boosts": "Charisma or Dexterity, Free",
+  "skills": [
+   "Society"
+  ],
+  "either_skills": [],
+  "lore": "Labor Lore",
+  "feat": "Read Lips",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou're trained in the Society skill and the Labor Lore skill. You gain the Read Lips skill feat."
+ },
+ {
+  "_id": "squire",
+  "name": "Squire",
+  "boosts": "Constitution or Strength, Free",
+  "skills": [
+   "Athletics"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Armor Assist",
+  "feat_id": "armor-assist",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost.\n\nYou're trained in the Athletics skill and your choice of the Heraldry Lore or Warfare Lore skill. You gain the Armor Assist skill feat."
+ },
+ {
+  "_id": "tax-collector",
+  "name": "Tax Collector",
+  "boosts": "Charisma or Strength, Free",
+  "skills": [
+   "Intimidation"
+  ],
+  "either_skills": [],
+  "lore": "",
+  "feat": "Quick Coercion",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Strength or Charisma, and one is a free attribute boost.\n\nYou're trained in the Intimidation skill and the Lore skill for the settlement that employed you. You gain the Quick Coercion skill feat."
+ },
+ {
+  "_id": "ward",
+  "name": "Ward",
+  "boosts": "Charisma or Constitution, Free",
+  "skills": [
+   "Performance"
+  ],
+  "either_skills": [],
+  "lore": "Genealogy Lore",
+  "feat": "Fascinating Performance",
+  "feat_id": "",
+  "rarity": "Common",
+  "description": "Choose two attribute boosts. One must be to Constitution or Charisma, and one is a free attribute boost.\n\nYou're trained in the Performance skill and the Genealogy Lore skill. You gain the Fascinating Performance skill feat."
+ }
+]
