@@ -12,7 +12,7 @@ content of both Pathfinder and Starfinder.
     # then, from this repository
     python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e
     python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e --system sf2e
-    python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e --system sf2e --book "Starfinder Tech Core"
+    python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e --system sf2e --book "Starfinder Tech Core"  # inspect only
 
 `--system` is `pf2e` (the default) or `sf2e`, and chooses that game's skills,
 class spell traditions, reserved-material denylist and output packs. Without
@@ -52,14 +52,25 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 # Governing: SPEC-0003 REQ "One Foundry Converter for Both Systems"
 SYSTEMS = {
     "pf2e": {
-        "books": {"Pathfinder Player Core": "pf2e-player-core"},
+        # Books are claimed in this order, so a later book takes the suffix on a
+        # name clash and no earlier pack's id changes: append, never insert.
+        # Governing: SPEC-0009 REQ "Converter Configuration Only",
+        #   SPEC-0009 REQ "Combined Build With Stable Ids"
+        "books": {"Pathfinder Player Core": "pf2e-player-core",
+                  "Pathfinder Player Core 2": "pf2e-player-core-2"},
         "skills": ["Acrobatics", "Arcana", "Athletics", "Crafting", "Deception", "Diplomacy",
                    "Intimidation", "Medicine", "Nature", "Occultism", "Performance", "Religion",
                    "Society", "Stealth", "Survival", "Thievery"],
+        # Governing: SPEC-0009 REQ "Converter Configuration Only" (Oracle, Champion, Sorcerer)
         "traditions": {"Bard": "Occult", "Cleric": "Divine", "Druid": "Primal", "Wizard": "Arcane",
-                       # A witch's tradition comes from their patron, so it is chosen.
-                       "Witch": ""},
+                       # A witch's tradition comes from their patron, and a
+                       # sorcerer's from their bloodline, so both are chosen.
+                       "Witch": "", "Sorcerer": "",
+                       # The champion's are its devotion spells.
+                       "Oracle": "Divine", "Champion": "Divine"},
         "tradition_fallback": "your patron's",
+        # Classes whose chosen tradition comes from something other than a patron.
+        "tradition_fallbacks": {"Sorcerer": "your bloodline's"},
         "terms": ["pf2e"],
     },
     "sf2e": {
@@ -679,7 +690,9 @@ def class_rules(name: str, system: dict, cfg: dict) -> str:
         "Class DC: Trained.",
     ]
     if system.get("spellcasting"):
-        tradition = cfg["traditions"].get(name) or cfg["tradition_fallback"]
+        # Governing: SPEC-0009 REQ "Converter Configuration Only" (per-class fallback)
+        tradition = (cfg["traditions"].get(name) or cfg.get("tradition_fallbacks", {}).get(name)
+                     or cfg["tradition_fallback"])
         parts.append(f"Spellcasting: Trained in {tradition.lower()} spell attack modifier and spell DC.")
     body = cfg["reserved"].rules(without_flavour((system.get("description") or {}).get("value")))
     return "\n\n".join(parts + ([body] if body else []))
@@ -977,6 +990,11 @@ def run(argv: list[str]) -> None:
             fail(f'error: book "{args.book}": {args.system} has no such book; '
                  "choose from " + ", ".join(books))
         books = {args.book: books[args.book]}
+        # Ids are claimed across every book in one run; one book alone gets a
+        # fresh namespace and can take different suffixes, so never commit it.
+        # Governing: SPEC-0009 REQ "Combined Build With Stable Ids"
+        print(f'warning: --book builds "{args.book}" alone, so its ids may differ from a '
+              "combined build; do not commit its output", file=sys.stderr)
 
     packs_dir = os.path.join(args.source, "packs", args.system)
     # Governing: SPEC-0003 REQ "Error Handling Standards"
