@@ -381,3 +381,68 @@ def test_an_id_repeated_inside_one_file_is_still_an_error(tmp_path, monkeypatch)
     monkeypatch.setattr(build_index, "SHEET_DIR", tmp_path / "character-sheets")
     _, errors = build_index.build_content_packs()
     assert any("twice" in e for e in errors), errors
+
+
+# --- Player Core 2: traditions, --book and a missing book -----------------------------
+# Governing: SPEC-0009 REQ "Converter Configuration Only",
+#   SPEC-0009 REQ "Combined Build With Stable Ids", SPEC-0009 REQ "Error Handling Standards"
+
+
+def pf2e_config() -> dict:
+    return {**conv.SYSTEMS["pf2e"], "reserved": conv.Reserved(conv.SYSTEMS["pf2e"]["terms"])}
+
+
+def spellcasting_line(name: str) -> str:
+    text = conv.class_rules(name, {"spellcasting": 1, "hp": 6}, pf2e_config())
+    return next(line for line in text.split("\n\n") if line.startswith("Spellcasting"))
+
+
+def test_player_core_2_is_appended_after_player_core():
+    assert list(conv.SYSTEMS["pf2e"]["books"].items()) == [
+        ("Pathfinder Player Core", "pf2e-player-core"),
+        ("Pathfinder Player Core 2", "pf2e-player-core-2")]
+
+
+@pytest.mark.parametrize("name, tradition", [("Oracle", "Divine"), ("Champion", "Divine"),
+                                             ("Sorcerer", ""), ("Witch", "")])
+def test_player_core_2_class_traditions(name, tradition):
+    assert conv.SYSTEMS["pf2e"]["traditions"][name] == tradition
+
+
+def test_a_sorcerers_tradition_comes_from_the_bloodline_not_a_patron():
+    assert spellcasting_line("Sorcerer") == (
+        "Spellcasting: Trained in your bloodline's spell attack modifier and spell DC.")
+
+
+def test_a_witch_still_reads_your_patrons():
+    assert spellcasting_line("Witch") == (
+        "Spellcasting: Trained in your patron's spell attack modifier and spell DC.")
+
+
+def test_an_oracle_is_divine():
+    assert spellcasting_line("Oracle") == "Spellcasting: Trained in divine spell attack modifier and spell DC."
+
+
+def test_book_warns_that_its_ids_may_differ(tmp_path, capsys):
+    # The book has no items in this empty checkout, so the run stops after warning.
+    (tmp_path / "packs" / "pf2e").mkdir(parents=True)
+    with pytest.raises(SystemExit):
+        conv.run([str(tmp_path), "--book", "Pathfinder Player Core 2"])
+    err = capsys.readouterr().err
+    assert "warning: --book" in err and "do not commit" in err
+
+
+def test_a_missing_book_fails_naming_it_and_writes_no_pack(tmp_path, monkeypatch, capsys):
+    # Player Core has an item; Player Core 2 has none, as if Foundry renamed it.
+    directory = tmp_path / "packs" / "pf2e" / "feats"
+    directory.mkdir(parents=True)
+    feat = foundry_feat("Plain Feat", "<p>You gain a +1 status bonus to Will saves.</p>")
+    feat["system"]["publication"] = {"title": "Pathfinder Player Core", "license": "ORC"}
+    (directory / "plain-feat.json").write_text(json.dumps(feat))
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path)])
+    assert stop.value.code != 0
+    assert '"Pathfinder Player Core 2"' in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
