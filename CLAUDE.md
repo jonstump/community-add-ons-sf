@@ -66,6 +66,17 @@ These comments help future sessions (and `/sdd:check`) trace implementation back
 
 When orchestrating multiple SDD plugin skills in a single session (e.g., running `/sdd:work` on several issues), use `TeamCreate` to coordinate agents. Do not spawn ad-hoc background agents for work that requires coordination — `SendMessage` only works within a Team, and isolated agents cannot see sibling file claims or type creations.
 
+### Fork scope
+
+This fork started with Starfinder 2E only. It now adds several systems and content packs, each going upstream as its own PR:
+
+- **Starfinder 2E:** the sheet, the starship sheet, the importer, the GM screen, the note templates and the ORC content packs (ADR-0006).
+- **Pathfinder 2E:** ORC content packs, one per rulebook (ADR-0005). The upstream `pathfinder-2e` sheet itself is not changed.
+- **GM-side PF2E and SF2E books:** read-only Compendium reference packs, built after the player books (ADR-0007).
+- **ADR-0004 systems:** Forged in the Dark (Blades SRD), Wicked Ones, Valiant Ones and Dungeon World.
+
+Other upstream sheets and packs are out of scope. Gaps found there are recorded as spec exceptions, not fixed.
+
 ### Fork-only files (strip before any upstream PR)
 
 This fork carries SDD and agent material that does **not** go upstream. When working up a PR to `grimoire-codex/community-add-ons`, remove all of it from the PR branch (upstream maintainers asked for this on upstream issue 43):
