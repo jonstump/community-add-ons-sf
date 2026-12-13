@@ -143,8 +143,10 @@ def _uuid(match: re.Match) -> str:
 # --- Foundry's formulas ------------------------------------------------------------
 
 _FORMULA_TOKEN = re.compile(
-    r"\s*(?:(?P<num>\d+(?:\.\d+)?)|(?P<var>@\w+\.\w+)|(?P<fn>floor|ceil|max|min)(?=\s*\()"
+    r"\s*(?:(?P<num>\d+(?:\.\d+)?)|(?P<var>@\w+(?:\.\w+)+)|(?P<fn>floor|ceil|max|min)(?=\s*\()"
     r"|(?P<dice>d\d+)|(?P<op>[-+*/(),]))")
+_ABILITIES = {"str": "Strength", "dex": "Dexterity", "con": "Constitution",
+              "int": "Intelligence", "wis": "Wisdom", "cha": "Charisma"}
 _SMALL_WORDS = {"a", "an", "and", "in", "of", "on", "or", "the", "to", "for", "at"}
 
 
@@ -156,6 +158,9 @@ def _variable(name: str, kind: str = "") -> str:
         return "the spell's rank"
     if name == "@item.level":
         return "its level"
+    ability = re.fullmatch(r"@actor\.abilities\.(\w+)\.mod", name)
+    if ability and ability.group(1) in _ABILITIES:
+        return f"your {_ABILITIES[ability.group(1)]} modifier"
     return name
 
 
@@ -282,19 +287,50 @@ def _balanced_outer(amount: str) -> bool:
     return True
 
 
+# Governing: SPEC-0009 REQ "Rules Text Only Under Reserved Material" (formula text, issue 90)
+def _ternary_default(body: str) -> str:
+    """`ternary(test, a, b)` as `b`, its untested value, innermost first.
+
+    Foundry scales a few amounts by proficiency this way (Agonizing Rebuke's
+    1d4, 2d4 at master, 3d4 at legendary); the book's sentence after it states
+    the higher amounts in words, so the macro gives only the base one.
+    """
+    while (start := body.find("ternary(")) >= 0:
+        depth, commas = 0, []
+        for index in range(start + len("ternary"), len(body)):
+            char = body[index]
+            depth += (char == "(") - (char == ")")
+            if char == "," and depth == 1:
+                commas.append(index)
+            if depth == 0:
+                break
+        else:
+            return body
+        if len(commas) != 2:
+            return body
+        body = body[:start] + body[commas[1] + 1:index].strip() + body[index + 1:]
+    return body
+
+
 def _damage(match: re.Match, kind: str = "") -> str:
     if match.group(2):
         return match.group(2)
-    body = match.group(1).split("|")[0]
+    body = _ternary_default(match.group(1).split("|")[0])
     pieces = []
-    for amount, kinds in _damage_parts(body):
+    # A bare amount with no damage type (Touch of Death's `5*@item.level`).
+    for amount, kinds in _damage_parts(body) or [(body, "")]:
+        # A type the actor chooses (a dragon instinct's) is stated in the
+        # rule it comes from, not in Foundry's flag name.
+        kinds = "" if kinds.startswith("@") else kinds
+        # What a ternary leaves behind: "(2)d6" reads "2d6".
+        amount = re.sub(r"\((\d+)\)(?=d\d)", r"\1", amount)
         if re.search(r"@|\b(?:floor|ceil)\b", amount):
             # Foundry's own formula: say it in words rather than leave its syntax.
             amount = _formula(amount, kind) or re.sub(
                 r"@\w+\.\w+", lambda m: _variable(m.group(0), kind), amount)
         elif _balanced_outer(amount):
             amount = amount[1:-1]
-        pieces.append(f"{amount} {kinds.replace(',', ' ')}")
+        pieces.append(f"{amount} {kinds.replace(',', ' ')}".strip())
     return " plus ".join(pieces) or body
 
 
@@ -332,6 +368,10 @@ def _act(match: re.Match) -> str:
         return label
     # The macro's `key=value` parameters are Foundry's own syntax, not prose.
     words = [part for part in body.split("[")[0].split() if "=" not in part]
+    if macro in ("r", "roll"):
+        # An inline roll formula, said in words like a damage amount.
+        formula = " ".join(words)
+        return (_formula(formula) if re.search(r"@|\b(?:floor|ceil)\b", formula) else None) or formula
     if macro == "act":
         # `/act make-an-impression` names the action by its id.
         words = [action_name(w) if re.fullmatch(r"[a-z]+(?:-[a-z]+)*", w) else w for w in words]

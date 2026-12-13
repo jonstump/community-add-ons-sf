@@ -318,7 +318,7 @@ def pack_entries(pack: str):
 def test_no_converted_text_carries_foundry_syntax(pack):
     for kind, entry in pack_entries(pack):
         description = entry.get("description") or ""
-        assert not re.search(r"@(?:actor|item)\.|\b(?:floor|ceil)\(|Effect: |basic Basic|\b(?:a|an|the|your|for) [,.]",
+        assert not re.search(r"@(?:actor|item)\.|\b(?:floor|ceil|ternary|gte)\(|Effect: |basic Basic|\b(?:a|an|the|your|for) [,.]",
                              description), (kind, entry["name"])
         for slug_ in ("make-an-impression", "gather-information", "treat-wounds", "recall-knowledge",
                       "take-cover", "tumble-through", "high-jump", "long-jump", "identify-magic"):
@@ -446,3 +446,31 @@ def test_a_missing_book_fails_naming_it_and_writes_no_pack(tmp_path, monkeypatch
     assert stop.value.code != 0
     assert '"Pathfinder Player Core 2"' in capsys.readouterr().err
     assert not (out / "content-packs").exists()
+
+
+# Governing: SPEC-0009 REQ "Rules Text Only Under Reserved Material" (own update to
+#   pf2e-player-core: Foundry formulas said in words, issue 90)
+def test_a_proficiency_ternary_gives_its_base_amount():
+    out = conv.text("<p>takes @Damage[ternary(gte(@actor.system.skills.intimidation.rank,4),3,"
+                    "ternary(gte(@actor.system.skills.intimidation.rank,3),2,1))d4[mental]] damage</p>")
+    assert out == "takes 1d4 mental damage"
+
+
+def test_a_damage_amount_with_no_type_is_said_in_words():
+    assert conv.text("<p>takes @Damage[5*@item.level] damage</p>", "spell") == \
+        "takes 5 x the spell's rank damage"
+
+
+def test_a_damage_type_the_actor_chooses_is_left_to_its_rule():
+    out = conv.text("<p>dealing @Damage[(@actor.level)d6[@actor.flags.system.barbarian.instinct"
+                    ".dragon.damageType]|options:area-damage] damage</p>")
+    assert out == "dealing (your level)d6 damage"
+
+
+def test_an_inline_roll_names_the_ability_modifier():
+    assert conv.text("<p>([[/r 10+(5*@actor.abilities.str.mod)]] feet)</p>") == \
+        "(10 + (5 x your Strength modifier) feet)"
+
+
+def test_a_plain_inline_roll_is_left_as_written():
+    assert conv.text("<p>Roll [[/r 1d4+1]] on the table</p>") == "Roll 1d4+1 on the table"
