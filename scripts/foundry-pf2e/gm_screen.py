@@ -44,6 +44,10 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import import_pf2e
 
+# Both games' denylists, read once; every scrub() goes through this.
+# Governing: SPEC-0006 REQ "Pages From the GM Screen Journal" (both denylists)
+RESERVED = import_pf2e.Reserved(["pf2e", "sf2e"])
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PRESET = ROOT / "gm-screens" / "starfinder-2e" / "starfinder-2e.json"
 JOURNAL = pathlib.Path("packs") / "sf2e" / "journals" / "gm-screen.json"
@@ -400,6 +404,34 @@ def headings(markup: str) -> str:
                         if inline(match.group(2)) else "", markup)
 
 
+#: A citation line: "*Source: Starfinder GM Core pg. 53*", or the bare
+#: "Starfinder Player Core pg. 370" a few pages use.
+_CITATION = re.compile(r"(?m)^\\?\*?(?:Source: )?Starfinder [A-Z][A-Za-z ]+(?: pg\. [0-9][0-9, and-]*)?\*?$")
+
+
+def scrub(body: str) -> str:
+    """`body` without the setting, as the converter scrubs a pack entry.
+
+    A sentence whose rule cannot be kept without the setting stops the run, so a
+    person decides, rather than a panel shipping without its rule.
+    """
+    # A page's "*Source: Starfinder Player Core pg. N*" line is a citation the
+    # preset keeps, not rules text. It names the game, which is reserved, so it
+    # is set aside while the rest is scrubbed and put back after.
+    cites: list[str] = []
+
+    def hold(match: re.Match) -> str:
+        cites.append(match.group(0))
+        return f"CITATION{len(cites) - 1}MARK"
+
+    body = _CITATION.sub(hold, body)
+    try:
+        body = RESERVED.scrub(body)
+    except import_pf2e.RuleLost as lost:
+        import_pf2e.fail(f"error: setting term in a rule sentence: {lost}")
+    return re.sub(r"CITATION(\d+)MARK", lambda m: cites[int(m.group(1))], body)
+
+
 def page_text(name: str, markup: str, en: dict, overrides: dict) -> str:
     """A listed page's text: no HTML tag, no `@` macro, tables in Markdown."""
     # Governing: SPEC-0006 REQ "Page Text"
@@ -411,7 +443,7 @@ def page_text(name: str, markup: str, en: dict, overrides: dict) -> str:
     body = re.sub(r"\*\*\s*\*\*", "", body)
     # A footnote line opening with "* " would read as a Markdown bullet.
     body = re.sub(r"(?m)^\* ", r"\\* ", body)
-    body = unbroken_first_column(import_pf2e.scrub(body))
+    body = unbroken_first_column(scrub(body))
     if not body.strip():
         import_pf2e.fail(f'error: "{name}": no text after cleaning')
     return body.strip()
@@ -558,7 +590,7 @@ def conditions_halves(rows: list[tuple[str, str]]) -> list[dict]:
         title = f"{CONDITIONS} {half[0][0][0]}–{half[-1][0][0]}"
         lines = ["| Condition | Rules |", "| --- | --- |"]
         lines += [f"| {name} | {rules} |" for name, rules in half]
-        text = unbroken_first_column(import_pf2e.scrub("\n".join(lines)))
+        text = unbroken_first_column(scrub("\n".join(lines)))
         if len(text) > MAX_SECTION_TEXT:
             import_pf2e.fail(f"error: {title}: {len(text)} characters, over the "
                              f"{MAX_SECTION_TEXT}-character limit")
@@ -653,12 +685,6 @@ def run(argv: list[str]) -> None:
                         help="preset to rewrite (default: %(default)s)")
     args = parser.parse_args(argv)
 
-    # Both games' denylists go into import_pf2e.RESERVED once, before any text
-    # is looked at; scrub() reads it by name.
-    # Governing: SPEC-0006 REQ "Pages From the GM Screen Journal" (both denylists)
-    pf = import_pf2e.reserved("pf2e")
-    sf = import_pf2e.reserved("sf2e")
-    import_pf2e.RESERVED = re.compile(f"(?:{pf.pattern})|(?:{sf.pattern})")
 
     # Every check runs before anything is written, so a failing run leaves the
     # preset exactly as it found it.
