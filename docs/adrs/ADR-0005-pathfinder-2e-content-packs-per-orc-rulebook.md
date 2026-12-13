@@ -20,24 +20,28 @@ for Starfinder.
 The question is how to bring in Player Core 2, and which other Pathfinder
 books follow it.
 
-A dry run of the converter on 2026-12-08, against a Foundry checkout at
-commit `6b1bc5fd0` (2026-12-02), built Player Core 2 with no code changes
-beyond configuration:
+A dry run of the converter, against a Foundry checkout at commit `6b1bc5fd0`
+(2026-12-02), built Player Core 2 with no code changes beyond configuration.
+These counts are from the converter as synced from upstream on 2026-12-13
+(PR 82); the first run, on 2026-12-08, gave 57 heritages, 968 feats and 170
+spells:
 
 | Type | Entries |
 |---|---|
 | Ancestry | 8 |
-| Heritage | 57 |
+| Heritage | 56 |
 | Background | 23 |
 | Class | 8 |
 | Feature | 185 |
-| Feat | 968 |
-| Spell | 170 |
+| Feat | 967 |
+| Spell | 169 |
 
 The ancestries are Catfolk, Hobgoblin, Kholo, Kobold, Lizardfolk, Ratfolk,
 Tengu and Tripkee. The classes are Alchemist, Barbarian, Champion,
 Investigator, Monk, Oracle, Sorcerer and Swashbuckler. The Reserved Material
-denylist dropped only one item, the feat Boneyard's Call. Eleven names clash
+filter left out four entries: Boneyard's Call, named after the Boneyard, and
+Duskwalker Lore, Stormtossed Tengu and Astral Projection, whose rules the
+setting scopes. Eleven names clash
 with Player Core entries of another type, such as the Reactive Strike feat
 against the Reactive Strike feature. Because both books are built in one run,
 these clashes were given type suffixes, and no Player Core id changed.
@@ -85,8 +89,9 @@ The details:
   the `books` map, so Player Core keeps the plain slugs and later books take
   suffixes. A run with `--book` builds one book with a fresh id namespace and
   can produce different suffixes, so it MUST NOT be used to publish a pack.
-  The build's existing check for duplicate ids across packs with the same
-  `schema_id` catches a mistake.
+  The build checks ids only within a content file (Grimoire keys an entry by
+  pack, content type and id), so this rule and the byte-identical gate are
+  what keep ids stable.
 - **`pf2e-player-core` stays byte-identical.** Regenerating it in the
   combined run gives the same files as today. That is the regression gate.
 - **Later books follow the same pattern, each as its own pack and PR.** These
@@ -137,10 +142,10 @@ The details:
 
 * The combined converter run regenerates `pf2e-player-core` byte-identical to
   today's committed files.
-* `scripts/build_index.py` passes, including its check for ids unique across
-  packs with the same `schema_id`.
+* `scripts/build_index.py` passes.
 * The `pf2e-player-core-2` README lists the entries it drops as Reserved
-  Material. Today that is Boneyard's Call.
+  Material. Today that is Boneyard's Call, Duskwalker Lore, Stormtossed Tengu
+  and Astral Projection.
 * The owner's Player Core 2 character is built on the sheet from the pack
   before the upstream PR.
 * `grimoire-contract` passes in CI.
@@ -185,7 +190,7 @@ flowchart LR
     C -->|"book 2: Player Core 2"| P2["pf2e-player-core-2<br/>(new)"]
     C -.->|"later, appended in order"| PN["pf2e-howl-of-the-wild,<br/>pf2e-war-of-immortals, …"]
     P1 & P2 & PN -->|"schema_id"| S["pathfinder-2e sheet<br/>(upstream, unchanged)"]
-    B["build_index.py<br/>ids unique per schema_id"] -.->|validates| P1 & P2 & PN
+    B["build_index.py<br/>ids unique per file"] -.->|validates| P1 & P2 & PN
 ```
 
 ## More Information
@@ -209,3 +214,8 @@ flowchart LR
 2. **Packaging:** → *One pack per book.*
 3. **Upstream:** → *Its own upstream PR.*
 4. **Edges:** → *None. ADR-0003 is only incidentally related.*
+* **Updated 2026-12-13** after the upstream sync (PR 82). Upstream dropped
+  `build_index.py`'s cross-pack id check (commit `157ed46`), and its converter
+  now takes only the phrase naming the setting out of a rule sentence, leaving
+  out an entry whose rule the setting scopes. The dry-run counts, the dropped
+  entries and the confirmation above reflect that. The decision is unchanged.

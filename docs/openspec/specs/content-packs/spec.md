@@ -23,7 +23,7 @@ system, Forge Steel) by a converter committed under `scripts/`.
 This spec records how packs and their converters are built today (reference:
 [`content-packs/README.md`](../../../../content-packs/README.md), contract:
 [`schema/content-pack.schema.json`](../../../../schema/content-pack.schema.json)),
-and adds the build checks discovery found missing: pack-wide id uniqueness,
+and adds the build checks discovery found missing: ids unique within each content file,
 content files matching the sheet's content types, and pack properties the sheet
 actually declares. It is game-agnostic; a game-specific pack (Starfinder 2E
 first) is specified in that game's own spec.
@@ -86,20 +86,31 @@ content file MUST NOT exceed 20,000 entries or 32 MiB.
 - **WHEN** an entry in `spell.json` has no `_id`
 - **THEN** the build fails, naming the file and the entry's position
 
-### Requirement: Pack-Wide Unique Permanent Ids
+### Requirement: Unique Permanent Ids
 
-An entry `_id` MUST be unique across the whole pack, not only within its file,
-because a character stores a pick as the id alone. A published `_id` MUST NOT
-change. A converter that derives ids from names MUST resolve collisions
-deterministically (e.g. the first entry keeps the plain slug, later ones gain a
-`-<kind>` suffix) and MUST rewrite every reference to a renamed id within the
-pack. `scripts/build_index.py` MUST fail when the same `_id` appears in two
-content files of one pack.
+Grimoire keys an entry by its pack, its content type and its `_id`. An `_id`
+MUST therefore be unique within its content file. The same id MAY appear under
+two content types, or in two packs for one sheet, as when a homebrew pack
+replaces an SRD spell. A published `_id` MUST NOT change. A converter that
+derives ids from names MUST resolve collisions deterministically (e.g. the
+first entry keeps the plain slug, later ones gain a `-<kind>` suffix), and
+MUST rewrite every reference to a renamed id within the pack.
+`scripts/build_index.py` MUST fail when one content file defines the same
+`_id` twice.
 
-#### Scenario: Same id in two files
+A converter MAY keep one id namespace wider than a file (the Foundry converter
+keeps one per system run). That is the converter's choice, not a repository
+rule, and the build does not check it.
+
+#### Scenario: Same id twice in one file
+
+- **WHEN** `feat.json` contains two entries with `_id: "shield-block"`
+- **THEN** the build fails, naming the file and the id
+
+#### Scenario: Same id under two content types
 
 - **WHEN** `feature.json` and `feat.json` in one pack both contain `_id: "shield-block"`
-- **THEN** the build fails, naming the id and both files
+- **THEN** the build passes, because Grimoire keys the two entries by different content types
 
 #### Scenario: Collision resolved at generation
 
@@ -153,8 +164,13 @@ logos.
 
 When a pack's licence reserves setting material (as Paizo's ORC licence reserves
 deities, places, planes and organisations), the pack MUST carry rules text only.
-The converter MUST drop entries named after reserved material, MUST drop
-sentences, list items, table rows and sections naming it, and SHOULD replace
+The converter MUST drop entries named after reserved material, and MUST drop
+list items, table rows and sections naming it. A sentence naming it MUST be
+dropped too, unless it states a rule: then only the phrase naming the setting
+(an example in brackets, a "such as" tail, the last item of a list) MUST be
+taken out. When the phrase scopes the rule and cannot go without changing it,
+the whole entry MUST be left out and listed in the pack README. The converter
+SHOULD replace
 colour-text descriptions with a summary of what the entry grants. When trimming
 lead-in colour text, a converter MUST stop at the first sentence that states a
 rule, so that no rule is cut. The reserved-material list MUST be specific to the
@@ -169,6 +185,16 @@ setting the source belongs to.
 
 - **WHEN** a feat's first sentence is colour text and its second states the action cost
 - **THEN** the first sentence is trimmed and the second is kept
+
+#### Scenario: Rule names the setting in passing
+
+- **WHEN** a feat's rule sentence ends "such as Oras Lore or Green Faith Lore"
+- **THEN** the "such as" phrase is taken out and the rule is kept
+
+#### Scenario: Rule scoped by the setting
+
+- **WHEN** a feat's rule grants a bonus only "about Verces"
+- **THEN** the feat is left out and listed in the pack README, rather than shipped with a wider rule
 
 ### Requirement: Committed, Reproducible Converters
 
@@ -218,7 +244,7 @@ installed); changing an id MUST NOT.
 `python3 scripts/build_index.py` MUST, for every pack: require `_meta.json`,
 validate it against the schema, check `pack_id` against the directory, require
 each content file to be an array of objects with a non-empty `_id`, enforce
-"Pack-Wide Unique Permanent Ids" and "Content Declared by the Sheet", and write
+"Unique Permanent Ids" and "Content Declared by the Sheet", and write
 `content-packs/index.json` with each file's `sha256` and byte size. The index
 MUST be committed with the pack, and CI MUST fail when it is stale
 (`build_index.py --check`).
@@ -250,5 +276,5 @@ is a line on standard error and a non-zero exit:
 
 #### Scenario: Build reports every problem
 
-- **WHEN** a pack has a duplicate id and an undeclared property
+- **WHEN** a content file defines an id twice and an entry has an undeclared property
 - **THEN** `build_index.py` reports both, each prefixed with the file it concerns, and exits non-zero

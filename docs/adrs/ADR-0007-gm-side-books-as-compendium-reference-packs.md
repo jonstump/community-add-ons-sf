@@ -136,7 +136,7 @@ The details:
 ### Confirmation
 
 * Each step's spec defines its content type, and its pack validates under
-  `build_index.py`, including ids unique per `schema_id`.
+  `build_index.py`.
 * After equipment is added, the existing entries in each existing pack are
   byte-identical, and only `item.json` and `_meta.json` change.
 * A Grimoire 1.12.0+ server with the pack linked to a library system shows

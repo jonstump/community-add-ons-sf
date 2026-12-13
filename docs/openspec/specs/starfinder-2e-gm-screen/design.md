@@ -126,7 +126,7 @@ These facts constrain the design:
 
 ### A separate generator beside the converter
 
-**Choice**: `scripts/foundry-pf2e/gm_screen.py`, reworked from the condition generator merged in PR #38. It imports `text()`, `scrub()` and `reserved()` from `import_pf2e.py`.
+**Choice**: `scripts/foundry-pf2e/gm_screen.py`, reworked from the condition generator merged in PR #38. It imports `text()` and the `Reserved` class from `import_pf2e.py`, and builds one `Reserved(["pf2e", "sf2e"])` for both games. *(Before the upstream sync in PR 82 it imported `scrub()` and `reserved()`, which upstream replaced with that class.)*
 
 **Rationale**: The text is cleaned by the same functions as the packs, so a fix reaches both. The pack converter's command line and output stay as they are. The existing script's preset handling is reused:
 - reading the preset and owning panels by title;
@@ -149,7 +149,7 @@ These facts constrain the design:
 
 **Choice**: Apply both the `sf2e` and `pf2e` Reserved Material denylists to every section.
 
-**Rationale**: The journal is Starfinder's, but its shared rules come from Pathfinder text, so either setting's terms could appear. They match a few words today, and `scrub()` drops those rows or sentences.
+**Rationale**: The journal is Starfinder's, but its shared rules come from Pathfinder text, so either setting's terms could appear. They match a few words today, and `Reserved.scrub()` drops those rows, or the phrase naming the setting in a rule sentence. Citation lines are held out of the scrub, since "Starfinder" is itself a reserved term.
 
 ### Short attribution in the preset, full credits in a README
 
@@ -196,7 +196,7 @@ flowchart LR
     L -->|"@Localize"| GEN
     subgraph Repo["this repository"]
         LIST["page list in gm_screen.py<br/>page → book (ORC, owner-checked) → panel"] --> GEN
-        CONV["import_pf2e.py<br/>text(), scrub(), reserved()"] -->|imported| GEN["gm_screen.py<br/>select → localise → embeds →<br/>tables → Markdown → clean →<br/>scrub → split → place"]
+        CONV["import_pf2e.py<br/>text(), Reserved"] -->|imported| GEN["gm_screen.py<br/>select → localise → embeds →<br/>tables → Markdown → clean →<br/>scrub → split → place"]
         DENY["reserved/pf2e.txt<br/>reserved/sf2e.txt"] --> GEN
         GEN -->|"rewrites sections of owned<br/>reference panels only"| P["gm-screens/starfinder-2e/<br/>starfinder-2e.json"]
         HAND["hand-written:<br/>party, initiative, scratch,<br/>layout, credits"] --> P

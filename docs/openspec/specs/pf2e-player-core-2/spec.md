@@ -10,7 +10,7 @@ requires: [SPEC-0003]
 ## Graph Edges
 
 - **Implements:** [ADR-0005](../../../adrs/ADR-0005-pathfinder-2e-content-packs-per-orc-rulebook.md) — one pack per ORC rulebook, starting with Player Core 2
-- **Requires:** [SPEC-0003](../starfinder-2e/spec.md) — reuses its shared Foundry converter, its one-book pack pattern, and its rule that ids are unique across packs
+- **Requires:** [SPEC-0003](../starfinder-2e/spec.md) — reuses its shared Foundry converter, its one-book pack pattern, and its one id namespace per converter run
 
 ## Overview
 
@@ -21,20 +21,26 @@ publishes under the ORC License. The data is converted from Foundry VTT's
 pf2e system by the existing `scripts/foundry-pf2e/import_pf2e.py`. This is the
 first pack under ADR-0005.
 
-A dry run on 2026-12-08, against Foundry commit `6b1bc5fd0` (2026-12-02),
-produced:
+A dry run on 2026-12-13, with the converter as synced from upstream in PR 82
+and against Foundry commit `6b1bc5fd0` (2026-12-02), produced:
 
 | Type | Entries | Notes |
 |---|---|---|
 | Ancestry | 8 | Catfolk, Hobgoblin, Kholo, Kobold, Lizardfolk, Ratfolk, Tengu, Tripkee |
-| Heritage | 57 | 54 for those ancestries, plus 3 Versatile |
+| Heritage | 56 | 53 for those ancestries, plus 3 Versatile |
 | Background | 23 | |
 | Class | 8 | Alchemist, Barbarian, Champion, Investigator, Monk, Oracle, Sorcerer, Swashbuckler |
 | Feature | 185 | |
-| Feat | 968 | |
-| Spell | 170 | |
+| Feat | 967 | |
+| Spell | 169 | |
 
-The Reserved Material denylist dropped one item, the feat Boneyard's Call.
+The Reserved Material filter left out four entries: the feats Boneyard's Call
+(named after the Boneyard) and Duskwalker Lore, the Stormtossed Tengu heritage
+and the spell Astral Projection. The last three have rules that the setting
+scopes (the Boneyard, Hei Feng, the Astral Plane), so they could not be kept
+with the phrase removed. The first dry run, on 2026-12-08 with the fork's
+earlier converter, dropped only Boneyard's Call and counted 57 heritages, 968
+feats and 170 spells.
 
 Out of scope:
 
@@ -152,8 +158,9 @@ Regenerating `pf2e-player-core` in that run MUST produce content files
 byte-identical to the ones committed before this change. A pack built on its
 own with `--book` MUST NOT be committed, because its suffixes can differ. The
 converter MUST print a warning to stderr when `--book` is used.
-`scripts/build_index.py` MUST keep failing when two packs with the same
-`schema_id` share an `_id`.
+Nothing in the build checks ids across packs any more (SPEC-0002 "Unique
+Permanent Ids"), so this rule and the byte-identical gate are what keep ids
+stable.
 
 #### Scenario: Player Core regression gate
 
@@ -169,16 +176,17 @@ converter MUST print a warning to stderr when `--book` is used.
 
 The pack MUST apply the `pf2e` Reserved Material denylist
 (`scripts/foundry-pf2e/reserved/pf2e.txt`) as `pf2e-player-core` does: it
-drops entries named after the setting and cuts setting sentences from rules
-text.
+drops entries named after the setting, takes the phrase naming the setting
+out of a rule sentence, and leaves out an entry whose rule the setting scopes.
 
 Before publication, a reviewer MUST read the generated pack for setting names
 the denylist misses, such as deities, places and organisations. A term added
 to the denylist MUST still leave `pf2e-player-core` byte-identical. If it does
 not, the change MUST be raised as its own update to that pack, not folded in.
 
-The pack README MUST list every entry it drops. As of the dry run, that is
-Boneyard's Call.
+The pack README MUST list every entry it drops, with the reason the converter
+gives ("named Boneyard", "rule names Hei Feng"). As of the dry run, that is
+Boneyard's Call, Duskwalker Lore, Stormtossed Tengu and Astral Projection.
 
 #### Scenario: Setting-named feat
 

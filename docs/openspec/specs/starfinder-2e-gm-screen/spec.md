@@ -244,7 +244,12 @@ These 13 pages MUST be left out:
 - the journal's index pages: GM Screen, Playing the Game, Running the Game, Subsystems and Variant Rules, Player Screen;
 - its variant rules: Automatic Bonus Progression, Free Archetype, Gradual Attribute Boosts, Proficiency without Level, Ancestry Paragon, Skill Paragon, Level 0 Characters, Galactic Hero Points.
 
-Both the `sf2e` and the `pf2e` Reserved Material denylists in `scripts/foundry-pf2e/reserved/` MUST be applied, as SPEC-0003 "Starfinder Rules Text Only" applies them to the packs. A sentence, list item or table row that matches either MUST be dropped.
+Both the `sf2e` and the `pf2e` Reserved Material denylists in `scripts/foundry-pf2e/reserved/` MUST be applied, as SPEC-0003 "Starfinder Rules Text Only" applies them to the packs. A list item or table row that matches either MUST be dropped, and a sentence that matches MUST be dropped or lose the phrase naming the setting, as the converter's `Reserved.scrub()` does for the packs. A rule sentence the setting scopes MUST stop the run with an error naming it, so a person decides. A page's source citation ("*Source: Starfinder Player Core pg. 405*") is not rules text: it MUST be kept, though it names the game.
+
+#### Scenario: A rule sentence scoped by the setting
+
+- **WHEN** a listed page's rule sentence cannot keep its meaning without a reserved term
+- **THEN** the generator exits non-zero naming the sentence, and writes nothing
 
 #### Scenario: Only listed pages
 

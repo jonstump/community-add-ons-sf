@@ -210,29 +210,31 @@ and `spell.json`, and a README in the form of `pf2e-player-core`'s.
 
 ### Requirement: Ids Unique Across the SF2E Packs
 
-Entry ids MUST be unique across both SF2E packs together, not only within each,
-since a server will typically install both for the one sheet. The converter
-MUST assign ids from one shared namespace when generating both packs, and
-`scripts/build_index.py` MUST fail when two packs with the same `schema_id`
-contain the same `_id`.
+The converter MUST assign ids from one shared namespace when it generates the
+SF2E packs, in one run, so an id appears in only one of them. This is the
+converter's choice, made so that a reader of both packs never meets one id
+twice. It is not a repository rule: Grimoire keys an entry by pack, content type
+and id, and `scripts/build_index.py` checks ids only within a content file
+(SPEC-0002 "Unique Permanent Ids"). Upstream commit `157ed46` removed the build's
+cross-pack check that this requirement first called for.
 
 #### Scenario: Shared feat name
 
 - **WHEN** a future upstream release gives a Player Core feat and a Tech Core feat the same name
-- **THEN** the converter gives them different ids, and the build would fail if it did not
+- **THEN** the converter gives them different ids in one run
 
 ### Requirement: Starfinder Rules Text Only
 
 The packs MUST follow SPEC-0002 "Rules Text Only Under Reserved Material"
-using a Starfinder denylist. The denylist MUST be drawn from the Reserved
-Material notice of the books concerned, with its source recorded in the pack
-READMEs. Entries named after reserved material MUST be dropped, as in the PF2E
-pack. Against Foundry's data on 2026-12-02 this drops, from Player Core, the
-heritages Golarion Survivor Human, Akitonian Ysoki, Akitonian Kasatha and Swarm
-Exile Shirren; the Witchwarper paradox Gap Influenced; the Drift feats; the
-feats Triune's Chosen, Damoritosh's Claw and Damoritosh's Grip; and the spell
-Forge Drift Beacon, to the extent the notice reserves those terms. Each pack
-README MUST list the entries it drops.
+using a Starfinder denylist, `reserved/sf2e.txt`, together with Pathfinder's
+`reserved/pf2e.txt` for the planes and afterlife the two games share. The
+denylist MUST be drawn from the Reserved Material notice of the books
+concerned, with its source recorded in the pack READMEs. Entries named after
+reserved material MUST be dropped, as in the PF2E pack, and so must an entry
+whose rule cannot keep its meaning once the phrase naming the setting is taken
+out. Against Foundry's data at `6b1bc5fd0` this drops, from Player Core, the
+Drift feats, the Damoritosh feats and the Starfinder Field Agent archetype,
+among others. Each pack README MUST list the entries it drops.
 
 #### Scenario: Drift feat
 
