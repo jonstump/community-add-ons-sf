@@ -87,8 +87,7 @@ and the table - not the sheet - is the authority on house rules and edge cases.
 
 **Choice**: Catalog picks store `{_ref, _source, _per}`.
 **Rationale**: Errata in a pack reach every character. The cost is that entry
-ids become permanent public identifiers (SPEC-0002 "Pack-Wide Unique Permanent
-Ids").
+ids become permanent public identifiers (SPEC-0002 "Unique Permanent Ids").
 
 ### Every repository sheet ships a phone layout
 

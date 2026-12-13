@@ -77,13 +77,19 @@ Every pack here has its sheet here, so the check covers all of them today.
 - Warning instead of failing: discovery showed all packs already comply, so
   the strict form costs nothing now.
 
-### Pack-wide id uniqueness enforced by the build, not only by converters
+### Id uniqueness per content file, enforced by the build
 
-**Choice**: Collect `_id`s across all of a pack's content files and fail on a
-repeat.
-**Rationale**: A character stores only the id; two entries sharing one would
-make a pick ambiguous. Converters already avoid collisions, but a new or forked
-converter is exactly where this would slip.
+**Choice**: Fail on an `_id` repeated within one content file. Ids may repeat
+across content types and across packs.
+**Rationale**: Grimoire keys an entry by pack, content type and id, so only a
+repeat inside one file is ambiguous.
+
+**History**: This spec first collected `_id`s across all of a pack's content
+files, and SPEC-0003 extended that to every pack sharing a `schema_id`. Upstream
+commit `157ed46` (merged in upstream PR 46, synced to the fork in PR 82) dropped
+both checks. They made valid packs fail, such as a homebrew pack that replaces
+an SRD spell. Converters still keep their own namespaces; the build no longer
+enforces them.
 
 ### One book, one licence, rules text only
 
@@ -130,7 +136,7 @@ flowchart LR
     P["content-packs/&lt;pack_id&gt;/<br/>&lt;type&gt;.json"]
     MT["_meta.json<br/>(hand-maintained)"]
     S["character-sheets/&lt;schema_id&gt;/<br/>&lt;schema_id&gt;.json<br/>content_types"]
-    B["scripts/build_index.py<br/>schema, ids, pack-wide ids,<br/>declared types + properties"]
+    B["scripts/build_index.py<br/>schema, ids unique per file,<br/>declared types + properties"]
     I["content-packs/index.json<br/>sha256 + bytes per file"]
     G["Grimoire<br/>admin installs server-wide<br/>indexes entries against sheet"]
     U --> C --> P
@@ -152,7 +158,7 @@ sequenceDiagram
     B->>S: load content_types (NEW, skipped if not in repo)
     loop each content file
         B->>F: array of objects, non-empty _id
-        B->>B: _id not seen in any earlier file (NEW: pack-wide)
+        B->>B: _id not seen earlier in this file
         B->>S: type declared, properties declared (NEW)
     end
     B->>B: record sha256 + bytes per file in index
@@ -189,9 +195,10 @@ Rollback: revert the build change; the packs themselves do not change.
 
 - Should converters share one JSON output format (indentation), or is
   determinism per converter enough? Default: per converter, unchanged.
-- Should the Foundry converter's reserved-material denylist live in a data file
-  per setting rather than in code, so the SF2E pack can add a Starfinder list
-  without forking the logic? Decide in the SF2E spec.
+- ~~Should the Foundry converter's reserved-material denylist live in a data file
+  per setting rather than in code?~~ Resolved in SPEC-0003: one data file per
+  game under `reserved/`. Upstream later made the denylist a `Reserved` class
+  that a game may build from several files (Starfinder reads Pathfinder's too).
 
 ## Clarification Log
 

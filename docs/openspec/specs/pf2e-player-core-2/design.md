@@ -12,16 +12,22 @@ store a character.
 
 - it takes a system and a map of books to packs;
 - it claims ids for every book in one shared namespace;
-- it fails the build on duplicate ids across packs for the same sheet.
+- it filters Reserved Material through a `Reserved` class built from each game's term files.
+
+The build no longer checks ids across packs: upstream commit `157ed46`, synced
+in PR 82, dropped that check, because Grimoire keys an entry by pack, content
+type and id.
 
 The Starfinder packs proved the multi-book path. For Pathfinder, the map has
 so far held only Player Core.
 
-A dry run on 2026-12-08 against a local Foundry sparse checkout (commit
-`6b1bc5fd0`) built Player Core 2 with the current code:
+A dry run on 2026-12-13, with the converter synced from upstream, against a
+local Foundry sparse checkout (commit `6b1bc5fd0`) built Player Core 2 with no
+code change beyond the books map:
 
-- 1,419 entries;
-- one entry dropped as Reserved Material (Boneyard's Call);
+- 1,416 entries;
+- four entries left out as Reserved Material (Boneyard's Call, Duskwalker
+  Lore, Stormtossed Tengu, Astral Projection);
 - 11 type-suffixed ids from name clashes with Player Core, with no Player
   Core id changed.
 
@@ -73,8 +79,9 @@ the id contract.
 warning that its ids may differ from a combined build.
 
 **Rationale**: Building one book is useful while developing. The risk is
-committing its output, which the byte-identical gate and the duplicate-id
-check would both expose. A warning costs nothing and keeps the Starfinder
+committing its output. The byte-identical gate would expose a shifted id in
+Player Core; nothing automated would catch one in Player Core 2, so the
+warning and review of the diff carry that. A warning costs nothing and keeps the Starfinder
 workflow unchanged.
 
 **Alternatives considered**:
@@ -136,7 +143,7 @@ sequenceDiagram
     C->>P1: rewrite content files (must be byte-identical)
     C->>P2: write content files
     M->>B: build indexes
-    B->>B: ids unique per schema_id pathfinder-2e
+    B->>B: ids unique within each content file
     B-->>M: index.json + digests
 ```
 
@@ -147,7 +154,7 @@ sequenceDiagram
   Core is unaffected. Ids already in Player Core 2 stay put unless Foundry
   renames the item.
 - **A later book is inserted before Player Core 2 in the map.** → ADR-0005 and
-  the README require appending. The duplicate-id check and the review of the
+  the README require appending. The byte-identical gate and the review of the
   regenerated diff would show shifted ids.
 - **Setting names that the denylist misses** (Player Core 2 deities, ancestry
   homelands). → A manual review before publication, with additions gated on

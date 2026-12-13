@@ -22,22 +22,29 @@ covers.
 
 A dry run on 2026-12-13, against the Foundry checkout at `6b1bc5fd0`
 (2026-12-02), appended *Starfinder Galactic Ancestries* to the `sf2e` books
-map. Nothing else changed:
+map. Nothing else changed. The counts are from the converter as synced from
+upstream in PR 82; the fork's earlier converter gave 188 heritages and 786
+feats:
 
 | Type | Foundry ORC items | Pack entries |
 |---|---|---|
 | Ancestry | 28 | 28 |
-| Heritage | 190 | 188 |
+| Heritage | 190 | 187 |
 | Feature (ancestry features) | 28 | 28 |
-| Feat | 792 | 786 |
+| Feat | 792 | 783 |
 
 - **Ancestries.** The 28 ancestries run from Bantrid to Worlanisi. They
   include Starfinder's versions of the dwarf, elf, gnome, goblin, halfling,
   leshy and orc.
-- **Dropped entries.** The existing denylist dropped eight entries, each on a
-  setting term: the heritages Gap-Touched and Drift Delver Gnome, and the
-  feats Meyel's Tailspin, Warblood of Damoritosh, Close the Gap, Veskarium
-  Logistics Specialist, Swarm Tactician and Recite Gap History.
+- **Dropped entries.** The existing filter left out twelve entries:
+  - named after a setting term: the heritages Gap-Touched and Drift Delver
+    Gnome, and the feats Meyel's Tailspin, Warblood of Damoritosh, Close the
+    Gap, Veskarium Logistics Specialist, Swarm Tactician, Recite Gap History
+    and Torag's Protection (Torag, a deity on the Pathfinder list, which
+    Starfinder now reads too);
+  - a rule the setting scopes: the heritage Ancient Izalguun and the feat
+    Fading Presence, both on the Gap;
+  - requiring one of those: the feat Ancient Izalguun Engineering.
 - **Existing packs.** `sf2e-player-core` and `sf2e-tech-core` regenerated
   byte-identical.
 - **Id clashes.** Only two ids took a type suffix: `prehensile-tail-feature`
@@ -134,7 +141,7 @@ The details:
 * Good, because each pack's attribution matches exactly one book, and a
   server installs only the books its table uses.
 * Bad, because the denylist grows with each book and needs a careful read.
-  Galactic Ancestries has 1,030 entries to read, more than either core book.
+  Galactic Ancestries has 1,026 entries to read, more than either core book.
 * Bad, because a denylist term added for this book can also match text in an
   existing pack. That breaks the byte-identical gate, and the change has to
   be reviewed on its own.
@@ -147,8 +154,8 @@ The details:
 * The combined SF2E run regenerates `sf2e-player-core` and `sf2e-tech-core`
   byte-identical. Any difference is listed and caused only by a denylist
   addition.
-* `scripts/build_index.py` passes, including its check that ids are unique
-  across packs with the same `schema_id`.
+* `scripts/build_index.py` passes. It checks ids only within a content file,
+  so the combined build and the byte-identical gate are what keep ids stable.
 * The `sf2e-galactic-ancestries` README lists the dropped entries and the
   denylist terms added for the book.
 * The pack holds only the types the book has, with no empty files.
@@ -195,7 +202,7 @@ flowchart LR
     C -->|"book 3: Galactic Ancestries"| P3["sf2e-galactic-ancestries<br/>(new: ancestry, heritage,<br/>feature, feat)"]
     C -.->|"later, appended in order"| PN["later SF2E rulebooks"]
     P1 & P2 & P3 & PN -->|"schema_id"| S["starfinder-2e sheet<br/>(unchanged)"]
-    B["build_index.py<br/>ids unique per schema_id"] -.->|validates| P1 & P2 & P3 & PN
+    B["build_index.py<br/>ids unique per file"] -.->|validates| P1 & P2 & P3 & PN
 ```
 
 ## More Information
@@ -218,3 +225,8 @@ flowchart LR
   attribution is copied from its book's ORC notice, not from Foundry.
 * **Governs:** a spec to come for `sf2e-galactic-ancestries`, which can follow
   SPEC-0009's shape.
+* **Updated 2026-12-13** after the upstream sync (PR 82): the dry-run counts
+  and dropped entries above are from the synced converter, which reads
+  `reserved/pf2e.txt` as well as `reserved/sf2e.txt` for Starfinder and keeps a
+  rule sentence by taking out only the phrase naming the setting. Upstream also
+  dropped the build's cross-pack id check. The decision is unchanged.

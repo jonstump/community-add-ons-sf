@@ -41,7 +41,7 @@ Facts established before drafting, from a sparse checkout of
 
 `pathfinder-2e` is the model: 87 fields, 38 computed values, seven content
 types, a 4-tab desktop and 8-tab phone layout. `import_pf2e.py` differs by game
-in five places: the `packs/pf2e` path, `BOOK`, `TRADITIONS`, the `RESERVED`
+in five places (as first written): the `packs/pf2e` path, `BOOK`, `TRADITIONS`, the `RESERVED`
 regex and the output pack directory (plus the skill list).
 
 ## Goals / Non-Goals
@@ -105,10 +105,17 @@ check across packs with the same `schema_id`.
 sheet; an id appearing in both would make a stored reference ambiguous. The
 check is cheap and generalizes to any game with several packs.
 
+**Superseded in part (2026-12-13)**: Upstream commit `157ed46` dropped the build
+check. Grimoire keys an entry by pack, content type and id, so the same id in two
+packs is not ambiguous, and the check made valid homebrew packs fail. The
+converter keeps its one namespace per run.
+
 ### Follow the PF2E pack on setting material
 
 **Choice**: Drop entries named after reserved setting material, strip
-sentences naming it, and list dropped entries in each README. The Starfinder
+sentences naming it, and list dropped entries in each README. *(Since upstream
+PR 46: a sentence that states a rule loses only the phrase naming the setting;
+an entry whose rule the setting scopes is left out instead.)* The Starfinder
 denylist is taken from the books' Reserved Material notice.
 **Rationale**: It matches the existing pack's conservative reading, and
 `allow_freeform` on every catalog field means a player can still add a dropped
@@ -157,7 +164,7 @@ flowchart LR
     S["character-sheets/starfinder-2e<br/>.json .html .css .mobile.*"]
     K2 -. schema_id .-> S
     K3 -. schema_id .-> S
-    B["build_index.py<br/>+ cross-pack id check"]
+    B["build_index.py<br/>ids unique per file"]
     K2 --> B
     K3 --> B
     S --> B
@@ -178,7 +185,7 @@ sequenceDiagram
     M->>C: Run --system sf2e for Player Core and Tech Core
     C-->>M: sf2e-player-core, sf2e-tech-core + dropped-entry lists
     M->>B: build_index.py
-    B-->>M: indexes written; pack-wide and cross-pack ids clean
+    B-->>M: indexes written; ids unique per file
 ```
 
 ## Risks / Trade-offs
