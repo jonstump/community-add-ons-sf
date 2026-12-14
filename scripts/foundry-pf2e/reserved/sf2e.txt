@@ -48,3 +48,54 @@ Starfinder
 Song of the Spheres
 # a species of the setting, named in one Technomancer feat's title alone
 Tashtari\w*
+# --- added for the Starfinder Galactic Ancestries review (issue #93) ---
+# Governing: ADR-0006, SPEC-0010 REQ "Rules Text Only Under Reserved Material"
+# planets, moons and places the book names
+Apostae
+Izalraan
+Nchak\w*
+Rodnarth\w*
+Triaxus
+Triaxian
+Sovyrian
+Krethiskar
+Oeddertchonk
+Hibb
+Pabaq
+Vaaranas
+Vesk Prime
+Tabrid Minor
+Gadrath\w*
+Jonid
+Hryngar
+Proudhome
+Maratan
+# peoples, cultures and factions
+Szandite
+Reivolan
+Vorlathi
+Ksarik\w*
+Hylki
+Patagi
+Quoia
+Damai
+Enhoitra
+Bumalla
+Gengen
+Ivairan
+Zabanii
+Ukara
+Vali
+Asanan
+Azrinaran
+Roavisha
+Volosian
+Suskillon
+Marixan
+Doyenate
+Aurum Authority
+# deities, and the eldritch godling the Newborn
+Yaraesa
+Kadrical
+Hylax\w*
+Newborn

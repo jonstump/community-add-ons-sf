@@ -1,0 +1,1274 @@
+[
+ {
+  "_id": "acid-quake-fonqugon",
+  "name": "Acid Quake Fonqugon",
+  "ancestry": "Fonqugon",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Exposure to these toxins has wiped out countless species, though some mutate and adapt to resist them—or to sense the earthquakes that cause them.\n\nAs an acid quake fonqugon, you're especially attuned to the ground around you and can withstand mild corrosives. You gain imprecise tremorsense with a range of 15 feet and acid resistance equal to half your level (minimum 1)."
+ },
+ {
+  "_id": "ambassador-brenneri",
+  "name": "Ambassador Brenneri",
+  "ancestry": "Brenneri",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Diplomacy. If you would automatically become trained in Diplomacy (from your background or class, for example), you instead become trained in a skill of your choice.\n\nAs an ambassador, you learned how to work in close partnership with your allies. You train one non-minion willing ally to be your ambassador partner by spending 1 week of downtime training with them. You can have only one ambassador partner at a time. If you a train a new ambassador partner, they replace your previous ambassador partner. You and your ambassador partner gain the Pardon Me action.\n\nSFS Note: Ambassador brenneri may choose a party member to be their ambassador partner at the start of a scenario as if they had previously spent 1 week of downtime training them."
+ },
+ {
+  "_id": "ambassador-formian",
+  "name": "Ambassador Formian",
+  "ancestry": "Formian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You were trained in the tradition of the ancient formian ambassadors whose great and tremendous effort unified the Colonies.\n\nAs an ambassador formian, you become trained in Society. If you would automatically become trained in Society (such as from your background or class, for example), you instead become trained in another skill of your choice. Additionally, if you roll a success on a Perception check to Sense Motive, you get a critical success instead."
+ },
+ {
+  "_id": "ancestors-armor-osharu",
+  "name": "Ancestor's Armor Osharu",
+  "ancestry": "Osharu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your Armplates function like commercial dermal plating augmentation, except they are a permanent part of your body, don't have the tech trait, and don't take an augmentation slot. You can spend credits to upgrade your armplates as if they were dermal plating. You also gain the Shield Block general feat."
+ },
+ {
+  "_id": "ascendant-psychic-lashunta",
+  "name": "Ascendant Psychic Lashunta",
+  "ancestry": "Lashunta",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Increase the range of your limited telepathy to 120 feet. If your class grants you spellcasting, innate spells you gain from an ancestry feat use the spellcasting tradition, key attribute modifier, spell attack modifier, and spell DC granted by your class."
+ },
+ {
+  "_id": "bioluminescent-brenneri",
+  "name": "Bioluminescent Brenneri",
+  "ancestry": "Brenneri",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Other life in these caves, such as the winged murzzilats, barrel through the tight spaces at incredible speed. Injury from unintended collisions is so common that many beings who live in the chasms have evolved to emit light as a warning.\n\nYour fur is made up of specialized fibers that absorb light from fluorescent algae. You can make your fur glow with bioluminescence or pat it down to stop glowing with an Interact action. When you glow, you shed bright light in a 20-foot radius (and dim light for the next 20 feet).\n\nYou are not Off-Guard while in water, and you don't take the usual penalties for using a bludgeoning or slashing melee weapon in water, or to ranged attacks made underwater or against an underwater enemy."
+ },
+ {
+  "_id": "biotech-android",
+  "name": "Biotech Android",
+  "ancestry": "Android",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You don't gain the attribute flaw to Charisma but instead gain a flaw to Constitution. You become trained in Nature and gain the Train Animal skill feat."
+ },
+ {
+  "_id": "black-hole-novian",
+  "name": "Black Hole Novian",
+  "ancestry": "Novian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain darkvision and the Absorb Light action."
+ },
+ {
+  "_id": "bloodfilter-orocoran",
+  "name": "Bloodfilter Orocoran",
+  "ancestry": "Orocoran",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Fast Recovery general feat and the Siphon Poison ability."
+ },
+ {
+  "_id": "bouncy-orb-bantrid",
+  "name": "Bouncy Orb Bantrid",
+  "ancestry": "Bantrid",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You take no fall damage, regardless of the distance you fall."
+ },
+ {
+  "_id": "bright-novian",
+  "name": "Bright Novian",
+  "ancestry": "Novian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You shed bright light in a 60-foot radius, rather than a 20-foot radius, and dim light for the next 60 feet, rather than the next 20 feet. You gain the Concentrate Light action."
+ },
+ {
+  "_id": "brightsheen-gfolian",
+  "name": "Brightsheen G'folian",
+  "ancestry": "G'folian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "This quality comes from a ditty history of constant travel during daytime hours under the sun of your home world. You gain the Dazzling Shell reaction."
+ },
+ {
+  "_id": "brilliant-mien-ijtikri",
+  "name": "Brilliant Mien Ijtikri",
+  "ancestry": "Ijtikri",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're trained in Intimidation. If you would automatically become trained in Intimidation (from your background or class, for example), you instead become trained in another skill of your choice. While in bright light, you can Demoralize by redirecting light at your foes. When you do, Demoralize loses the auditory trait and gains the visual trait, and you don't take a penalty if the creature doesn't understand your language. If you have another ability that lets you ignore the penalty for not sharing a language (such as the Intimidating Glare skill feat) and are in normal or bright light, you instead increase the range of Demoralize to 40 feet."
+ },
+ {
+  "_id": "builder-formian",
+  "name": "Builder Formian",
+  "ancestry": "Formian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can comfortably form structures out of whatever material the environment is made of, such as dirt, stone, or wood, but might have also learned from other societies and their building techniques and materials to innovate upon formian architecture.\n\nAs a builder formian, you become trained in Crafting. If you would automatically become trained in Crafting (such as from your background or class, for example), you instead become trained in another skill of your choice. You also have a burrow Speed of 5 feet. If you take the Burrowing Specialist feat, your burrow Speed increases to 20 feet."
+ },
+ {
+  "_id": "canopy-crawler-osharu",
+  "name": "Canopy Crawler Osharu",
+  "ancestry": "Osharu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Athletics. If you would automatically become trained in Athletics (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Climbing Specialist (25 feet) feat."
+ },
+ {
+  "_id": "caravan-cousin-halfling",
+  "name": "Caravan Cousin Halfling",
+  "ancestry": "Halfling",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Diplomacy. If you would automatically become trained in Diplomacy (from your background or class, for example), you instead become trained in a skill of your choice. You gain the Bargain Hunter feat and a +1 status bonus to Diplomacy checks to Earn Income."
+ },
+ {
+  "_id": "cataclyst-human",
+  "name": "Cataclyst Human",
+  "ancestry": "Human",
+  "rarity": "Common",
+  "traits": "",
+  "description": "The circumstance bonus to initiative rolls you gain when you or an ally uses the Scout exploration activity is +2 instead of +1. When you roll initiative, you can Stand or Step as a reaction."
+ },
+ {
+  "_id": "citadel-dwarf",
+  "name": "Citadel Dwarf",
+  "ancestry": "Dwarf",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Survival. If you would automatically become trained in Survival (from your background or class, for example), you instead become trained in a skill of your choice. When you critically succeed at a Survival check to Earn Income by mining, you uncover a vein of highly valuable minerals. The next time you use Survival to Earn Income in the same location, you treat the task level as 1 higher. If you're a master in Survival, you treat the task level as 2 higher, and if you're legendary in Survival, you treat the task level as 4 higher. The DC for the task remains the same."
+ },
+ {
+  "_id": "city-kin-copaxi",
+  "name": "City Kin Copaxi",
+  "ancestry": "Copaxi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Due to governmental oversight and strict regulations, most city kin copaxis don't adapt to new roles more than once or twice over the course of their entire lives, despite their ability to dramatically change nearly every facet of their body and self over time.\n\nAs a city kin, you're accustomed to a crowded life of hard, collaborative work in an urban environment. You become trained in a Lore skill associated with your profession, such as Cooking Lore. If you would automatically become trained in that Lore (from your background or class, for example), you instead become trained in a more specific Lore associated with your skill (such as Knife Lore for a chef). You gain a +2 circumstance bonus to Diplomacy checks to Make an Impression or Request something from someone in your profession."
+ },
+ {
+  "_id": "citywrought-gfolian",
+  "name": "Citywrought G'folian",
+  "ancestry": "G'folian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Society. If you would automatically become trained in Society (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Blend In skill feat."
+ },
+ {
+  "_id": "clan-kindred-orc",
+  "name": "Clan Kindred Orc",
+  "ancestry": "Orc",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Dwarven Lore feat, learn Dwarven as an additional language, and gain the Clan Crystal dwarven ancestry feature. In addition, when you gain an ancestry feat, you can choose from dwarf and orc feats in addition to those from other sources."
+ },
+ {
+  "_id": "clawed-brenneri",
+  "name": "Clawed Brenneri",
+  "ancestry": "Brenneri",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can pry open oysters or crabs with ease, and your claws are robust enough to serve as a natural defense.\n\nAdditionally, you become trained in Athletics. If you would automatically become trained in Athletics (from your background or class, for example), you instead become trained in a skill of your choice. You gain a +1 circumstance bonus on Athletics checks to Force Open, and you gain the Ancestral Unarmed Attack (claw, 1d6 slashing [agile, finesse, unarmed], brawling weapon group) ancestry feat."
+ },
+ {
+  "_id": "countershade-crest-ijtikri",
+  "name": "Countershade Crest Ijtikri",
+  "ancestry": "Ijtikri",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your swim Speed increases to 20 feet, and you gain the amphibious trait, enabling you to breathe in water and air."
+ },
+ {
+  "_id": "court-of-dance-moyishuu",
+  "name": "Court of Dance Moyishuu",
+  "ancestry": "Moyishuu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your nature is expressed primarily by movement, and you can seem aloof to many outsiders as you focus more on your movements than on those around you.\n\nYou become trained in Acrobatics. If you would automatically become trained in Acrobatics (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Crowd Surfing skill feat. Additionally, once per day, you can temporarily attune your soulfeel to joy for 1 minute as a free action that has the concentrate trait."
+ },
+ {
+  "_id": "court-of-fields-moyishuu",
+  "name": "Court of Fields Moyishuu",
+  "ancestry": "Moyishuu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Diplomacy. If you would automatically become trained in Diplomacy (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Group Impression skill feat. Additionally, once per day, you can temporarily attune your soulfeel to wonder for 1 minute as a free action that has the concentrate trait."
+ },
+ {
+  "_id": "court-of-flames-moyishuu",
+  "name": "Court of Flames Moyishuu",
+  "ancestry": "Moyishuu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Intimidation. If you would automatically become trained in Intimidation (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Quick Coercion skill feat. Additionally, once per day, you can temporarily attune your soulfeel to fury for 1 minute as a free action that has the concentrate trait."
+ },
+ {
+  "_id": "court-of-song-moyishuu",
+  "name": "Court of Song Moyishuu",
+  "ancestry": "Moyishuu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Performance. If you would automatically become trained in Performance (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Impressive Performance skill feat. Additionally, once per day, you can temporarily attune your soulfeel to sorrow for 1 minute as a free action that has the concentrate trait."
+ },
+ {
+  "_id": "covert-observer-barathu",
+  "name": "Covert Observer Barathu",
+  "ancestry": "Barathu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can modify the shape of your body as well as genetically modify its composition to blend in with the natural surroundings of those you seek to observer.\n\nYou become trained in Stealth. If you would automatically become trained in Stealth (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Quiet Allies skill feat (even if you don't meet the feat's prerequisites). You can spend 10 minutes modifying the shape and color of your body to gain a +2 circumstance bonus to Stealth while using the Avoid Notice exploration activity in that environment (this bonus applies to initiative rolls with Stealth if you're Avoiding Notice at the start of an encounter)."
+ },
+ {
+  "_id": "crystal-carapace-urog",
+  "name": "Crystal Carapace Urog",
+  "ancestry": "Urog",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your shell counts as light armor in the ceramic armor group that grants a +2 item bonus to AC, a Dex Cap of +2, a check penalty of –1, and has the archaic, comfort, and flexible traits. The resistance granted by Armor Specialization is electricity. You can wear a Flight Suit, but you can't wear other armor. You can't install armor upgrades. You gain the trained proficiency rank in this armor."
+ },
+ {
+  "_id": "crystal-crown-ijtikri",
+  "name": "Crystal Crown Ijtikri",
+  "ancestry": "Ijtikri",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Additional Lore feat for a Lore skill related to the terrain where your mantle formed (such as Ocean Lore or Forest Lore). You can also ask questions of, receive answers from, and use the Diplomacy skill with animals native to that terrain (as determined by the GM)."
+ },
+ {
+  "_id": "deepmarsh-osharu",
+  "name": "Deepmarsh Osharu",
+  "ancestry": "Osharu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Survival. If you would automatically become trained in Survival (from your background or class, for example), you instead become trained in another skill of your choice. You also gain poison resistance equal to half your level (minimum 1)."
+ },
+ {
+  "_id": "dense-novian",
+  "name": "Dense Novian",
+  "ancestry": "Novian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a +2 circumstance bonus to your Fortitude and Reflex DCs against attempts to Reposition, Shove, or Trip you. This bonus also applies to saving throws against spells or effects that attempt to force you to move or knock you Prone. In addition, if any effect would force you to move 10 feet or more, you're moved only half the distance."
+ },
+ {
+  "_id": "doomsayer-kasatha",
+  "name": "Doomsayer Kasatha",
+  "ancestry": "Kasatha",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Doomsayer's Litany reaction."
+ },
+ {
+  "_id": "ductsneak-halfling",
+  "name": "Ductsneak Halfling",
+  "ancestry": "Halfling",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Acrobatics. If you would automatically become trained in Acrobatics (from your background or class, for example), you instead become trained in a skill of your choice. You gain the Quick Squeeze skill feat. Additionally, you don't take a penalty for not using a crowbar to Force Open a panel, grate, or similar impediment to enter a space that a Medium creature would need to squeeze inside to enter."
+ },
+ {
+  "_id": "electronica-android",
+  "name": "Electronica Android",
+  "ancestry": "Android",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain an attribute boost to Charisma instead of Intelligence and an attribute flaw to Wisdom instead of Charisma. You're trained in Performance.\n\nWhen you use an action with the linguistic trait, you can attempt to communicate using music instead of language, losing the linguistic trait and gaining the emotion trait if the action didn't already have that trait. You can only convey simple feelings or responses when communicating in this way."
+ },
+ {
+  "_id": "emeritus-trox",
+  "name": "Emeritus Trox",
+  "ancestry": "Trox",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're trained in a skill of your choice that has the Recall Knowledge action. When you attempt a check in a Lore skill you're untrained in, treat your level as your proficiency bonus."
+ },
+ {
+  "_id": "enshrined-vesk",
+  "name": "Enshrined Vesk",
+  "ancestry": "Vesk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the construct trait. You don't need to eat, drink, or breathe. You always have basic environmental protections. You don't need to sleep, but you still need a daily period of rest. During this period of rest, you must enter a meditative conclave with your assembly of souls for 2 hours, which is similar to sleeping as you're still unaware of your surroundings, but you don't take any other penalties for being Unconscious. Much like with sleeping, if you go too long without entering your meditative state, you become Fatigued and can't recover until you enter your meditative state for 2 hours."
+ },
+ {
+  "_id": "faith-converted-urog",
+  "name": "Faith Converted Urog",
+  "ancestry": "Urog",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Religion (or another skill of your choice if you're already trained in Religion) and gain the Student of the Canon feat. You also gain a +1 circumstance bonus to Learn a Spell."
+ },
+ {
+  "_id": "fidgeter-skittermander",
+  "name": "Fidgeter Skittermander",
+  "ancestry": "Skittermander",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your background might include a specific quirk you can't stop doing or a need to pace around during even the most serious moments. Some might find you off-putting or annoying, but most have come to accept you for who you are.\n\nYou gain the Fidget reaction."
+ },
+ {
+  "_id": "field-researcher-urog",
+  "name": "Field Researcher Urog",
+  "ancestry": "Urog",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can Subsist in any atmospheric environment. You're never Fatigued or at risk of dying from a lack of food regardless of your result.\n\nIn addition, your silicon biology allows you to survive in inhospitable temperatures. Environmental effects are one step less extreme for you (incredible becomes extreme, extreme becomes severe, and so on)."
+ },
+ {
+  "_id": "fierce-ysoki",
+  "name": "Fierce Ysoki",
+  "ancestry": "Ysoki",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain an attribute boost to Strength instead of Dexterity and an attribute flaw to Dexterity instead of Strength. You gain 8 Hit Points from your ancestry instead of 6. Your jaws unarmed attack deals 1d8 piercing, is in the brawling group, and has the grapple and unarmed traits instead."
+ },
+ {
+  "_id": "fire-flood-fonqugon",
+  "name": "Fire Flood Fonqugon",
+  "ancestry": "Fonqugon",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain 8 Hit Points from your ancestry instead of 6, and you gain fire resistance equal to half your level (minimum 1)."
+ },
+ {
+  "_id": "fluffy-skittermander",
+  "name": "Fluffy Skittermander",
+  "ancestry": "Skittermander",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your long, fast-growing fur can be groomed to cool or insulate your body.\n\nYour winter coat gives you cold resistance equal to half your level (minimum 1), and you treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).\n\nYour summer coat gives you fire resistance equal to half your level (minimum 1), and you treat all environmental heat effects as if they were one step less extreme.\n\nYou can shed or grow a new coat as part of your daily preparations."
+ },
+ {
+  "_id": "fork-tongued-vesk",
+  "name": "Fork-tongued Vesk",
+  "ancestry": "Vesk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You have a +1 circumstance bonus to saving throws against disease and poison. You're immune to the poison damage caused by the jaws attack of fork-tongued vesk. You gain a venomous jaws unarmed attack that deals 1d4 poison damage and has the grapple and unarmed traits. On a critical hit, the target takes persistent poison damage equal to the number of weapon damage dice. This attack doesn't have a weapon group or critical specialization effect."
+ },
+ {
+  "_id": "fortified-trox",
+  "name": "Fortified Trox",
+  "ancestry": "Trox",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your chitinous plates are medium armor in the plate armor group that grant a +4 item bonus to AC, with a Dex cap of +1, a check penalty of –2, and a Strength threshold of +3, and have the analog, comfort, and exposed traits. You're trained in your chitinous plates. You can wear a flight suit over your exoskeleton, but you can't wear other armor. You can etch armor runes onto your chitinous plates, but you can't install armor upgrades."
+ },
+ {
+  "_id": "fortunaut-worlanisi",
+  "name": "Fortunaut Worlanisi",
+  "ancestry": "Worlanisi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "It's no secret that having one of the luckiest people in the galaxy around can be good for business, and you've learned how to use that to your advantage when you find yourself somewhere new. You're trained in Diplomacy. If you would automatically become trained in Diplomacy (from your background or class, for example), you instead become trained in another skill of your choice. You also gain the Hobnobber skill feat."
+ },
+ {
+  "_id": "frilled-vesk",
+  "name": "Frilled Vesk",
+  "ancestry": "Vesk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can deploy colorful neck frills to intimidate your rivals and regulate your body temperature.\n\nYou become trained in Intimidation. If you would automatically become trained in Intimidation (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Intimidating Glare skill feat, allowing you to use your neck frill to Demoralize your foes. You treat environmental heat effects as if they were one step less extreme (incredible heat becomes extreme, extreme head becomes severe, and so on)."
+ },
+ {
+  "_id": "fullbright-shirren",
+  "name": "Fullbright Shirren",
+  "ancestry": "Shirren",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You only have to rest for 6 hours to gain the full benefit of an 8-hour rest. In addition, you're resistant to the effects of fatigue; you gain a +1 circumstance bonus to saving throws against effects that would make you Drained, Enfeebled, or Fatigued."
+ },
+ {
+  "_id": "galactic-wanderer-barathu",
+  "name": "Galactic Wanderer Barathu",
+  "ancestry": "Barathu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "The wonders of the universe called to you early in life, beckoning you to leave the confines of terrestrial spheres and travel the galaxy instead. As a young barathu, you spent much of your time exploring the vastness of space, seeking out celestial bodies and learning about the flora and fauna that had adapted to live within them.\n\nYou gain the cosmic trait, and in areas of zero gravity, your fly Speed increases by 10. Additionally, you gain the Living Capsule action when in a zero-gravity environment."
+ },
+ {
+  "_id": "gallant-skittermander",
+  "name": "Gallant Skittermander",
+  "ancestry": "Skittermander",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Not everyone feels safe sticking up for themself, but they know that you're someone they can lean on to help. Maybe you are the oldest of your siblings or just loved to spend your childhood getting into scraps. Perhaps you've found yourself bulking up by exercising daily at the gym. No matter how you come by it, your athletic prowess has found you often sticking up for others, especially other skittermanders, so frequently that it affected your growth. These continuously occurring conflicts have triggered a recessive trait, causing you to grow to twice the size of a standard skittermander.\n\nYou gain a bonus to Strength instead of Dexterity, are Medium sized, and are trained in Athletics. If you would automatically become trained in Athletics (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Titan Wrestler skill feat."
+ },
+ {
+  "_id": "genetic-pioneer-lashunta",
+  "name": "Genetic Pioneer Lashunta",
+  "ancestry": "Lashunta",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You increase the number of augmentations you can implant in your body by 2.\n\nYou become trained in Medicine. If you would automatically become trained in Medicine (such as from your background or class, for example), you instead become trained in another skill of your choice. If you have master or legendary proficiency rank in Medicine, you can Implant your own Augmentations and reduce the time it takes to Implant Augmentation to 10 minutes per item level of the augmentation. For the purposes of prerequisites, you have the unbound lashunta heritage."
+ },
+ {
+  "_id": "genetically-unstable-barathu",
+  "name": "Genetically Unstable Barathu",
+  "ancestry": "Barathu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "While you've gained plenty of knowledge, it came with a price. Through decades of modification, the sequencing of your genetic code has broken down and become unstable. You're more transparent than most barathus, resembling an ooze-like creature.\n\nYou gain the Become Ooze action."
+ },
+ {
+  "_id": "glowsilk-lashunta",
+  "name": "Glowsilk Lashunta",
+  "ancestry": "Lashunta",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Survival and gain the Urban Survivalist skill feat. If you would automatically become trained in Survival (such as from your background or class, for example), you instead become trained in another skill of your choice. You gain a +1 circumstance bonus to saving throws against poison. This bonus increases to +2 for saving throws against a fungal poison."
+ },
+ {
+  "_id": "gold-blooded-madrosarai",
+  "name": "Gold-Blooded Madrosarai",
+  "ancestry": "Madrosarai",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Intimidation. If you would automatically become trained in Intimidation (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Group Coercion skill feat. If you roll a critical failure on an Intimidation check to Coerce a humanoid, you get a failure instead."
+ },
+ {
+  "_id": "green-warden-kasatha",
+  "name": "Green Warden Kasatha",
+  "ancestry": "Kasatha",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're trained in Nature and Life Science Lore. You ignore difficult terrain caused by vegetation (such as a brush, jungle, or undergrowth)."
+ },
+ {
+  "_id": "grumpy-skittermander",
+  "name": "Grumpy Skittermander",
+  "ancestry": "Skittermander",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Intimidation. If you would automatically become trained in Intimidation (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Intimidating Glare skill feat."
+ },
+ {
+  "_id": "hardy-leshy",
+  "name": "Hardy Leshy",
+  "ancestry": "Leshy",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Toughness feat. You treat environmental cold and heat effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on). You can go without food or water for twice as long as a typical creature can go without food or water, and you can go without sunlight for 2 weeks if you're photosynthetic without experiencing ill effects.\n\nHardy leshies are often photosynthetic."
+ },
+ {
+  "_id": "hellforged-android",
+  "name": "Hellforged Android",
+  "ancestry": "Android",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain an attribute boost to Strength instead of Dexterity. You have Hellforged Plates. Hellforged plates are medium armor in the plate armor group that grant a +5 item bonus to AC, has a Dex cap of +0, a check penalty of –3, a Speed penalty of –10 feet, and a Strength value of +3. They have the comfort trait, and you're trained in your Hellforged plates. You can never wear other armor or remove your Hellforged plates. You can etch armor runes onto Hellforged plates."
+ },
+ {
+  "_id": "hollow-leshy",
+  "name": "Hollow Leshy",
+  "ancestry": "Leshy",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your plant body is hollow, including a large open space within your arms that you can use to store objects. Your features might be reminiscent of a hollow-stemmed plant like bamboo or thistle, or you might have hollows protected by a hard plant material like seed shells or the rind of a gourd.\n\nYou gain the Internal Compartment standardized ancestry feat, except you can store up to 1 Bulk in your body, and it only takes 1 action to store an object this way.\n\nHollow leshies are often photosynthetic."
+ },
+ {
+  "_id": "hollow-orb-bantrid",
+  "name": "Hollow Orb Bantrid",
+  "ancestry": "Bantrid",
+  "rarity": "Common",
+  "traits": "",
+  "description": "This caused your foot orb to gain a hollow, lattice-like cell structure that makes it lighter and capable of floating in water.\n\nYou gain a 20-foot swim Speed. While moving atop the surface of any liquid, you have a swim Speed equal to your Speed (or 20 feet, if higher)."
+ },
+ {
+  "_id": "horizon-seeker-vesk",
+  "name": "Horizon Seeker Vesk",
+  "ancestry": "Vesk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can hold one extra hand's worth of equipment with your tail, and you can use your tail to perform Interact actions. Your tail can be paired with another hand when you designate your active hands with the Switch Hands action, and you can wield a shield or weapon in your tail when it's one of your active hands.\n\nAdditionally, you gain a climb Speed equal to your land Speed."
+ },
+ {
+  "_id": "hostless-entu",
+  "name": "Hostless Entu",
+  "ancestry": "Entu Colony",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Tactical Symbiosis action."
+ },
+ {
+  "_id": "hyper-augmented-raxilite",
+  "name": "Hyper-Augmented Raxilite",
+  "ancestry": "Raxilite",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Augmented Body general feat. When you swap the augmentation as though changing out a feat during downtime, you only need to spend 3 days to make the swap."
+ },
+ {
+  "_id": "icesure-gfolian",
+  "name": "Icesure G'folian",
+  "ancestry": "G'folian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain cold resistance equal to half your level (minimum 1). You ignore difficult terrain (but not greater difficult terrain) caused by ice or snow."
+ },
+ {
+  "_id": "industrial-dwarf",
+  "name": "Industrial Dwarf",
+  "ancestry": "Dwarf",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Additional Lore feat for your clan's primary industry (such as Warfare Lore). When you Craft a common item of your level or lower that's associated with this industry, you automatically know the formula and can use the Lore skill in place of Crafting. Your proficiency in this Lore makes you eligible for Crafting skill feat prerequisites, but only while you're interacting with items related to your clan's industry."
+ },
+ {
+  "_id": "industrialist-copaxi",
+  "name": "Industrialist Copaxi",
+  "ancestry": "Copaxi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're trained in Society. If you would automatically become trained in Society (from your background or class, for example), you instead become trained in another skill of your choice. You learn an additional language and gain the Management Material skill feat."
+ },
+ {
+  "_id": "infogriefer-goblin",
+  "name": "Infogriefer Goblin",
+  "ancestry": "Goblin",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Computers. You gain the Battle Gobbing action."
+ },
+ {
+  "_id": "inheritor-copaxi",
+  "name": "Inheritor Copaxi",
+  "ancestry": "Copaxi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "As long as you're conscious, you take no falling damage, regardless of the distance you fall."
+ },
+ {
+  "_id": "inheritor-raxilite",
+  "name": "Inheritor Raxilite",
+  "ancestry": "Raxilite",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Choose a field in which your hero excelled; you gain the feats and proficiencies listed. The options below are the default; your GM might allow other combinations based on the skill feats granted by different backgrounds.\n\nBioengineer: Your hero is a pioneer in bioengineering. They might have made their name working on critical systems like the IMAS or LFAN, or perhaps their innovations center around the living ships that hold cities on Raxil aloft. You become trained in Crafting (or another skill if you're already trained in Crafting), and you gain the Specialty Crafting skill feat in life science.\n\nDaredevil: Your hero is a risk taker; or perhaps they were, if one of their dangerous exploits cost them their life. They might have been an explorer of uncharted planets or an alpha tester for new technology. By following in their footsteps, you've forced your body to adapt to survive in harrowing conditions. You gain the Diehard general feat.\n\nEmissary: Your hero is a famous diplomat, such as one of the first emissaries to establish contact between Raxil and other worlds. You become trained in Society (or another skill if you're already trained in Society), and you gain the Digital Ambassador skill feat.\n\nInterstellar Pilot: Your hero was among the first raxilites to engage in interstellar travel. Like your hero, you enjoy experimenting with your starships to optimize their performance. You become trained in Piloting (or another skill if you're already trained in Piloting), and you gain the Express Driver skill feat.\n\nPhysician: Your hero's work has saved countless lives, whether as a field medic, a hospital founder, or a leader in pharmaceutical development and distribution. You become trained in Medicine (or another skill if you're already trained in Medicine), and you gain the Battle Medicine skill feat.\n\nSoftware Architect: Your hero has developed innovative software that revolutionized their field. You become trained in Computers (or another skill if you're already trained in Computers), and you gain the Phreaker skill feat."
+ },
+ {
+  "_id": "itinerant-scholar-osharu",
+  "name": "Itinerant Scholar Osharu",
+  "ancestry": "Osharu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Their love of knowledge and their careful natures make osharus in high demand as subject experts, master trainers, and scholars-in-residence across the galaxy.\n\nYou become trained in one Lore skill of your choice and you become trained in Society. If you would automatically become trained in Society (from your background or class, for example), you instead become trained in another skill of your choice. You gain Multilingual as a bonus feat."
+ },
+ {
+  "_id": "jeweled-orb-bantrid",
+  "name": "Jeweled Orb Bantrid",
+  "ancestry": "Bantrid",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Choose a magical tradition. You gain one cantrip from that magical tradition's spell list and can Cast this Spell as an innate spell at will, as a spell of your chosen tradition. A cantrip is heightened to a spell rank equal to half your level rounded up. Whenever you gain an innate spell from a bantrid ancestry feat, change its tradition to your chosen tradition."
+ },
+ {
+  "_id": "jungle-brenneri",
+  "name": "Jungle Brenneri",
+  "ancestry": "Brenneri",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Athletics. If you would automatically become trained in Athletics (from your background or class, for example), you instead become trained in a skill of your choice. You have a climb Speed of 20 feet."
+ },
+ {
+  "_id": "junker-goblin",
+  "name": "Junker Goblin",
+  "ancestry": "Goblin",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain an attribute boost to Intelligence instead of Charisma, but the free ancestry boost can't also be Intelligence. You become trained in Crafting. If you would automatically become trained in Crafting (from your background or class, for example), you instead become trained in a skill of your choice. You gain the Explosive Engineering feat."
+ },
+ {
+  "_id": "jury-rigging-raxilite",
+  "name": "Jury-Rigging Raxilite",
+  "ancestry": "Raxilite",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in your choice of Crafting or Medicine (or another skill if you're already trained in both). Once per day, you can spend 10 minutes to feed 1 Bulk worth of scrap metal into your surgical module. If you do, you regain a number of Hit Points equal to five times your level. Scrap metal is generally readily available for free."
+ },
+ {
+  "_id": "karapentu",
+  "name": "Karapentu",
+  "ancestry": "Entu Colony",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a swim Speed equal to your land Speed, and you gain the amphibious trait, enabling you to breathe in water and air."
+ },
+ {
+  "_id": "keen-sighted-raxilite",
+  "name": "Keen-Sighted Raxilite",
+  "ancestry": "Raxilite",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You might have spent many hours in the tunnels at the heart of a flying city-ship. Or perhaps you lived on the surface, where your community helped mine materials that are essential for creating technological marvels. As a result, you were given a visual augmentation at a young age.\n\nYou gain darkvision."
+ },
+ {
+  "_id": "krregr-po-talphi",
+  "name": "Krregr Po Talphi",
+  "ancestry": "Talphi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Nearly all talphi pups experiment with artistry during their youth, be it learning to master symbols with glowing paints or building small sculptures and other tactile art pieces from stone, metal, and crystals easily found throughout Vesk-4's cave systems. Some talphis enjoy their work so much, or find they have such a knack for it, that they become semiprofessional artistic diplomats. They spend their days making beautiful gifts with no practical function but to be given to other groups as a means of starting relationships on the right foot.\n\nYou become trained in Crafting. If you would automatically become trained in Crafting (from your background or class, for example), you instead become trained in another skill of your choice. With an hour of work, you can attempt a Crafting check at the standard DC for your level to create a beautiful trinket of negligible Bulk out of readily available materials, such as a piece of scrap metal or stone. You can use Crafting instead of Diplomacy to Make an Impression by giving your target your most recently crafted trinket; if the trinket was crafted with that specific individual in mind, you gain a +2 circumstance bonus to this check. Unless the target refuses or returns the trinket, you'll have to Craft a new trinket if you want to present your most recently crafted trinket to a different creature."
+ },
+ {
+  "_id": "legionnaire-ryphorian",
+  "name": "Legionnaire Ryphorian",
+  "ancestry": "Ryphorian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You've trained hard to make yourself ready for a life of discipline and battle, even if you eventually chose a path outside the legion.\n\nYou gain the Armor Proficiency feat. If your class makes you trained in all types of armor, you instead become trained in Athletics (or a skill of your choice if you're already trained in Athletics) and gain the Shield Block skill feat."
+ },
+ {
+  "_id": "lightning-bug-urog",
+  "name": "Lightning Bug Urog",
+  "ancestry": "Urog",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain electricity resistance equal to half your level (minimum 1). Additionally, your cilia generate an extra-potent electromagnetic field. A battery regains 1 charge for every 10 minutes it's in your possession."
+ },
+ {
+  "_id": "lightning-wave-fonqugon",
+  "name": "Lightning Wave Fonqugon",
+  "ancestry": "Fonqugon",
+  "rarity": "Common",
+  "traits": "",
+  "description": "While the waves themselves don't typically reach inland fonqon groves, the massive blasts of ball lightning rolling off the waves can travel many hundreds of miles.\n\nAs a lightning wave fonqugon, the sudden shock to your system before your birth has made you quick to react and capable of withstanding shocks. You gain a +1 circumstance bonus to initiative rolls with Perception, and you gain electricity resistance equal to half your level (minimum 1)."
+ },
+ {
+  "_id": "lime-blooded-madrosarai",
+  "name": "Lime-Blooded Madrosarai",
+  "ancestry": "Madrosarai",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Crafting. If you would automatically become trained in Crafting (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Quick Repair skill feat."
+ },
+ {
+  "_id": "liminal-ryphorian",
+  "name": "Liminal Ryphorian",
+  "ancestry": "Ryphorian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You demonstrate a blend of both summerborn and winterborn traits. Before the advent of modern gene therapy and spaceflight, liminal ryphorians were even rarer than they are today and were viewed with awe and mystery.\n\nYou gain a +1 circumstance bonus to saves against all cold and fire effects, which increases to +2 when you reach 13th level. Additionally, you reduce the flat check DC to end persistent cold and fire damage you're currently taking from 15 to 10, which is reduced to 5 with appropriate assistance."
+ },
+ {
+  "_id": "listener-ysoki",
+  "name": "Listener Ysoki",
+  "ancestry": "Ysoki",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Occultism. If you would automatically become trained in Occultism (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Listen action."
+ },
+ {
+  "_id": "living-codex-barathu",
+  "name": "Living Codex Barathu",
+  "ancestry": "Barathu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "While your experiences are extensive and varied, you've also gained a unique perspective on everything you've learned, allowing certain benefits to those who glean information from you specifically.\n\nYou're trained in Society (or another skill of your choice if you're already trained in Society). You gain a +4 circumstance bonus to checks to Aid on Recall Knowledge."
+ },
+ {
+  "_id": "locomotive-bantrid",
+  "name": "Locomotive Bantrid",
+  "ancestry": "Bantrid",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You have a Speed of 30 feet. Your body's excellent balance grants a +2 circumstance bonus to Acrobatics checks to Balance and to your Reflex DC to avoid being Tripped."
+ },
+ {
+  "_id": "lowcrawler-talphi",
+  "name": "Lowcrawler Talphi",
+  "ancestry": "Talphi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Despite your light weight and small frame, it's a challenge to take you off your feet. You gain a +2 circumstance bonus to your DCs against attempts to Shove or Trip you. This bonus also applies to saving throws against spells or effects that attempt to knock you Prone. You also gain the Feign Prone action."
+ },
+ {
+  "_id": "luckless-worlanisi",
+  "name": "Luckless Worlanisi",
+  "ancestry": "Worlanisi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You are Medium in size and start with 8 HP instead of 6, but your time away from the bulk of your people has caused your psychic abilities to atrophy. You have neither Limited Telepathy nor Psychic Reverb, and you can't take worlanisi ancestry feats with the mental trait. Additionally, you gain resistance to fire damage equal to half your level (minimum 1) from your years in the hot, magma-lined tunnels."
+ },
+ {
+  "_id": "magic-dabbler-urog",
+  "name": "Magic Dabbler Urog",
+  "ancestry": "Urog",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Ancestral Cantrip standardized ancestry feat. If your epistemological approach is empirical, this is a primal spell; otherwise, it's an arcane spell. You also gain a +1 circumstance bonus to Identify Magic and Learn a Spell."
+ },
+ {
+  "_id": "magnetic-orb-bantrid",
+  "name": "Magnetic Orb Bantrid",
+  "ancestry": "Bantrid",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a climb Speed equal to your Speed, but you can use this climb Speed only to climb on metal surfaces. You can move across metal surfaces using your land Speed even in zero gravity. While standing on a metal surface, you gain a +2 circumstance bonus to Acrobatics checks to Balance and to your Fortitude DC to avoid being Repositioned or Shoved."
+ },
+ {
+  "_id": "massive-novian",
+  "name": "Massive Novian",
+  "ancestry": "Novian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Instead of Tiny, your size is Small. You gain 10 Hit Points from your ancestry, rather than 6."
+ },
+ {
+  "_id": "matter-eater-urog",
+  "name": "Matter Eater Urog",
+  "ancestry": "Urog",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can keep yourself fed with any non-living material without using the Subsist downtime activity. Additionally, you gain poison resistance equal to half your level (minimum 1)."
+ },
+ {
+  "_id": "mindstatic-orocoran",
+  "name": "Mindstatic Orocoran",
+  "ancestry": "Orocoran",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your mind releases a steady psychic static that you can instinctively wield to scramble incoming mental signals, shielding you from mind control and psychic attacks. You gain the Static Shield reaction."
+ },
+ {
+  "_id": "mire-dweller-osharu",
+  "name": "Mire Dweller Osharu",
+  "ancestry": "Osharu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Nature. If you would automatically become trained in Nature (from your background or class, for example), you instead become trained in another skill of your choice. Additionally, you gain a +1 circumstance bonus to saves against plant, poison, and wood effects, and if you roll a success against a poison effect, you get a critical success instead."
+ },
+ {
+  "_id": "moon-guard-copaxi",
+  "name": "Moon Guard Copaxi",
+  "ancestry": "Copaxi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain 8 Hit Points from your ancestry instead of 6. You also gain a +1 circumstance bonus to saving throws against effects with the death or void trait."
+ },
+ {
+  "_id": "moonflower-leshy",
+  "name": "Moonflower Leshy",
+  "ancestry": "Leshy",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your size is Medium instead of Small. Additionally, you constantly shed bright light in a 20-foot radius (and dim light for the next 20 feet) in a color you choose; this effect has the light and primal traits. Its counteract rank is equal to half your level (rounded down), and its counteract DC is equal to the higher of your class or spell DC.\n\nYou can suppress your light by spending one Interact action, at which point the light doesn't return until you restore it by spending 2 actions that have the concentrate and manipulate traits. When you restore the light, you can choose a new color.\n\nMoonflower leshies are always photosynthetic."
+ },
+ {
+  "_id": "mottled-hide-ijtikri",
+  "name": "Mottled Hide Ijtikri",
+  "ancestry": "Ijtikri",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain 10 Hit Points from your ancestry instead of 8, and you gain the Diehard general feat."
+ },
+ {
+  "_id": "mutant-goblin",
+  "name": "Mutant Goblin",
+  "ancestry": "Goblin",
+  "rarity": "Common",
+  "traits": "Mutant",
+  "description": "You gain the mutant trait. Select one mutation from the list below.\n\n- Bioelectricity You gain a bioshock unarmed attack that deals 1d4 electricity damage. Your bioshock attack is in the shock group and has the finesse, nonlethal, and unarmed traits.\n- Chromatophores You become trained in Stealth. If you would automatically become trained in Stealth (from your background or class, for example), you instead become trained in a skill of your choice. You gain the Terrain Stalker skill feat, except instead of a selected difficult terrain, you can use this feat while adjacent to or within areas of bright artificial light, such as a large neon sign or nightclub.\n- Extra Limbs You grow a second pair of arms. You can select the All Hands on Deck and Double Draw standardized ancestry feats.\n- Flight You gain a fly Speed of 20 feet.\n- Gills You gain a swim Speed of 25 feet and can breathe underwater for 1 minute at a time.\n- Limited Telepathy You can communicate mentally with creatures within 15 feet. You can communicate only with creatures that share a language with you. This doesn't give you any access to their thoughts, and it communicates no more information than normal speech would.\n- Mutant Magic You gain the Ancestral Cantrip (primal; Caustic Blast) standardized ancestry feat, except the spell doesn't have the manipulate trait as you hock the glob of acid from your mouth.\n- Suckers You gain a climb Speed of 20 feet."
+ },
+ {
+  "_id": "nelentu",
+  "name": "Nelentu",
+  "ancestry": "Entu Colony",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a climb Speed equal to your land Speed, and you don't need to have any hands free to Climb. Additionally, you can Climb to hang from ceilings and can hang for any amount of time without exerting any effort, even in your sleep."
+ },
+ {
+  "_id": "next-gen-raxilite",
+  "name": "Next-Gen Raxilite",
+  "ancestry": "Raxilite",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your Speed is 30 feet."
+ },
+ {
+  "_id": "ocean-diver-barathu",
+  "name": "Ocean Diver Barathu",
+  "ancestry": "Barathu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Rather than the vastness of space or the surfaces of other planets, you've chosen instead to explore oceanic depths. Here you've found creatures and biomes as wondrous as those found in the far reaches of the galaxy. Such incredible findings must be shared, and you've adapted yourself to that task.\n\nYou gain the ability to breathe underwater, and you gain a swim Speed equal to your fly Speed. Additionally, you gain the Living Submersible action.\n\nSFS Note: Change the second sentence to read “When you do this, your body increases its size to Huge, and you can only use your swim Speed to move.”"
+ },
+ {
+  "_id": "oozebonded-pahtra",
+  "name": "Oozebonded Pahtra",
+  "ancestry": "Pahtra",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain resistance to acid damage equal to half your level (minimum 1), and a +2 circumstance bonus to Reflex saves to avoid being Engulfed by creatures and to checks to Escape after being Engulfed."
+ },
+ {
+  "_id": "opensky-gfolian",
+  "name": "Opensky G'folian",
+  "ancestry": "G'folian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can cast the Detect Magic cantrip as a divine innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. You become trained in Religion. If you would automatically become trained in Religion (from your background or class, for example), you instead become trained in another skill of your choice. You also gain a +1 circumstance bonus to Religion checks to Recall Knowledge about different philosophies and creatures that originated on planes other than the Universe."
+ },
+ {
+  "_id": "pioneer-human",
+  "name": "Pioneer Human",
+  "ancestry": "Human",
+  "rarity": "Common",
+  "traits": "",
+  "description": "At 1st level, choose cold or heat. For the chosen element, environmental effects are one step less extreme (incredible heat becomes extreme, extreme cold becomes severe, and so on). You also become trained Survival. If you would automatically become trained in Survival (from your background or class, for example), you instead become trained in another skill of your choice. You also gain the Terrain Expertise skill feat."
+ },
+ {
+  "_id": "plague-hardened-trox",
+  "name": "Plague-Hardened Trox",
+  "ancestry": "Trox",
+  "rarity": "Common",
+  "traits": "",
+  "description": "No matter how it happened, you've built up an immunity to the pathogens within these vaults, and you have little fear of environmental risks that would kill a less hearty creature.\n\nYou gain a +2 circumstance bonus to saves to resist diseases. You gain the Toughness general feat."
+ },
+ {
+  "_id": "pod-brenneri",
+  "name": "Pod Brenneri",
+  "ancestry": "Brenneri",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your pod consists of a number of willing allies equal to your level, selected when you make your daily preparations.\n\nAs long as you're within 100 feet of a member of your pod, you're aware if they are Confused, Controlled, Frightened, or otherwise under the effects of an effect with the emotion or mental trait. You receive no information beyond the presence or absence of an effect.\n\nYou also gain the Empathic Assistance action."
+ },
+ {
+  "_id": "psychic-blight-fonqugon",
+  "name": "Psychic Blight Fonqugon",
+  "ancestry": "Fonqugon",
+  "rarity": "Common",
+  "traits": "",
+  "description": "The blight mutates rapidly and can adapt to infest fonqugons, driving entire regions into a psychic haze. The nature of this phenomenon is, of course, unpredictable: some afflicted fonqugon settlements are driven to violence, others become so passive they die of starvation or exposure, and others turn to cannibalism. A fonqon tree that manages to fend off a psychic blight infection typically ceases reproducing for many years as it purges the virus from its system, but any fonqugons growing beneath the tree at the time of the exposure might be born as psychic blight fonqugons.\n\nAs a psychic blight fonqugon, your mind has adapted to withstand mental intrusion. You gain a +1 circumstance bonus to saving throws against mental effects, and you gain mental resistance equal to half your level (minimum 1)."
+ },
+ {
+  "_id": "quarterling-halfling",
+  "name": "Quarterling Halfling",
+  "ancestry": "Halfling",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Society. If you would automatically become trained in Society (from your background or class, for example), you instead become trained in a skill of your choice. You gain the Adopted Ancestry general feat."
+ },
+ {
+  "_id": "queens-court-formian",
+  "name": "Queen's Court Formian",
+  "ancestry": "Formian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "As a member of the queen's court, the constant presence of your queen in your mind makes you especially resistant to others' efforts to control you. If you roll a success on a saving throw against a mental effect that attempts to directly control your actions, you critically succeed instead. Additionally, thanks to your experience as a diplomat you gain the Linguistic Prodigy standardized ancestry feat, ignoring its prerequisites."
+ },
+ {
+  "_id": "questbound-dwarf",
+  "name": "Questbound Dwarf",
+  "ancestry": "Dwarf",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Decades in space have left you more familiar with navigating stars than tunnels.\n\nYou become trained in Piloting. If you would automatically become trained in Piloting (from your background or class, for example), you instead become trained in a skill of your choice. If you succeed at a Piloting check to Navigate or Plot Course, you get a critical success instead. You also gain a +1 circumstance bonus to Piloting checks made to Recall Knowledge about starships."
+ },
+ {
+  "_id": "radioscout-talphi",
+  "name": "Radioscout Talphi",
+  "ancestry": "Talphi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Those who have a natural aptitude for radiation detection are highly sought-after companions on Vesk-4, as their presence can be the difference between life and death.\n\nYour nose is attuned to things beyond the normal olfactory spectrum. The papillae at the end of your snout give you radiation sense, an imprecise sense with a range of 30 feet that alerts you to the presence and severity of radiation and creatures that emit radioactivity but is blocked by 3 feet of dirt or wood, 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or any force field.\n\nFurthermore, you're experienced in dealing with radioactive materials. You become trained in Physical Science Lore. If you would automatically become trained in Physical Science Lore (from your background or class, for example), you instead become trained in another skill of your choice. Additionally, you gain a +2 circumstance bonus to Fortitude saves against radiation."
+ },
+ {
+  "_id": "red-blooded-madrosarai",
+  "name": "Red-Blooded Madrosarai",
+  "ancestry": "Madrosarai",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You struggle to control your temper but can unleash it in moments of pure aggression at the pitch of battle.\n\nYou gain the Controlled Rage action."
+ },
+ {
+  "_id": "reef-brenneri",
+  "name": "Reef Brenneri",
+  "ancestry": "Brenneri",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You are adapted to tight conditions, as well as the highly social web of relationships that characterizes the reefs.\n\nYou're shorter than most brenneris and your large, wet eyes never quite matured past a childlike state. Despite your juvenile looks, you are an adult with considerable experience and expertise. Your size is Small instead of Medium. You gain the Big Wet Eye Blink reaction."
+ },
+ {
+  "_id": "replicant-android",
+  "name": "Replicant Android",
+  "ancestry": "Android",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Deception and gain the Favored Disguise skill feat and can always Impersonate your favored disguises as if you had the Change Shape feature. One of these favored disguises must be the replicated creature. You can attempt skill actions that normally require a character to be trained even if you're untrained and gain a +2 circumstance bonus to such checks. You become trained in one Lore skill of your replicated creature's home world, organization, species, or settlement.\n\nSFS Note: Replicant androids do not gain the memories of the individual they replicate."
+ },
+ {
+  "_id": "resettled-izalguun",
+  "name": "Resettled Izalguun",
+  "ancestry": "Izalguun",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Deception. If you would automatically become trained in Deception (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Charming Liar skill feat."
+ },
+ {
+  "_id": "rubberlimb-orocoran",
+  "name": "Rubberlimb Orocoran",
+  "ancestry": "Orocoran",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Acrobatics. If you would automatically become trained in Acrobatics (from your background or class, for example), you instead become trained in another skill of your choice. You gain a +1 circumstance bonus on checks to Escape. In addition, you don't treat tight spaces that don't require you to Squeeze as difficult terrain."
+ },
+ {
+  "_id": "rugged-explorer-barathu",
+  "name": "Rugged Explorer Barathu",
+  "ancestry": "Barathu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "It grants a +2 item bonus to AC, has a Dex cap of +2, a check penalty of –2, a Strength threshold of +2, and has the comfort and exposed traits. This item bonus increases to +3 at 5th level. You're trained in your shell. You can wear a Flight Suit, but you can't wear other armor. You can etch armor runes onto your shell, but you can't install armor upgrades."
+ },
+ {
+  "_id": "saberine-pahtra",
+  "name": "Saberine Pahtra",
+  "ancestry": "Pahtra",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Instead of the normal attribute boosts, you can choose to gain a boost to Strength, a boost to Charisma, a free boost, and a flaw in Intelligence. You gain the Ancestral Unarmed Attack standardized ancestry feat twice."
+ },
+ {
+  "_id": "salvations-end-dwarf",
+  "name": "Salvation's End Dwarf",
+  "ancestry": "Dwarf",
+  "rarity": "Common",
+  "traits": "",
+  "description": "For the purposes of proficiency, treat one martial archaic weapon of your choice as a simple weapon or an advanced archaic weapon as a martial weapon. If that weapon has the dwarf trait and you succeed at a saving throw against a fear effect while wielding it, you get a critical success instead. Otherwise, that weapon gains the dwarf trait as long as you wield it."
+ },
+ {
+  "_id": "scoured-stars-izalguun",
+  "name": "Scoured Stars Izalguun",
+  "ancestry": "Izalguun",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Computers. If you would automatically become trained in Computers (from your background or class, for example), you instead become trained in another skill of your choice. You don't need a hacking toolkit to interface with a computer to perform the Hack action, instead making do with whatever tools are at hand. You also gain the Undo, Undo! reaction."
+ },
+ {
+  "_id": "self-focus-copaxi",
+  "name": "Self-Focus Copaxi",
+  "ancestry": "Copaxi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "As a so-called \"self-focus copaxi,\" you've rediscovered the art of focusing inward on the way your body's polyps grow and adapt, giving you greater control over your physical form than most copaxis. You gain any two of the following copaxi ancestry feats: Aggressive Antlers, Armored Shell, Coral Fists, Copaxi Scent, Four-Armed Copaxi, or Multi-Legged Copaxi."
+ },
+ {
+  "_id": "shadowskin-talphi",
+  "name": "Shadowskin Talphi",
+  "ancestry": "Talphi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain darkvision, allowing you to see in darkness and dim light just as well as you can in bright light. However, in darkness, you see in black and white only."
+ },
+ {
+  "_id": "shifthide-orocoran",
+  "name": "Shifthide Orocoran",
+  "ancestry": "Orocoran",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your mottled flesh can shift color, granting you temporary, ever-shifting camouflage.\n\nDuring your daily preparations, you can select a specific terrain from the following: arctic, desert, forest, mountain, plains, space, swamp, or urban. Your skin adopts a tone that could generally blend with such an environment. You become trained in Stealth. If you would automatically become trained in Stealth (from your background or class, for example), you instead become trained in another skill of your choice. You gain the Shifthide Camouflage action."
+ },
+ {
+  "_id": "shrouded-mantle-ijtikri",
+  "name": "Shrouded Mantle Ijtikri",
+  "ancestry": "Ijtikri",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're trained in Stealth. If you would automatically become trained in Stealth (from your background or class, for example), you instead become trained in another skill of your choice. You also gain the Terrain Stalker feat, and you can select shallows as a unique option for that feat, allowing you to creep through tide pools, wetlands, and other shallow water."
+ },
+ {
+  "_id": "sky-scavenger-copaxi",
+  "name": "Sky Scavenger Copaxi",
+  "ancestry": "Copaxi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "If any effect would force you to move 10 feet or more, you're moved only half the distance. Additionally, you gain the Steady Descent copaxi ancestry feat."
+ },
+ {
+  "_id": "slitherskin-orocoran",
+  "name": "Slitherskin Orocoran",
+  "ancestry": "Orocoran",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Slitherskin reaction."
+ },
+ {
+  "_id": "soldier-formian",
+  "name": "Soldier Formian",
+  "ancestry": "Formian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "As a soldier formian, you become trained in Warfare Lore. If you would automatically become trained in Warfare Lore (such as from your background or class, for example), you instead become trained in another skill of your choice. Additionally, you gain 8 Hit Points from your ancestry instead of 6, and you gain the Ancestral Unarmed Attack (jaws) feat."
+ },
+ {
+  "_id": "sonic-aurora-fonqugon",
+  "name": "Sonic Aurora Fonqugon",
+  "ancestry": "Fonqugon",
+  "rarity": "Common",
+  "traits": "",
+  "description": "The reaction causes an intensely beautiful aurora, but the thunderous booms and blinding flashes accompanying such events drive most fonqugons and other creatures to seek shelter.\n\nAs a sonic aurora fonqugon, you're especially sensitive to light and sound. You gain a +2 circumstance bonus to Perception checks to Seek, and you gain sonic resistance equal to half your level (minimum 1)."
+ },
+ {
+  "_id": "spacefaring-izalguun",
+  "name": "Spacefaring Izalguun",
+  "ancestry": "Izalguun",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Wandering for so long has given you the chance to perfect your skills at wayfaring. You become trained in Piloting. If you would automatically become trained in Piloting (from your background or class, for example), you instead become trained in another skill of your choice. If you roll a success on a Piloting check to Navigate or Plot Course, you get a critical success instead.\n\nIn addition, you've come across people of myriad backgrounds throughout your travels and have heard dubious rumors aplenty. You gain the Dubious Knowledge skill feat, even if you don't meet the prerequisites."
+ },
+ {
+  "_id": "spore-producing-leshy",
+  "name": "Spore-Producing Leshy",
+  "ancestry": "Leshy",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your spores are infused with concentrated primal magic that can trigger dangerous allergic reactions. You gain the Ancestral Unarmed Attack (spore pod, 1d6 poison [range increment 20 feet, unarmed], poison weapon group) standardized ancestry feat. You become immune to the spore pods of spore-producing leshy.\n\nSpore-producing leshies are sometimes photosynthetic."
+ },
+ {
+  "_id": "squentu",
+  "name": "Squentu",
+  "ancestry": "Entu Colony",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your size is Tiny instead of Small. You gain an attribute boost to Dexterity instead of Constitution. You gain precise scent with a range of 30 feet. This means you can use your sense of smell to determine the exact location of a creature."
+ },
+ {
+  "_id": "static-mind-lashunta",
+  "name": "Static Mind Lashunta",
+  "ancestry": "Lashunta",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can't use any form of telepathy, including the limited telepathy granted by your ancestry, nor do you count as having telepathy for the purposes of meeting prerequisites. Creatures with telepathic abilities sense your mind as a rush of static. Your mind automatically attempts to counteract effects that access your mind or thoughts (such as Message, Mind Reading, or Thoughtsense) using your Perception modifier as the counteract modifier. You can still willingly hear the thoughts of creatures who communicate with telepathy and willingly communicate telepathically using a class feature, such as a mystic's group chat."
+ },
+ {
+  "_id": "stellar-gnome",
+  "name": "Stellar Gnome",
+  "ancestry": "Gnome",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Sun Lore and gain a +1 circumstance bonus to Piloting or Survival checks to Navigate or Sense Direction while you can see stars. Additionally, you can cast the Light cantrip as a divine innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up."
+ },
+ {
+  "_id": "stone-blooded-madrosarai",
+  "name": "Stone-Blooded Madrosarai",
+  "ancestry": "Madrosarai",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can cast the Analyze Target cantrip as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. Increase the status bonus granted by analyze target by 1."
+ },
+ {
+  "_id": "stonehail-gfolian",
+  "name": "Stonehail G'folian",
+  "ancestry": "G'folian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can choose to become Large instead of Medium when you select this heritage. You gain 10 Hit Points from your ancestry instead of 8 and gain a +1 circumstance bonus to Fortitude saves against diseases and poisons."
+ },
+ {
+  "_id": "student-of-creation-orc",
+  "name": "Student of Creation Orc",
+  "ancestry": "Orc",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Crafting, and you gain the Quick Repair skill feat."
+ },
+ {
+  "_id": "summerborn-ryphorian",
+  "name": "Summerborn Ryphorian",
+  "ancestry": "Ryphorian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can also secrete fine oils through your skin that protect you from the worst of heat dangers and give you an attractive, glistening appearance popular in galactic media periodicals. To augment their bodies, many summerborn ryphorians are known to sport tattoos.\n\nYou gain fire resistance equal to half your level (minimum 1). You treat environmental heat effects as if they were one step less extreme (incredible heat becomes extreme, extreme heat becomes severe, and so on)."
+ },
+ {
+  "_id": "sunkissed-human",
+  "name": "Sunkissed Human",
+  "ancestry": "Human",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a +1 circumstance bonus to flat checks rolled against Concealment. Whenever you're affected by the Blinded or Dazzled condition, reduce the duration of the effect by 1 round. You become trained in Religion. If you would automatically become trained in Religion (from your background or class, for example), you instead become trained in another skill of your choice. You also gain the Religious Talisman skill feat (even if you don't meet the feat's prerequisites); choose any star- or sun-themed god."
+ },
+ {
+  "_id": "surithic-worlanisi",
+  "name": "Surithic Worlanisi",
+  "ancestry": "Worlanisi",
+  "rarity": "Common",
+  "traits": "",
+  "description": "The psychic resonance your horn-cones invite can be painful, yet through discipline and perseverance, you've developed a semblance of your ancestors' hunting prowess.\n\nBy focusing on psychic echoes left behind by your prey, you're able to hunt and track in the most inhospitable conditions—even the vacuum of space. You're trained in Survival. If you would automatically become trained in Survival (from your background or class, for example), you instead become trained in another skill of your choice. You have the Experienced Tracker skill feat. In addition, you have imprecise thoughtsense with a range of 20 feet. However, your weakness to mental damage from psychic reverb increases to be equal to half your level (minimum 1)."
+ },
+ {
+  "_id": "tabori-trailblazer-orc",
+  "name": "Tabori Trailblazer Orc",
+  "ancestry": "Orc",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Survival. If you would automatically become trained in Survival (from your background or class, for example), you instead become trained in another skill of your choice. In addition, you gain Unconventional Weaponry with any analog weapon of your choice. If you become trained in all martial weapons or guns later on (due to an archetype feat, for example), you can choose an advanced analog weapon at that time to replace your original choice."
+ },
+ {
+  "_id": "tankmeat-goblin",
+  "name": "Tankmeat Goblin",
+  "ancestry": "Goblin",
+  "rarity": "Common",
+  "traits": "",
+  "description": "While you're Wounded, you gain a +5-foot status bonus to your Speeds, and your melee Strikes and ranged Strikes with thrown weapons deal persistent bleed damage equal to your combined wounded and Doomed value."
+ },
+ {
+  "_id": "teal-blooded-madrosarai",
+  "name": "Teal-Blooded Madrosarai",
+  "ancestry": "Madrosarai",
+  "rarity": "Common",
+  "traits": "",
+  "description": "With this blood in your veins, you gain access to a greater resilience that you can employ while performing your duties.\n\nYou gain the Madrosarai Tenacity reaction."
+ },
+ {
+  "_id": "test-subject-ysoki",
+  "name": "Test-Subject Ysoki",
+  "ancestry": "Ysoki",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Choose from one of the following test-subject ysoki heritages.\n\nExtra Limbs You have four arms, which allows you to wield and hold up to four hands' worth of weapons and equipment. At any time, one pair of hands is designated as your active hands. You can change this designation from one pair of hands to another by taking the Switch Hands action.\n\nPsychic Augmentation You have a cranial transmitter. You gain limited telepathy, meaning you can communicate mentally with creatures within 30 feet. You can communicate only with creatures that share a language with you. This doesn't give you any access to their thoughts, and it communicates no more information than normal speech would.\n\nCybernetic Augmentation You're biologically infused with computer hookups. You gain the tech trait and become trained in Computers. If you would automatically become trained in Computers (from your background or class, for example), you instead become trained in another skill of your choice. You have a datajack that can't be removed and that doesn't use an augmentation slot, and you gain the Assurance skill feat for Computers.\n\nRadioactive Exposure to extreme radiation changed your cellular composition. You aren't Sickened from radiation sickness. You gain the Contaminate action."
+ },
+ {
+  "_id": "tunnel-runner-trox",
+  "name": "Tunnel Runner Trox",
+  "ancestry": "Trox",
+  "rarity": "Common",
+  "traits": "",
+  "description": "The walls might still be a bit too close for comfort, but you can maneuver through them more quickly.\n\nYour Speeds increase by 5 feet."
+ },
+ {
+  "_id": "umber-blooded-madrosarai",
+  "name": "Umber-Blooded Madrosarai",
+  "ancestry": "Madrosarai",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain one cantrip from the occult spell list. You can cast this cantrip as an innate occult spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. Replace all instances of arcane or Arcana in all madrosarai ancestry feats you gain with occult and Occultism respectively, including the tradition of all innate spells you gain, the traits of the feats, and the feat's prerequisites."
+ },
+ {
+  "_id": "vital-spark-novian",
+  "name": "Vital Spark Novian",
+  "ancestry": "Novian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Nourishing Light action."
+ },
+ {
+  "_id": "void-acolyte-kasatha",
+  "name": "Void Acolyte Kasatha",
+  "ancestry": "Kasatha",
+  "rarity": "Common",
+  "traits": "",
+  "description": "A new tradition emerged in which kasatha solarians trained themselves to float in vacuum while meditating on the concepts of form and emptiness. Growing up in one of these families, you're experienced in void meditation.\n\nYou gain the Breath Control general feat. You aren't Off-Guard or Clumsy while Untethered."
+ },
+ {
+  "_id": "void-hermit-gnome",
+  "name": "Void Hermit Gnome",
+  "ancestry": "Gnome",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your ancestors once lived underground, hiding away from the light. Now you take that instinct to its astral extreme, seeking the dark sides of moons, the deepest craters, and the blackest nebulae, places where the noise and light of society can't get in. While some void hermits merely seek solitude to consider heady problems in peace, others pursue the twisted, eldritch knowledge of malicious fey and outer gods to the deepest, darkest corners of the galaxy. Only you know what you hope to find there in the dark.\n\nYou learn the Aklo language and become trained in Occultism. If you would automatically become trained in Occultism (from your background or class, for example), you instead become trained in a skill of your choice. Additionally, you gain the cosmic trait."
+ },
+ {
+  "_id": "voidborn-pahtra",
+  "name": "Voidborn Pahtra",
+  "ancestry": "Pahtra",
+  "rarity": "Common",
+  "traits": "",
+  "description": "While in a vacuum, you temporarily gain the cosmic trait. Creatures with the cosmic trait don't need to breathe while in space or a vacuum and are immune to the harmful effects of being in space. You also gain darkvision."
+ },
+ {
+  "_id": "voidcore-android",
+  "name": "Voidcore Android",
+  "ancestry": "Android",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You have void healing, which means you're damaged by vitality damage and not healed by healing vitality effects, and you don't take void damage and are healed by void effects that heal undead. You gain darkvision."
+ },
+ {
+  "_id": "volatile-novian",
+  "name": "Volatile Novian",
+  "ancestry": "Novian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Mini-Nova reaction."
+ },
+ {
+  "_id": "wavecrested-vesk",
+  "name": "Wavecrested Vesk",
+  "ancestry": "Vesk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a swim Speed of 20 feet, and you gain the amphibious trait, enabling you to breathe in water and air."
+ },
+ {
+  "_id": "whispered-record-halfling",
+  "name": "Whispered Record Halfling",
+  "ancestry": "Halfling",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Additional Lore feat for Halfling Lore. Once per day, you can Recall Knowledge about any topic using Halfling Lore with a –2 circumstance penalty."
+ },
+ {
+  "_id": "winged-bantrid",
+  "name": "Winged Bantrid",
+  "ancestry": "Bantrid",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You have a rare mutation that causes the appendages most bantrids use as hands to instead grow into magnificent wings. Fortunately, your foot orb is smaller than that of other bantrids, which frees up some of your cilia that can operate together like a pair of hands. Your Speed is 20 feet, and you gain a 20-foot fly Speed."
+ },
+ {
+  "_id": "winterborn-ryphorian",
+  "name": "Winterborn Ryphorian",
+  "ancestry": "Ryphorian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on)."
+ },
+ {
+  "_id": "worker-formian",
+  "name": "Worker Formian",
+  "ancestry": "Formian",
+  "rarity": "Common",
+  "traits": "",
+  "description": "As a worker formian, you become trained in Athletics. If you would automatically become trained in Athletics (such as from your background or class, for example), you instead become trained in another skill of your choice. Additionally, your Speed is 30 feet, and you can carry an additional 5 Bulk beyond your normal limits before becoming encumbered or overburdened."
+ },
+ {
+  "_id": "wyrd-kasatha",
+  "name": "Wyrd Kasatha",
+  "ancestry": "Kasatha",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can cast Force Barrage as a 1st-rank arcane innate spell once per day. In addition, you gain the Deflect Force reaction."
+ },
+ {
+  "_id": "xenofey-gnome",
+  "name": "Xenofey Gnome",
+  "ancestry": "Gnome",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Xenofey gnomes often search out uncolonized planets where they can live in balance with the natural world or join terraforming colonies, utilizing both their mechanical and magical mastery to spread life across the galaxy. Many xenofey gnomes revel in the discovery of new species and show a keen interest in the fantastical creatures of alien planets and deep space.\n\nYou become trained in Nature. If you would automatically become trained in Nature (from your background or class, for example), you instead become trained in a skill of your choice. Once per day, if you're on a planet, you can gain the ability to speak and understand a language that is commonly spoken by the people on it. You lose this knowledge during your next daily preparations."
+ },
+ {
+  "_id": "xenometric-android",
+  "name": "Xenometric Android",
+  "ancestry": "Versatile",
+  "rarity": "Common",
+  "traits": "Android",
+  "description": "You gain the android trait, in addition to the trait associated with the ancestry you resemble. You gain the Constructed ability but not the low-light vision ability of androids. In addition, your size category and reach changes to match the chosen ancestry. You can select from android feats up to 13th level, any of the feats of the ancestry you resemble, or xenometric android feats whenever you gain an ancestry feat. Choose a heritage from your ancestry, but you don't gain its mechanical benefits. The xenometric android heritage shouldn't be taken by a member of a constructed ancestry, such as android, or a human."
+ },
+ {
+  "_id": "yeulentu",
+  "name": "Yeulentu",
+  "ancestry": "Entu Colony",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your size is Large instead of Small, and you gain 8 Hit Points from your ancestry instead of 6. You gain an attribute boost to Intelligence instead of Wisdom."
+ }
+]
