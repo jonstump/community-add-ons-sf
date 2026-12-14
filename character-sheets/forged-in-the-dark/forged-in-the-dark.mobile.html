@@ -1,0 +1,135 @@
+<!-- Governing: SPEC-0008 REQ "Layouts", REQ "Sheet Identity and Naming", "Accessibility Requirements", SPEC-0001 REQ "Phone Layout", ADR-0004 -->
+<!-- Forged in the Dark, on a phone. The same values as the desktop layout in
+     one column across six short tabs: what play reaches for first (stress,
+     harm, armor) on Main, then actions, abilities, xp, gear and the rest.
+     Items are a card each; the list at the bottom of Gear adds and removes
+     them. -->
+<div class="fitd-m">
+<g-tabs>
+
+<g-tab title="Main">
+  <section class="box">
+    <div><span class="tiny">Name</span><g-field name="name" label="" /></div>
+    <div><span class="tiny">Playbook</span><g-field name="playbook" label="" /></div>
+  </section>
+  <section class="box">
+    <h3 class="box-title">Stress</h3>
+    <g-pips count="9" value="stress" label="Stress" />
+    <span class="tiny">Trauma</span>
+    <div class="trauma"><g-field name="trauma" label="" /></div>
+  </section>
+  <section class="box harm">
+    <h3 class="box-title">Harm</h3>
+    <span class="tiny">3 · Need help</span>
+    <g-field name="harm_3" label="" placeholder="Level 3 harm" />
+    <span class="tiny">2 · -1d</span>
+    <g-field name="harm_2a" label="" placeholder="Level 2 harm" />
+    <g-field name="harm_2b" label="" placeholder="Level 2 harm" />
+    <span class="tiny">1 · Less effect</span>
+    <g-field name="harm_1a" label="" placeholder="Level 1 harm" />
+    <g-field name="harm_1b" label="" placeholder="Level 1 harm" />
+    <span class="tiny">Healing</span>
+    <g-pips count="4" value="healing" label="Healing clock" />
+  </section>
+  <section class="box armor">
+    <h3 class="box-title">Armor</h3>
+    <label class="opt"><g-field name="armor" label="" />Armor</label>
+    <label class="opt"><g-field name="armor_heavy" label="" />Heavy</label>
+    <label class="opt"><g-field name="armor_special" label="" />Special</label>
+  </section>
+</g-tab>
+
+<g-tab title="Actions">
+    <section class="box attribute" data-attribute="insight">
+      <div class="attr-head"><h3 class="attr-name">Insight</h3><span class="attr-rating" title="Insight rating"><g-value name="insight" /></span></div>
+      <div class="m-action"><span class="action-name">Hunt</span><g-pips count="4" value="hunt" label="Hunt" /></div>
+      <div class="m-action"><span class="action-name">Study</span><g-pips count="4" value="study" label="Study" /></div>
+      <div class="m-action"><span class="action-name">Survey</span><g-pips count="4" value="survey" label="Survey" /></div>
+      <div class="m-action"><span class="action-name">Tinker</span><g-pips count="4" value="tinker" label="Tinker" /></div>
+    </section>
+    <section class="box attribute" data-attribute="prowess">
+      <div class="attr-head"><h3 class="attr-name">Prowess</h3><span class="attr-rating" title="Prowess rating"><g-value name="prowess" /></span></div>
+      <div class="m-action"><span class="action-name">Finesse</span><g-pips count="4" value="finesse" label="Finesse" /></div>
+      <div class="m-action"><span class="action-name">Prowl</span><g-pips count="4" value="prowl" label="Prowl" /></div>
+      <div class="m-action"><span class="action-name">Skirmish</span><g-pips count="4" value="skirmish" label="Skirmish" /></div>
+      <div class="m-action"><span class="action-name">Wreck</span><g-pips count="4" value="wreck" label="Wreck" /></div>
+    </section>
+    <section class="box attribute" data-attribute="resolve">
+      <div class="attr-head"><h3 class="attr-name">Resolve</h3><span class="attr-rating" title="Resolve rating"><g-value name="resolve" /></span></div>
+      <div class="m-action"><span class="action-name">Attune</span><g-pips count="4" value="attune" label="Attune" /></div>
+      <div class="m-action"><span class="action-name">Command</span><g-pips count="4" value="command" label="Command" /></div>
+      <div class="m-action"><span class="action-name">Consort</span><g-pips count="4" value="consort" label="Consort" /></div>
+      <div class="m-action"><span class="action-name">Sway</span><g-pips count="4" value="sway" label="Sway" /></div>
+    </section>
+</g-tab>
+
+<g-tab title="Abilities">
+  <section class="box">
+    <h3 class="box-title">Special Abilities</h3>
+    <p class="hint">Pick from the SRD abilities pack, or add your playbook's own as custom abilities.</p>
+    <g-field name="abilities" label="" />
+  </section>
+</g-tab>
+
+<g-tab title="XP">
+  <section class="box">
+    <span class="tiny">Playbook</span><g-pips count="8" value="playbook_xp" label="Playbook xp" />
+    <span class="tiny">Insight</span><g-pips count="6" value="insight_xp" label="Insight xp" />
+    <span class="tiny">Prowess</span><g-pips count="6" value="prowess_xp" label="Prowess xp" />
+    <span class="tiny">Resolve</span><g-pips count="6" value="resolve_xp" label="Resolve xp" />
+  </section>
+  <section class="box">
+    <h3 class="box-title">Playbook XP Trigger</h3>
+    <g-field name="playbook_xp_trigger" label="" placeholder="Your playbook's xp trigger" />
+  </section>
+</g-tab>
+
+<g-tab title="Gear">
+  <section class="box">
+    <div><span class="tiny">Planned load</span><g-field name="load" label="" /></div>
+    <p class="load-meter"><span class="tiny">Carried / limit</span><span class="big"><g-value name="load_carried" /> / <g-value name="load_limit" /></span></p>
+  </section>
+  <g-repeat over="items">
+    <section class="box card">
+      <div><span class="tiny">Item</span><g-field name="name" label="" /></div>
+      <div class="duo">
+        <div><span class="tiny">Load</span><g-field name="load" label="" variant="compact" /></div>
+        <label class="opt"><g-field name="carried" label="" />Carried</label>
+      </div>
+    </section>
+  </g-repeat>
+  <section class="box">
+    <h3 class="box-title">Add or Remove Items</h3>
+    <div class="rows"><g-field name="items" label="" /></div>
+  </section>
+  <section class="box">
+    <span class="tiny">Coin</span><g-pips count="4" value="coin" label="Coin" />
+    <span class="tiny">Stash</span><g-pips count="40" value="stash" label="Stash" />
+    <p class="hint">Lifestyle: <b><g-value name="stash_tier" /></b></p>
+  </section>
+</g-tab>
+
+<g-tab title="Notes">
+  <section class="box">
+    <div><span class="tiny">Alias</span><g-field name="alias" label="" /></div>
+    <div><span class="tiny">Heritage</span><g-field name="heritage" label="" /></div>
+    <div><span class="tiny">Background</span><g-field name="background" label="" /></div>
+    <div><span class="tiny">Look</span><g-field name="look" label="" /></div>
+  </section>
+  <section class="box">
+    <h3 class="box-title">Vice</h3>
+    <div><span class="tiny">Vice</span><g-field name="vice" label="" /></div>
+    <div><span class="tiny">Purveyor</span><g-field name="vice_purveyor" label="" /></div>
+  </section>
+  <section class="box">
+    <h3 class="box-title">Friends and Rivals</h3>
+    <div class="rows"><g-field name="friends" label="" /></div>
+  </section>
+  <section class="box">
+    <h3 class="box-title">Notes</h3>
+    <g-field name="notes" label="" />
+  </section>
+</g-tab>
+
+</g-tabs>
+</div>

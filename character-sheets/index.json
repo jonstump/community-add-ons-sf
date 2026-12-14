@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-14T02:37:45Z",
+  "generated": "2026-12-14T03:00:24Z",
   "sheets": [
     {
       "id": "basic-fantasy",
@@ -201,9 +201,17 @@
       "version": "1.0.0",
       "path": "character-sheets/forged-in-the-dark/forged-in-the-dark.json",
       "sha256": "51428195adc62ca2dc25d8cc610d056d215479d1c7d54b4f519c1ba3077ec06d",
-      "custom_layout": false,
-      "custom_mobile_layout": false,
+      "custom_layout": true,
+      "custom_mobile_layout": true,
       "field_count": 43,
+      "layout_path": "character-sheets/forged-in-the-dark/forged-in-the-dark.html",
+      "layout_sha256": "0b3af01ae751f95623530a4cac4a27fe1931f2f48f58c4b4000f6dabea97b303",
+      "styles_path": "character-sheets/forged-in-the-dark/forged-in-the-dark.css",
+      "styles_sha256": "bfd986249923ed5a6f767072bc201535a5808c3a185ab7efc61dba399254e357",
+      "mobile_layout_path": "character-sheets/forged-in-the-dark/forged-in-the-dark.mobile.html",
+      "mobile_layout_sha256": "f4af86833de9994610b4f90d59dd46c37d729be561c3a0fbb500820cd46df956",
+      "mobile_styles_path": "character-sheets/forged-in-the-dark/forged-in-the-dark.mobile.css",
+      "mobile_styles_sha256": "93b4d86590013b5a061c7866498eb57afab2d10b624feb17701e4988a1525f7a",
       "system": "Forged in the Dark",
       "description": "A character sheet for the Forged in the Dark engine, based on the Blades in the Dark SRD. It works with any playbook: type in what your book gives you.",
       "author": "jonstump",

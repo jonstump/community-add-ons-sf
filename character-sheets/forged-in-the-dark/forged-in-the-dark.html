@@ -1,0 +1,162 @@
+<!-- Governing: SPEC-0008 REQ "Layouts", REQ "Sheet Identity and Naming", "Accessibility Requirements", SPEC-0001 REQ "Phone Layout", ADR-0004 -->
+<!-- Forged in the Dark character sheet, from the Blades in the Dark SRD.
+     Three pages: the character in play, their abilities and xp, and their
+     gear and ties. The engine block (actions, stress, trauma, harm, armor,
+     load, coin, stash, xp) comes first on each page and uses only generic
+     names, so wicked-ones can copy it with renames; the Blades-only block
+     (vice, friends and rivals, the playbook's xp trigger) is kept to its own
+     sections. Every pip track carries a label for screen readers. -->
+<div class="sheet-fitd">
+<g-tabs>
+
+<g-tab title="Character">
+
+  <section class="box identity" data-section="identity">
+    <div class="name-row"><span class="tiny">Name</span><g-field name="name" label="" /></div>
+    <div class="identity-grid">
+      <div><span class="tiny">Alias</span><g-field name="alias" label="" /></div>
+      <div><span class="tiny">Playbook</span><g-field name="playbook" label="" /></div>
+      <div><span class="tiny">Heritage</span><g-field name="heritage" label="" /></div>
+      <div><span class="tiny">Background</span><g-field name="background" label="" /></div>
+    </div>
+    <div><span class="tiny">Look</span><g-field name="look" label="" /></div>
+  </section>
+
+  <!-- engine: actions grouped under their attributes -->
+  <div class="attributes" data-section="actions">
+      <section class="box attribute" data-attribute="insight">
+        <div class="attr-head"><h3 class="attr-name">Insight</h3><span class="attr-rating" title="Insight rating"><g-value name="insight" /></span></div>
+        <div class="action"><span class="action-name">Hunt</span><g-pips count="4" value="hunt" label="Hunt" /></div>
+        <div class="action"><span class="action-name">Study</span><g-pips count="4" value="study" label="Study" /></div>
+        <div class="action"><span class="action-name">Survey</span><g-pips count="4" value="survey" label="Survey" /></div>
+        <div class="action"><span class="action-name">Tinker</span><g-pips count="4" value="tinker" label="Tinker" /></div>
+      </section>
+      <section class="box attribute" data-attribute="prowess">
+        <div class="attr-head"><h3 class="attr-name">Prowess</h3><span class="attr-rating" title="Prowess rating"><g-value name="prowess" /></span></div>
+        <div class="action"><span class="action-name">Finesse</span><g-pips count="4" value="finesse" label="Finesse" /></div>
+        <div class="action"><span class="action-name">Prowl</span><g-pips count="4" value="prowl" label="Prowl" /></div>
+        <div class="action"><span class="action-name">Skirmish</span><g-pips count="4" value="skirmish" label="Skirmish" /></div>
+        <div class="action"><span class="action-name">Wreck</span><g-pips count="4" value="wreck" label="Wreck" /></div>
+      </section>
+      <section class="box attribute" data-attribute="resolve">
+        <div class="attr-head"><h3 class="attr-name">Resolve</h3><span class="attr-rating" title="Resolve rating"><g-value name="resolve" /></span></div>
+        <div class="action"><span class="action-name">Attune</span><g-pips count="4" value="attune" label="Attune" /></div>
+        <div class="action"><span class="action-name">Command</span><g-pips count="4" value="command" label="Command" /></div>
+        <div class="action"><span class="action-name">Consort</span><g-pips count="4" value="consort" label="Consort" /></div>
+        <div class="action"><span class="action-name">Sway</span><g-pips count="4" value="sway" label="Sway" /></div>
+      </section>
+  </div>
+
+  <!-- engine: stress, trauma, harm, healing, armor -->
+  <div class="condition-grid">
+    <section class="box stress" data-section="stress">
+      <h3 class="box-title">Stress</h3>
+      <g-pips count="9" value="stress" label="Stress" />
+      <span class="tiny">Trauma</span>
+      <div class="trauma"><g-field name="trauma" label="" /></div>
+    </section>
+
+    <section class="box harm" data-section="harm">
+      <h3 class="box-title">Harm</h3>
+      <div class="harm-row level-3">
+        <span class="harm-level" title="Level 3">3</span>
+        <div class="harm-cells one"><g-field name="harm_3" label="" placeholder="Level 3 harm" /></div>
+        <span class="tiny penalty">Need help</span>
+      </div>
+      <div class="harm-row level-2">
+        <span class="harm-level" title="Level 2">2</span>
+        <div class="harm-cells"><g-field name="harm_2a" label="" placeholder="Level 2 harm" /><g-field name="harm_2b" label="" placeholder="Level 2 harm" /></div>
+        <span class="tiny penalty">-1d</span>
+      </div>
+      <div class="harm-row level-1">
+        <span class="harm-level" title="Level 1">1</span>
+        <div class="harm-cells"><g-field name="harm_1a" label="" placeholder="Level 1 harm" /><g-field name="harm_1b" label="" placeholder="Level 1 harm" /></div>
+        <span class="tiny penalty">Less effect</span>
+      </div>
+      <div class="harm-foot">
+        <div class="healing"><span class="tiny">Healing</span><g-pips count="4" value="healing" label="Healing clock" /></div>
+        <div class="armor">
+          <span class="tiny">Armor</span>
+          <label class="opt"><g-field name="armor" label="" />Armor</label>
+          <label class="opt"><g-field name="armor_heavy" label="" />Heavy</label>
+          <label class="opt"><g-field name="armor_special" label="" />Special</label>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</g-tab>
+
+<g-tab title="Abilities &amp; XP">
+
+  <section class="box abilities" data-section="abilities">
+    <h3 class="box-title">Special Abilities</h3>
+    <p class="hint">Pick from the SRD abilities pack, or add your playbook's own as custom abilities.</p>
+    <div class="ability-list"><g-field name="abilities" label="" /></div>
+  </section>
+
+  <!-- engine: xp tracks -->
+  <section class="box xp" data-section="xp">
+    <h3 class="box-title">Experience</h3>
+    <div class="xp-row"><span class="tiny">Playbook</span><g-pips count="8" value="playbook_xp" label="Playbook xp" /></div>
+    <div class="xp-row"><span class="tiny">Insight</span><g-pips count="6" value="insight_xp" label="Insight xp" /></div>
+    <div class="xp-row"><span class="tiny">Prowess</span><g-pips count="6" value="prowess_xp" label="Prowess xp" /></div>
+    <div class="xp-row"><span class="tiny">Resolve</span><g-pips count="6" value="resolve_xp" label="Resolve xp" /></div>
+  </section>
+
+  <!-- Blades only: the playbook's own xp trigger -->
+  <section class="box triggers" data-section="xp-triggers">
+    <h3 class="box-title">Playbook XP Trigger</h3>
+    <g-field name="playbook_xp_trigger" label="" placeholder="Your playbook's xp trigger" />
+  </section>
+
+</g-tab>
+
+<g-tab title="Gear &amp; Notes">
+
+  <!-- engine: load and items -->
+  <section class="box load" data-section="load">
+    <h3 class="box-title">Load</h3>
+    <div class="load-head">
+      <div><span class="tiny">Planned load</span><g-field name="load" label="" /></div>
+      <div class="load-meter"><span class="tiny">Carried / limit</span><span class="big"><g-value name="load_carried" /> / <g-value name="load_limit" /></span></div>
+    </div>
+    <div class="rows items"><g-field name="items" label="" /></div>
+    <ul class="carried" aria-label="Carried items">
+      <g-repeat over="items">
+        <g-if test="carried">
+          <li class="carried-item"><span class="carried-name"><g-value name="name" /></span><span class="carried-load"><g-value name="load" /></span></li>
+        </g-if>
+      </g-repeat>
+    </ul>
+  </section>
+
+  <!-- engine: coin and stash -->
+  <section class="box money" data-section="coin">
+    <div class="coin"><span class="tiny">Coin</span><g-pips count="4" value="coin" label="Coin" /></div>
+    <div class="stash"><span class="tiny">Stash</span><g-pips count="40" value="stash" label="Stash" /></div>
+    <p class="hint">Lifestyle: <b><g-value name="stash_tier" /></b></p>
+  </section>
+
+  <!-- Blades only: vice, friends and rivals -->
+  <div class="ties">
+    <section class="box vice" data-section="vice">
+      <h3 class="box-title">Vice</h3>
+      <div><span class="tiny">Vice</span><g-field name="vice" label="" /></div>
+      <div><span class="tiny">Purveyor</span><g-field name="vice_purveyor" label="" /></div>
+    </section>
+    <section class="box friends" data-section="friends">
+      <h3 class="box-title">Friends and Rivals</h3>
+      <div class="rows"><g-field name="friends" label="" /></div>
+    </section>
+  </div>
+
+  <section class="box notes" data-section="notes">
+    <h3 class="box-title">Notes</h3>
+    <g-field name="notes" label="" />
+  </section>
+
+</g-tab>
+
+</g-tabs>
+</div>
