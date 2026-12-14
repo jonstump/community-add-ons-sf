@@ -72,12 +72,26 @@ SYSTEMS = {
         # Classes whose chosen tradition comes from something other than a patron.
         "tradition_fallbacks": {"Sorcerer": "your bloodline's"},
         "terms": ["pf2e"],
+        # Pathfinder keeps its hazards in a `hazards` directory of their own.
+        # Governing: ADR-0007, SPEC-0011 REQ "Converter Configuration Only"
+        "hazard_directory": "hazards",
     },
     "sf2e": {
-        # Governing: ADR-0006, SPEC-0010 REQ "Converter Configuration Only"
+        # Governing: ADR-0006, SPEC-0010 REQ "Converter Configuration Only",
+        #   ADR-0007, SPEC-0011 REQ "Converter Configuration Only"
+        # Books are claimed in this order, so a later book takes the suffix on a
+        # name clash and no earlier pack's id changes: append, never insert.
+        # The GM-side pack is built from two Foundry titles in the one run:
+        # Absalom Station carries the gear and feats the GM Core's Pact Worlds
+        # chapter centres on, and Alien Core carries the system's only ORC
+        # hazards. Both append after the three player books, so their ids hold.
         "books": {"Starfinder Player Core": "sf2e-player-core",
                   "Starfinder Tech Core": "sf2e-tech-core",
-                  "Starfinder Galactic Ancestries": "sf2e-galactic-ancestries"},
+                  "Starfinder Galactic Ancestries": "sf2e-galactic-ancestries",
+                  "Starfinder Absalom Station": "sf2e-gm-core",
+                  "Starfinder Alien Core": "sf2e-gm-core"},
+        # Starfinder has no `hazards` directory; its hazards live in its bestiary.
+        "hazard_directory": "alien-core-bestiary",
         "skills": ["Acrobatics", "Arcana", "Athletics", "Computers", "Crafting", "Deception",
                    "Diplomacy", "Intimidation", "Medicine", "Nature", "Occultism", "Performance",
                    "Piloting", "Religion", "Society", "Stealth", "Survival", "Thievery"],
@@ -130,11 +144,13 @@ _EFFECT_LINK = re.compile(r"Compendium\.\w+\.[\w-]*effects\.")
 
 def _uuid(match: re.Match) -> str:
     target, label = match.group(1), match.group(2)
+    effect = _EFFECT_LINK.search(target)
     if label:
-        # Ordinary words that happen to be a link ("immune", "your arcane school"),
-        # whatever it points at, Foundry's rules pages included.
-        return label
-    if "JournalEntry" in target or _EFFECT_LINK.search(target):
+        # Foundry titles an effect item's link "Effect: X" (a spell's, "Spell
+        # Effect: X"); the prefix is the automation's own bookkeeping, so the
+        # sentence keeps just X.
+        return re.sub(r"^(?:Spell )?Effect:\s*", "", label) if effect else label
+    if "JournalEntry" in target or effect:
         # A bare link to Foundry's rules pages, or an effect item's name, which
         # is the automation's own bookkeeping: neither is part of the sentence.
         return ""
@@ -164,6 +180,11 @@ def _variable(name: str, kind: str = "") -> str:
     # item's level, which for an ancestry feat is the character's own.
     if name == "@item.origin.level":
         return "your level"
+    # A weapon's own damage, which equipment macros reference by part.
+    if name == "@item.system.damage.dice":
+        return "the weapon's damage die"
+    if name == "@item.system.damage.die":
+        return "the weapon's damage die size"
     ability = re.fullmatch(r"@actor\.abilities\.(\w+)\.mod", name)
     if ability and ability.group(1) in _ABILITIES:
         return f"your {_ABILITIES[ability.group(1)]} modifier"
@@ -639,12 +660,17 @@ def lead_trimmed(body: str, whole_paragraphs: bool = False) -> str:
 
 
 def load(source: str, system: str, book: str, directory: str,
-         res: Reserved) -> tuple[list[dict], int, list[tuple[str, str]]]:
+         res: Reserved, doc_type: str | None = None) -> tuple[list[dict], int, list[tuple[str, str]]]:
     """One Foundry pack directory's items that `book` published under ORC.
 
     Returns them sorted by name, how many of the directory's items that book
     published at all, counting the ones whose names are Reserved Material and
     so are left out, and the names of those left out with the term each names.
+
+    `doc_type` keeps only documents of that Foundry type, for a directory that
+    mixes types - Starfinder's bestiary holds both NPCs and hazards. A hazard's
+    publication sits at `system.details.publication`, not `system.publication`,
+    so both are read.
     """
     items = []
     matched = 0
@@ -659,7 +685,13 @@ def load(source: str, system: str, book: str, directory: str,
             fail(f"error: {path}: {error}")
         if not isinstance(item, dict) or "system" not in item:
             continue
-        publication = item["system"].get("publication") or {}
+        if doc_type and item.get("type") != doc_type:
+            continue
+        system_data = item["system"]
+        publication = system_data.get("publication") or {}
+        if not publication.get("title"):
+            # Governing: ADR-0007, SPEC-0011 REQ "The hazard content type"
+            publication = (system_data.get("details") or {}).get("publication") or publication
         if publication.get("title") != book or publication.get("license") != "ORC":
             continue
         matched += 1
@@ -753,6 +785,43 @@ def rarity(system: dict) -> str:
     return title((system.get("traits") or {}).get("rarity") or "common")
 
 
+# --- equipment (item) and hazards ---------------------------------------------------
+
+# Governing: ADR-0007, SPEC-0011 REQ "The item content type"
+_CURRENCY = [("pp", "pp"), ("gp", "gp"), ("sp", "sp"), ("cp", "cp")]
+
+
+def price_text(value) -> str:
+    """Foundry's price denoms as a book would print them: `3 gp, 2 sp`, or ``."""
+    if not isinstance(value, dict) or not value:
+        return ""
+    parts = [f"{value[key]} {label}" for key, label in _CURRENCY if value.get(key)]
+    return ", ".join(parts)
+
+
+def bulk_text(value) -> str:
+    """Foundry stores Light Bulk as 0.1; a book prints it `L`."""
+    if value is None:
+        return ""
+    if value == 0.1:
+        return "L"
+    return str(int(value)) if isinstance(value, float) and value.is_integer() else str(value)
+
+
+_USAGE_SMALL = {"in", "a", "an", "the", "of", "or", "to", "with", "and", "one", "two"}
+
+
+def usage_text(value) -> str:
+    """A usage id as words: `held-in-one-hand` reads "Held in one hand"."""
+    if not value:
+        return ""
+    # Foundry writes some usage ids without the space ("worngloves").
+    value = re.sub(r"^worn(?=[a-z])", "worn ", str(value))
+    words = value.replace("-", " ").split()
+    return " ".join(w if i and w in _USAGE_SMALL else w[:1].upper() + w[1:]
+                    for i, w in enumerate(words))
+
+
 def build(source: str, system: str, book: str, cfg: dict,
           ids: dict[str, str]) -> tuple[dict[str, list[dict]], list[tuple[str, str, str]]]:
     """One book's content rows by kind, and what was left out as (name, kind, why).
@@ -764,16 +833,17 @@ def build(source: str, system: str, book: str, cfg: dict,
     """
     res: Reserved = cfg["reserved"]
     out: dict[str, list[dict]] = {k: [] for k in (
-        "ancestry", "heritage", "background", "class", "feature", "feat", "spell")}
+        "ancestry", "heritage", "background", "class", "feature", "feat", "spell",
+        "item", "hazard")}
     matched = 0
     omitted: list[tuple[str, str, str]] = []
     # The names left out so far; the feats pass below also adds the names of
     # feats that require one of them.
     left_out: set[str] = set()
 
-    def load_all(directory: str, kind: str) -> list[dict]:
+    def load_all(directory: str, kind: str, doc_type: str | None = None) -> list[dict]:
         nonlocal matched
-        items, count, dropped = load(source, system, book, directory, res)
+        items, count, dropped = load(source, system, book, directory, res, doc_type=doc_type)
         matched += count
         for name, term in dropped:
             left_out.add(name)
@@ -815,6 +885,10 @@ def build(source: str, system: str, book: str, cfg: dict,
     ancestries = load_all("ancestries", "ancestry")
     heritages = load_all("heritages", "heritage")
     backgrounds = load_all("backgrounds", "background")
+    # Equipment and hazards come from directories the player kinds do not use.
+    # Governing: ADR-0007, SPEC-0011 REQ "Converter Configuration Only"
+    equipment = load_all("equipment", "item")
+    hazards = load_all(cfg.get("hazard_directory", "hazards"), "hazard", doc_type="hazard")
 
     # Every description is written before any entry is placed, so an entry left
     # out for its rule is known before the chain check and the id claims.
@@ -837,6 +911,19 @@ def build(source: str, system: str, book: str, cfg: dict,
                      for f in ancestries if f["name"] not in left_out}
     class_text = {f["name"]: describe(f["name"], "class", lambda f=f: class_rules(f["name"], f["system"], cfg))
                   for f in classes if f["name"] not in left_out}
+    # Governing: ADR-0007, SPEC-0011 REQ "The item content type"
+    # Gear entries are terse: a battery or a round can carry no prose beyond its
+    # stats, so an item's description is allowed to come out empty where a feat's
+    # is not.
+    item_text: dict[str, str] = {}
+    for f in equipment:
+        if f["name"] in left_out:
+            continue
+        try:
+            item_text[f["name"]] = res.rules((f["system"].get("description") or {}).get("value"))
+        except RuleLost as lost:
+            left_out.add(f["name"])
+            omitted.append((f["name"], "item", f"rule names {lost.term}"))
 
     # A feat that requires an entry left out goes with it, so a whole
     # archetype leaves when its dedication's name is Reserved Material: the
@@ -1016,6 +1103,71 @@ def build(source: str, system: str, book: str, cfg: dict,
             "feature_names": ", ".join(n.replace(",", "") for n in first),
             "description": class_text[c["name"]]})
 
+    # Equipment becomes the pack's `item` reference type.
+    # Governing: ADR-0007, SPEC-0011 REQ "The item content type"
+    for it in equipment:
+        if it["name"] in left_out:
+            continue
+        s = it["system"]
+        tr = traits(s, res)
+        desc = item_text[it["name"]]
+        if not desc.strip():
+            # Foundry carries no prose for this entry - a battery, a keycard -
+            # so it is described by its type, level and traits.
+            cat = title(it.get("type", "")) or "Item"
+            lvl = (s.get("level") or {}).get("value", 0)
+            desc = cat + (f" (level {lvl})" if lvl else "") + (f"; traits: {tr}" if tr else "") + "."
+        out["item"].append({
+            "_id": claim(it["name"], "item"), "name": it["name"],
+            "level": (s.get("level") or {}).get("value", 0),
+            "price": price_text((s.get("price") or {}).get("value")),
+            "bulk": bulk_text((s.get("bulk") or {}).get("value")),
+            "traits": tr, "rarity": rarity(s),
+            "usage": usage_text((s.get("usage") or {}).get("value")),
+            "category": title(it.get("type", "")),
+            "description": desc})
+
+    # Hazards become the pack's `hazard` reference type. A hazard's publication
+    # and its disable, reset and routine live under `system.details`.
+    # Governing: ADR-0007, SPEC-0011 REQ "The hazard content type"
+    for hz in hazards:
+        if hz["name"] in left_out:
+            continue
+        s = hz["system"]
+        details = s.get("details") or {}
+        attrs = s.get("attributes") or {}
+        saves = s.get("saves") or {}
+        try:
+            description = res.rules(details.get("description"))
+            disable = res.rules(details.get("disable"))
+            reset = res.rules(details.get("reset"))
+            routine = res.rules(details.get("routine"))
+        except RuleLost as lost:
+            left_out.add(hz["name"])
+            omitted.append((hz["name"], "hazard", f"rule names {lost.term}"))
+            continue
+        # The hazard's own reactions ride along under its routine.
+        for sub in s.get("items") or []:
+            sub_name = sub.get("name", "")
+            sub_desc = res.rules((sub.get("system") or {}).get("description", {}).get("value"))
+            if sub_name and sub_desc:
+                routine = f"{routine}\n\n{sub_name}\n\n{sub_desc}" if routine \
+                    else f"{sub_name}\n\n{sub_desc}"
+        ac = (attrs.get("ac") or {}).get("value")
+        out["hazard"].append({
+            "_id": claim(hz["name"], "hazard"), "name": hz["name"],
+            "level": (details.get("level") or {}).get("value", 0),
+            "traits": traits(s, res), "rarity": rarity(s),
+            "ac": str(ac) if ac is not None else "",
+            "hp": (attrs.get("hp") or {}).get("value", 0),
+            "hardness": attrs.get("hardness", 0),
+            "saves": ", ".join(f"{label} {(saves.get(key) or {}).get('value', 0)}"
+                               for key, label in (("fortitude", "Fortitude"),
+                                                  ("reflex", "Reflex"), ("will", "Will"))),
+            "complexity": "Complex" if details.get("isComplex") else "Simple",
+            "disable": disable, "reset": reset, "routine": routine,
+            "description": description})
+
     if not matched:
         # Governing: SPEC-0003 REQ "Error Handling Standards"
         fail(f'error: book "{book}": no ORC items found in {os.path.join(source, "packs", system)}')
@@ -1058,7 +1210,23 @@ def run(argv: list[str]) -> None:
     ids: dict[str, str] = {}
     built = [(pack_id, build(args.source, args.system, book, cfg, ids))
              for book, pack_id in books.items()]
-    packs = [(pack_id, rows) for pack_id, (rows, _) in built]
+    # A pack can be built from more than one Foundry title - Starfinder's GM-side
+    # pack takes Absalom Station's gear and feats together with Alien Core's
+    # hazards - so the rows of the books that share a pack id are merged per
+    # kind, in book order, before anything is written. Ids are already claimed
+    # across the run in one namespace, so a name clash between the two books
+    # takes its type as a suffix.
+    # Governing: ADR-0007, SPEC-0011 REQ "Combined Build With Stable Ids"
+    order: list[str] = []
+    merged: dict[str, dict] = {}
+    for pack_id, (rows, _) in built:
+        if pack_id not in merged:
+            merged[pack_id] = rows
+            order.append(pack_id)
+        else:
+            for kind, entries in rows.items():
+                merged[pack_id].setdefault(kind, []).extend(entries)
+    packs = [(pack_id, merged[pack_id]) for pack_id in order]
     for pack_id, (_, omitted) in built:
         for name, kind, why in sorted(omitted, key=lambda o: (o[1], o[0])):
             print(f"left out of {pack_id}: {kind} {name} ({why})", file=sys.stderr)

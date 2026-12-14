@@ -1,0 +1,32 @@
+[
+ {
+  "_id": "gnarefuroid",
+  "name": "Gnarefuroid",
+  "hp": 8,
+  "size": "Small",
+  "speed": 20,
+  "boosts": "Constitution, Intelligence, Free",
+  "flaws": "Charisma",
+  "rarity": "Rare",
+  "languages": "Aklo, Common, Gnarefuroid",
+  "vision": "Low Light Vision",
+  "feature_ids": "stowaway",
+  "feature_names": "Stowaway",
+  "description": "Hit Points: 8. Size: Small. Speed: 20 feet.\n\nAttribute boosts: Constitution, Intelligence, Free. Attribute flaw: Charisma.\n\nLanguages: Aklo, Common, Gnarefuroid.\n\nLow Light Vision.\n\nTraits: Aberration, Cosmic, Gnarefuroid."
+ },
+ {
+  "_id": "nuar",
+  "name": "Nuar",
+  "hp": 10,
+  "size": "Medium",
+  "speed": 25,
+  "boosts": "Constitution, Intelligence, Free",
+  "flaws": "Charisma",
+  "rarity": "Uncommon",
+  "languages": "Common",
+  "vision": "Darkvision",
+  "feature_ids": "gravitational-adept, horns",
+  "feature_names": "Gravitational Adept, Horns",
+  "description": "Hit Points: 10. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Constitution, Intelligence, Free. Attribute flaw: Charisma.\n\nLanguages: Common.\n\nDarkvision.\n\nTraits: Humanoid, Nuar."
+ }
+]

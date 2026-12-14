@@ -1,0 +1,86 @@
+[
+ {
+  "_id": "armored-copi-exoskeleton",
+  "name": "Armored Copi Exoskeleton",
+  "level": 0,
+  "price": "",
+  "bulk": "0",
+  "traits": "Comfort, Exposed",
+  "rarity": "Common",
+  "usage": "",
+  "category": "Armor",
+  "description": "Your armored copi exoskeleton grants a +3 item bonus to AC, has a Dex cap of +1, a check penalty of –2, and a Strength threshold of +3, and has the comfort and exposed traits. You're trained in your exoskeleton. You can wear a Flight Suit, but you can't wear other armor. You can't install armor upgrades or etch armor runes onto your exoskeleton."
+ },
+ {
+  "_id": "armplates",
+  "name": "Armplates",
+  "level": 1,
+  "price": "",
+  "bulk": "L",
+  "traits": "Osharu",
+  "rarity": "Common",
+  "usage": "Implanted",
+  "category": "Equipment",
+  "description": "You've undergone the extensive process to develop scaled armplates like your ancestors. Your armplates function like commercial dermal plating augmentation, except they are a permanent part of your body, don't have the tech trait, and don't take an augmentation slot. You can spend credits to upgrade your armplates as if they were dermal plating."
+ },
+ {
+  "_id": "barathu-shell",
+  "name": "Barathu Shell",
+  "level": 0,
+  "price": "",
+  "bulk": "0",
+  "traits": "Comfort, Exposed",
+  "rarity": "Common",
+  "usage": "",
+  "category": "Armor",
+  "description": "This shell counts as medium armor in the composite armor group. It grants a +2 item bonus to AC, has a Dex cap of +2, a check penalty of –2, a Strength threshold of +2, and has the comfort and exposed traits. This item bonus increases to +3 at 5th level. You're trained in your shell. You can wear a Flight Suit, but you can't wear other armor. You can etch armor runes onto your shell, but you can't install armor upgrades."
+ },
+ {
+  "_id": "chitinous-plates",
+  "name": "Chitinous Plates",
+  "level": 0,
+  "price": "",
+  "bulk": "0",
+  "traits": "Analog, Comfort, Exposed",
+  "rarity": "Common",
+  "usage": "",
+  "category": "Armor",
+  "description": "Your chitinous plates are medium armor in the plate armor group that grant a +4 item bonus to AC, with a Dex cap of +1, a check penalty of –2, and a Strength threshold of +3, and have the analog, comfort, and exposed traits. You're trained in your chitinous plates. You can wear a Flight Suit over your exoskeleton, but you can't wear other armor. You can etch armor runes onto your chitinous plates, but you can't install armor upgrades."
+ },
+ {
+  "_id": "chitinous-shield-item",
+  "name": "Chitinous Shield",
+  "level": 0,
+  "price": "",
+  "bulk": "0",
+  "traits": "Analog",
+  "rarity": "Common",
+  "usage": "",
+  "category": "Shield",
+  "description": "Granted by Chitinous Shield\n\nYou have a growth of particularly durable chitin on your arm that you can use as a shield. This shield doesn't need to be held in your hand, and it can't be disarmed. Your shield has an AC bonus of +2, Hardness 4, 12 Hit Points, and a Broken Threshold of 6. If your shield becomes broken, it can't be repaired until you are restored to full health and spend 10 minutes readjusting your chitin. You can spend 1 day of downtime and expend raw materials (such as UPBs) to improve the grade of your shield, but only to a grade up to your level (such as advanced if you're level 8 or higher). Use the level, price, Hardness, HP, and BT adjustments in the Shield Improvements table."
+ },
+ {
+  "_id": "hellforged-plates",
+  "name": "Hellforged Plates",
+  "level": 0,
+  "price": "",
+  "bulk": "0",
+  "traits": "Comfort",
+  "rarity": "Common",
+  "usage": "",
+  "category": "Armor",
+  "description": "Granted by Hellforged Android.\n\nHellforged plates are medium armor in the plate armor group that grant a +5 item bonus to AC, has a Dex cap of +0, a check penalty of –3, a Speed penalty of –10 feet, and a Strength value of +3. They have the comfort trait, and you're trained in your Hellforged plates. You can never wear other armor or remove your Hellforged plates. You can etch armor runes onto Hellforged plates."
+ },
+ {
+  "_id": "urog-shell",
+  "name": "Urog Shell",
+  "level": 0,
+  "price": "",
+  "bulk": "0",
+  "traits": "Archaic, Comfort, Flexible",
+  "rarity": "Common",
+  "usage": "",
+  "category": "Armor",
+  "description": "Your shell counts as light armor in the ceramic armor group that grants a +2 item bonus to AC, a Dex Cap of +2, a check penalty of –1, and has the archaic, comfort, and flexible traits. The resistance granted by Armor Specialization is electricity. You can wear a Flight Suit, but you can't wear other armor. You can't install armor upgrades. You gain the trained proficiency rank in this armor."
+ }
+]

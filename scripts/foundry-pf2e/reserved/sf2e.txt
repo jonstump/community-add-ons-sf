@@ -99,3 +99,11 @@ Yaraesa
 Kadrical
 Hylax\w*
 Newborn
+
+# --- added for the Starfinder GM Core review (issue #94) ---
+# Governing: ADR-0007, SPEC-0011 REQ "Rules Text Only Under Reserved Material"
+# the planet the colossi roam, the skyscraper-sized beasts themselves, and the
+# faction whose recon squads field the numbing beam technology
+Daimalko
+Kyokor\w*
+Stewards?

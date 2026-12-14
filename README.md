@@ -150,6 +150,7 @@ Installed server-wide by an admin, then imported into a campaign's ruleset. See
 | [Starfinder Player Core](content-packs/sf2e-player-core/) | Starfinder 2e | ORC |
 | [Starfinder Tech Core](content-packs/sf2e-tech-core/) | Starfinder 2e | ORC |
 | [Starfinder Galactic Ancestries](content-packs/sf2e-galactic-ancestries/) | Starfinder 2e | ORC |
+| [Starfinder GM Core](content-packs/sf2e-gm-core/) | Starfinder 2e | ORC |
 | [Forged in the Dark SRD Special Abilities](content-packs/forged-in-the-dark-srd/) | Forged in the Dark | CC BY 3.0 |
 
 ### GM screen presets

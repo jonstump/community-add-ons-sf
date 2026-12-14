@@ -1,0 +1,82 @@
+[
+ {
+  "_id": "assimilating-nuar",
+  "name": "Assimilating Nuar",
+  "ancestry": "Nuar",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Adopted Ancestry general feat. You also gain one of that ancestry's native languages as a bonus language."
+ },
+ {
+  "_id": "bulky-nuar",
+  "name": "Bulky Nuar",
+  "ancestry": "Nuar",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your size is Large instead of Medium. You gain a +2 circumstance bonus to your Fortitude or Reflex DC against attempts to Shove or Trip you. This bonus also applies to saving throws against spells or effects that attempt to move you or knock you Prone."
+ },
+ {
+  "_id": "chemoreceptive-gnarefuroid",
+  "name": "Chemoreceptive Gnarefuroid",
+  "ancestry": "Gnarefuroid",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain imprecise scent with a range of 30 feet. You gain a +1 circumstance bonus to saves against effects with the ingested or olfactory trait; if you roll a success on a saving throw against such an effect, you critically succeed instead."
+ },
+ {
+  "_id": "clinging-gnarefuroid",
+  "name": "Clinging Gnarefuroid",
+  "ancestry": "Gnarefuroid",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Improve your climb Speed to 20 feet. You become trained in Athletics. If you would automatically become trained in Athletics (from your background or class, for example), you instead become trained in a skill of your choice. You gain the Combat Climber skill feat."
+ },
+ {
+  "_id": "hullborne-gnarefuroid",
+  "name": "Hullborne Gnarefuroid",
+  "ancestry": "Gnarefuroid",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your carapace grants a +3 item bonus to AC and has a Dex cap of +2, a check penalty of –2, a Strength threshold of +2, and one upgrade slot. You can never wear other armor or remove your carapace. This carapace has the analog and comfort traits, and it can be improved by spending credits as if it were normal armor. Your carapace is medium armor in the ceramic group for abilities and for installing upgrades."
+ },
+ {
+  "_id": "lithe-nuar",
+  "name": "Lithe Nuar",
+  "ancestry": "Nuar",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your Speed increases by 5 feet."
+ },
+ {
+  "_id": "odd-horned-nuar",
+  "name": "Odd-Horned Nuar",
+  "ancestry": "Nuar",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your horn unarmed attack gains the deadly d8 trait."
+ },
+ {
+  "_id": "techitin-gnarefuroid",
+  "name": "Techitin Gnarefuroid",
+  "ancestry": "Gnarefuroid",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You become trained in Crafting. If you would automatically become trained in Crafting (from your background or class, for example), you instead become trained in a skill of your choice. You gain the Augmented Body general feat."
+ },
+ {
+  "_id": "waste-walker-nuar",
+  "name": "Waste Walker Nuar",
+  "ancestry": "Nuar",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain fire resistance equal to half your level. You gain a +1 circumstance bonus to Stealth to Hide or Sneak in desert environments."
+ },
+ {
+  "_id": "xenoresponsive-gnarefuroid",
+  "name": "Xenoresponsive Gnarefuroid",
+  "ancestry": "Gnarefuroid",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up."
+ }
+]
