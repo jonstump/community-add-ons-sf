@@ -218,6 +218,26 @@ def test_two_builds_take_their_denylist_from_their_own_config(tmp_path):
     assert pf_out["feat"][0]["description"] == "You gain a +1 bonus. The Drift is vast."
 
 
+def test_a_type_the_book_does_not_have_gets_no_file(tmp_path, monkeypatch):
+    # Governing: SPEC-0010 REQ "Converter Configuration Only"
+    # Galactic Ancestries has no classes, backgrounds or spells, so its pack holds
+    # only the types the book has, rather than an empty file for each missing one.
+    monkeypatch.setattr(conv, "ROOT", tmp_path)
+    source = tmp_path / "foundry"
+    directory = source / "packs" / "sf2e" / "feats"
+    directory.mkdir(parents=True)
+    (directory / "galactic-feat.json").write_text(json.dumps({
+        "name": "Galactic Feat", "system": {
+            "publication": {"title": "Starfinder Galactic Ancestries", "license": "ORC"},
+            "description": {"value": "<p>You gain a +1 status bonus to Will saves.</p>"},
+            "level": {"value": 1}, "category": "general",
+            "traits": {"value": [], "rarity": "common"}, "prerequisites": {"value": []},
+            "actionType": {"value": "passive"}, "actions": {"value": None}}}))
+    conv.run([str(source), "--system", "sf2e", "--book", "Starfinder Galactic Ancestries"])
+    pack = tmp_path / "content-packs" / "sf2e-galactic-ancestries"
+    assert {p.name for p in pack.glob("*.json")} == {"feat.json"}
+
+
 # --- Foundry's own syntax ------------------------------------------------------------
 
 
@@ -305,7 +325,9 @@ def test_an_ancestry_without_a_flaw_says_none():
 # --- the converted packs --------------------------------------------------------------
 
 # Governing: SPEC-0009 REQ "One Book, ORC Only" (pf2e-player-core-2 held to the same text checks)
-PACKS = ("pf2e-player-core", "pf2e-player-core-2", "sf2e-player-core", "sf2e-tech-core")
+# Governing: SPEC-0010 REQ "One Book, ORC Only" (sf2e-galactic-ancestries held to the same text checks)
+PACKS = ("pf2e-player-core", "pf2e-player-core-2", "sf2e-player-core", "sf2e-tech-core",
+         "sf2e-galactic-ancestries")
 
 
 def pack_entries(pack: str):
@@ -333,7 +355,7 @@ def test_every_entry_carries_a_description(pack):
             assert entry["description"].strip(), (kind, entry["name"])
 
 
-@pytest.mark.parametrize("pack", ["sf2e-player-core", "sf2e-tech-core"])
+@pytest.mark.parametrize("pack", ["sf2e-player-core", "sf2e-tech-core", "sf2e-galactic-ancestries"])
 def test_the_starfinder_packs_name_no_reserved_term(pack, sf2e):
     for kind, entry in pack_entries(pack):
         for field, value in entry.items():
@@ -341,9 +363,12 @@ def test_the_starfinder_packs_name_no_reserved_term(pack, sf2e):
                 assert not sf2e.search(value), (kind, entry["name"], field)
 
 
-def test_the_two_starfinder_packs_do_not_reuse_each_others_ids():
-    ids = [{e["_id"] for _, e in pack_entries(p)} for p in ("sf2e-player-core", "sf2e-tech-core")]
+def test_the_starfinder_packs_do_not_reuse_each_others_ids():
+    ids = [{e["_id"] for _, e in pack_entries(p)}
+           for p in ("sf2e-player-core", "sf2e-tech-core", "sf2e-galactic-ancestries")]
     assert not ids[0] & ids[1]
+    assert not ids[0] & ids[2]
+    assert not ids[1] & ids[2]
 
 
 # --- build_index.py: an id may repeat across packs and types ---------------------------

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schema/content-pack.schema.json",
+  "pack_id": "sf2e-galactic-ancestries",
+  "schema_id": "starfinder-2e",
+  "name": "Starfinder Galactic Ancestries",
+  "version": "1.0.0",
+  "description": "The ancestries, heritages, ancestry features and feats of Starfinder Galactic Ancestries, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+  "license": "ORC",
+  "license_url": "https://paizo.com/orclicense",
+  "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations including paizo.com/orclicense, azoralaw.com/orclicense, and others. All warranties are disclaimed as set forth therein. Attribution: This product is original game content and is not based on a licensed game system. Starfinder Galactic Ancestries © 2026 Paizo Inc. Authors: Kate Baker, Rigby Bendele, Brent Bowser, Michael Bramnik, Jessica Catalan, John Compton, John Curtin, Anthony Dollinger, Ivis K. Flanagan, John Godek III, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, Dustin Knight, Derry Luttrell, Jessica Redekop, Tony Saunders, Abbey Schnell, Sam W Tennyson, and Linda Zayas-Palmer. Reserved Material: Starfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+  "source_url": "https://github.com/foundryvtt/pf2e",
+  "source": "sf-galactic-ancestries"
+}

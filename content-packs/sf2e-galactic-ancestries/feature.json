@@ -1,0 +1,254 @@
+[
+ {
+  "_id": "anosmatic",
+  "name": "Anosmatic",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Bantrid",
+  "description": "You have no sense of smell and are immune to olfactory effects. You lose this immunity if you gain scent."
+ },
+ {
+  "_id": "breath-control",
+  "name": "Breath Control",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Brenneri",
+  "description": "You gain the Breath Control general feat."
+ },
+ {
+  "_id": "clan-crystal",
+  "name": "Clan Crystal",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Dwarf",
+  "description": "At birth, you're given a one-handed simple weapon crafted with your clan crystal. The crystal can't be removed, and selling the weapon or crystal is a terrible taboo that earns you the disdain of other dwarves."
+ },
+ {
+  "_id": "contained-emotions",
+  "name": "Contained Emotions",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Madrosarai",
+  "description": "You keep your emotions contained. Creatures take a –2 circumstance penalty to Sense Motive checks against you. You gain a +1 circumstance bonus to saving throws against emotion effects. If you roll a success on a saving throw against an emotion effect, you get a critical success instead."
+ },
+ {
+  "_id": "dermal-hearing",
+  "name": "Dermal Hearing",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Maraquoi",
+  "description": "You perceive sound through sensitive receptors on your skin rather than their ears. Your hearing is an imprecise sense with a range of 30 feet, alerting you to the presence, but not the precise location, of creatures within the area."
+ },
+ {
+  "_id": "direct-approach",
+  "name": "Direct Approach",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Urog",
+  "description": "Efficient communication doesn't have time to skirt around the facts with flowery language. You take a −1 circumstance penalty to Deception and Diplomacy checks."
+ },
+ {
+  "_id": "emotionsense",
+  "name": "Emotionsense",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Moyishuu",
+  "description": "You gain emotionsense as an imprecise sense with a range of 20 feet. You can sense the emotions of creatures that don't have the mindless trait."
+ },
+ {
+  "_id": "empathetic-whiskers",
+  "name": "Empathetic Whiskers",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Brenneri",
+  "description": "Your whiskers continuously sense the emotions of those around you, which makes you susceptible to mirroring their feelings. You take a –1 circumstance penalty to Will saves against emotion effects. When you end your turn adjacent to an ally with the frightened condition, you must attempt a DC 5 Flat. On a failure, you become Frightened 1."
+ },
+ {
+  "_id": "epistemological-approach",
+  "name": "Epistemological Approach",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Urog",
+  "description": "The acquisition of knowledge is above all else the driving principle in your life. If you chose an empirical approach to learning, favoring knowledge through experience, you gain an attribute bonus to Wisdom. If you believe through rational thinking that truths can be known via reason, you gain an attribute boost to Intelligence. You don't get this boost if you choose to take two free attribute boosts instead of your usual ancestry boosts."
+ },
+ {
+  "_id": "fire-breath",
+  "name": "Fire Breath",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "[two actions]",
+  "traits": "Fire, Gfolian, Manipulate",
+  "description": "Your body produces gases that you can expel and internally ignite. You can exhale a 15-foot cone that deals (half your level, rounded up)d4 fire damage (basic Reflex save against the higher of your class DC or spell DC). After using Fire Breath, you can't use it again for 1d4 rounds. At 3rd level and every 2 levels thereafter, the damage increases by 1d4."
+ },
+ {
+  "_id": "gravitational-hands",
+  "name": "Gravitational Hands",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Novian",
+  "description": "You can direct your gravitational field to manipulate objects and interact with your surroundings. You have two hands with a reach of 5 feet, save that you use gravity to manipulate objects and your surroundings, rather than a physical appendage. These limbs appear as tangible tendrils of energy."
+ },
+ {
+  "_id": "gravitonic-attunement",
+  "name": "Gravitonic Attunement",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Copaxi",
+  "description": "You're attuned to the forces of gravity. You ignore the Clumsy and Off-Guard penalties while Untethered in zero gravity."
+ },
+ {
+  "_id": "keen-eyes",
+  "name": "Keen Eyes",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Halfling",
+  "description": "Your eyes are sharp, allowing you to make out small details about Concealed or even Invisible creatures that others might miss. You gain a +2 circumstance bonus when using the Seek action to find Hidden or Undetected creatures within 30 feet of you. When you target an opponent that's concealed or hidden from you, reduce the DC of the flat check to 3 for a concealed target or to 9 for a hidden one."
+ },
+ {
+  "_id": "lfan",
+  "name": "LFAN",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Raxilite",
+  "description": "You have a raxilite-exclusive biotech augmentation called a Lifting Floret Activation Network, or LFAN, attached to your brain stem. It consists of a cluster of artificial vines that are part mechanical and part biological. Your LFAN grants you a reach of 5 feet despite being a Tiny creature. When used together with your hands, your LFAN allows you to hold items, wield weapons, and Interact with objects as if you were a Medium creature with two hands. This augmentation doesn't count against your total implant limit."
+ },
+ {
+  "_id": "mantle",
+  "name": "Mantle",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Ijtikri",
+  "description": "Your petrified shell shields your most vulnerable anatomy. You gain resistance to precision damage equal to half your level (minimum 1)."
+ },
+ {
+  "_id": "mutant-goblin-mutation",
+  "name": "Mutant Goblin Mutation",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Goblin",
+  "description": "Select one mutation from the list below.\n\n- Bioelectricity You gain a bioshock unarmed attack that deals 1d4 electricity damage. Your bioshock attack is in the shock group and has the finesse, nonlethal, and unarmed traits.\n- Chromatophores You become trained in Stealth. If you would automatically become trained in Stealth (from your background or class, for example), you instead become trained in a skill of your choice. You gain the Terrain Stalker skill feat, except instead of a selected difficult terrain, you can use this feat while adjacent to or within areas of bright artificial light, such as a large neon sign or nightclub.\n- Extra Limbs You grow a second pair of arms. You can select the All Hands on Deck and Double Draw standardized ancestry feats.\n- Flight You gain a fly Speed of 20 feet.\n- Gills You gain a swim Speed of 25 feet and can breathe underwater for 1 minute at a time.\n- Limited Telepathy You can communicate mentally with creatures within 15 feet. You can communicate only with creatures that share a language with you. This doesn't give you any access to their thoughts, and it communicates no more information than normal speech would.\n- Mutant Magic You gain the Ancestral Cantrip (primal; Caustic Blast) standardized ancestry feat, except the spell doesn't have the manipulate trait as you hock the glob of acid from your mouth.\n- Suckers You gain a climb Speed of 20 feet."
+ },
+ {
+  "_id": "notched-ears",
+  "name": "Notched Ears",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "",
+  "description": "Your ears are feathery and notched for finely tuned detection of sound and changes in pressure, often surprising those who thought they were hiding themselves or their machinations. You gain a +2 circumstance bonus to your Perception checks to Seek or for initiative rolls when opposed by Hidden or Undetected creatures, or to Sense Motive to determine if a creature is verbally Lying. This benefit doesn't apply if you can't hear, or if the other creatures involved are incapable of making sound (for example, if it's affected by a Silence spell)."
+ },
+ {
+  "_id": "oozy",
+  "name": "Oozy",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Fonqugon",
+  "description": "You're an ooze! You can Climb surfaces without needing to attempt an Athletics check even if they're perfectly smooth or horizontal, such as a metal ceiling, though the GM might still require you to attempt a check to Climb while in hazardous conditions. Additionally, as long as your individual brains can fit through a gap, your whole body can ooze through it: you can move through a gap at least 2 feet wide without Squeezing and can Squeeze through a gap at least 1 foot wide."
+ },
+ {
+  "_id": "plant-nourishment-leshy",
+  "name": "Plant Nourishment (Leshy)",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Leshy",
+  "description": "You gain nourishment in the same way that the plants or fungi that match your body type normally do, through some combination of photosynthesis, absorbing minerals with your roots, or scavenging decaying matter. You typically don't need to pay for food.\n\nIf you're photosynthetic, you can absorb energy from natural sunlight or artificial sources like full-spectrum LED lighting. Most starships and settlements have suitable light sources, and flashlights can be modified with LEDs at no cost to replenish your energy with 3 hours of exposure (or 1 hour for a tactical flashlight)."
+ },
+ {
+  "_id": "posture",
+  "name": "Posture",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Izalguun",
+  "description": "You can choose whether to stand or move in bipedal posture, with two limbs on the ground and four limbs as arms, or quadrupedal, with four limbs on the ground and two arms. You gain the Change Posture action."
+ },
+ {
+  "_id": "prehensile-tail-feature",
+  "name": "Prehensile Tail",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Maraquoi",
+  "description": "You gain the Prehensile Limbs (tail) standardized ancestry feat, even if you don't meet the prerequisites."
+ },
+ {
+  "_id": "psychic-reverb",
+  "name": "Psychic Reverb",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Worlanisi",
+  "description": "Your horn-cones amplify psychic effects—both incoming and outgoing. You take a –1 circumstance penalty to saving throws against mental effects and have weakness to mental damage equal to one quarter your level (minimum 1)."
+ },
+ {
+  "_id": "regenerative-evolution",
+  "name": "Regenerative Evolution",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Copaxi",
+  "description": "Your polyps constantly and passively adapt over time based on your life experiences and goals. You can spend a month of downtime to retrain your copaxi heritage. Additionally, you can perform other downtime activities while retraining, but only while retraining your copaxi heritage, copaxi ancestry feats, initial trained skills, skill increases, or skill feats—not when retraining class features, class feats, and so on."
+ },
+ {
+  "_id": "restless",
+  "name": "Restless",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Bantrid",
+  "description": "You are physiologically compelled to move. Staying in the same place for too long causes you to feel intense fear and even hyperventilate. Unless you are in a moving vehicle, as long as you are Immobilized you are Frightened 1 and you do not lower your frightened condition at the end of your turns. Once you are no longer immobilized, reduce your frightened condition by 1."
+ },
+ {
+  "_id": "slime-squirt",
+  "name": "Slime Squirt",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "[one action]",
+  "traits": "",
+  "description": "Frequency once per minute\n\nEffect You can excrete a slick slime that hampers others' movements. One adjacent square within 5 feet becomes difficult terrain for non-osharu creatures for 1 minute."
+ },
+ {
+  "_id": "solar-luminance",
+  "name": "Solar Luminance",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Light, Novian, Primal",
+  "description": "You're a miniature sun, bursting with luminance. You shed bright light in a 20-foot radius (and dim light for the next 20 feet). This ability has the light and primal traits."
+ },
+ {
+  "_id": "soulfeel",
+  "name": "Soulfeel",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Moyishuu",
+  "description": "Moyishuus are connected to their dominant emotion so deeply that it grants them the ability to project the raw feelings of that emotion. During your daily preparations, choose one of fury, joy, sorrow, and wonder. You become more acutely tuned to that emotion, allowing you to detect creatures feeling that emotion with emotionsense up to 60 feet away. You can distinguish when creatures you detect with emotionsense are experiencing that emotion, giving you a +2 circumstance bonus to Perception checks to Sense Motive against creatures experiencing that emotion."
+ },
+ {
+  "_id": "vestigial-arms",
+  "name": "Vestigial Arms",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Trox",
+  "description": "Your four vestigial arms can be used to hold, draw, or stow items of light Bulk, but not to make attacks, wield weapons, or use items."
+ }
+]

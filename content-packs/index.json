@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-14T02:46:11+00:00",
+  "generated": "2026-12-14T03:49:09+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -518,6 +518,56 @@
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
       "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Pathfinder Player Core 2 \u00a9 2024, Paizo Inc.; Authors: Amirali Attar Olyaee, Alexander Augunas, Brian Bauman, Joshua Birdsong, Logan Bonner, Jason Bulmahn, James Case, Jessica Catalan, John Compton, Paris Crenshaw, Jesse Decker, Eleanor Ferron, Fabby Garza Marroqu\u00edn, Steven Hammond, Sasha Laranoa Harving, Joan Hong, Nicolas Hornyak, Vanessa Hoskins, James Jacobs, Jason Keeley, Dustin Knight, Avi Kool, Lyz Liddell, Nicolas Logue, Luis Loza, Ron Lundeen, Patchen Mortimer, Stephen Radney-MacFarland, Jessica Redekop, Mikhail Rekun, Alex Riggs, David N. Ross, Michael Sayre, Mark Seifter, Owen K.C. Stephens, Jason Tondro, Clark Valentine, Andrew White, Landon Winkler, and Tonya Woldridge. Reserved Material: Pathfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+      "source_url": "https://github.com/foundryvtt/pf2e"
+    },
+    {
+      "pack_id": "sf2e-galactic-ancestries",
+      "schema_id": "starfinder-2e",
+      "name": "Starfinder Galactic Ancestries",
+      "files": [
+        {
+          "name": "_meta.json",
+          "path": "content-packs/sf2e-galactic-ancestries/_meta.json",
+          "sha256": "e9e061188c6863ab0ceb18497758da080bf7b9a0b4c89de873420abb19161375",
+          "bytes": 1669
+        },
+        {
+          "name": "ancestry.json",
+          "path": "content-packs/sf2e-galactic-ancestries/ancestry.json",
+          "sha256": "426c54055ae836f1a9406b55f00d25b14d1d90292b8fe0d29991bdbcce7bf60f",
+          "bytes": 14463
+        },
+        {
+          "name": "feat.json",
+          "path": "content-packs/sf2e-galactic-ancestries/feat.json",
+          "sha256": "0211cba5d68130f41a6d81bb86f6362f6d933e1152d8272c920b14d32d335b57",
+          "bytes": 425147
+        },
+        {
+          "name": "feature.json",
+          "path": "content-packs/sf2e-galactic-ancestries/feature.json",
+          "sha256": "f407ac6edcc295ae993dc1d486f6c8c8900e09271a8404c21cb2221787dcf78a",
+          "bytes": 13752
+        },
+        {
+          "name": "heritage.json",
+          "path": "content-packs/sf2e-galactic-ancestries/heritage.json",
+          "sha256": "9f5c794bc5314cb6ea422e7d8c6298ee1ad86c99c9b693e1b7de49750802556a",
+          "bytes": 83377
+        }
+      ],
+      "entry_count": 963,
+      "content_types": [
+        "ancestry",
+        "feat",
+        "feature",
+        "heritage"
+      ],
+      "version": "1.0.0",
+      "description": "The ancestries, heritages, ancestry features and feats of Starfinder Galactic Ancestries, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+      "license": "ORC",
+      "license_url": "https://paizo.com/orclicense",
+      "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations including paizo.com/orclicense, azoralaw.com/orclicense, and others. All warranties are disclaimed as set forth therein. Attribution: This product is original game content and is not based on a licensed game system. Starfinder Galactic Ancestries \u00a9 2026 Paizo Inc. Authors: Kate Baker, Rigby Bendele, Brent Bowser, Michael Bramnik, Jessica Catalan, John Compton, John Curtin, Anthony Dollinger, Ivis K. Flanagan, John Godek III, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, Dustin Knight, Derry Luttrell, Jessica Redekop, Tony Saunders, Abbey Schnell, Sam W Tennyson, and Linda Zayas-Palmer. Reserved Material: Starfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
       "source_url": "https://github.com/foundryvtt/pf2e"
     },
     {

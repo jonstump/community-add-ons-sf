@@ -74,8 +74,10 @@ SYSTEMS = {
         "terms": ["pf2e"],
     },
     "sf2e": {
+        # Governing: ADR-0006, SPEC-0010 REQ "Converter Configuration Only"
         "books": {"Starfinder Player Core": "sf2e-player-core",
-                  "Starfinder Tech Core": "sf2e-tech-core"},
+                  "Starfinder Tech Core": "sf2e-tech-core",
+                  "Starfinder Galactic Ancestries": "sf2e-galactic-ancestries"},
         "skills": ["Acrobatics", "Arcana", "Athletics", "Computers", "Crafting", "Deception",
                    "Diplomacy", "Intimidation", "Medicine", "Nature", "Occultism", "Performance",
                    "Piloting", "Religion", "Society", "Stealth", "Survival", "Thievery"],
@@ -158,6 +160,10 @@ def _variable(name: str, kind: str = "") -> str:
         return "the spell's rank"
     if name == "@item.level":
         return "its level"
+    # The level an ancestry feat scales with; Foundry writes it as the origin
+    # item's level, which for an ancestry feat is the character's own.
+    if name == "@item.origin.level":
+        return "your level"
     ability = re.fullmatch(r"@actor\.abilities\.(\w+)\.mod", name)
     if ability and ability.group(1) in _ABILITIES:
         return f"your {_ABILITIES[ability.group(1)]} modifier"
@@ -690,8 +696,13 @@ def actions(system: dict) -> str:
     return ACTIONS.get({"reaction": "R", "free": "F"}.get(kind, ""), "")
 
 
-def traits(system: dict) -> str:
-    return ", ".join(title(t) for t in (system.get("traits") or {}).get("value") or [])
+def traits(system: dict, res: Reserved | None = None) -> str:
+    # A trait that names the setting ("Gap Touched") is left out of the list,
+    # the way languages and lores are, so the field carries no Reserved term.
+    values = [title(t) for t in (system.get("traits") or {}).get("value") or []]
+    if res is not None:
+        values = [v for v in values if v and not res.search(v)]
+    return ", ".join(values)
 
 
 def ancestry_rules(system: dict, res: Reserved) -> str:
@@ -709,7 +720,7 @@ def ancestry_rules(system: dict, res: Reserved) -> str:
                      "chosen from " + ", ".join(res.kept(title(l) for l in extra["value"])) + ".")
     if (system.get("vision") or "normal") != "normal":
         parts.append(f"{title(system['vision'])}.")
-    parts.append(f"Traits: {traits(system)}.")
+    parts.append(f"Traits: {traits(system, res)}.")
     body = res.rules(without_flavour((system.get("description") or {}).get("value")))
     return "\n\n".join(parts + ([body] if body else []))
 
@@ -862,7 +873,7 @@ def build(source: str, system: str, book: str, cfg: dict,
         by_name[("feat", f["name"])] = entry_id
         out["feat"].append({
             "_id": entry_id, "name": f["name"], "level": (s.get("level") or {}).get("value", 1),
-            "category": title(s.get("category", "")), "actions": actions(s), "traits": traits(s),
+            "category": title(s.get("category", "")), "actions": actions(s), "traits": traits(s, res),
             "rarity": rarity(s),
             "prerequisites": "; ".join(res.kept(res.scrub_clause(p.get("value", "")) for p in (s.get("prerequisites") or {}).get("value") or [])),
             "description": feat_text[f["name"]]})
@@ -878,7 +889,7 @@ def build(source: str, system: str, book: str, cfg: dict,
         out["feature"].append({
             "_id": entry_id, "name": f["name"], "origin": ", ".join(owners),
             "level": (s.get("level") or {}).get("value", 1), "actions": actions(s),
-            "traits": traits(s), "description": feature_text[("class", f["name"])]})
+            "traits": traits(s, res), "description": feature_text[("class", f["name"])]})
     for f in ancestry_features:
         if f["name"] in left_out:
             continue
@@ -887,7 +898,7 @@ def build(source: str, system: str, book: str, cfg: dict,
         by_name[("feature", f["name"])] = entry_id
         out["feature"].append({
             "_id": entry_id, "name": f["name"], "origin": "Ancestry", "level": 0,
-            "actions": actions(s), "traits": traits(s),
+            "actions": actions(s), "traits": traits(s, res),
             "description": feature_text[("ancestry", f["name"])]})
 
     for sp in spells:
@@ -905,7 +916,7 @@ def build(source: str, system: str, book: str, cfg: dict,
             # lists cantrips apart, so they are rank 0 here.
             "rank": 0 if "cantrip" in kinds else (s.get("level") or {}).get("value", 1),
             "traditions": ", ".join(title(t) for t in (s.get("traits") or {}).get("traditions") or []),
-            "traits": traits(s), "rarity": rarity(s),
+            "traits": traits(s, res), "rarity": rarity(s),
             "cast": ACTIONS.get(str((s.get("time") or {}).get("value", "")),
                                 str((s.get("time") or {}).get("value", ""))),
             "range": (s.get("range") or {}).get("value", "") or "",
@@ -941,7 +952,7 @@ def build(source: str, system: str, book: str, cfg: dict,
             "_id": claim(h["name"], "heritage"), "name": h["name"],
             # A versatile heritage (Changeling, Nephilim) belongs to no one ancestry.
             "ancestry": ((s.get("ancestry") or {}).get("name") or "Versatile"),
-            "rarity": rarity(s), "traits": traits(s), "description": heritage_text[h["name"]]})
+            "rarity": rarity(s), "traits": traits(s, res), "description": heritage_text[h["name"]]})
 
     for b in backgrounds:
         if b["name"] in left_out:
@@ -1055,6 +1066,12 @@ def run(argv: list[str]) -> None:
         pack = ROOT / "content-packs" / pack_id
         pack.mkdir(parents=True, exist_ok=True)
         for kind, entries in rows.items():
+            # A book without an item of one type - Galactic Ancestries has no
+            # classes, backgrounds or spells - gets no file for it, rather
+            # than an empty one. Every earlier book has all seven types.
+            # Governing: ADR-0006, SPEC-0010 REQ "One Book, ORC Only"
+            if not entries:
+                continue
             (pack / f"{kind}.json").write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n")
             print(f"{kind:11} {len(entries)}" if len(packs) == 1
                   else f"{pack_id} {kind:11} {len(entries)}")
