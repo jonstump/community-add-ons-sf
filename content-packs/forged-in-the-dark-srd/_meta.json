@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schema/content-pack.schema.json",
+  "pack_id": "forged-in-the-dark-srd",
+  "schema_id": "forged-in-the-dark",
+  "name": "Forged in the Dark SRD Special Abilities",
+  "version": "1.0.0",
+  "description": "The 42 generic character special abilities of the Blades in the Dark SRD, with each one's rule and the SRD's explanation of it. No playbooks, crew abilities or setting material.",
+  "license": "CC-BY-3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "attribution": "This work is based on Blades in the Dark (found at http://www.bladesinthedark.com/), product of One Seven Design, developed and authored by John Harper, and licensed for our use under the Creative Commons Attribution 3.0 Unported license (http://creativecommons.org/licenses/by/3.0/).",
+  "source": "fitd-srd",
+  "source_url": "https://bladesinthedark.com/character-playbook"
+}
