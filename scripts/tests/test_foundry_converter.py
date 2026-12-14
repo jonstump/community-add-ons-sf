@@ -326,8 +326,9 @@ def test_an_ancestry_without_a_flaw_says_none():
 
 # Governing: SPEC-0009 REQ "One Book, ORC Only" (pf2e-player-core-2 held to the same text checks)
 # Governing: SPEC-0010 REQ "One Book, ORC Only" (sf2e-galactic-ancestries held to the same text checks)
+# Governing: SPEC-0012 REQ "One Book, ORC Only" (sf2e-alien-core held to the same text checks)
 PACKS = ("pf2e-player-core", "pf2e-player-core-2", "sf2e-player-core", "sf2e-tech-core",
-         "sf2e-galactic-ancestries", "sf2e-gm-core")
+         "sf2e-galactic-ancestries", "sf2e-gm-core", "sf2e-alien-core")
 
 
 def pack_entries(pack: str):
@@ -356,7 +357,7 @@ def test_every_entry_carries_a_description(pack):
 
 
 @pytest.mark.parametrize("pack", ["sf2e-player-core", "sf2e-tech-core", "sf2e-galactic-ancestries",
-                                  "sf2e-gm-core"])
+                                  "sf2e-gm-core", "sf2e-alien-core"])
 def test_the_starfinder_packs_name_no_reserved_term(pack, sf2e):
     for kind, entry in pack_entries(pack):
         for field, value in entry.items():
@@ -365,19 +366,30 @@ def test_the_starfinder_packs_name_no_reserved_term(pack, sf2e):
 
 
 def test_the_starfinder_packs_do_not_reuse_each_others_ids():
-    ids = [{e["_id"] for _, e in pack_entries(p)}
-           for p in ("sf2e-player-core", "sf2e-tech-core", "sf2e-galactic-ancestries", "sf2e-gm-core")]
-    assert not ids[0] & ids[1]
-    assert not ids[0] & ids[2]
-    assert not ids[1] & ids[2]
-    assert not ids[0] & ids[3]
-    assert not ids[1] & ids[3]
-    assert not ids[2] & ids[3]
+    packs = ("sf2e-player-core", "sf2e-tech-core", "sf2e-galactic-ancestries", "sf2e-gm-core",
+             "sf2e-alien-core")
+    ids = [{e["_id"] for _, e in pack_entries(p)} for p in packs]
+    for i, first in enumerate(ids):
+        for second in ids[i + 1:]:
+            assert not first & second
 
 
 def test_the_gm_core_meta_declares_item_and_hazard():
     meta = json.loads((REPO / "content-packs" / "sf2e-gm-core" / "_meta.json").read_text())
     assert set(meta["content_types"]) == {"item", "hazard"}
+
+
+# Governing: SPEC-0012 REQ "The creature content type"
+def test_the_alien_core_meta_declares_creature():
+    meta = json.loads((REPO / "content-packs" / "sf2e-alien-core" / "_meta.json").read_text())
+    assert set(meta["content_types"]) == {"creature"}
+    creature = meta["content_types"]["creature"]
+    assert creature["identity_field"] == "name"
+    for field in ("name", "level", "size", "traits", "rarity", "ac", "hp", "hardness",
+                  "speed", "str_mod", "dex_mod", "con_mod", "int_mod", "wis_mod", "cha_mod",
+                  "perception", "senses", "initiative", "saves", "skills", "immunities",
+                  "resistances", "weaknesses", "languages", "description"):
+        assert field in creature["fields"], field
 
 
 # --- build_index.py: an id may repeat across packs and types ---------------------------
@@ -436,6 +448,22 @@ def test_player_core_2_is_appended_after_player_core():
     assert list(conv.SYSTEMS["pf2e"]["books"].items()) == [
         ("Pathfinder Player Core", "pf2e-player-core"),
         ("Pathfinder Player Core 2", "pf2e-player-core-2")]
+
+
+# Governing: SPEC-0012 REQ "Converter Configuration Only",
+#   SPEC-0012 REQ "Combined Build With Stable Ids"
+def test_alien_core_feeds_the_gm_core_and_its_creatures_get_their_own_pack():
+    assert list(conv.SYSTEMS["sf2e"]["books"].items()) == [
+        ("Starfinder Player Core", "sf2e-player-core"),
+        ("Starfinder Tech Core", "sf2e-tech-core"),
+        ("Starfinder Galactic Ancestries", "sf2e-galactic-ancestries"),
+        ("Starfinder Absalom Station", "sf2e-gm-core"),
+        ("Starfinder Alien Core", "sf2e-gm-core")]
+    # The creatures land in a pack appended after the ones the books feed, and
+    # the bestiary that holds the npcs is the one that holds the hazards.
+    assert conv.SYSTEMS["sf2e"]["creature_packs"] == {"Starfinder Alien Core": "sf2e-alien-core"}
+    assert conv.SYSTEMS["sf2e"]["creature_directory"] == "alien-core-bestiary"
+    assert conv.SYSTEMS["sf2e"]["hazard_directory"] == "alien-core-bestiary"
 
 
 @pytest.mark.parametrize("name, tradition", [("Oracle", "Divine"), ("Champion", "Divine"),
