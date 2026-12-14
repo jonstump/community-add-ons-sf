@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-06T01:51:40Z",
+  "generated": "2026-12-14T02:37:45Z",
   "sheets": [
     {
       "id": "basic-fantasy",
@@ -194,6 +194,23 @@
       "description": "An unofficial crawler sheet for the Dungeon Crawler Carl Roleplaying Game: five stats enhanced and unenhanced, health in tenths, evade and damage resistance totals, mana, buffs and attacks, the hotlist and gear slots, skills, inventory, pet and mount, and sponsors, plus a catalog tab that picks races, classes, deities, skills, spells, gear and achievements from an installed content pack. Structure only - bring the rules from your book. Not affiliated with or endorsed by Renegade Game Studios or Matt Dinniman.",
       "author": "hunter-read",
       "homepage": "https://renegadegamestudios.com/dungeon-crawler-carl/"
+    },
+    {
+      "id": "forged-in-the-dark",
+      "name": "Forged in the Dark",
+      "version": "1.0.0",
+      "path": "character-sheets/forged-in-the-dark/forged-in-the-dark.json",
+      "sha256": "51428195adc62ca2dc25d8cc610d056d215479d1c7d54b4f519c1ba3077ec06d",
+      "custom_layout": false,
+      "custom_mobile_layout": false,
+      "field_count": 43,
+      "system": "Forged in the Dark",
+      "description": "A character sheet for the Forged in the Dark engine, based on the Blades in the Dark SRD. It works with any playbook: type in what your book gives you.",
+      "author": "jonstump",
+      "homepage": "https://bladesinthedark.com/node/33",
+      "license": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "This work is based on Blades in the Dark (found at http://www.bladesinthedark.com/), product of One Seven Design, developed and authored by John Harper, and licensed for our use under the Creative Commons Attribution 3.0 Unported license (http://creativecommons.org/licenses/by/3.0/)."
     },
     {
       "id": "pathfinder-1e",

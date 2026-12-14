@@ -1,0 +1,393 @@
+{
+  "$schema": "../../schema/character-sheet.schema.json",
+  "id": "forged-in-the-dark",
+  "name": "Forged in the Dark",
+  "version": "1.0.0",
+  "system": "Forged in the Dark",
+  "description": "A character sheet for the Forged in the Dark engine, based on the Blades in the Dark SRD. It works with any playbook: type in what your book gives you.",
+  "author": "jonstump",
+  "homepage": "https://bladesinthedark.com/node/33",
+  "license": "CC-BY-3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "attribution": "This work is based on Blades in the Dark (found at http://www.bladesinthedark.com/), product of One Seven Design, developed and authored by John Harper, and licensed for our use under the Creative Commons Attribution 3.0 Unported license (http://creativecommons.org/licenses/by/3.0/).",
+  "content_types": {
+    "ability": {
+      "label": "Special Ability",
+      "label_plural": "Special Abilities",
+      "identity_field": "name",
+      "fields": {
+        "name": {
+          "type": "text",
+          "label": "Name"
+        },
+        "description": {
+          "type": "textarea",
+          "label": "Description"
+        }
+      },
+      "sort_default": [
+        "name"
+      ],
+      "search_fields": [
+        "name",
+        "description"
+      ]
+    }
+  },
+  "fields": {
+    "name": {
+      "type": "text",
+      "label": "Name"
+    },
+    "alias": {
+      "type": "text",
+      "label": "Alias"
+    },
+    "playbook": {
+      "type": "text",
+      "label": "Playbook",
+      "placeholder": "Your playbook, from your book"
+    },
+    "heritage": {
+      "type": "text",
+      "label": "Heritage"
+    },
+    "background": {
+      "type": "text",
+      "label": "Background"
+    },
+    "look": {
+      "type": "textarea",
+      "label": "Look",
+      "rows": 2
+    },
+    "hunt": {
+      "type": "number",
+      "label": "Hunt",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "study": {
+      "type": "number",
+      "label": "Study",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "survey": {
+      "type": "number",
+      "label": "Survey",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "tinker": {
+      "type": "number",
+      "label": "Tinker",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "finesse": {
+      "type": "number",
+      "label": "Finesse",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "prowl": {
+      "type": "number",
+      "label": "Prowl",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "skirmish": {
+      "type": "number",
+      "label": "Skirmish",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "wreck": {
+      "type": "number",
+      "label": "Wreck",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "attune": {
+      "type": "number",
+      "label": "Attune",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "command": {
+      "type": "number",
+      "label": "Command",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "consort": {
+      "type": "number",
+      "label": "Consort",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "sway": {
+      "type": "number",
+      "label": "Sway",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "stress": {
+      "type": "number",
+      "label": "Stress",
+      "min": 0,
+      "max": 9,
+      "default": 0
+    },
+    "trauma": {
+      "type": "multiselect",
+      "label": "Trauma",
+      "options": [
+        "Cold",
+        "Haunted",
+        "Obsessed",
+        "Paranoid",
+        "Reckless",
+        "Soft",
+        "Unstable",
+        "Vicious"
+      ],
+      "default": []
+    },
+    "harm_3": {
+      "type": "text",
+      "label": "Harm 3 (Need Help)"
+    },
+    "harm_2a": {
+      "type": "text",
+      "label": "Harm 2 (-1D)"
+    },
+    "harm_2b": {
+      "type": "text",
+      "label": "Harm 2 (-1D)"
+    },
+    "harm_1a": {
+      "type": "text",
+      "label": "Harm 1 (Reduced Effect)"
+    },
+    "harm_1b": {
+      "type": "text",
+      "label": "Harm 1 (Reduced Effect)"
+    },
+    "healing": {
+      "type": "number",
+      "label": "Healing Clock",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "armor": {
+      "type": "checkbox",
+      "label": "Armor",
+      "default": false
+    },
+    "armor_heavy": {
+      "type": "checkbox",
+      "label": "Heavy",
+      "default": false
+    },
+    "armor_special": {
+      "type": "checkbox",
+      "label": "Special",
+      "default": false
+    },
+    "load": {
+      "type": "select",
+      "label": "Planned Load",
+      "options": [
+        "Light",
+        "Normal",
+        "Heavy"
+      ],
+      "default": "Normal"
+    },
+    "items": {
+      "type": "list",
+      "label": "Items",
+      "add_label": "Add item",
+      "empty_text": "No items yet. Add what your character can carry.",
+      "default": [],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Item",
+          "flex": 3
+        },
+        {
+          "key": "load",
+          "label": "Load",
+          "type": "number",
+          "min": 0,
+          "max": 3,
+          "default": 1
+        },
+        {
+          "key": "carried",
+          "label": "Carried",
+          "type": "checkbox",
+          "default": false
+        }
+      ]
+    },
+    "coin": {
+      "type": "number",
+      "label": "Coin",
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "stash": {
+      "type": "number",
+      "label": "Stash",
+      "min": 0,
+      "max": 40,
+      "default": 0
+    },
+    "insight_xp": {
+      "type": "number",
+      "label": "Insight XP",
+      "min": 0,
+      "max": 6,
+      "default": 0
+    },
+    "prowess_xp": {
+      "type": "number",
+      "label": "Prowess XP",
+      "min": 0,
+      "max": 6,
+      "default": 0
+    },
+    "resolve_xp": {
+      "type": "number",
+      "label": "Resolve XP",
+      "min": 0,
+      "max": 6,
+      "default": 0
+    },
+    "playbook_xp": {
+      "type": "number",
+      "label": "Playbook XP",
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    "abilities": {
+      "type": "content_list",
+      "label": "Special Abilities",
+      "content_type": "ability",
+      "allow_freeform": true,
+      "add_label": "Add ability",
+      "empty_text": "No abilities yet. Pick one from the SRD or add your playbook's own."
+    },
+    "playbook_xp_trigger": {
+      "type": "textarea",
+      "label": "Playbook XP Trigger",
+      "rows": 2,
+      "placeholder": "Copy your playbook's xp trigger from your book"
+    },
+    "vice": {
+      "type": "select",
+      "label": "Vice",
+      "options": [
+        "Faith",
+        "Gambling",
+        "Luxury",
+        "Obligation",
+        "Pleasure",
+        "Stupor",
+        "Weird"
+      ]
+    },
+    "vice_purveyor": {
+      "type": "text",
+      "label": "Vice Purveyor"
+    },
+    "friends": {
+      "type": "list",
+      "label": "Friends and Rivals",
+      "add_label": "Add a friend or rival",
+      "empty_text": "No friends or rivals yet.",
+      "default": [],
+      "columns": [
+        {
+          "key": "name",
+          "label": "Name",
+          "flex": 3
+        },
+        {
+          "key": "relation",
+          "label": "Relation",
+          "type": "select",
+          "options": [
+            "Close",
+            "Rival"
+          ]
+        }
+      ]
+    },
+    "notes": {
+      "type": "textarea",
+      "label": "Notes",
+      "rows": 6
+    }
+  },
+  "computed": {
+    "insight": {
+      "label": "Insight",
+      "formula": "min(hunt, 1) + min(study, 1) + min(survey, 1) + min(tinker, 1)"
+    },
+    "prowess": {
+      "label": "Prowess",
+      "formula": "min(finesse, 1) + min(prowl, 1) + min(skirmish, 1) + min(wreck, 1)"
+    },
+    "resolve": {
+      "label": "Resolve",
+      "formula": "min(attune, 1) + min(command, 1) + min(consort, 1) + min(sway, 1)"
+    },
+    "load_carried": {
+      "label": "Load Carried",
+      "formula": "sum_where(items, 'load', 'carried')"
+    },
+    "load_limit": {
+      "label": "Load Limit",
+      "formula": "(load == 'Light' ? 3 : (load == 'Heavy' ? 6 : 5)) + ((has_ref(abilities, 'mule') or count_refs(abilities, 'name', 'Mule') > 0) ? 2 : 0)"
+    },
+    "stash_tier": {
+      "label": "Stash Tier",
+      "formula": "stash >= 40 ? 'Fine' : (stash >= 21 ? 'Modest' : (stash >= 11 ? 'Meager' : 'Poor soul'))"
+    }
+  },
+  "name_field": "name",
+  "validators": [
+    {
+      "rule": "len(trauma) < 4",
+      "message": "Four trauma conditions: the character must retire.",
+      "field": "trauma",
+      "severity": "warning"
+    },
+    {
+      "rule": "load_carried <= load_limit",
+      "message": "The load carried is more than the load limit.",
+      "field": "items",
+      "severity": "warning"
+    }
+  ]
+}
