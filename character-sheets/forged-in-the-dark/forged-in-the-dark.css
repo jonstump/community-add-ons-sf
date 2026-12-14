@@ -1,0 +1,237 @@
+/* Governing: SPEC-0008 REQ "Layouts", REQ "Sheet Identity and Naming", "Accessibility Requirements", SPEC-0001 REQ "Phone Layout", ADR-0004 */
+/* Forged in the Dark character sheet.
+   Bordered boxes with small uppercase captions, like the other sheets here,
+   in the app's own colours: every colour is a theme token, so a light or dark
+   theme restyles the sheet. No playbook trade dress - no textures, page
+   frames or Blades fonts. */
+
+.sheet-fitd {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text);
+}
+
+.gc-tabpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* An opened ability keeps its paragraphs. */
+.gc-field-readonly > div {
+  white-space: pre-line;
+}
+
+/* --- shared ---------------------------------------------------------------- */
+
+.box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.box-title,
+.attr-name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.tiny {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.big {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* --- identity ---------------------------------------------------------------- */
+
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* --- actions ----------------------------------------------------------------- */
+
+.attributes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.attr-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+
+.attr-rating {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-name {
+  font-size: 14px;
+}
+
+/* --- stress, harm, armor ----------------------------------------------------- */
+
+.condition-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 10px;
+}
+
+.harm-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 90px;
+  align-items: center;
+  gap: 8px;
+}
+
+.harm-level {
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.harm-cells {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+.harm-cells.one {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.penalty {
+  white-space: normal;
+}
+
+.harm-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+
+.healing,
+.armor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- xp ---------------------------------------------------------------------- */
+
+.xp-row {
+  display: grid;
+  grid-template-columns: 90px auto;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- gear -------------------------------------------------------------------- */
+
+.load-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.carried {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.carried-item {
+  display: inline-flex;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 13px;
+}
+
+.carried-load {
+  color: var(--text-muted);
+}
+
+.money {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 24px;
+}
+
+.money .hint {
+  grid-column: 1 / -1;
+}
+
+.stash .gc-pips {
+  flex-wrap: wrap;
+  max-width: 360px;
+}
+
+.ties {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 10px;
+}
+
+@media (max-width: 800px) {
+  .identity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .attributes,
+  .condition-grid,
+  .ties { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,132 @@
+/* Governing: SPEC-0008 REQ "Layouts", REQ "Sheet Identity and Naming", "Accessibility Requirements", SPEC-0001 REQ "Phone Layout", ADR-0004 */
+/* Forged in the Dark, on a phone. One column of cards in the app's own
+   tokens, so a theme restyles it. Controls are sized for a thumb. */
+
+.fitd-m {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text);
+}
+
+/* Six short page names; wrap rather than run off the screen. */
+.gc-tablist {
+  flex-wrap: wrap;
+}
+
+.gc-tabpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gc-field-readonly > div {
+  white-space: pre-line;
+}
+
+/* 16px text stops a phone zooming in when a box is tapped; 44px is a
+   comfortable touch target. The renderer sizes its controls inline, hence
+   !important. */
+.fitd-m input,
+.fitd-m select,
+.fitd-m textarea {
+  font-size: 16px !important;
+}
+
+.fitd-m input:not([type=checkbox]),
+.fitd-m select {
+  min-height: 44px;
+}
+
+.fitd-m input[type=checkbox] {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* Pips are checkboxes the renderer sizes inline; the rule above makes them
+   24px, and a wider gap keeps a thumb on one box. */
+.fitd-m .gc-pips {
+  gap: 8px !important;
+}
+
+.box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.box-title,
+.attr-name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.tiny {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.big {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.attr-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+
+.attr-rating {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.m-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+}
+
+.load-meter {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 10px;
+}
