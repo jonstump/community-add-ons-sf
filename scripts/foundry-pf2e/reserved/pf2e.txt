@@ -59,6 +59,9 @@ Abyss
 Shadow Plane
 Astral Plane
 Outer Rifts
+# Player Core 2's name for the outer planes (Summon Lesser Servitor). Not the
+# Ethereal Plane, which other open rules use too and whose sentences state rules.
+Outer Sphere
 Plane of \w+
 Great Beyond
 # organisations and villains

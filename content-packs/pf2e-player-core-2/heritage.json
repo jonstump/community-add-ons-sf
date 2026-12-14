@@ -1,0 +1,450 @@
+[
+ {
+  "_id": "ant-kholo",
+  "name": "Ant Kholo",
+  "ancestry": "Kholo",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're a sharp-featured, big-eared kholo about 3 feet tall. Many are skeptical that you are in fact a kholo. Your size is Small instead of Medium. You are trained in Deception (or another skill if you were already trained in Deception). You gain a +1 circumstance bonus to Deception checks to Lie when specifically claiming innocence, to Deception DCs against Sense Motive checks to uncover such lies, and to initiative checks when you roll Deception for initiative."
+ },
+ {
+  "_id": "cave-kholo",
+  "name": "Cave Kholo",
+  "ancestry": "Kholo",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're a throwback to these ancients, with a broad chest and markings that resemble short black slashes instead of spots. Your eyes are developed to see perfectly in the dark, a valuable advantage to your clan. You gain darkvision."
+ },
+ {
+  "_id": "cavernstalker-kobold",
+  "name": "Cavernstalker Kobold",
+  "ancestry": "Kobold",
+  "rarity": "Common",
+  "traits": "",
+  "description": "When Climbing rock walls, stalactites, and other natural stone features, you move at half your Speed on a success and at full Speed on a critical success (and you move at full Speed on a success if you have Quick Climb). This doesn't affect you if you're using a climb Speed. If you roll a success on an Acrobatics check to Squeeze, you get a critical success instead."
+ },
+ {
+  "_id": "clawed-catfolk",
+  "name": "Clawed Catfolk",
+  "ancestry": "Catfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a claw unarmed attack that deals 1d6 slashing damage. Your claws are in the brawling group and have the agile, finesse and unarmed traits."
+ },
+ {
+  "_id": "cliffscale-lizardfolk",
+  "name": "Cliffscale Lizardfolk",
+  "ancestry": "Lizardfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Combat Climber feat as a bonus feat, and as long as you aren't wearing footwear, you can use the sticky pads on your feet to climb, leaving your hands free. Additionally, if you roll a success on an Athletics check to climb, you get a critical success instead."
+ },
+ {
+  "_id": "cloudleaper-lizardfolk",
+  "name": "Cloudleaper Lizardfolk",
+  "ancestry": "Lizardfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "As long as you can act and have enough room, you can open the flaps to slow any fall just enough to avoid taking damage (whether you have the room to do so depends on the GM's discretion)."
+ },
+ {
+  "_id": "deep-rat",
+  "name": "Deep Rat",
+  "ancestry": "Ratfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain darkvision."
+ },
+ {
+  "_id": "desert-rat",
+  "name": "Desert Rat",
+  "ancestry": "Ratfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "If you have both hands free, you can increase your Speed to 30 feet as you run on all fours. In addition, environmental heat effects are one step less extreme for you, and you can go 10 times longer than normal before you are affected by starvation or thirst. However, unless you wear protective gear or take shelter, environmental cold effects are one step more extreme for you."
+ },
+ {
+  "_id": "dhampir",
+  "name": "Dhampir",
+  "ancestry": "Versatile",
+  "rarity": "Uncommon",
+  "traits": "Dhampir",
+  "description": "You gain the dhampir trait, in addition to the traits from your ancestry. You have the void healing ability, which means you are harmed by vitality damage and healed by void effects as if you were undead. You also gain low-light vision, or you gain darkvision if your ancestry already has low-light vision. You can select from dhampir feats and feats from your ancestry whenever you gain an ancestry feat."
+ },
+ {
+  "_id": "dog-kholo",
+  "name": "Dog Kholo",
+  "ancestry": "Kholo",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Though you typically move like a quadruped, you can still stand and fight like a biped, allowing you to use all equipment normally. If you have both hands free, you can increase your Speed to 30 feet as you run on all fours."
+ },
+ {
+  "_id": "dogtooth-tengu",
+  "name": "Dogtooth Tengu",
+  "ancestry": "Tengu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Some legends claim your powerful jaws can even bite through steel. While you aren't that strong yet, your fangs can still leave terrible wounds. Your beak unarmed attack gains the deadly d8 trait."
+ },
+ {
+  "_id": "dragonblood",
+  "name": "Dragonblood",
+  "ancestry": "Versatile",
+  "rarity": "Uncommon",
+  "traits": "Dragonblood",
+  "description": "You gain the dragonblood trait, in addition to the traits from your ancestry. Add Draconic to your ancestry's list of additional languages (allowing you to choose it as a language if your Intelligence modifier is positive). When you roll a success on a saving throw against a fear effect, you get a critical success instead. You can choose from dragonblood feats and feats from your ancestry whenever you gain an ancestry feat."
+ },
+ {
+  "_id": "dragonscaled-kobold",
+  "name": "Dragonscaled Kobold",
+  "ancestry": "Kobold",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain 10 Hit Points from your ancestry instead of 6. You gain a +1 circumstance bonus to saves against dragon breath, effects with the sleep trait, and effects that would make you Paralyzed."
+ },
+ {
+  "_id": "duskwalker",
+  "name": "Duskwalker",
+  "ancestry": "Versatile",
+  "rarity": "Uncommon",
+  "traits": "Duskwalker",
+  "description": "You gain the duskwalker trait. You also gain low-light vision, or you gain darkvision if your ancestry already has low-light vision. Neither your body nor your spirit can ever become undead. You can select from duskwalker feats and feats from your ancestry whenever you gain an ancestry feat."
+ },
+ {
+  "_id": "elementheart-kobold",
+  "name": "Elementheart Kobold",
+  "ancestry": "Kobold",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Choose air, earth, fire, metal, water, or wood for your elemental benefactor. You gain resistance equal to half your level (minimum 1) to the damage type associated with your elemental benefactor: cold for air, electricity for earth, fire for fire, sonic for metal, acid for water, or poison for wood."
+ },
+ {
+  "_id": "elfbane-hobgoblin",
+  "name": "Elfbane Hobgoblin",
+  "ancestry": "Hobgoblin",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Although the elves ultimately freed the hobgoblins from their bondage, some hobgoblins retain ancestral resistance to magic, which they refer to as \"elf magic.\" You gain the Resist Elf Magic reaction."
+ },
+ {
+  "_id": "frilled-lizardfolk",
+  "name": "Frilled Lizardfolk",
+  "ancestry": "Lizardfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can flare your neck frill and flex your dorsal spines, Demoralizing your foes. When you do, Demoralize loses the auditory trait and gains the visual trait, and you don't take a penalty when you attempt to Demoralize a creature that doesn't understand your language. You also gain the Threatening Approach action."
+ },
+ {
+  "_id": "great-kholo",
+  "name": "Great Kholo",
+  "ancestry": "Kholo",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain 10 Hit Points from your ancestry instead of 8 and gain a +1 circumstance bonus to Athletics checks to Reposition, Shove, or Trip."
+ },
+ {
+  "_id": "hunting-catfolk",
+  "name": "Hunting Catfolk",
+  "ancestry": "Catfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature's location. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind.\n\nIn addition, you gain a +2 circumstance bonus to Track a creature or object if you've smelled it before."
+ },
+ {
+  "_id": "jinxed-tengu",
+  "name": "Jinxed Tengu",
+  "ancestry": "Tengu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "If you succeed at a saving throw against a curse or misfortune effect, you get a critical success instead. When you would gain the Doomed condition, attempt a DC 17 Flat. On a success, reduce the value of the doomed condition you would gain by 1."
+ },
+ {
+  "_id": "jungle-catfolk",
+  "name": "Jungle Catfolk",
+  "ancestry": "Catfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're descended from jungle stalkers and can move swiftly through scrub and underbrush. You ignore difficult terrain from undergrowth, and greater difficult terrain from undergrowth is only difficult terrain for you."
+ },
+ {
+  "_id": "liminal-catfolk",
+  "name": "Liminal Catfolk",
+  "ancestry": "Catfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can cast the Detect Magic cantrip as an occult innate spell at will. A cantrip is heightened to half your level rounded up. You also gain a +1 circumstance bonus to Occultism checks to Recall Knowledge about creatures that originated on planes other than the Universe."
+ },
+ {
+  "_id": "longsnout-rat",
+  "name": "Longsnout Rat",
+  "ancestry": "Ratfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature's location. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind.\n\nIn addition, you gain a +2 circumstance bonus to Perception checks to Seek a creature or object within the range of your scent."
+ },
+ {
+  "_id": "mountainkeeper-tengu",
+  "name": "Mountainkeeper Tengu",
+  "ancestry": "Tengu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can cast the Vitality Lash cantrip as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. Each time you cast a spell from a tengu heritage or ancestry feat, you can decide whether it's a divine or primal spell."
+ },
+ {
+  "_id": "nine-lives-catfolk",
+  "name": "Nine Lives Catfolk",
+  "ancestry": "Catfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your family has always seems to bounce back from disaster, not through physical hardiness or specialized skill, but from sheer luck. Other catfolk whisper that you have nine lives. While you're Dying, you don't add your dying value to the DC of your recovery checks (this means the DC is typically 10). In addition, you gain the Diehard general feat."
+ },
+ {
+  "_id": "poisonhide-tripkee",
+  "name": "Poisonhide Tripkee",
+  "ancestry": "Tripkee",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Toxic Skin reaction."
+ },
+ {
+  "_id": "riverside-tripkee",
+  "name": "Riverside Tripkee",
+  "ancestry": "Tripkee",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a 15-foot swim Speed."
+ },
+ {
+  "_id": "runtboss-hobgoblin",
+  "name": "Runtboss Hobgoblin",
+  "ancestry": "Hobgoblin",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Group Coercion skill feat. If you roll a success on an Intimidation check to Coerce a goblin, you get a critical success instead; if you roll a critical failure, you get a failure instead."
+ },
+ {
+  "_id": "sandstrider-lizardfolk",
+  "name": "Sandstrider Lizardfolk",
+  "ancestry": "Lizardfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain fire resistance equal to half your level (minimum 1). Environmental heat effects are one step less extreme for you, and you can go 10 times as long as normal before you are affected by starvation or thirst. However, unless you wear protective gear or take shelter, environmental cold effects are one step more extreme for you."
+ },
+ {
+  "_id": "sewer-rat",
+  "name": "Sewer Rat",
+  "ancestry": "Ratfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You are immune to the disease putrid plague. You gain a +1 circumstance bonus to saving throws against diseases and poisons. If you roll a success on a saving throw against a disease or poison, you get a critical success instead. If you have a different ability that would improve the save in this way (such as the Battle Hardened fighter class feature), if you roll a critical failure on the save you get a failure instead."
+ },
+ {
+  "_id": "shadow-rat",
+  "name": "Shadow Rat",
+  "ancestry": "Ratfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the trained proficiency rank in Intimidation and can use Intimidation to Coerce animals. When you Demoralize an animal, you don't take a penalty for not sharing a language with it. If you would automatically become trained in Intimidation (from your background or class, for example), you become trained in another skill of your choice.\n\nAnimals' attitudes toward you begin one degree worse than normal, usually starting at unfriendly instead of indifferent for domesticated animals, and hostile instead of unfriendly for wild animals."
+ },
+ {
+  "_id": "sharp-eared-catfolk",
+  "name": "Sharp-Eared Catfolk",
+  "ancestry": "Catfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a +2 circumstance bonus to locate undetected creatures that you could hear within 30 feet with a Seek action. As long as you're aware of a creature via sound, once per round, your ears can help you Point Out the creature to all allies as a free action."
+ },
+ {
+  "_id": "shortshanks-hobgoblin",
+  "name": "Shortshanks Hobgoblin",
+  "ancestry": "Hobgoblin",
+  "rarity": "Common",
+  "traits": "",
+  "description": "This gives you a strong, muscular core and lowers your center of gravity—features that assist you in riding and climbing—and you've trained at riding in a saddle from an extremely early age. You gain the Ride feat. Additionally, you are not Off-Guard while you Climb."
+ },
+ {
+  "_id": "skyborn-tengu",
+  "name": "Skyborn Tengu",
+  "ancestry": "Tengu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You take no damage from falling, regardless of the distance you fall."
+ },
+ {
+  "_id": "smokeworker-hobgoblin",
+  "name": "Smokeworker Hobgoblin",
+  "ancestry": "Hobgoblin",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain fire resistance equal to half your level (minimum 1). You automatically succeed at the DC 5 flat check to target a Concealed creature if that creature is concealed only by smoke."
+ },
+ {
+  "_id": "snaptongue-tripkee",
+  "name": "Snaptongue Tripkee",
+  "ancestry": "Tripkee",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your tongue is especially long, and you can launch it with extraordinary range and precision. You can use your tongue to deliver spells with a range of touch and perform extremely simple Interact actions, such as opening some types of unlocked doors. Your tongue can't perform actions that require fingers or significant manual dexterity, including any action that would require a check to accomplish, and you can't use it to hold items."
+ },
+ {
+  "_id": "snow-rat",
+  "name": "Snow Rat",
+  "ancestry": "Ratfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You have a thicker coat and bulkier frame to defend against the cold, granting you cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on)."
+ },
+ {
+  "_id": "spellhorn-kobold",
+  "name": "Spellhorn Kobold",
+  "ancestry": "Kobold",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Choose one common cantrip from the arcane spell list. You can Cast this Spell as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. You are trained in the spell attack modifier and spell DC statistics, and your key spellcasting attribute is Charisma."
+ },
+ {
+  "_id": "stickytoe-tripkee",
+  "name": "Stickytoe Tripkee",
+  "ancestry": "Tripkee",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Your hands and feet exude a film that helps them adhere to surfaces. You gain a +2 circumstance bonus to your Fortitude and Reflex DC against attempts to Disarm, Shove, Reposition, or Trip you. When ascending trees, vines, and other foliage, if you roll a success on the Athletics check to Climb, you get a critical success instead."
+ },
+ {
+  "_id": "strongjaw-kobold",
+  "name": "Strongjaw Kobold",
+  "ancestry": "Kobold",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a jaws unarmed attack that deals 1d6 piercing damage. Your jaws are in the brawling group and have the finesse and unarmed traits."
+ },
+ {
+  "_id": "sweetbreath-kholo",
+  "name": "Sweetbreath Kholo",
+  "ancestry": "Kholo",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're a striped, pale-furred kholo with oddly pleasant breath, which you can use to entrance your prey. You are trained in Diplomacy (or another skill if you were already trained in Diplomacy). You also gain a +1 circumstance bonus to checks to Make an Impression if the target can smell your breath."
+ },
+ {
+  "_id": "taloned-tengu",
+  "name": "Taloned Tengu",
+  "ancestry": "Tengu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a talons unarmed attack that deals 1d4 slashing damage. Your talons are in the brawling group and have the agile, finesse, unarmed, and versatile P traits."
+ },
+ {
+  "_id": "thickskin-tripkee",
+  "name": "Thickskin Tripkee",
+  "ancestry": "Tripkee",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain 8 Hit Points from your ancestry instead of 6. You gain a +1 circumstance bonus to saves against diseases and poisons."
+ },
+ {
+  "_id": "tunnel-rat",
+  "name": "Tunnel Rat",
+  "ancestry": "Ratfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can easily compress your body and squeeze through gaps. You gain the Quick Squeeze feat as a bonus feat, even if you aren't trained in Acrobatics. Tight spaces not tight enough to require the Squeeze action aren't difficult terrain for you."
+ },
+ {
+  "_id": "tunnelflood-kobold",
+  "name": "Tunnelflood Kobold",
+  "ancestry": "Kobold",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a swim Speed of 15 feet."
+ },
+ {
+  "_id": "unseen-lizardfolk",
+  "name": "Unseen Lizardfolk",
+  "ancestry": "Lizardfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can change your skin color to blend in with your surroundings, making minor shifts with a single action and dramatic changes over the course of an hour. When you're in an area where your coloration is roughly similar to the environment (for instance, forest green in a forest), you can use the minor, single-action application of this ability to make localized changes that help you blend into your surroundings, gaining a +2 circumstance bonus to Stealth checks until your surroundings change in coloration or pattern."
+ },
+ {
+  "_id": "venomtail-kobold",
+  "name": "Venomtail Kobold",
+  "ancestry": "Kobold",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain the Tail Toxin action."
+ },
+ {
+  "_id": "warmarch-hobgoblin",
+  "name": "Warmarch Hobgoblin",
+  "ancestry": "Hobgoblin",
+  "rarity": "Common",
+  "traits": "",
+  "description": "If you fail, but don't critically fail, to Subsist in the wilderness, you can still keep yourself fed with poor meals. When exploring, you can Hustle twice as long before you have to stop."
+ },
+ {
+  "_id": "warrenbred-hobgoblin",
+  "name": "Warrenbred Hobgoblin",
+  "ancestry": "Hobgoblin",
+  "rarity": "Common",
+  "traits": "",
+  "description": "While you're underground, when you target an opponent that is Concealed from you or Hidden from you, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one. In addition, if you roll a success on an Acrobatics check to Squeeze, you get a critical success instead."
+ },
+ {
+  "_id": "wavediver-tengu",
+  "name": "Wavediver Tengu",
+  "ancestry": "Tengu",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You're one of the rare tengu who can cut through water like a bird through air, and you often lurk in rivers or oceans where few expect you. You gain a swim Speed of 15 feet."
+ },
+ {
+  "_id": "wetlander-lizardfolk",
+  "name": "Wetlander Lizardfolk",
+  "ancestry": "Lizardfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain a 15-foot swim Speed."
+ },
+ {
+  "_id": "windweb-tripkee",
+  "name": "Windweb Tripkee",
+  "ancestry": "Tripkee",
+  "rarity": "Common",
+  "traits": "",
+  "description": "Tough webbing along your hands and toes can slow any fall. As long as you have one hand free, you take no falling damage, regardless of the distance you fall."
+ },
+ {
+  "_id": "winter-catfolk",
+  "name": "Winter Catfolk",
+  "ancestry": "Catfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on)."
+ },
+ {
+  "_id": "winter-kholo",
+  "name": "Winter Kholo",
+  "ancestry": "Kholo",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You gain cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on)."
+ },
+ {
+  "_id": "witch-kholo",
+  "name": "Witch Kholo",
+  "ancestry": "Kholo",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can cast the Figment cantrip as an occult innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. In addition, you gain a +1 circumstance bonus to checks to Create a Diversion and Impersonate when using only your voice."
+ },
+ {
+  "_id": "woodstalker-lizardfolk",
+  "name": "Woodstalker Lizardfolk",
+  "ancestry": "Lizardfolk",
+  "rarity": "Common",
+  "traits": "",
+  "description": "You can always use the Take Cover action when in forest or jungle terrain to gain cover, even if you're not next to an obstacle you would normally be able to Take Cover behind. You gain the Terrain Stalker feat, even if you're not trained in Stealth, and you must choose underbrush as your chosen terrain."
+ }
+]

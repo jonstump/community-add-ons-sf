@@ -12,6 +12,7 @@ types itself (see [A pack's own content types](#a-packs-own-content-types)).
 | [`dnd-5e-srd-5-1`](dnd-5e-srd-5-1/) | `dnd-5e-2014` | CC BY 4.0 (SRD 5.1) | 1729 |
 | [`draw-steel-core`](draw-steel-core/) | `draw-steel` | Draw Steel Creator License | 1691 |
 | [`pf2e-player-core`](pf2e-player-core/) | `pathfinder-2e` | ORC | 1606 |
+| [`pf2e-player-core-2`](pf2e-player-core-2/) | `pathfinder-2e` | ORC | 1416 |
 | [`sf2e-player-core`](sf2e-player-core/) | `starfinder-2e` | ORC | 888 |
 | [`sf2e-tech-core`](sf2e-tech-core/) | `starfinder-2e` | ORC | 498 |
 
@@ -265,11 +266,13 @@ not MCDM's text, so it is credited rather than licensed from. The pack takes onl
 the core book, *Draw Steel: Heroes* - Forge Steel also carries third-party and
 community books the Creator License does not cover.
 
-The Pathfinder pack is converted from the Foundry VTT pf2e system, which records
-each item's book and licence. It takes only items from *Pathfinder Player Core*
-marked ORC, and carries Paizo's attribution for that book verbatim. Anything
+The Pathfinder packs are converted from the Foundry VTT pf2e system, which records
+each item's book and licence. Each takes only the items from its one book -
+*Pathfinder Player Core* or *Pathfinder Player Core 2* - marked ORC, and carries
+Paizo's attribution for that book verbatim. Both are built in one run, Player
+Core first, so adding a book never changes an id already published. Anything
 Player Core points at from an OGL book - the dwarf's Clan Dagger is from the
-Core Rulebook - is left out rather than brought in with it. It is **rules text
+Core Rulebook - is left out rather than brought in with it. They are **rules text
 only**: Paizo keeps its world (deities, places, planes, organisations) as
 Reserved Material, so colour text and anything naming the setting is stripped.
 
