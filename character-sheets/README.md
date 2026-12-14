@@ -24,6 +24,7 @@ every field type, formula function, layout directive, HTML tag and CSS property
 | [`dungeon-crawler-carl`](dungeon-crawler-carl/) | Dungeon Crawler Carl | - | Custom, after the printed sheet, plus a phone layout | |
 | [`cairn`](cairn/) | Cairn | CC BY-SA 4.0 | Default, plus a phone layout | |
 | [`basic-fantasy`](basic-fantasy/) | Basic Fantasy RPG | CC BY-SA 4.0 | Default, plus a phone layout | |
+| [`forged-in-the-dark`](forged-in-the-dark/) | Forged in the Dark | CC BY 3.0 | Custom, plus a phone layout | [`forged-in-the-dark-srd`](../content-packs/forged-in-the-dark-srd/) |
 
 The best way to learn the format is to read one of these. `cairn` is the
 smallest complete sheet; `dnd-5e-2024` uses nearly everything.

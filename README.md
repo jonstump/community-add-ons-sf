@@ -126,6 +126,7 @@ can use.
 | [Dungeon Crawler Carl](character-sheets/dungeon-crawler-carl/) | Dungeon Crawler Carl | - | Custom, plus a phone layout |
 | [Cairn](character-sheets/cairn/) | Cairn | CC BY-SA 4.0 | Default, plus a phone layout |
 | [Basic Fantasy](character-sheets/basic-fantasy/) | Basic Fantasy RPG | CC BY-SA 4.0 | Default, plus a phone layout |
+| [Forged in the Dark](character-sheets/forged-in-the-dark/) | Forged in the Dark | CC BY 3.0 | Custom, plus a phone layout |
 
 A sheet describes its fields, the values derived from them, and how it is drawn
 - either as simple sections or as a custom HTML layout. Nothing in a sheet
@@ -148,6 +149,7 @@ Installed server-wide by an admin, then imported into a campaign's ruleset. See
 | [Pathfinder Player Core 2](content-packs/pf2e-player-core-2/) | Pathfinder 2e | ORC |
 | [Starfinder Player Core](content-packs/sf2e-player-core/) | Starfinder 2e | ORC |
 | [Starfinder Tech Core](content-packs/sf2e-tech-core/) | Starfinder 2e | ORC |
+| [Forged in the Dark SRD Special Abilities](content-packs/forged-in-the-dark-srd/) | Forged in the Dark | CC BY 3.0 |
 
 ### GM screen presets
 
