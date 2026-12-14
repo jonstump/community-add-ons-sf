@@ -15,7 +15,7 @@ every field type, formula function, layout directive, HTML tag and CSS property
 | [`dnd-5e-2014`](dnd-5e-2014/) | Dungeons & Dragons 5e (2014) | CC BY 4.0 | Custom, after the printed 2014 sheet, plus a phone layout | [`dnd-5e-srd-5-1`](../content-packs/dnd-5e-srd-5-1/) |
 | [`draw-steel`](draw-steel/) | Draw Steel | Draw Steel Creator License | Custom, after the printed sheet, plus a phone layout | [`draw-steel-core`](../content-packs/draw-steel-core/) |
 | [`pathfinder-2e`](pathfinder-2e/) | Pathfinder 2e | ORC | Custom, plus a phone layout | [`pf2e-player-core`](../content-packs/pf2e-player-core/), [`pf2e-player-core-2`](../content-packs/pf2e-player-core-2/) |
-| [`starfinder-2e`](starfinder-2e/) | Starfinder 2e | ORC | Custom, plus a phone layout | [`sf2e-player-core`](../content-packs/sf2e-player-core/), [`sf2e-tech-core`](../content-packs/sf2e-tech-core/), [`sf2e-galactic-ancestries`](../content-packs/sf2e-galactic-ancestries/) |
+| [`starfinder-2e`](starfinder-2e/) | Starfinder 2e | ORC | Custom, plus a phone layout | [`sf2e-player-core`](../content-packs/sf2e-player-core/), [`sf2e-tech-core`](../content-packs/sf2e-tech-core/), [`sf2e-galactic-ancestries`](../content-packs/sf2e-galactic-ancestries/), [`sf2e-gm-core`](../content-packs/sf2e-gm-core/) |
 | [`starfinder-2e-starship`](starfinder-2e-starship/) | Starfinder 2e (starships) | ORC | Custom, plus a phone layout | |
 | [`pathfinder-1e`](pathfinder-1e/) | Pathfinder 1e | OGL 1.0a | Custom, after the 2009 sheet, plus a phone layout | |
 | [`call-of-cthulhu-7e`](call-of-cthulhu-7e/) | Call of Cthulhu 7th Edition | Chaosium Fan Material Policy | Custom, plus a phone layout | |

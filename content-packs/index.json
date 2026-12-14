@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-14T03:49:09+00:00",
+  "generated": "2026-12-14T09:17:24+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -528,8 +528,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-galactic-ancestries/_meta.json",
-          "sha256": "e9e061188c6863ab0ceb18497758da080bf7b9a0b4c89de873420abb19161375",
-          "bytes": 1669
+          "sha256": "66a5222939887eba20fcd7da63d5cc7248012145ef136bc0435912865c04f755",
+          "bytes": 2913
         },
         {
           "name": "ancestry.json",
@@ -554,20 +554,91 @@
           "path": "content-packs/sf2e-galactic-ancestries/heritage.json",
           "sha256": "9f5c794bc5314cb6ea422e7d8c6298ee1ad86c99c9b693e1b7de49750802556a",
           "bytes": 83377
+        },
+        {
+          "name": "item.json",
+          "path": "content-packs/sf2e-galactic-ancestries/item.json",
+          "sha256": "9d2b5b9ffce6721c7e59da9850ebdb2ee53744236b0dc531d119fb0903aea7eb",
+          "bytes": 4638
         }
       ],
-      "entry_count": 963,
+      "entry_count": 970,
       "content_types": [
         "ancestry",
         "feat",
         "feature",
-        "heritage"
+        "heritage",
+        "item"
       ],
       "version": "1.0.0",
       "description": "The ancestries, heritages, ancestry features and feats of Starfinder Galactic Ancestries, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
       "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations including paizo.com/orclicense, azoralaw.com/orclicense, and others. All warranties are disclaimed as set forth therein. Attribution: This product is original game content and is not based on a licensed game system. Starfinder Galactic Ancestries \u00a9 2026 Paizo Inc. Authors: Kate Baker, Rigby Bendele, Brent Bowser, Michael Bramnik, Jessica Catalan, John Compton, John Curtin, Anthony Dollinger, Ivis K. Flanagan, John Godek III, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, Dustin Knight, Derry Luttrell, Jessica Redekop, Tony Saunders, Abbey Schnell, Sam W Tennyson, and Linda Zayas-Palmer. Reserved Material: Starfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+      "source_url": "https://github.com/foundryvtt/pf2e"
+    },
+    {
+      "pack_id": "sf2e-gm-core",
+      "schema_id": "starfinder-2e",
+      "name": "Starfinder GM Core",
+      "files": [
+        {
+          "name": "_meta.json",
+          "path": "content-packs/sf2e-gm-core/_meta.json",
+          "sha256": "e7b3a01b2dae88de1045527a126e2aaf876a888e26c9c1e8bb55d6a88a9cd1e0",
+          "bytes": 3391
+        },
+        {
+          "name": "ancestry.json",
+          "path": "content-packs/sf2e-gm-core/ancestry.json",
+          "sha256": "24ccc18f50f0d95668a1434e6f83532a3c7b0cf63ec79b27853780d9028fcb6a",
+          "bytes": 1122
+        },
+        {
+          "name": "feat.json",
+          "path": "content-packs/sf2e-gm-core/feat.json",
+          "sha256": "672582d23900292c0c689ef03375983266588199921191747f046d3b4e18033c",
+          "bytes": 48182
+        },
+        {
+          "name": "feature.json",
+          "path": "content-packs/sf2e-gm-core/feature.json",
+          "sha256": "2ad3cd7fc6a35d0bc43cca230ee2e5e9045d6fccae3103edc200b7db600fe9fa",
+          "bytes": 930
+        },
+        {
+          "name": "hazard.json",
+          "path": "content-packs/sf2e-gm-core/hazard.json",
+          "sha256": "1510f46dd35656420b0fa2807ac4ec9ef657f2c4b38a21c43eba24f38696451a",
+          "bytes": 5273
+        },
+        {
+          "name": "heritage.json",
+          "path": "content-packs/sf2e-gm-core/heritage.json",
+          "sha256": "a83a229c2295395fd87c9ad7f8851a6faf2a48d9696cd90aafc94f92722f0228",
+          "bytes": 3454
+        },
+        {
+          "name": "item.json",
+          "path": "content-packs/sf2e-gm-core/item.json",
+          "sha256": "5c3edbfb526b5f6321595ec6839bd8c11ccf9b15520be30c073eff99af85cbfa",
+          "bytes": 75503
+        }
+      ],
+      "entry_count": 197,
+      "content_types": [
+        "ancestry",
+        "feat",
+        "feature",
+        "hazard",
+        "heritage",
+        "item"
+      ],
+      "version": "1.0.0",
+      "description": "The gear, feats, ancestries, heritages, ancestry features and hazards of Starfinder GM Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+      "license": "ORC",
+      "license_url": "https://paizo.com/orclicense",
+      "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations including paizo.com/orclicense, azoralaw.com/orclicense, and others. All warranties are disclaimed as set forth therein. Attribution: This product is original game content and is not based on a licensed game system. Starfinder GM Core \u00a9 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Reserved Material: Starfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
       "source_url": "https://github.com/foundryvtt/pf2e"
     },
     {
@@ -578,8 +649,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-player-core/_meta.json",
-          "sha256": "facc82195949bd25dba23d73195a9135cf46957c42e9c7b2d5f118af6e3df453",
-          "bytes": 1329
+          "sha256": "ab41c4942efe1480a1d31c52044e8abdd79797215af705e2dce13f8707b4dc5e",
+          "bytes": 2572
         },
         {
           "name": "ancestry.json",
@@ -618,13 +689,19 @@
           "bytes": 14613
         },
         {
+          "name": "item.json",
+          "path": "content-packs/sf2e-player-core/item.json",
+          "sha256": "71df4fbc47fa29a5d9e93620a64f1dfc54e18f59f115285d5e6bd04b7287dc0d",
+          "bytes": 284523
+        },
+        {
           "name": "spell.json",
           "path": "content-packs/sf2e-player-core/spell.json",
           "sha256": "b4d5d3fcb972e328bb70d4d4ede0239fa856685a492578c5af9c14e64f872559",
           "bytes": 169825
         }
       ],
-      "entry_count": 882,
+      "entry_count": 1319,
       "content_types": [
         "ancestry",
         "background",
@@ -632,6 +709,7 @@
         "feat",
         "feature",
         "heritage",
+        "item",
         "spell"
       ],
       "version": "1.0.0",
@@ -649,8 +727,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-tech-core/_meta.json",
-          "sha256": "f1a57307a714cc20ff66195ede559cd346f9873bd6b336e7178620f86323df64",
-          "bytes": 1585
+          "sha256": "fe31fa81bea612b220ec7cef3a3c6f80eeb1f7c4fdc62c565fa6391186cc2482",
+          "bytes": 2828
         },
         {
           "name": "ancestry.json",
@@ -689,13 +767,19 @@
           "bytes": 7097
         },
         {
+          "name": "item.json",
+          "path": "content-packs/sf2e-tech-core/item.json",
+          "sha256": "b4afdd1f2d30c6829ad8301ea7f877a4d2acc7cf72cfd1ebc196e66718c3007e",
+          "bytes": 351586
+        },
+        {
           "name": "spell.json",
           "path": "content-packs/sf2e-tech-core/spell.json",
           "sha256": "ca8fc7a47870310f774e8f65334790e270684d8d13184342343d7c63ad423d67",
           "bytes": 87404
         }
       ],
-      "entry_count": 496,
+      "entry_count": 954,
       "content_types": [
         "ancestry",
         "background",
@@ -703,6 +787,7 @@
         "feat",
         "feature",
         "heritage",
+        "item",
         "spell"
       ],
       "version": "1.0.0",

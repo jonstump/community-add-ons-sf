@@ -1,0 +1,29 @@
+[
+ {
+  "_id": "gravitational-adept",
+  "name": "Gravitational Adept",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Nuar",
+  "description": "Your innate connection to gravity helps you navigate in treacherous environments. You ignore the Clumsy and Off-Guard penalties while Untethered in zero gravity."
+ },
+ {
+  "_id": "horns",
+  "name": "Horns",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Nuar",
+  "description": "Your sharp horns are as deadly as spears. You have a horns unarmed attack that deals 1d8 piercing damage, is in the brawling group, and has the unarmed trait."
+ },
+ {
+  "_id": "stowaway",
+  "name": "Stowaway",
+  "origin": "Ancestry",
+  "level": 0,
+  "actions": "",
+  "traits": "Gnarefuroid",
+  "description": "You can survive long periods clinging to inhospitable surfaces. You add a month to the time before you suffer any penalties from starvation or thirst."
+ }
+]

@@ -327,7 +327,7 @@ def test_an_ancestry_without_a_flaw_says_none():
 # Governing: SPEC-0009 REQ "One Book, ORC Only" (pf2e-player-core-2 held to the same text checks)
 # Governing: SPEC-0010 REQ "One Book, ORC Only" (sf2e-galactic-ancestries held to the same text checks)
 PACKS = ("pf2e-player-core", "pf2e-player-core-2", "sf2e-player-core", "sf2e-tech-core",
-         "sf2e-galactic-ancestries")
+         "sf2e-galactic-ancestries", "sf2e-gm-core")
 
 
 def pack_entries(pack: str):
@@ -355,7 +355,8 @@ def test_every_entry_carries_a_description(pack):
             assert entry["description"].strip(), (kind, entry["name"])
 
 
-@pytest.mark.parametrize("pack", ["sf2e-player-core", "sf2e-tech-core", "sf2e-galactic-ancestries"])
+@pytest.mark.parametrize("pack", ["sf2e-player-core", "sf2e-tech-core", "sf2e-galactic-ancestries",
+                                  "sf2e-gm-core"])
 def test_the_starfinder_packs_name_no_reserved_term(pack, sf2e):
     for kind, entry in pack_entries(pack):
         for field, value in entry.items():
@@ -365,10 +366,18 @@ def test_the_starfinder_packs_name_no_reserved_term(pack, sf2e):
 
 def test_the_starfinder_packs_do_not_reuse_each_others_ids():
     ids = [{e["_id"] for _, e in pack_entries(p)}
-           for p in ("sf2e-player-core", "sf2e-tech-core", "sf2e-galactic-ancestries")]
+           for p in ("sf2e-player-core", "sf2e-tech-core", "sf2e-galactic-ancestries", "sf2e-gm-core")]
     assert not ids[0] & ids[1]
     assert not ids[0] & ids[2]
     assert not ids[1] & ids[2]
+    assert not ids[0] & ids[3]
+    assert not ids[1] & ids[3]
+    assert not ids[2] & ids[3]
+
+
+def test_the_gm_core_meta_declares_item_and_hazard():
+    meta = json.loads((REPO / "content-packs" / "sf2e-gm-core" / "_meta.json").read_text())
+    assert set(meta["content_types"]) == {"item", "hazard"}
 
 
 # --- build_index.py: an id may repeat across packs and types ---------------------------
