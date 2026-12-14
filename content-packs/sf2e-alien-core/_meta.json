@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/content-pack.schema.json",
+  "pack_id": "sf2e-alien-core",
+  "schema_id": "starfinder-2e",
+  "name": "Starfinder Alien Core",
+  "version": "1.0.0",
+  "description": "The creatures of Starfinder Alien Core - the system's bestiary - converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+  "license": "ORC",
+  "license_url": "https://paizo.com/orclicense",
+  "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations including paizo.com/orclicense, azoralaw.com/orclicense, and others. All warranties are disclaimed as set forth therein. Attribution: This product is original game content and is not based on a licensed game system. Starfinder Alien Core © 2025 Paizo Inc. Authors: Kate Baker, Lau Bannenberg, Rigby Bendele, Vishesh Bhartiya, Joseph Blomquist, Jeremy Blum, Tineke Bolleman, Brent Bowser, Michael Bramnik, Patrick Brennan, Charlie Brooks, Jessica Catalan, Brite Cheney, Jeremy Corff, Caryn DiMarco, Anthony Dollinger, Steve Fidler, Kim Frandsen, Andrew D. Geels, Basheer Ghouse, Sen H.H.S., Katrina Hennessy, Thurston Hillman, Joan Hong, Jenny Jarzabski, Sara Jeffers, Mikko Kallio, Lysle Kapp, Mike Kimmel, Dustin Knight, Cole Kronewitter, Mahpiya, Letterio Mammoliti, Randal Meyer, Jacob W. Michaels, Matt Morris, Dennis Muldoon, Quinn Murphy, Elizabeth V Nold, Chesley Oxendine, Emily Parks, Glen Parnell, Randy Price, Kyle T. Raes, Jessica Redekop, Erin Roberts, James Rodehaver, David N. Ross, Pidj Sorensen, Joel Southall, Kendra Leigh Speedling, Drew Taylor, Sam W Tennyson, Jalen Todd, Ruvaid Virk, Viditya Voleti, Christopher Wasko, Nicholas Wasko, Jackson Wery, Shan Wolf, and Basil Wright. Reserved Material: Starfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+  "source_url": "https://github.com/foundryvtt/pf2e",
+  "source": "sf-alien-core",
+  "content_types": {
+    "creature": {
+      "label": "Creature",
+      "label_plural": "Creatures",
+      "identity_field": "name",
+      "sort_default": ["level", "name"],
+      "search_fields": ["name", "traits", "description"],
+      "filter_fields": ["level", "size", "rarity", "traits"],
+      "compact_display": "Level {level} {size} · {traits}",
+      "fields": {
+        "name": { "type": "text", "label": "Name" },
+        "level": { "type": "number", "label": "Level" },
+        "size": { "type": "text", "label": "Size" },
+        "traits": { "type": "text", "label": "Traits" },
+        "rarity": { "type": "text", "label": "Rarity" },
+        "ac": { "type": "text", "label": "AC" },
+        "hp": { "type": "number", "label": "Hit Points" },
+        "hardness": { "type": "number", "label": "Hardness" },
+        "speed": { "type": "text", "label": "Speed" },
+        "str_mod": { "type": "number", "label": "Strength modifier" },
+        "dex_mod": { "type": "number", "label": "Dexterity modifier" },
+        "con_mod": { "type": "number", "label": "Constitution modifier" },
+        "int_mod": { "type": "number", "label": "Intelligence modifier" },
+        "wis_mod": { "type": "number", "label": "Wisdom modifier" },
+        "cha_mod": { "type": "number", "label": "Charisma modifier" },
+        "perception": { "type": "number", "label": "Perception" },
+        "senses": { "type": "text", "label": "Senses" },
+        "initiative": { "type": "text", "label": "Initiative" },
+        "saves": { "type": "text", "label": "Saves" },
+        "skills": { "type": "text", "label": "Skills" },
+        "immunities": { "type": "text", "label": "Immunities" },
+        "resistances": { "type": "text", "label": "Resistances" },
+        "weaknesses": { "type": "text", "label": "Weaknesses" },
+        "languages": { "type": "text", "label": "Languages" },
+        "description": { "type": "textarea", "label": "Description" }
+      }
+    }
+  }
+}

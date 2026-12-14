@@ -85,6 +85,9 @@ SYSTEMS = {
         # Absalom Station carries the gear and feats the GM Core's Pact Worlds
         # chapter centres on, and Alien Core carries the system's only ORC
         # hazards. Both append after the three player books, so their ids hold.
+        # Alien Core feeds a second pack too: its creatures form
+        # sf2e-alien-core of their own (see `creature_packs` below), while its
+        # gear, feats and hazards keep feeding sf2e-gm-core as before.
         "books": {"Starfinder Player Core": "sf2e-player-core",
                   "Starfinder Tech Core": "sf2e-tech-core",
                   "Starfinder Galactic Ancestries": "sf2e-galactic-ancestries",
@@ -92,6 +95,16 @@ SYSTEMS = {
                   "Starfinder Alien Core": "sf2e-gm-core"},
         # Starfinder has no `hazards` directory; its hazards live in its bestiary.
         "hazard_directory": "alien-core-bestiary",
+        # The same bestiary holds the system's creatures as Foundry `npc`
+        # documents; the creature builder reads them from here.
+        # Governing: ADR-0007, SPEC-0012 REQ "Converter Configuration Only"
+        "creature_directory": "alien-core-bestiary",
+        # A book's creature rows go to this pack instead of the book's own, so
+        # Alien Core's creatures land in sf2e-alien-core while every other kind
+        # keeps feeding sf2e-gm-core. The pack is appended after the ones the
+        # books already feed, so no earlier pack's ids move.
+        # Governing: ADR-0007, SPEC-0012 REQ "Combined Build With Stable Ids"
+        "creature_packs": {"Starfinder Alien Core": "sf2e-alien-core"},
         "skills": ["Acrobatics", "Arcana", "Athletics", "Computers", "Crafting", "Deception",
                    "Diplomacy", "Intimidation", "Medicine", "Nature", "Occultism", "Performance",
                    "Piloting", "Religion", "Society", "Stealth", "Survival", "Thievery"],
@@ -405,6 +418,12 @@ def _act(match: re.Match) -> str:
     return " ".join(words)
 
 
+def _localize(match: re.Match) -> str:
+    """`@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]` reads as its words."""
+    key = match.group(1).rsplit(".", 1)[-1]
+    return " ".join(re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", key).replace("_", " ").split())
+
+
 def text(markup: str | None, kind: str = "") -> str:
     """Foundry description HTML as plain paragraphs.
 
@@ -422,6 +441,7 @@ def text(markup: str | None, kind: str = "") -> str:
     # "a basic @Check[fortitude|basic] save": the text and the check both say it.
     s = re.sub(r"\bbasic (?=basic\b)", "", s)
     s = re.sub(r"@Template\[([^\]]+)\](?:\{([^}]*)\})?", _template, s)
+    s = re.sub(r"@Localize\[([^\]]+)\](?:\{([^}]*)\})?", _localize, s)
     s = re.sub(r"@\w+\[[^\]]*\](?:\{([^}]*)\})?", lambda m: m.group(1) or "", s)
     s = re.sub(r"\[\[/(\w+) ([^\]]*?)(?: #[^\]]*)?\]\](?:\{([^}]*)\})?", _act, s)
     s = re.sub(r'<span class="action-glyph">([^<]*)</span>',
@@ -834,7 +854,7 @@ def build(source: str, system: str, book: str, cfg: dict,
     res: Reserved = cfg["reserved"]
     out: dict[str, list[dict]] = {k: [] for k in (
         "ancestry", "heritage", "background", "class", "feature", "feat", "spell",
-        "item", "hazard")}
+        "item", "hazard", "creature")}
     matched = 0
     omitted: list[tuple[str, str, str]] = []
     # The names left out so far; the feats pass below also adds the names of
@@ -889,6 +909,11 @@ def build(source: str, system: str, book: str, cfg: dict,
     # Governing: ADR-0007, SPEC-0011 REQ "Converter Configuration Only"
     equipment = load_all("equipment", "item")
     hazards = load_all(cfg.get("hazard_directory", "hazards"), "hazard", doc_type="hazard")
+    # Creatures come from the system's bestiary as Foundry `npc` documents; a
+    # system without a bestiary directory simply has no creatures.
+    # Governing: ADR-0007, SPEC-0012 REQ "Converter Configuration Only"
+    creatures = load_all(cfg["creature_directory"], "creature", doc_type="npc") \
+        if cfg.get("creature_directory") else []
 
     # Every description is written before any entry is placed, so an entry left
     # out for its rule is known before the chain check and the id claims.
@@ -924,6 +949,21 @@ def build(source: str, system: str, book: str, cfg: dict,
         except RuleLost as lost:
             left_out.add(f["name"])
             omitted.append((f["name"], "item", f"rule names {lost.term}"))
+    # A creature's prose is allowed to come out empty where a feat's is not:
+    # some statted beasts carry none, and the entry below describes them by
+    # their level, size and traits instead.
+    # Governing: ADR-0007, SPEC-0012 REQ "The creature content type"
+    creature_text: dict[str, str] = {}
+    for f in creatures:
+        if f["name"] in left_out:
+            continue
+        try:
+            creature_text[f["name"]] = res.rules(
+                (f["system"].get("details") or {}).get("publicNotes")
+                or (f["system"].get("details") or {}).get("blurb"))
+        except RuleLost as lost:
+            left_out.add(f["name"])
+            omitted.append((f["name"], "creature", f"rule names {lost.term}"))
 
     # A feat that requires an entry left out goes with it, so a whole
     # archetype leaves when its dedication's name is Reserved Material: the
@@ -1168,6 +1208,91 @@ def build(source: str, system: str, book: str, cfg: dict,
             "disable": disable, "reset": reset, "routine": routine,
             "description": description})
 
+    # Creatures become the pack's `creature` reference type. A creature keeps
+    # its publication, level and languages under `system.details`, and its
+    # Strikes, actions and spells ride in the top-level `items` array, each
+    # with its own description.
+    # Governing: ADR-0007, SPEC-0012 REQ "The creature content type"
+    for cr in creatures:
+        if cr["name"] in left_out:
+            continue
+        s = cr["system"]
+        details = s.get("details") or {}
+        attrs = s.get("attributes") or {}
+        abilities = s.get("abilities") or {}
+        perception = s.get("perception") or {}
+        saves = s.get("saves") or {}
+        tr = traits(s, res)
+        size = SIZES.get((s.get("traits") or {}).get("size", {}).get("value"), "Medium")
+        description = creature_text[cr["name"]]
+        # The creature's own items ride along, each under its name. A name that
+        # is a heading loses the whole heading when it names the setting, the
+        # way a trait list does; Foundry names its effect items "Effect: X".
+        for sub in cr.get("items") or []:
+            try:
+                sub_name = res.rules(sub.get("name", "")).removeprefix("Effect: ")
+                sub_desc = res.rules((sub.get("system") or {}).get("description", {}).get("value"))
+            except RuleLost:
+                # The item's whole description is colour once the setting is
+                # removed, so nothing of it rides along.
+                sub_name = sub_desc = ""
+            if sub_name and sub_desc:
+                description = f"{description}\n\n{sub_name}\n\n{sub_desc}" if description \
+                    else f"{sub_name}\n\n{sub_desc}"
+        if not description.strip():
+            # Foundry carries no prose for this creature - some statted beasts
+            # have none - so it is described by its level, size and traits.
+            lvl = (details.get("level") or {}).get("value", 1)
+            description = (f"A level {lvl} {size.lower()} creature"
+                           + (f"; traits: {tr}" if tr else "") + ".")
+        speed = attrs.get("speed") or {}
+        speed_text = f"{speed.get('value', 0)} feet" + "".join(
+            f", {title(o.get('type', ''))} {o.get('value')}"
+            for o in speed.get("otherSpeeds") or [])
+        senses = [title(sn.get("type", ""))
+                  + (f" ({sn['acuity']})" if sn.get("acuity") else "")
+                  + (f" {sn['range']} feet" if sn.get("range") else "")
+                  for sn in perception.get("senses") or []]
+        if (perception.get("details") or "").strip():
+            senses.append(perception["details"].strip())
+        out["creature"].append({
+            "_id": claim(cr["name"], "creature"), "name": cr["name"],
+            "level": (details.get("level") or {}).get("value", 1),
+            "size": size, "traits": tr, "rarity": rarity(s),
+            "ac": str((attrs.get("ac") or {}).get("value", "")),
+            "hp": (attrs.get("hp") or {}).get("value", 0),
+            "hardness": (attrs.get("hardness") or {}).get("value", 0),
+            "speed": speed_text,
+            "str_mod": (abilities.get("str") or {}).get("mod", 0),
+            "dex_mod": (abilities.get("dex") or {}).get("mod", 0),
+            "con_mod": (abilities.get("con") or {}).get("mod", 0),
+            "int_mod": (abilities.get("int") or {}).get("mod", 0),
+            "wis_mod": (abilities.get("wis") or {}).get("mod", 0),
+            "cha_mod": (abilities.get("cha") or {}).get("mod", 0),
+            "perception": perception.get("mod", 0),
+            "senses": "; ".join(res.kept(senses)),
+            "initiative": title((s.get("initiative") or {}).get("statistic", "")),
+            "saves": ", ".join(f"{label} {(saves.get(key) or {}).get('value', 0):+d}"
+                               for key, label in (("fortitude", "Fortitude"),
+                                                  ("reflex", "Reflex"), ("will", "Will"))),
+            "skills": ", ".join(f"{k} {(((s.get('skills') or {}).get(k.lower()) or {}).get('base') or 0):+d}"
+                                for k in cfg["skills"]
+                                if (s.get("skills") or {}).get(k.lower())),
+            "immunities": ", ".join(res.kept(title(im.get("type", ""))
+                                             for im in attrs.get("immunities") or [])),
+            "resistances": ", ".join(res.kept(
+                f"{title(r.get('type', ''))} {r.get('value', 0)}"
+                + (f" (except {', '.join(r['exceptions'])})" if r.get("exceptions") else "")
+                + (f" (double vs {', '.join(r['doubleVs'])})" if r.get("doubleVs") else "")
+                for r in attrs.get("resistances") or [])),
+            "weaknesses": ", ".join(res.kept(
+                f"{title(w.get('type', ''))} {w.get('value', 0)}"
+                + (f" (except {', '.join(w['exceptions'])})" if w.get("exceptions") else "")
+                for w in attrs.get("weaknesses") or [])),
+            "languages": ", ".join(res.kept(title(l)
+                                            for l in (details.get("languages") or {}).get("value") or [])),
+            "description": description})
+
     if not matched:
         # Governing: SPEC-0003 REQ "Error Handling Standards"
         fail(f'error: book "{book}": no ORC items found in {os.path.join(source, "packs", system)}')
@@ -1208,27 +1333,44 @@ def run(argv: list[str]) -> None:
     # together, and every book is built before any pack is written.
     # Governing: SPEC-0003 REQ "One Foundry Converter for Both Systems"
     ids: dict[str, str] = {}
-    built = [(pack_id, build(args.source, args.system, book, cfg, ids))
-             for book, pack_id in books.items()]
     # A pack can be built from more than one Foundry title - Starfinder's GM-side
     # pack takes Absalom Station's gear and feats together with Alien Core's
     # hazards - so the rows of the books that share a pack id are merged per
     # kind, in book order, before anything is written. Ids are already claimed
     # across the run in one namespace, so a name clash between the two books
-    # takes its type as a suffix.
-    # Governing: ADR-0007, SPEC-0011 REQ "Combined Build With Stable Ids"
+    # takes its type as a suffix. A book may also feed a pack of its own with
+    # its creature rows - Alien Core's creatures form sf2e-alien-core while its
+    # other kinds keep feeding sf2e-gm-core - and that pack is appended after
+    # the ones the books already feed.
+    # Governing: ADR-0007, SPEC-0011 REQ "Combined Build With Stable Ids",
+    #   SPEC-0012 REQ "Combined Build With Stable Ids"
     order: list[str] = []
     merged: dict[str, dict] = {}
-    for pack_id, (rows, _) in built:
+    log: list[tuple[str, list[tuple[str, str, str]]]] = []
+
+    def add(pack_id: str, rows: dict, omitted_rows: list[tuple[str, str, str]]) -> None:
         if pack_id not in merged:
             merged[pack_id] = rows
             order.append(pack_id)
         else:
             for kind, entries in rows.items():
                 merged[pack_id].setdefault(kind, []).extend(entries)
+        log.append((pack_id, omitted_rows))
+
+    creature_packs = cfg.get("creature_packs") or {}
+    for book, pack_id in books.items():
+        rows, omitted = build(args.source, args.system, book, cfg, ids)
+        creature_home = creature_packs.get(book)
+        if creature_home:
+            creatures = rows.pop("creature")
+            creature_omitted = [o for o in omitted if o[1] == "creature"]
+            add(pack_id, rows, [o for o in omitted if o[1] != "creature"])
+            add(creature_home, {"creature": creatures}, creature_omitted)
+        else:
+            add(pack_id, rows, omitted)
     packs = [(pack_id, merged[pack_id]) for pack_id in order]
-    for pack_id, (_, omitted) in built:
-        for name, kind, why in sorted(omitted, key=lambda o: (o[1], o[0])):
+    for pack_id, omitted_rows in log:
+        for name, kind, why in sorted(omitted_rows, key=lambda o: (o[1], o[0])):
             print(f"left out of {pack_id}: {kind} {name} ({why})", file=sys.stderr)
     for pack_id, rows in packs:
         pack = ROOT / "content-packs" / pack_id

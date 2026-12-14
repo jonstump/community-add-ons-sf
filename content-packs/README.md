@@ -17,6 +17,7 @@ types itself (see [A pack's own content types](#a-packs-own-content-types)).
 | [`sf2e-tech-core`](sf2e-tech-core/) | `starfinder-2e` | ORC | 954 |
 | [`sf2e-galactic-ancestries`](sf2e-galactic-ancestries/) | `starfinder-2e` | ORC | 970 |
 | [`sf2e-gm-core`](sf2e-gm-core/) | `starfinder-2e` | ORC | 197 |
+| [`sf2e-alien-core`](sf2e-alien-core/) | `starfinder-2e` | ORC | 194 |
 | [`forged-in-the-dark-srd`](forged-in-the-dark-srd/) | `forged-in-the-dark` | CC BY 3.0 | 42 |
 
 ## How a pack reaches a table
