@@ -1,0 +1,152 @@
+{
+  "$schema": "../../schema/content-pack.schema.json",
+  "pack_id": "pf2e-gm-core",
+  "schema_id": "pathfinder-2e",
+  "name": "Pathfinder GM Core",
+  "version": "1.0.1",
+  "description": "The equipment, magic items, treasure, hazards and spell of Pathfinder GM Core (the remastered Game Master's book), converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+  "license": "ORC",
+  "license_url": "https://paizo.com/orclicense",
+  "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Pathfinder GM Core © 2023 Paizo Inc., Designed by Logan Bonner and Mark Seifter. Authors: Amirali Attar Olyaee, Logan Bonner, Creighton Broadhurst, Jason Bulmahn, James Case, Jesse Decker, Eleanor Ferron, Fabby Garza Marroquín, Jaym Gates, Matthew Goetz, James Jacobs, Brian R. James, Jenny Jarzabski, Dustin Knight, Jason LeMaitre, Lyz Liddell, Luis Loza, Ron Lundeen, Stephen Radney-MacFarland, David N. Ross, Michael Sayre, Mark Seifter, Owen K.C. Stephens, Amber Stewart, Clark Valentine, Landon Winkler, and Linda Zayas-Palmer. Reserved Material: Pathfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+  "source_url": "https://github.com/foundryvtt/pf2e",
+  "source": "gm-core",
+  "content_types": {
+    "item": {
+      "label": "Item",
+      "label_plural": "Items",
+      "identity_field": "name",
+      "sort_default": [
+        "level",
+        "name"
+      ],
+      "search_fields": [
+        "name",
+        "traits",
+        "description"
+      ],
+      "filter_fields": [
+        "category",
+        "level",
+        "rarity",
+        "usage"
+      ],
+      "compact_display": "{category} {level} · {traits}",
+      "fields": {
+        "name": {
+          "type": "text",
+          "label": "Name"
+        },
+        "level": {
+          "type": "number",
+          "label": "Level"
+        },
+        "price": {
+          "type": "text",
+          "label": "Price"
+        },
+        "bulk": {
+          "type": "text",
+          "label": "Bulk"
+        },
+        "traits": {
+          "type": "text",
+          "label": "Traits"
+        },
+        "rarity": {
+          "type": "text",
+          "label": "Rarity"
+        },
+        "usage": {
+          "type": "text",
+          "label": "Usage"
+        },
+        "category": {
+          "type": "text",
+          "label": "Type"
+        },
+        "description": {
+          "type": "textarea",
+          "label": "Description"
+        }
+      }
+    },
+    "hazard": {
+      "label": "Hazard",
+      "label_plural": "Hazards",
+      "identity_field": "name",
+      "sort_default": [
+        "level",
+        "name"
+      ],
+      "search_fields": [
+        "name",
+        "traits",
+        "description"
+      ],
+      "filter_fields": [
+        "level",
+        "rarity",
+        "complexity"
+      ],
+      "compact_display": "Level {level} · {traits}",
+      "fields": {
+        "name": {
+          "type": "text",
+          "label": "Name"
+        },
+        "level": {
+          "type": "number",
+          "label": "Level"
+        },
+        "traits": {
+          "type": "text",
+          "label": "Traits"
+        },
+        "rarity": {
+          "type": "text",
+          "label": "Rarity"
+        },
+        "ac": {
+          "type": "text",
+          "label": "AC"
+        },
+        "hp": {
+          "type": "number",
+          "label": "Hit Points"
+        },
+        "hardness": {
+          "type": "number",
+          "label": "Hardness"
+        },
+        "hp_details": {
+          "type": "text",
+          "label": "HP Details"
+        },
+        "saves": {
+          "type": "text",
+          "label": "Saves"
+        },
+        "complexity": {
+          "type": "text",
+          "label": "Complexity"
+        },
+        "disable": {
+          "type": "text",
+          "label": "Disable"
+        },
+        "reset": {
+          "type": "text",
+          "label": "Reset"
+        },
+        "routine": {
+          "type": "text",
+          "label": "Routine"
+        },
+        "description": {
+          "type": "textarea",
+          "label": "Description"
+        }
+      }
+    }
+  }
+}

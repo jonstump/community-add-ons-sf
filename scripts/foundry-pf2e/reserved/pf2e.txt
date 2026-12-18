@@ -77,6 +77,8 @@ Iomedae
 Pharasma
 Desna
 Gozreh
+# its adjective (GM Core's Trident of Lightning is "carved with Gozren motifs")
+Gozren
 Abadar\w*
 Cayden Cailean
 Erastil
@@ -110,3 +112,23 @@ Ragathiel
 Kazutal
 Tsukiyo
 Hei Feng
+# GM Core's artifacts named for the setting: a runelord's mirror, Abadar's
+# vault and Torag's seal. "Forgefather's Seal" in full, not "Forgefather",
+# which would also take Starfinder's Teachings of the Forgefather feat.
+# Governing: SPEC-0013 REQ "Rules Text Only Under Reserved Material"
+Sorshen
+First Vault
+Forgefather's Seal
+# GM Core's volcanoes ("Frozen Lava of ...", "Eternal Eruption of ...") and
+# its treasure's adjectives for Asmodeus and Cayden Cailean. Ka is too short a
+# word to list alone, so only its volcano names are.
+# Governing: SPEC-0013 REQ "Rules Text Only Under Reserved Material"
+Barrowsiege
+Blackpeak
+Droskar
+Mhar
+Pale Mountain
+Sakalayo
+(?:Lava|Eruption) of Ka
+Asmode\w*
+Caydenite
