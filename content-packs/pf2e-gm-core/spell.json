@@ -1,0 +1,17 @@
+[
+ {
+  "_id": "hidden-mind",
+  "name": "Hidden Mind",
+  "rank": 8,
+  "traditions": "Arcane, Occult",
+  "traits": "Concentrate, Manipulate",
+  "rarity": "Uncommon",
+  "cast": "[two actions]",
+  "range": "30 feet",
+  "area": "",
+  "targets": "1 creature",
+  "defense": "",
+  "duration": "until the next time you make your daily preparations",
+  "description": "Powerful wards hide a creature from magic that would spy on it or affect its mind. The target gains a +4 status bonus to saves against mental effects. Hidden mind attempts to counteract any detection, revelation, and scrying effects as if its spell rank were 1 higher than its actual rank. On a success, the effect functions normally except that it detects nothing about the target and its possessions. For instance, detect magic would still detect other magic in the area, but not any magic on the target."
+ }
+]
