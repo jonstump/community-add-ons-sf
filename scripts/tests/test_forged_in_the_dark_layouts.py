@@ -9,12 +9,14 @@ These check what neither does:
 - each action is four pips and stress nine, in both layouts, and every pip
   track has a label;
 - the phone layout places every field and computed value the desktop does;
+- both layouts show the SRD's two generic xp triggers as fixed text;
 - the sheet's name and system leave out the Blades name, its attribution is
   One Seven Design's text word for word, and the README records where and
   when that text was copied, and what the SRD leaves out.
 """
 # Governing: SPEC-0008 REQ "Layouts", REQ "Sheet Identity and Naming",
-#   REQ "Licence Attribution", "Accessibility Requirements", SPEC-0001 REQ "Phone Layout"
+#   REQ "Licence Attribution", REQ "Coin, Stash and XP", "Accessibility Requirements",
+#   SPEC-0001 REQ "Phone Layout"
 import json
 import re
 from html.parser import HTMLParser
@@ -37,6 +39,12 @@ ATTRIBUTION = (
     "product of One Seven Design, developed and authored by John Harper, and licensed for "
     "our use under the Creative Commons Attribution 3.0 Unported license "
     "(http://creativecommons.org/licenses/by/3.0/)."
+)
+# The SRD's two generic end-of-session xp triggers, from the "Experience"
+# section of Blades-in-the-Dark-SRD.md; the playbook's own is a field.
+GENERIC_XP_TRIGGERS = (
+    "You expressed your beliefs, drives, heritage, or background",
+    "You struggled with issues from your vice or traumas",
 )
 ACTIONS = (
     "hunt", "study", "survey", "tinker",
@@ -122,6 +130,13 @@ def test_every_pip_track_reads_a_number_field(layout):
     fields = SHEET["fields"]
     for pip in parse(layout).pips:
         assert fields.get(pip["value"], {}).get("type") == "number", pip
+
+
+@pytest.mark.parametrize("layout", LAYOUTS)
+def test_both_generic_xp_triggers_are_fixed_text(layout):
+    text = re.sub(r"\s+", " ", (FOLDER / layout).read_text(encoding="utf-8"))
+    for trigger in GENERIC_XP_TRIGGERS:
+        assert trigger in text, trigger
 
 
 def test_the_phone_places_every_value_the_desktop_does():

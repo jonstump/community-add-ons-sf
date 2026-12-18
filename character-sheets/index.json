@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-18T06:15:03Z",
+  "generated": "2026-12-18T08:33:04Z",
   "sheets": [
     {
       "id": "basic-fantasy",
@@ -198,18 +198,18 @@
     {
       "id": "forged-in-the-dark",
       "name": "Forged in the Dark",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "character-sheets/forged-in-the-dark/forged-in-the-dark.json",
-      "sha256": "51428195adc62ca2dc25d8cc610d056d215479d1c7d54b4f519c1ba3077ec06d",
+      "sha256": "b252b0dbef9700e08865148e04fb632e1ebfee506bdd4d0241d9f31592b5bd70",
       "custom_layout": true,
       "custom_mobile_layout": true,
       "field_count": 43,
       "layout_path": "character-sheets/forged-in-the-dark/forged-in-the-dark.html",
-      "layout_sha256": "0b3af01ae751f95623530a4cac4a27fe1931f2f48f58c4b4000f6dabea97b303",
+      "layout_sha256": "2dbd8a5fff527cff8ba0da13edb9dd878705e26615b3b2421e4a6923062230ea",
       "styles_path": "character-sheets/forged-in-the-dark/forged-in-the-dark.css",
-      "styles_sha256": "bfd986249923ed5a6f767072bc201535a5808c3a185ab7efc61dba399254e357",
+      "styles_sha256": "346961f399cd64a57d4cece6e73b3a05f13293bd615aa6ef624c583b8b3f0b72",
       "mobile_layout_path": "character-sheets/forged-in-the-dark/forged-in-the-dark.mobile.html",
-      "mobile_layout_sha256": "f4af86833de9994610b4f90d59dd46c37d729be561c3a0fbb500820cd46df956",
+      "mobile_layout_sha256": "2235a3bc1aa1fa1a5a40b6474fb08837d956ab88d9376e8862e9c6037dafe604",
       "mobile_styles_path": "character-sheets/forged-in-the-dark/forged-in-the-dark.mobile.css",
       "mobile_styles_sha256": "93b4d86590013b5a061c7866498eb57afab2d10b624feb17701e4988a1525f7a",
       "system": "Forged in the Dark",
