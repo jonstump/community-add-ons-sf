@@ -100,6 +100,9 @@ def test_pathfinder_terms_do_not_include_starfinders():
     # the first of two clauses
     ("You gain Azlanti as a bonus language, and you can select ancestry feats from the human ancestry.",
      "You can select ancestry feats from the human ancestry."),
+    # an opening phrase before the subject
+    ("A favored weapon of the Corpse Fleet, the head of this 2-foot flail crackles.",
+     "The head of this 2-foot flail crackles."),
 ])
 def test_only_the_phrase_naming_the_setting_goes(sf2e, before, after):
     assert sf2e.scrub(before) == after
@@ -125,6 +128,15 @@ def test_an_example_naming_the_setting_is_dropped_not_a_lost_rule(sf2e):
     assert sf2e.scrub(body) == "You gain a +1 bonus."
 
 
+@pytest.mark.parametrize("sentence", [
+    "A creature within 30 feet of the Swarm, the target takes 2d6 fire damage.",
+    "An ally who worships Pharasma, the target gains a +1 status bonus.",
+])
+def test_an_opening_phrase_that_scopes_a_rule_is_kept(sf2e, sentence):
+    with pytest.raises(conv.RuleLost):
+        sf2e.scrub("A first sentence.\n" + sentence)
+
+
 def test_a_phrase_that_scopes_a_rule_is_not_removed_to_widen_it(sf2e):
     # Dropping "about Verces" would turn a narrow bonus into a general one.
     with pytest.raises(conv.RuleLost):
@@ -145,6 +157,17 @@ def test_an_entry_left_with_colour_and_no_rule_is_left_out(sf2e):
 def test_colour_dropped_beside_a_rule_does_not_leave_the_entry_out(sf2e):
     body = "Your ancestors fled the Swarm. You can Stride twice."
     assert sf2e.scrub(body) == "You can Stride twice."
+
+
+# Governing: SPEC-0014 REQ "Rules Text Only Under Reserved Material"
+def test_creature_lore_drops_the_sentence_and_keeps_the_creature(sf2e):
+    # A creature's prose is lore; its rules are the stat block. A sentence with
+    # a number or "choose" in it is not a rule there, and nothing is left out.
+    body = ("These beings choose 3 worthy souls from the Drift each year.\n\n"
+            "They are tall and luminous. Few survive the Swarm.")
+    assert sf2e.scrub(body, lore=True) == "They are tall and luminous."
+    with pytest.raises(conv.RuleLost):
+        sf2e.scrub(body)
 
 
 # --- a build stops, or leaves an entry out ------------------------------------------

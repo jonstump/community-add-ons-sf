@@ -9,7 +9,7 @@ Absalom
 Varisia
 Tian Xia
 Avistan
-Garund
+Garund\w*
 Casmaron
 Arcadia
 Cheliax
@@ -74,7 +74,7 @@ Whispering Tyrant
 Nethys
 Sarenrae
 Iomedae
-Pharasma
+Pharasm\w*
 Desna
 Gozreh
 # its adjective (GM Core's Trident of Lightning is "carved with Gozren motifs")
@@ -132,3 +132,45 @@ Sakalayo
 (?:Lava|Eruption) of Ka
 Asmode\w*
 Caydenite
+# Monster Core's setting names: the Darklands and their regions, the
+# serpentfolk's god, demon lords, Hell's layers, deities and demigods, an
+# ancient empire and an island, a fey legend, the runelords, two of
+# Abaddon's riders, and the adjectives of Garund and Pharasma (above). Not
+# "Eldest" or "Apocalypse Rider": sf2e-alien-core keeps both, and the list is
+# shared with Starfinder.
+# Governing: SPEC-0014 REQ "Rules Text Only Under Reserved Material"
+Darklands
+Sekamina
+Orv
+Ydersius
+Haagenti
+Gogunta
+Pazuzu
+Treerazer
+Avernus
+Malebolge
+Nessus
+Phlegethon
+Magdh
+Ravithra
+Nivi
+Jistka
+Iblydos
+Elucredassa
+[Rr]unelords?
+Apollyon
+Charon
+# the tengu's home nation, and the people of Tian Xia (issue #111)
+Kwanlai
+Tian
+# the order of knights; Starfinder carries them too (issue #111)
+Hellknights?
+# found in Monster Core's kept lore by review (PR #126): the ancient empire and
+# its fall, the faction from the Dark Tangent, the kholo's goddess, the norns'
+# order, and the Garden atop Heaven's mountain
+Azlanti
+Earthfall
+Dominion of the Black
+Old Mother
+Followers of Fate
+Garden(?= at the mountain)

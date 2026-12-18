@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-18T06:15:03+00:00",
+  "generated": "2026-12-18T17:39:08+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -422,6 +422,49 @@
       "source_url": "https://github.com/foundryvtt/pf2e"
     },
     {
+      "pack_id": "pf2e-monster-core",
+      "schema_id": "pathfinder-2e",
+      "name": "Pathfinder Monster Core",
+      "files": [
+        {
+          "name": "_meta.json",
+          "path": "content-packs/pf2e-monster-core/_meta.json",
+          "sha256": "6ecdf75225ea190552c1cd4413d6fc0ac6bfbe5158e7765fa3c351fe7c179e7c",
+          "bytes": 6025
+        },
+        {
+          "name": "creature.json",
+          "path": "content-packs/pf2e-monster-core/creature.json",
+          "sha256": "09cddb91ccc55dc900ca71fb168152f5dca0f8075201d2480cabe4aad21fe8bb",
+          "bytes": 3041546
+        },
+        {
+          "name": "item.json",
+          "path": "content-packs/pf2e-monster-core/item.json",
+          "sha256": "c45e8959f9c14ba2267d6b15e07cfbd32428df19c603b8164a28a7f66de62670",
+          "bytes": 2516
+        },
+        {
+          "name": "spell.json",
+          "path": "content-packs/pf2e-monster-core/spell.json",
+          "sha256": "262a842a5d9d2c287ebfe7f7959e57a9982f75eff0e937c1de9593438b5ba967",
+          "bytes": 2744
+        }
+      ],
+      "entry_count": 496,
+      "content_types": [
+        "creature",
+        "item",
+        "spell"
+      ],
+      "version": "1.0.0",
+      "description": "The creatures of Pathfinder Monster Core - the remastered bestiary - with the few items and spells the book prints, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+      "license": "ORC",
+      "license_url": "https://paizo.com/orclicense",
+      "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Pathfinder Monster Core \u00a9 2024 Paizo Inc., Authors: Alexander Augunas, Dennis Baker, Kate Baker, Joshua Birdsong, Joseph Blomquist, Logan Bonner, Jason Bulmahn, James Case, John Compton, Paris Crenshaw, Adam Daigle, Darrin Drader, Brian Duckwitz, Robert N. Emerson, Scott Fernandez, Eleanor Ferron, Leo Glass, Matthew Goodall, BJ Hensley, Thurston Hillman, Vanessa Hoskins, James Jacobs, Jenny Jarzabski, Miko Kallio, Jason Keeley, Jeff Lee, Lyz Liddell, Luis Loza, Ron Lundeen, Robert G. McCreary, Philippe-Antoine Menard, Jacob W. Michaels, Dave Nelson, Jason Nelson, Tim Nightengale, Stephen Radney-MacFarland, Mikhail Rekun, Patrick Renie, Alex Riggs, David N. Ross, Michael Sayre, Mark Seifter, Chris S. Sims, Amber Stewart, Jeffrey Swank, William Thompson, Jason Tondro, Clark Valentine, Landon Winkler, Tonya Woldridge, and Linda Zayas-Palmer. Reserved Material: Pathfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+      "source_url": "https://github.com/foundryvtt/pf2e"
+    },
+    {
       "pack_id": "pf2e-player-core",
       "schema_id": "pathfinder-2e",
       "name": "Pathfinder Player Core",
@@ -584,11 +627,11 @@
         {
           "name": "creature.json",
           "path": "content-packs/sf2e-alien-core/creature.json",
-          "sha256": "bddf83ab8ff6b86b48ff1cbb35bdf02c1b0cb79f12cb5990be48c9745e18fa4d",
-          "bytes": 1078642
+          "sha256": "4c729275fc3ff52041fd89600e9064b5aafa9f56983d3b8555a028bcbe4931c5",
+          "bytes": 1196496
         }
       ],
-      "entry_count": 194,
+      "entry_count": 221,
       "content_types": [
         "creature"
       ],
@@ -848,8 +891,8 @@
         {
           "name": "item.json",
           "path": "content-packs/sf2e-tech-core/item.json",
-          "sha256": "e6f56d95b437006b479230a74ee88c5d1c5c5d74289ea8e4c015f55c2cbdca62",
-          "bytes": 351656
+          "sha256": "fa321d81d7e07b1c5577f381a280a15b006dfc971d6268b97f31c07f9274c7a1",
+          "bytes": 351007
         },
         {
           "name": "spell.json",
@@ -858,7 +901,7 @@
           "bytes": 87404
         }
       ],
-      "entry_count": 954,
+      "entry_count": 953,
       "content_types": [
         "ancestry",
         "background",

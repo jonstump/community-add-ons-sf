@@ -1,0 +1,50 @@
+[
+ {
+  "_id": "cytillesh-toolkit",
+  "name": "Cytillesh Toolkit",
+  "level": 0,
+  "price": "5 gp",
+  "bulk": "1",
+  "traits": "",
+  "rarity": "Common",
+  "usage": "Other",
+  "category": "Equipment",
+  "description": "These healer's toolkits are collections of crystalline scalpels and gritty salves made of cytillesh. They all glow the same sickly blue. While the toolkit is outside its opaque container, it sheds dim light in a 5-foot radius. Any non-dero using or wearing the toolkit is Sickened 1 until 1 hour after they've stopped, which cannot be reduced during that time."
+ },
+ {
+  "_id": "darkening-poison",
+  "name": "Darkening Poison",
+  "level": 0,
+  "price": "5 gp",
+  "bulk": "L",
+  "traits": "Consumable",
+  "rarity": "Common",
+  "usage": "Held in two Hands",
+  "category": "Consumable",
+  "description": "Saving Throw DC 16 Fortitude\n\nMaximum Duration 6 rounds\n\nStage 1 1d6 poison (1 round)\n\nStage 2 1d6 poison and creatures you can see only with darkvision are Concealed from you (1 round)\n\nStage 3 1d6 poison and creatures you can see only with darkvision are Hidden from you (1 round)."
+ },
+ {
+  "_id": "hag-eye",
+  "name": "Hag Eye",
+  "level": 3,
+  "price": "50 gp",
+  "bulk": "0",
+  "traits": "Invested, Occult, Scrying",
+  "rarity": "Rare",
+  "usage": "Worn",
+  "category": "Equipment",
+  "description": "This item appears to be an ordinary semiprecious stone and is typically mounted on a brooch or ring, but the stone is, in fact, an eyeball. This illusion can be seen through with Truesight or similar magic, and anyone who interacts with the item feels its wet, sticky surface, allowing them to attempt to disbelieve the illusion (DC 19 Perception). Many hags claim a hag eye is more effective if plucked from a living, awake creature, but this is likely just a convenient excuse for sadism.\n\nThe hag eye produces no direct benefit for the wearer, but allows the hag who created it, or any member of their coven, to peer through the eye using the Seek action. This has no range limit, provided the hag is on the same plane.\n\nAny damage dealt to the eye destroys it. If this happens while a hag is looking through it, the hag is Blinded for 1 hour.\n\nCraft Requirements You are a hag."
+ },
+ {
+  "_id": "shears",
+  "name": "Shears",
+  "level": 0,
+  "price": "5 sp",
+  "bulk": "L",
+  "traits": "Deadly D8, Finesse, Versatile P",
+  "rarity": "Uncommon",
+  "usage": "Held in one Hand",
+  "category": "Weapon",
+  "description": "Weapon; traits: Deadly D8, Finesse, Versatile P."
+ }
+]
