@@ -1,0 +1,197 @@
+{
+  "$schema": "../../schema/content-pack.schema.json",
+  "pack_id": "pf2e-monster-core",
+  "schema_id": "pathfinder-2e",
+  "name": "Pathfinder Monster Core",
+  "version": "1.0.0",
+  "description": "The creatures of Pathfinder Monster Core - the remastered bestiary - with the few items and spells the book prints, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+  "license": "ORC",
+  "license_url": "https://paizo.com/orclicense",
+  "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Pathfinder Monster Core TODO-ORC-NOTICE Reserved Material: Pathfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+  "source_url": "https://github.com/foundryvtt/pf2e",
+  "source": "monster-core",
+  "content_types": {
+    "creature": {
+      "label": "Creature",
+      "label_plural": "Creatures",
+      "identity_field": "name",
+      "sort_default": [
+        "level",
+        "name"
+      ],
+      "search_fields": [
+        "name",
+        "traits",
+        "description"
+      ],
+      "filter_fields": [
+        "level",
+        "size",
+        "rarity",
+        "traits"
+      ],
+      "compact_display": "Level {level} {size} · {traits}",
+      "fields": {
+        "name": {
+          "type": "text",
+          "label": "Name"
+        },
+        "level": {
+          "type": "number",
+          "label": "Level"
+        },
+        "size": {
+          "type": "text",
+          "label": "Size"
+        },
+        "traits": {
+          "type": "text",
+          "label": "Traits"
+        },
+        "rarity": {
+          "type": "text",
+          "label": "Rarity"
+        },
+        "ac": {
+          "type": "text",
+          "label": "AC"
+        },
+        "hp": {
+          "type": "number",
+          "label": "Hit Points"
+        },
+        "hardness": {
+          "type": "number",
+          "label": "Hardness"
+        },
+        "speed": {
+          "type": "text",
+          "label": "Speed"
+        },
+        "str_mod": {
+          "type": "number",
+          "label": "Strength modifier"
+        },
+        "dex_mod": {
+          "type": "number",
+          "label": "Dexterity modifier"
+        },
+        "con_mod": {
+          "type": "number",
+          "label": "Constitution modifier"
+        },
+        "int_mod": {
+          "type": "number",
+          "label": "Intelligence modifier"
+        },
+        "wis_mod": {
+          "type": "number",
+          "label": "Wisdom modifier"
+        },
+        "cha_mod": {
+          "type": "number",
+          "label": "Charisma modifier"
+        },
+        "perception": {
+          "type": "number",
+          "label": "Perception"
+        },
+        "senses": {
+          "type": "text",
+          "label": "Senses"
+        },
+        "initiative": {
+          "type": "text",
+          "label": "Initiative"
+        },
+        "saves": {
+          "type": "text",
+          "label": "Saves"
+        },
+        "skills": {
+          "type": "text",
+          "label": "Skills"
+        },
+        "immunities": {
+          "type": "text",
+          "label": "Immunities"
+        },
+        "resistances": {
+          "type": "text",
+          "label": "Resistances"
+        },
+        "weaknesses": {
+          "type": "text",
+          "label": "Weaknesses"
+        },
+        "languages": {
+          "type": "text",
+          "label": "Languages"
+        },
+        "description": {
+          "type": "textarea",
+          "label": "Description"
+        }
+      }
+    },
+    "item": {
+      "label": "Item",
+      "label_plural": "Items",
+      "identity_field": "name",
+      "sort_default": [
+        "level",
+        "name"
+      ],
+      "search_fields": [
+        "name",
+        "traits",
+        "description"
+      ],
+      "filter_fields": [
+        "category",
+        "level",
+        "rarity",
+        "usage"
+      ],
+      "compact_display": "{category} {level} · {traits}",
+      "fields": {
+        "name": {
+          "type": "text",
+          "label": "Name"
+        },
+        "level": {
+          "type": "number",
+          "label": "Level"
+        },
+        "price": {
+          "type": "text",
+          "label": "Price"
+        },
+        "bulk": {
+          "type": "text",
+          "label": "Bulk"
+        },
+        "traits": {
+          "type": "text",
+          "label": "Traits"
+        },
+        "rarity": {
+          "type": "text",
+          "label": "Rarity"
+        },
+        "usage": {
+          "type": "text",
+          "label": "Usage"
+        },
+        "category": {
+          "type": "text",
+          "label": "Type"
+        },
+        "description": {
+          "type": "textarea",
+          "label": "Description"
+        }
+      }
+    }
+  }
+}

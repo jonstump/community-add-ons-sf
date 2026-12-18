@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-18T06:15:03+00:00",
+  "generated": "2026-12-18T08:37:49+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -419,6 +419,49 @@
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
       "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Pathfinder GM Core \u00a9 2023 Paizo Inc., Designed by Logan Bonner and Mark Seifter. Authors: Amirali Attar Olyaee, Logan Bonner, Creighton Broadhurst, Jason Bulmahn, James Case, Jesse Decker, Eleanor Ferron, Fabby Garza Marroqu\u00edn, Jaym Gates, Matthew Goetz, James Jacobs, Brian R. James, Jenny Jarzabski, Dustin Knight, Jason LeMaitre, Lyz Liddell, Luis Loza, Ron Lundeen, Stephen Radney-MacFarland, David N. Ross, Michael Sayre, Mark Seifter, Owen K.C. Stephens, Amber Stewart, Clark Valentine, Landon Winkler, and Linda Zayas-Palmer. Reserved Material: Pathfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+      "source_url": "https://github.com/foundryvtt/pf2e"
+    },
+    {
+      "pack_id": "pf2e-monster-core",
+      "schema_id": "pathfinder-2e",
+      "name": "Pathfinder Monster Core",
+      "files": [
+        {
+          "name": "_meta.json",
+          "path": "content-packs/pf2e-monster-core/_meta.json",
+          "sha256": "53c417756e179b664b260dd8adae20024b038a73e5052bd8f92abfa13cbc9695",
+          "bytes": 5213
+        },
+        {
+          "name": "creature.json",
+          "path": "content-packs/pf2e-monster-core/creature.json",
+          "sha256": "f6bd7783b8037767b6cf03a29e6f1985a44faaaf90c91f406be5b399ce3989a2",
+          "bytes": 2774388
+        },
+        {
+          "name": "item.json",
+          "path": "content-packs/pf2e-monster-core/item.json",
+          "sha256": "c45e8959f9c14ba2267d6b15e07cfbd32428df19c603b8164a28a7f66de62670",
+          "bytes": 2516
+        },
+        {
+          "name": "spell.json",
+          "path": "content-packs/pf2e-monster-core/spell.json",
+          "sha256": "262a842a5d9d2c287ebfe7f7959e57a9982f75eff0e937c1de9593438b5ba967",
+          "bytes": 2744
+        }
+      ],
+      "entry_count": 451,
+      "content_types": [
+        "creature",
+        "item",
+        "spell"
+      ],
+      "version": "1.0.0",
+      "description": "The creatures of Pathfinder Monster Core - the remastered bestiary - with the few items and spells the book prints, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+      "license": "ORC",
+      "license_url": "https://paizo.com/orclicense",
+      "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Pathfinder Monster Core TODO-ORC-NOTICE Reserved Material: Pathfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
       "source_url": "https://github.com/foundryvtt/pf2e"
     },
     {

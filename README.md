@@ -148,6 +148,7 @@ Installed server-wide by an admin, then imported into a campaign's ruleset. See
 | [Pathfinder Player Core](content-packs/pf2e-player-core/) | Pathfinder 2e | ORC |
 | [Pathfinder Player Core 2](content-packs/pf2e-player-core-2/) | Pathfinder 2e | ORC |
 | [Pathfinder GM Core](content-packs/pf2e-gm-core/) | Pathfinder 2e | ORC |
+| [Pathfinder Monster Core](content-packs/pf2e-monster-core/) | Pathfinder 2e | ORC |
 | [Starfinder Player Core](content-packs/sf2e-player-core/) | Starfinder 2e | ORC |
 | [Starfinder Tech Core](content-packs/sf2e-tech-core/) | Starfinder 2e | ORC |
 | [Starfinder Galactic Ancestries](content-packs/sf2e-galactic-ancestries/) | Starfinder 2e | ORC |

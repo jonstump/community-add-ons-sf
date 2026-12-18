@@ -9,7 +9,7 @@ Absalom
 Varisia
 Tian Xia
 Avistan
-Garund
+Garund\w*
 Casmaron
 Arcadia
 Cheliax
@@ -74,7 +74,7 @@ Whispering Tyrant
 Nethys
 Sarenrae
 Iomedae
-Pharasma
+Pharasm\w*
 Desna
 Gozreh
 # its adjective (GM Core's Trident of Lightning is "carved with Gozren motifs")
@@ -132,3 +132,31 @@ Sakalayo
 (?:Lava|Eruption) of Ka
 Asmode\w*
 Caydenite
+# Monster Core's setting names: the Darklands and their regions, the
+# serpentfolk's god, demon lords, Hell's layers, deities and demigods, an
+# ancient empire and an island, a fey legend, the runelords, two of
+# Abaddon's riders, and the adjectives of Garund and Pharasma (above). Not
+# "Eldest" or "Apocalypse Rider": sf2e-alien-core keeps both, and the list is
+# shared with Starfinder.
+# Governing: SPEC-0014 REQ "Rules Text Only Under Reserved Material"
+Darklands
+Sekamina
+Orv
+Ydersius
+Haagenti
+Gogunta
+Pazuzu
+Treerazer
+Avernus
+Malebolge
+Nessus
+Phlegethon
+Magdh
+Ravithra
+Nivi
+Jistka
+Iblydos
+Elucredassa
+[Rr]unelords?
+Apollyon
+Charon
