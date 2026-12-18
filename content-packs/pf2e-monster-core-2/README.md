@@ -140,7 +140,8 @@ or "as a result".
 **ORC License.** The pack's `attribution` carries the ORC notice and Paizo's
 attribution for Monster Core 2 verbatim, and Grimoire shows it wherever the content
 appears. The copyright line and authors were copied from the ORC notice printed on
-page TODO-PAGE of *Pathfinder Monster Core 2* on TODO-DATE.
+page 374 of *Pathfinder Monster Core 2* on 2026-12-18. Like Monster Core, it
+credits its authors only, with no designers line.
 
 - <https://paizo.com/orclicense>
 
