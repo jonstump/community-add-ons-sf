@@ -13,7 +13,7 @@ and the system's hazards. It is meant to be installed with
 | `feature.json` | 3 | Ancestry features |
 | `feat.json` | 82 | General, skill and ancestry feats, with actions, traits and prerequisites |
 | `item.json` | 96 | Weapons, armor, gear, consumables and magic items, with price, Bulk, traits and usage |
-| `hazard.json` | 4 | Collapsing Structure, Quaking Footfalls, Terrible Roar and Writhing Tentacles, with AC, Hit Points, saves, disable, reset and routine |
+| `hazard.json` | 4 | Collapsing Structure, Quaking Footfalls, Terrible Roar and Writhing Tentacles, with disable, reset and routine. None has AC, Hit Points or saves; Foundry's placeholder stats are left blank |
 
 The book has no classes, backgrounds or spells, so this pack holds six content files.
 

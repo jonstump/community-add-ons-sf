@@ -3,7 +3,7 @@
   "pack_id": "pf2e-gm-core",
   "schema_id": "pathfinder-2e",
   "name": "Pathfinder GM Core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The equipment, magic items, treasure, hazards and spell of Pathfinder GM Core (the remastered Game Master's book), converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
   "license": "ORC",
   "license_url": "https://paizo.com/orclicense",
@@ -117,6 +117,10 @@
         "hardness": {
           "type": "number",
           "label": "Hardness"
+        },
+        "hp_details": {
+          "type": "text",
+          "label": "HP Details"
         },
         "saves": {
           "type": "text",

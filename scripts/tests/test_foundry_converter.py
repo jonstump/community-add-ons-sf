@@ -652,3 +652,93 @@ def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
     assert (packs_dir / "pf2e-player-core" / "feat.json").exists()
     rows = json.loads((packs_dir / "pf2e-player-core-2" / "item.json").read_text())
     assert [r["_id"] for r in rows] == ["rope-item"]
+
+
+# --- hazard stats and item usage ----------------------------------------------------
+
+
+def foundry_hazard_system(ac=10, hp_max=0, hardness=0, details="", saves=(0, 0, 0),
+                          has_health=False) -> dict:
+    fort, ref, will = saves
+    return {
+        "attributes": {"ac": {"value": ac}, "hardness": hardness, "hasHealth": has_health,
+                       "hp": {"details": details, "max": hp_max, "value": hp_max}},
+        "saves": {"fortitude": {"value": fort}, "reflex": {"value": ref},
+                  "will": {"value": will}}}
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_a_hazard_without_hit_points_has_no_placeholder_stats():
+    stats = conv.hazard_stats(foundry_hazard_system())
+    assert stats == {"ac": "", "hp_details": "", "saves": ""}
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_a_hazard_without_hit_points_keeps_a_real_ac():
+    assert conv.hazard_stats(foundry_hazard_system(ac=19))["ac"] == "19"
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_a_stale_has_health_flag_does_not_hide_real_stats():
+    # Foundry works out hasHealth from hp.max when the actor loads.
+    stats = conv.hazard_stats(foundry_hazard_system(ac=16, hp_max=24, hardness=5,
+                                                    saves=(10, 4, 2), has_health=False))
+    assert stats == {"ac": "16", "hp": 24, "hardness": 5, "hp_details": "",
+                     "saves": "Fortitude 10, Reflex 4, Will 2"}
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_a_null_save_is_left_out():
+    stats = conv.hazard_stats(foundry_hazard_system(ac=22, hp_max=64, hardness=16,
+                                                    saves=(24, 15, None)))
+    assert stats["saves"] == "Fortitude 24, Reflex 15"
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_a_null_hardness_is_left_out_rather_than_written_null():
+    stats = conv.hazard_stats(foundry_hazard_system(ac=18, hp_max=30, hardness=None))
+    assert "hardness" not in stats
+    assert stats["hp"] == 30
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_a_hazard_keeps_its_hp_details():
+    stats = conv.hazard_stats(foundry_hazard_system(
+        ac=27, hp_max=64, hardness=16, details="Joint Hardness: 16, Joint HP: 64 (BT 32)"))
+    assert stats["hp_details"] == "Joint Hardness: 16, Joint HP: 64 (BT 32)"
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_the_gm_core_meta_declares_every_hazard_stat():
+    meta = json.loads((REPO / "content-packs" / "sf2e-gm-core" / "_meta.json").read_text())
+    fields = meta["content_types"]["hazard"]["fields"]
+    for field in ("ac", "hp", "hardness", "hp_details", "saves"):
+        assert field in fields, field
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_no_hazard_pack_carries_a_placeholder_stat():
+    for pack in ("sf2e-gm-core", "pf2e-gm-core"):
+        path = REPO / "content-packs" / pack / "hazard.json"
+        if not path.exists():
+            continue
+        for row in json.loads(path.read_text()):
+            assert "None" not in row["saves"], (pack, row["name"])
+            assert row.get("hardness", 0) is not None, (pack, row["name"])
+            if "hp" not in row:
+                assert row["saves"] == "" and "hardness" not in row, (pack, row["name"])
+
+
+# Governing: SPEC-0011 REQ "The item content type"
+def test_an_abbreviated_usage_id_is_spelled_out():
+    assert conv.usage_text("etched-onto-lm-nonmetal-armor") == \
+        "Etched Onto Light or Medium Nonmetal Armor"
+    assert conv.usage_text("etched-onto-med-heavy-armor") == "Etched Onto Medium or Heavy Armor"
+    # Foundry's ids are backwards: the Holy rune has `wo-holy-rune` and needs a
+    # weapon that is not unholy.
+    assert conv.usage_text("etched-onto-weapon-wo-holy-rune") == \
+        "Etched Onto a Weapon Without an Unholy Rune"
+    assert conv.usage_text("etched-onto-weapon-wo-unholy-rune") == \
+        "Etched Onto a Weapon Without a Holy Rune"
+    assert conv.usage_text("held-in-one-plus-hands") == "Held in one or more Hands"
+    assert conv.usage_text("held-in-one-hand") == "Held in one Hand"
