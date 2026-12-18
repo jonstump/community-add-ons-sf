@@ -450,10 +450,12 @@ def spellcasting_line(name: str) -> str:
     return next(line for line in text.split("\n\n") if line.startswith("Spellcasting"))
 
 
-def test_player_core_2_is_appended_after_player_core():
+# Governing: SPEC-0013 REQ "Converter Configuration Only"
+def test_gm_core_is_appended_after_the_player_books():
     assert list(conv.SYSTEMS["pf2e"]["books"].items()) == [
         ("Pathfinder Player Core", "pf2e-player-core"),
-        ("Pathfinder Player Core 2", "pf2e-player-core-2")]
+        ("Pathfinder Player Core 2", "pf2e-player-core-2"),
+        ("Pathfinder GM Core", "pf2e-gm-core")]
 
 
 # Governing: SPEC-0012 REQ "Converter Configuration Only",
@@ -508,7 +510,7 @@ def test_a_missing_book_fails_naming_it_and_writes_no_pack(tmp_path, monkeypatch
     feat = foundry_feat("Plain Feat", "<p>You gain a +1 status bonus to Will saves.</p>")
     feat["system"]["publication"] = {"title": "Pathfinder Player Core", "license": "ORC"}
     (directory / "plain-feat.json").write_text(json.dumps(feat))
-    write_lang_files(tmp_path)
+    write_pf2e_source(tmp_path)
     out = tmp_path / "repo"
     monkeypatch.setattr(conv, "ROOT", out)
     with pytest.raises(SystemExit) as stop:
@@ -518,8 +520,11 @@ def test_a_missing_book_fails_naming_it_and_writes_no_pack(tmp_path, monkeypatch
     assert not (out / "content-packs").exists()
 
 
-def write_lang_files(source: Path, en: dict | None = None) -> None:
-    """The language files the `pf2e` system reads `@Localize` text from."""
+def write_pf2e_source(source: Path, en: dict | None = None) -> None:
+    """What a `pf2e` run needs besides its books: the directories it must find,
+    and the language files it reads `@Localize` text from."""
+    for name in conv.SYSTEMS["pf2e"]["required_directories"]:
+        (source / "packs" / "pf2e" / name).mkdir(parents=True, exist_ok=True)
     lang = source / "static" / "lang"
     lang.mkdir(parents=True, exist_ok=True)
     (lang / "en.json").write_text(json.dumps(en or {}))
@@ -561,13 +566,27 @@ def test_without_language_files_a_key_reads_as_its_words(monkeypatch):
 
 
 def test_missing_language_files_fail_naming_the_directory(tmp_path, monkeypatch, capsys):
-    (tmp_path / "packs" / "pf2e").mkdir(parents=True)
+    for name in conv.SYSTEMS["pf2e"]["required_directories"]:
+        (tmp_path / "packs" / "pf2e" / name).mkdir(parents=True)
     out = tmp_path / "repo"
     monkeypatch.setattr(conv, "ROOT", out)
     with pytest.raises(SystemExit) as stop:
         conv.run([str(tmp_path)])
     assert stop.value.code != 0
     assert "static/lang" in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
+
+
+# Governing: SPEC-0013 REQ "Error Handling Standards"
+def test_a_missing_equipment_directory_fails_naming_it(tmp_path, monkeypatch, capsys):
+    write_pf2e_source(tmp_path)
+    (tmp_path / "packs" / "pf2e" / "equipment").rmdir()
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path)])
+    assert stop.value.code != 0
+    assert "packs/pf2e/equipment" in capsys.readouterr().err
     assert not (out / "content-packs").exists()
 
 
@@ -623,7 +642,8 @@ def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
     # The same name in both books: Player Core claims it even though it is withheld.
     (gear / "rope-pc.json").write_text(json.dumps(foundry_gear("Rope", "Pathfinder Player Core")))
     (gear / "rope-pc2.json").write_text(json.dumps(foundry_gear("Rope", "Pathfinder Player Core 2")))
-    write_lang_files(tmp_path)
+    (gear / "lantern.json").write_text(json.dumps(foundry_gear("Lantern", "Pathfinder GM Core")))
+    write_pf2e_source(tmp_path)
     out = tmp_path / "repo"
     monkeypatch.setattr(conv, "ROOT", out)
     conv.run([str(tmp_path)])

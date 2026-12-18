@@ -56,8 +56,11 @@ SYSTEMS = {
         # name clash and no earlier pack's id changes: append, never insert.
         # Governing: SPEC-0009 REQ "Converter Configuration Only",
         #   SPEC-0009 REQ "Combined Build With Stable Ids"
+        # GM Core appends after the player books, so their ids hold.
+        # Governing: SPEC-0013 REQ "Converter Configuration Only"
         "books": {"Pathfinder Player Core": "pf2e-player-core",
-                  "Pathfinder Player Core 2": "pf2e-player-core-2"},
+                  "Pathfinder Player Core 2": "pf2e-player-core-2",
+                  "Pathfinder GM Core": "pf2e-gm-core"},
         "skills": ["Acrobatics", "Arcana", "Athletics", "Crafting", "Deception", "Diplomacy",
                    "Intimidation", "Medicine", "Nature", "Occultism", "Performance", "Religion",
                    "Society", "Stealth", "Survival", "Thievery"],
@@ -87,6 +90,10 @@ SYSTEMS = {
         # item.json is written.
         # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
         "withheld_kinds": {"pf2e-player-core": ["item"]},
+        # Directories a run must find. A missing one would otherwise just read
+        # as a book without that kind, and quietly empty GM Core's item.json.
+        # Governing: SPEC-0013 REQ "Error Handling Standards"
+        "required_directories": ["equipment", "hazards"],
     },
     "sf2e": {
         # Governing: ADR-0006, SPEC-0010 REQ "Converter Configuration Only",
@@ -1380,6 +1387,11 @@ def run(argv: list[str]) -> None:
     # Governing: SPEC-0003 REQ "Error Handling Standards"
     if not os.path.isdir(packs_dir):
         fail(f"error: {packs_dir}: not found (sparse-checkout packs/{args.system}/...?)")
+    # Governing: SPEC-0013 REQ "Error Handling Standards"
+    for name in cfg.get("required_directories", []):
+        if not os.path.isdir(os.path.join(packs_dir, name)):
+            fail(f"error: {os.path.join(packs_dir, name)}: not found "
+                 f"(sparse-checkout packs/{args.system}/{name}?)")
     # Governing: SPEC-0013 REQ "Foundry Pin Moves to b750770",
     #   SPEC-0003 REQ "Error Handling Standards"
     LANG.clear()

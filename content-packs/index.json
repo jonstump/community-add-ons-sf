@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-18T02:31:22+00:00",
+  "generated": "2026-12-18T04:41:11+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -377,6 +377,49 @@
       "license_url": "https://creativecommons.org/licenses/by/3.0/",
       "attribution": "This work is based on Blades in the Dark (found at http://www.bladesinthedark.com/), product of One Seven Design, developed and authored by John Harper, and licensed for our use under the Creative Commons Attribution 3.0 Unported license (http://creativecommons.org/licenses/by/3.0/).",
       "source_url": "https://bladesinthedark.com/character-playbook"
+    },
+    {
+      "pack_id": "pf2e-gm-core",
+      "schema_id": "pathfinder-2e",
+      "name": "Pathfinder GM Core",
+      "files": [
+        {
+          "name": "_meta.json",
+          "path": "content-packs/pf2e-gm-core/_meta.json",
+          "sha256": "c8f7f469d221148c205e65eb9145e97ecc17a393a80f85f43ef95707bdaf2072",
+          "bytes": 4522
+        },
+        {
+          "name": "hazard.json",
+          "path": "content-packs/pf2e-gm-core/hazard.json",
+          "sha256": "84f25f375fb49c6422196b2127e85a404237fa3be3927377cc26708501ea8148",
+          "bytes": 23559
+        },
+        {
+          "name": "item.json",
+          "path": "content-packs/pf2e-gm-core/item.json",
+          "sha256": "ddb0fe9acabdd599d9063a4ca6fbb03c13201db29c96e19ecb14605c3464bf2d",
+          "bytes": 500505
+        },
+        {
+          "name": "spell.json",
+          "path": "content-packs/pf2e-gm-core/spell.json",
+          "sha256": "94f131dfa312fe120256db4b8f70cba9e0e979f792c04a5650df931c03f6ce24",
+          "bytes": 872
+        }
+      ],
+      "entry_count": 766,
+      "content_types": [
+        "hazard",
+        "item",
+        "spell"
+      ],
+      "version": "1.0.0",
+      "description": "The equipment, magic items, treasure, hazards and spell of Pathfinder GM Core (the remastered Game Master's book), converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+      "license": "ORC",
+      "license_url": "https://paizo.com/orclicense",
+      "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Pathfinder GM Core \u00a9 2023 Paizo Inc., Designed by Logan Bonner and Mark Seifter. Authors: Amirali Attar Olyaee, Logan Bonner, Creighton Broadhurst, Jason Bulmahn, James Case, Jesse Decker, Eleanor Ferron, Fabby Garza Marroqu\u00edn, Jaym Gates, Matthew Goetz, James Jacobs, Brian R. James, Jenny Jarzabski, Dustin Knight, Jason LeMaitre, Lyz Liddell, Luis Loza, Ron Lundeen, Stephen Radney-MacFarland, David N. Ross, Michael Sayre, Mark Seifter, Owen K.C. Stephens, Amber Stewart, Clark Valentine, Landon Winkler, and Linda Zayas-Palmer. Reserved Material: Pathfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+      "source_url": "https://github.com/foundryvtt/pf2e"
     },
     {
       "pack_id": "pf2e-player-core",
