@@ -124,9 +124,14 @@ sequenceDiagram
 
 ## Risks / Trade-offs
 
-- **Foundry errata loses rules text** (Nature's Enmity's defense went empty in
-  the dry run). → Every changed entry is listed and reviewed before merge; a
-  loss is fixed in the converter or confirmed against Foundry.
+- **Foundry errata loses rules text** (Web's defense went empty in the dry run;
+  Foundry dropped its single save on purpose). → Every changed entry is listed
+  and reviewed before merge; a loss is fixed in the converter or confirmed
+  against Foundry.
+- **Language-file text applies to Pathfinder only.** Resolving `@Localize` from
+  `static/lang` is switched on for `pf2e` alone, so the Starfinder packs stay
+  byte-identical; Starfinder's keys still read as their words until a
+  Starfinder change turns it on.
 - **The upstream PR touches upstream's `pf2e-player-core`.** → The change only
   adds a file, raises the version and carries listed errata; no id moves. The PR
   description says so.

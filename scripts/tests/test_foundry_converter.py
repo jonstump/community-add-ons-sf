@@ -502,12 +502,66 @@ def test_a_missing_book_fails_naming_it_and_writes_no_pack(tmp_path, monkeypatch
     feat = foundry_feat("Plain Feat", "<p>You gain a +1 status bonus to Will saves.</p>")
     feat["system"]["publication"] = {"title": "Pathfinder Player Core", "license": "ORC"}
     (directory / "plain-feat.json").write_text(json.dumps(feat))
+    write_lang_files(tmp_path)
     out = tmp_path / "repo"
     monkeypatch.setattr(conv, "ROOT", out)
     with pytest.raises(SystemExit) as stop:
         conv.run([str(tmp_path)])
     assert stop.value.code != 0
     assert '"Pathfinder Player Core 2"' in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
+
+
+def write_lang_files(source: Path, en: dict | None = None) -> None:
+    """The language files the `pf2e` system reads `@Localize` text from."""
+    lang = source / "static" / "lang"
+    lang.mkdir(parents=True, exist_ok=True)
+    (lang / "en.json").write_text(json.dumps(en or {}))
+    (lang / "re-en.json").write_text(json.dumps({}))
+
+
+# --- language-file text ------------------------------------------------------------
+
+
+# Governing: SPEC-0013 REQ "Foundry Pin Moves to b750770"
+@pytest.fixture
+def lang(monkeypatch):
+    monkeypatch.setattr(conv, "LANG", [
+        {"PF2E": {"Rule": {"PartOne": "You learn <strong>two</strong> spells.",
+                           "Nested": "See @Localize[PF2E.Rule.PartOne]"}}},
+        {"PF2E": {"Rule": {"PartOne": "the later file loses"}}},
+    ])
+
+
+def test_a_localize_key_reads_as_its_language_file_text(lang):
+    assert conv.text("<p>@Localize[PF2E.Rule.PartOne]</p>") == "You learn two spells."
+
+
+def test_a_localize_key_inside_language_text_is_read_too(lang):
+    assert conv.text("<p>@Localize[PF2E.Rule.Nested]</p>") == "See You learn two spells."
+
+
+def test_a_localize_label_wins_over_the_language_file(lang):
+    assert conv.text("<p>@Localize[PF2E.Rule.PartOne]{Own words}</p>") == "Own words"
+
+
+def test_a_localize_key_no_file_holds_reads_as_its_words(lang):
+    assert conv.text("<p>@Localize[PF2E.Rule.SpellSwapping]</p>") == "Spell Swapping"
+
+
+def test_without_language_files_a_key_reads_as_its_words(monkeypatch):
+    monkeypatch.setattr(conv, "LANG", [])
+    assert conv.text("<p>@Localize[PF2E.Rule.PartOne]</p>") == "Part One"
+
+
+def test_missing_language_files_fail_naming_the_directory(tmp_path, monkeypatch, capsys):
+    (tmp_path / "packs" / "pf2e").mkdir(parents=True)
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path)])
+    assert stop.value.code != 0
+    assert "static/lang" in capsys.readouterr().err
     assert not (out / "content-packs").exists()
 
 

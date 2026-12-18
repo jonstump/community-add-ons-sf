@@ -111,10 +111,11 @@ the same fields, types and Foundry sources SPEC-0011 "The item content type" and
 builders. `pf2e-player-core` and `pf2e-player-core-2` MUST declare the same
 `item` type when they gain `item.json`.
 
-`item.category` MUST name the Foundry item type in words, including `Treasure`
-for art objects and gems and `Container` for backpacks. Treasure has no Bulk or
-usage of its own in most entries; those fields are then empty strings, not
-omitted.
+`item.category` MUST name the Foundry item type in words, as the Starfinder
+packs do: `Treasure` for coins, art objects and gems, `Backpack` for containers.
+A field an entry has no value for — usage, most often — is an empty string, not
+omitted. A coin's `bulk` MUST read `1 per 1,000 coins`, because Foundry stores
+the 1 that a thousand coins weigh and applies the thousand in code.
 
 `item` and `hazard` MUST NOT be names the `pathfinder-2e` sheet declares.
 
@@ -197,11 +198,13 @@ converter fix. A change that loses rules text — a save turned empty, a heading
 run into the body — MUST be fixed in the converter, or shown to match Foundry's
 data, before the PR merges.
 
-A dry run on 2026-12-17 changed five entries: three spells and one feature in
-`pf2e-player-core`, one spell in `pf2e-player-core-2`. Among them, Nature's
-Enmity's `defense` went from `Reflex` to empty, and a class feature's text
-gained headings run together ("Spell Swapping … Part One"). Both MUST be
-reviewed under this requirement.
+The move, made in #107, changed six entries. Five follow Foundry's own data:
+Captivating Adoration, Fiery Body and Blister reword, Nature's Enmity's save
+becomes `basic Reflex`, and Web's `defense` is empty because Foundry dropped its
+single save for an Athletics-or-Reflex choice the text keeps. The sixth, Spell
+Repertoire, gained its per-class rules text: Foundry writes it as
+`@Localize[key]`, and the converter now reads it from `static/lang/en.json` and
+`re-en.json` instead of spelling out the key ("Part One").
 
 #### Scenario: Ids survive the move
 

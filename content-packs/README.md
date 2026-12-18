@@ -11,8 +11,8 @@ types itself (see [A pack's own content types](#a-packs-own-content-types)).
 | [`dnd-5e-srd`](dnd-5e-srd/) | `dnd-5e-2024` | CC BY 4.0 (SRD 5.2) | 1674 |
 | [`dnd-5e-srd-5-1`](dnd-5e-srd-5-1/) | `dnd-5e-2014` | CC BY 4.0 (SRD 5.1) | 1729 |
 | [`draw-steel-core`](draw-steel-core/) | `draw-steel` | Draw Steel Creator License | 1691 |
-| [`pf2e-player-core`](pf2e-player-core/) | `pathfinder-2e` | ORC | 1606 |
-| [`pf2e-player-core-2`](pf2e-player-core-2/) | `pathfinder-2e` | ORC | 1416 |
+| [`pf2e-player-core`](pf2e-player-core/) | `pathfinder-2e` | ORC | 1827 |
+| [`pf2e-player-core-2`](pf2e-player-core-2/) | `pathfinder-2e` | ORC | 1699 |
 | [`sf2e-player-core`](sf2e-player-core/) | `starfinder-2e` | ORC | 1319 |
 | [`sf2e-tech-core`](sf2e-tech-core/) | `starfinder-2e` | ORC | 954 |
 | [`sf2e-galactic-ancestries`](sf2e-galactic-ancestries/) | `starfinder-2e` | ORC | 970 |

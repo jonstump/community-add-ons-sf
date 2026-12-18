@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-14T19:29:30+00:00",
+  "generated": "2026-12-18T02:15:08+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -386,8 +386,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/pf2e-player-core/_meta.json",
-          "sha256": "c1dc89a1e56b2d5118e8aa5e56fb85099f53531d9e7153e20826a5bfa16d9072",
-          "bytes": 1835
+          "sha256": "5896c9941db887c569da8642174822e233f913210616f0482d07ccb6d7d4aae1",
+          "bytes": 3089
         },
         {
           "name": "ancestry.json",
@@ -416,8 +416,8 @@
         {
           "name": "feature.json",
           "path": "content-packs/pf2e-player-core/feature.json",
-          "sha256": "01b4f4c5b734b12d1603658fb3a7b91152bfdd0be36eac8b9b89eece2f8d1350",
-          "bytes": 109219
+          "sha256": "b0a8b7438b79dad711590836c476aa5062f0d36dfa42eee91297994c95c9b51f",
+          "bytes": 117051
         },
         {
           "name": "heritage.json",
@@ -426,13 +426,19 @@
           "bytes": 19149
         },
         {
+          "name": "item.json",
+          "path": "content-packs/pf2e-player-core/item.json",
+          "sha256": "3d6b142230e113b91a6201849014b7640b0278170a9f2a4e94b979fd433544e6",
+          "bytes": 99454
+        },
+        {
           "name": "spell.json",
           "path": "content-packs/pf2e-player-core/spell.json",
-          "sha256": "8e20927aa0ab60a913357b75ce6fbd959c189adb29c4ac7308bc12fa9cf97529",
-          "bytes": 477059
+          "sha256": "068049d759dc13a36137626cab2a74fc1214fca19d25515b63026679beda63e8",
+          "bytes": 477054
         }
       ],
-      "entry_count": 1606,
+      "entry_count": 1827,
       "content_types": [
         "ancestry",
         "background",
@@ -440,10 +446,11 @@
         "feat",
         "feature",
         "heritage",
+        "item",
         "spell"
       ],
-      "version": "1.0.1",
-      "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Pathfinder Player Core (the remastered core rulebook), converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+      "version": "1.1.0",
+      "description": "The ancestries, heritages, backgrounds, classes, class features, feats, spells and equipment of Pathfinder Player Core (the remastered core rulebook), converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
       "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Pathfinder Player Core \u00a9 2023, Paizo Inc.; Designers: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. Authors: Alexander Augunas, Kate Baker, Logan Bonner, Jason Bulmahn, Carlos Cabrera, Calder CaDavid, James Case, Eleanor Ferron, Steven Hammond, Joan Hong, Vanessa Hoskins, James Jacobs, Jenny Jarzabski, Erik Keith, Dustin Knight, Lyz Liddell, Luis Loza, Patchen Mortimer, Dennis Muldoon, Stephen Radney-MacFarland, Mikhail Rekun, David N. Ross, Michael Sayre, Mark Seifter, Kendra Leigh Speedling, Mark Thompson, Clark Valentine, Andrew White, Landon Winkler, and Linda Zayas-Palmer. Reserved Material: Pathfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
@@ -457,8 +464,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/pf2e-player-core-2/_meta.json",
-          "sha256": "3a6c423c4bc7385013fea8f13c04a4495aed5cb84921fc7eaac572d7ba64c039",
-          "bytes": 1891
+          "sha256": "61920bb1521722d4cd236428cc713d3859fc6a5d1474efa32bbc5341476d2eea",
+          "bytes": 3145
         },
         {
           "name": "ancestry.json",
@@ -497,13 +504,19 @@
           "bytes": 22256
         },
         {
+          "name": "item.json",
+          "path": "content-packs/pf2e-player-core-2/item.json",
+          "sha256": "a93b140f3e1bc41803e30949afd0c51bae413333287d408d68d42b380ff559c5",
+          "bytes": 220839
+        },
+        {
           "name": "spell.json",
           "path": "content-packs/pf2e-player-core-2/spell.json",
-          "sha256": "1d124aeda8d13d186c9fe9fb10848a6df21aca8d68f607c04f587c54583504db",
-          "bytes": 176972
+          "sha256": "34163d54224e32461fee7ca968bf2d327c874f711fd243f5519c31b69191c45c",
+          "bytes": 176997
         }
       ],
-      "entry_count": 1416,
+      "entry_count": 1699,
       "content_types": [
         "ancestry",
         "background",
@@ -511,10 +524,11 @@
         "feat",
         "feature",
         "heritage",
+        "item",
         "spell"
       ],
-      "version": "1.0.0",
-      "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Pathfinder Player Core 2, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+      "version": "1.1.0",
+      "description": "The ancestries, heritages, backgrounds, classes, class features, feats, spells and equipment of Pathfinder Player Core 2, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
       "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Pathfinder Player Core 2 \u00a9 2024, Paizo Inc.; Authors: Amirali Attar Olyaee, Alexander Augunas, Brian Bauman, Joshua Birdsong, Logan Bonner, Jason Bulmahn, James Case, Jessica Catalan, John Compton, Paris Crenshaw, Jesse Decker, Eleanor Ferron, Fabby Garza Marroqu\u00edn, Steven Hammond, Sasha Laranoa Harving, Joan Hong, Nicolas Hornyak, Vanessa Hoskins, James Jacobs, Jason Keeley, Dustin Knight, Avi Kool, Lyz Liddell, Nicolas Logue, Luis Loza, Ron Lundeen, Patchen Mortimer, Stephen Radney-MacFarland, Jessica Redekop, Mikhail Rekun, Alex Riggs, David N. Ross, Michael Sayre, Mark Seifter, Owen K.C. Stephens, Jason Tondro, Clark Valentine, Andrew White, Landon Winkler, and Tonya Woldridge. Reserved Material: Pathfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",

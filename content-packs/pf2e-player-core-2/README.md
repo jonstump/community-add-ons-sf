@@ -13,9 +13,14 @@ Content for the [`pathfinder-2e`](../../character-sheets/pathfinder-2e/) sheet, 
 | `feature.json` | 185 | Class features by level, and ancestry features |
 | `feat.json` | 967 | Ancestry, class, archetype, general and skill feats, with actions, traits and prerequisites |
 | `spell.json` | 169 | Spells, focus spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
+| `item.json` | 283 | Weapons, armor, shields, gear, ammunition and consumables (alchemical items, among them), with level, price, Bulk, traits and usage |
 
 The Oracle and the Champion cast divine spells. A Sorcerer's tradition comes from
 their bloodline, so the sheet leaves it for the player to pick.
+
+The `item` file is a reference type the pack declares itself, not one the sheet
+picks from: Grimoire **1.12.0 or later** shows it, read-only, in the Pathfinder
+Compendium tab. Older releases install the rest of the pack as before.
 
 ## Where it comes from
 
@@ -26,15 +31,16 @@ refers to from another book stays as text: Focused Fascination lists Player Core
 Fascinating Performance as its prerequisite, and that feat is in `pf2e-player-core`,
 not here.
 
-Both Pathfinder packs are built together, in one run, from Foundry commit
-`6b1bc5fd0` (2026-12-02):
+Every Pathfinder pack is built together, in one run, from Foundry commit
+`b750770` (2026-12-15):
 
 ```bash
 git clone --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git
 cd pf2e && git sparse-checkout set packs/pf2e/ancestries packs/pf2e/ancestry-features \
     packs/pf2e/heritages packs/pf2e/backgrounds packs/pf2e/classes \
-    packs/pf2e/class-features packs/pf2e/feats packs/pf2e/spells
-git checkout 6b1bc5fd06080261a9ace4ab31307a9173a65f33
+    packs/pf2e/class-features packs/pf2e/feats packs/pf2e/spells \
+    packs/pf2e/equipment packs/pf2e/hazards static/lang
+git checkout b750770f17eb85c2e220be2eaffdfc66ccce749b
 # then, from this repository
 python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e
 python3 scripts/build_index.py
@@ -49,6 +55,10 @@ a look only: its ids can differ, so its output is never committed.
 
 Foundry's descriptions are HTML with its own inline macros. The converter turns
 them into plain paragraphs, the same way as for `pf2e-player-core`.
+
+Where Foundry keeps rules text in its language files and writes only
+`@Localize[key]` into a description (Spell Repertoire's per-class paragraphs),
+the converter reads the text from `static/lang/en.json` and `re-en.json`.
 
 ## Rules text only
 
