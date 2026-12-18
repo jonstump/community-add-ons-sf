@@ -626,10 +626,17 @@ def build_content_packs() -> tuple[dict, list[str]]:
         # rules and monsters. schema_id is not a hard reference, so a pack for
         # a sheet hosted elsewhere is not checked.
         sheet_path = SHEET_DIR / schema_id / f"{schema_id}.json"
+        # Governing: SPEC-0002 REQ "Content Declared by the Sheet"
+        # Each declared type maps to the fields it declares. Grimoire merges
+        # the pack's types under the sheet's and the sheet's declaration wins a
+        # name clash, so a type the sheet declares takes only the sheet's fields.
         declared = None
         if schema_id and sheet_path.is_file():
-            declared = set(json.loads(sheet_path.read_text()).get("content_types") or {})
-            declared |= set(meta.get("content_types") or {})
+            sheet_types = json.loads(sheet_path.read_text()).get("content_types") or {}
+            declared = {
+                name: set((spec or {}).get("fields") or {})
+                for name, spec in {**(meta.get("content_types") or {}), **sheet_types}.items()
+            }
 
         for content_file in sorted(directory.glob("*.json")):
             if content_file.name == "_meta.json":
@@ -644,6 +651,8 @@ def build_content_packs() -> tuple[dict, list[str]]:
                 errors.append(f"{crel}: must be an array of entries")
                 continue
 
+            fields = declared.get(content_file.stem) if declared is not None else None
+            undeclared: dict[str, int] = {}
             seen: set[str] = set()
             for position, entry in enumerate(entries):
                 if not isinstance(entry, dict):
@@ -659,6 +668,20 @@ def build_content_packs() -> tuple[dict, list[str]]:
                 if entry_id in seen:
                     errors.append(f"{crel}: defines {entry_id!r} twice")
                 seen.add(entry_id)
+                # Governing: SPEC-0002 REQ "Content Declared by the Sheet"
+                # Grimoire drops a property its content type does not declare
+                # on load, so the build fails on it instead.
+                if fields is not None:
+                    for key in entry.keys() - fields - {"_id", "_source"}:
+                        undeclared[key] = undeclared.get(key, 0) + 1
+
+            for key, count in sorted(undeclared.items()):
+                errors.append(
+                    f"{crel}: pack {directory.name!r}, content type "
+                    f"{content_file.stem!r}: property {key!r} is not declared by "
+                    f"the {schema_id!r} sheet or the pack's _meta.json "
+                    f"({count} {'entry' if count == 1 else 'entries'})"
+                )
 
             if declared is not None and content_file.stem not in declared:
                 errors.append(
