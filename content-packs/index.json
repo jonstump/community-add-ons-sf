@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-18T17:01:54+00:00",
+  "generated": "2026-12-18T17:26:36+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -627,11 +627,11 @@
         {
           "name": "creature.json",
           "path": "content-packs/sf2e-alien-core/creature.json",
-          "sha256": "29a68c103e0e03f102f3cc4d1c4a05fbdda426b9d39ef34ff52b0b5866672d31",
-          "bytes": 1214508
+          "sha256": "14f1ff6363416b4b1c9533024f2352bbdceae6e5af47fd8f4f11829ea7d14fad",
+          "bytes": 1197031
         }
       ],
-      "entry_count": 224,
+      "entry_count": 221,
       "content_types": [
         "creature"
       ],
@@ -891,8 +891,8 @@
         {
           "name": "item.json",
           "path": "content-packs/sf2e-tech-core/item.json",
-          "sha256": "e6f56d95b437006b479230a74ee88c5d1c5c5d74289ea8e4c015f55c2cbdca62",
-          "bytes": 351656
+          "sha256": "fa321d81d7e07b1c5577f381a280a15b006dfc971d6268b97f31c07f9274c7a1",
+          "bytes": 351007
         },
         {
           "name": "spell.json",
@@ -901,7 +901,7 @@
           "bytes": 87404
         }
       ],
-      "entry_count": 954,
+      "entry_count": 953,
       "content_types": [
         "ancestry",
         "background",

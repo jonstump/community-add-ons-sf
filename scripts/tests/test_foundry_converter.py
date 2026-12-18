@@ -100,6 +100,9 @@ def test_pathfinder_terms_do_not_include_starfinders():
     # the first of two clauses
     ("You gain Azlanti as a bonus language, and you can select ancestry feats from the human ancestry.",
      "You can select ancestry feats from the human ancestry."),
+    # an opening phrase before the subject
+    ("A favored weapon of the Corpse Fleet, the head of this 2-foot flail crackles.",
+     "The head of this 2-foot flail crackles."),
 ])
 def test_only_the_phrase_naming_the_setting_goes(sf2e, before, after):
     assert sf2e.scrub(before) == after

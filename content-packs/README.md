@@ -16,10 +16,10 @@ types itself (see [A pack's own content types](#a-packs-own-content-types)).
 | [`pf2e-gm-core`](pf2e-gm-core/) | `pathfinder-2e` | ORC | 766 |
 | [`pf2e-monster-core`](pf2e-monster-core/) | `pathfinder-2e` | ORC | 496 |
 | [`sf2e-player-core`](sf2e-player-core/) | `starfinder-2e` | ORC | 1319 |
-| [`sf2e-tech-core`](sf2e-tech-core/) | `starfinder-2e` | ORC | 954 |
+| [`sf2e-tech-core`](sf2e-tech-core/) | `starfinder-2e` | ORC | 953 |
 | [`sf2e-galactic-ancestries`](sf2e-galactic-ancestries/) | `starfinder-2e` | ORC | 970 |
 | [`sf2e-gm-core`](sf2e-gm-core/) | `starfinder-2e` | ORC | 197 |
-| [`sf2e-alien-core`](sf2e-alien-core/) | `starfinder-2e` | ORC | 224 |
+| [`sf2e-alien-core`](sf2e-alien-core/) | `starfinder-2e` | ORC | 221 |
 | [`forged-in-the-dark-srd`](forged-in-the-dark-srd/) | `forged-in-the-dark` | CC BY 3.0 | 42 |
 
 ## How a pack reaches a table

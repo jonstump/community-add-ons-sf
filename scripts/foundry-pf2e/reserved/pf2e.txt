@@ -163,3 +163,5 @@ Charon
 # the tengu's home nation, and the people of Tian Xia (issue #111)
 Kwanlai
 Tian
+# the order of knights; Starfinder carries them too (issue #111)
+Hellknights?

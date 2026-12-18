@@ -77,6 +77,7 @@ Left out by name (a name matching a reserved term):
 | Akitonian Activist | background | Akitonian |
 | Akiton Battery Hack | feat | Akiton |
 | Drift Racer | feat | Drift |
+| Hellknight Plate | item | Hellknight |
 | Tashtari Cluster | feat | Tashtari |
 | Summon Drift Prophet | spell | Drift |
 
@@ -86,6 +87,11 @@ Left out because a sentence that states its rule names the setting and the rule 
 | --- | --- | --- |
 | Keeper of Traditions | feat | Verces |
 | Aeonheart Living Hologram | heritage | Azlanti |
+
+**Hellknight**, the order of knights, was added to `pf2e.txt` for
+[`sf2e-alien-core`](../sf2e-alien-core/) (issue #111). It takes Hellknight Plate out of
+this pack, and the Electroflail loses its opening "A favored weapon of Hellknights of
+the Order of the Eclipse" but keeps its rule.
 
 Some entries keep their rule and lose only a field or a phrase: the Verthani have no
 *Vercite*, and Devotional Verthani keeps its Additional Lore grant without the

@@ -8,7 +8,7 @@ and [`sf2e-gm-core`](../sf2e-gm-core/):
 
 | File | Entries | What it holds |
 | --- | --- | --- |
-| `creature.json` | 224 | The book's creatures, with level, size, traits, AC, Hit Points, Hardness, speed, ability modifiers, Perception and senses, saves, skills, immunities, resistances and weaknesses, languages, and their Strikes, actions and spells |
+| `creature.json` | 221 | The book's creatures, with level, size, traits, AC, Hit Points, Hardness, speed, ability modifiers, Perception and senses, saves, skills, immunities, resistances and weaknesses, languages, and their Strikes, actions and spells |
 
 The book's creatures are Foundry `npc` documents, so the pack holds one content
 file. The same book's gear, feats and the system's hazards live in
@@ -97,7 +97,10 @@ saw, because their creatures had been left out whole: the planets **Liavara**,
 **Malfane**, **Embroi**, **Calen** and **Ghavaniska**, the god **Eloritu**, the villain
 **Amnieka**, and the factions the **Corpse Fleet** and the **Free Captains**.
 **Aballon** now also takes "Aballonian". These are added too, and the four earlier packs
-still regenerate byte-identical.
+still regenerate byte-identical. **Hellknight**, the order of knights, is added to
+`pf2e.txt` as well. That one does change an earlier pack, by decision:
+`sf2e-tech-core` loses Hellknight Plate, and its Electroflail loses its opening
+"A favored weapon of Hellknights" phrase.
 
 Left out by name (a name matching a reserved term):
 
@@ -115,6 +118,9 @@ Left out by name (a name matching a reserved term):
 | Free Captain | Free Captain |
 | Free Captain Gunner | Free Captain |
 | Free Captain Knave | Free Captain |
+| Hellknight Armiger | Hellknight |
+| Hellknight Degradant | Hellknight |
+| Hellknight Signifer | Hellknight |
 | Ksarik | Ksarik |
 | Pachinyam Swarm | Swarm |
 | Proog Swarm | Swarm |

@@ -603,6 +603,9 @@ class Reserved:
         self._condition = re.compile(r"^If\b[^,.]*?" + t + r"[^,.]*?,?\s+or\s+(?:if\s+)?(?=the\b)")
         # "You gain Azlanti as a bonus language, and you can select ..."
         self._first_clause = re.compile(r"^[^,]*?" + t + r"[^,]*,\s+and\s+(?=you\b)", re.IGNORECASE)
+        # "A favored weapon of Hellknights of the Order of the Eclipse, the spiked
+        # head of this flail ...": an opening phrase set off before the subject
+        self._opening_phrase = re.compile(r"^(?:A|An)\s[^,]*?" + t + r"[^,]*,\s+(?=the\b)")
 
     def search(self, value: str) -> re.Match | None:
         return self.pattern.search(value)
@@ -612,9 +615,10 @@ class Reserved:
         fixed = sentence
         if self._condition.search(fixed):
             fixed = self._condition.sub("If ", fixed, count=1)
-        if self._first_clause.search(fixed):
-            fixed = self._first_clause.sub("", fixed, count=1)
-            fixed = fixed[:1].upper() + fixed[1:]
+        for opening in (self._first_clause, self._opening_phrase):
+            if opening.search(fixed):
+                fixed = opening.sub("", fixed, count=1)
+                fixed = fixed[:1].upper() + fixed[1:]
         for phrase in self._phrases:
             if not self.search(fixed):
                 break
