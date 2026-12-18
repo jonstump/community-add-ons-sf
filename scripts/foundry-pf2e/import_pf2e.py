@@ -64,12 +64,16 @@ SYSTEMS = {
         "books": {"Pathfinder Player Core": "pf2e-player-core",
                   "Pathfinder Player Core 2": "pf2e-player-core-2",
                   "Pathfinder GM Core": "pf2e-gm-core",
-                  "Pathfinder Monster Core": "pf2e-monster-core"},
+                  "Pathfinder Monster Core": "pf2e-monster-core",
+                  # Monster Core 2 appends after Monster Core, so the four
+                  # earlier packs' ids hold.
+                  # Governing: SPEC-0015 REQ "Converter Configuration"
+                  "Pathfinder Monster Core 2": "pf2e-monster-core-2"},
         # Pathfinder keeps each bestiary in a directory of its own, read in
         # order. Only the book's own bestiary is read: adventure bestiaries
         # carry adjusted copies that would duplicate its names.
         # Governing: SPEC-0014 REQ "Converter Configuration"
-        "creature_directories": ["pathfinder-monster-core"],
+        "creature_directories": ["pathfinder-monster-core", "pathfinder-monster-core-2"],
         "skills": ["Acrobatics", "Arcana", "Athletics", "Crafting", "Deception", "Diplomacy",
                    "Intimidation", "Medicine", "Nature", "Occultism", "Performance", "Religion",
                    "Society", "Stealth", "Survival", "Thievery"],
@@ -84,9 +88,13 @@ SYSTEMS = {
         # Classes whose chosen tradition comes from something other than a patron.
         "tradition_fallbacks": {"Sorcerer": "your bloodline's"},
         "terms": ["pf2e"],
-        # Pathfinder keeps its hazards in a `hazards` directory of their own.
-        # Governing: ADR-0007, SPEC-0011 REQ "Converter Configuration Only"
-        "hazard_directory": "hazards",
+        # Pathfinder keeps its hazards in a `hazards` directory of their own,
+        # except Monster Core 2's, which sit in its bestiary among its
+        # creatures. Each book's filter keeps only its own, so GM Core's
+        # hazards are read as before.
+        # Governing: ADR-0007, SPEC-0011 REQ "Converter Configuration Only",
+        #   SPEC-0015 REQ "Converter Configuration"
+        "hazard_directories": ["hazards", "pathfinder-monster-core-2"],
         # Foundry keeps some rules text in its language files and writes only
         # `@Localize[key]` into the description (Spell Repertoire's per-class
         # paragraphs). These files, read in order, give that text back. A key
@@ -756,18 +764,28 @@ def lead_trimmed(body: str, whole_paragraphs: bool = False) -> str:
 # --- sources ---------------------------------------------------------------------
 
 
-def creature_directories(cfg: dict) -> list[str]:
-    """The system's creature directories, in the order they are read.
+def _directories(cfg: dict, kind: str, default: list[str]) -> list[str]:
+    """The system's directories for `kind`, in the order they are read.
 
-    `creature_directories` is a list; the older `creature_directory` string
-    still works and means a one-element list, so Starfinder's config is
-    unchanged. A system with neither has no creatures.
+    `{kind}_directories` is a list; the older `{kind}_directory` string still
+    works and means a one-element list, so Starfinder's config is unchanged.
     """
-    # Governing: SPEC-0014 REQ "Converter Configuration"
-    directories = cfg.get("creature_directories", cfg.get("creature_directory"))
+    directories = cfg.get(f"{kind}_directories", cfg.get(f"{kind}_directory"))
     if not directories:
-        return []
+        return list(default)
     return [directories] if isinstance(directories, str) else list(directories)
+
+
+def creature_directories(cfg: dict) -> list[str]:
+    """The system's creature directories; a system with none has no creatures."""
+    # Governing: SPEC-0014 REQ "Converter Configuration"
+    return _directories(cfg, "creature", [])
+
+
+def hazard_directories(cfg: dict) -> list[str]:
+    """The system's hazard directories, `hazards` when the config names none."""
+    # Governing: SPEC-0015 REQ "Converter Configuration"
+    return _directories(cfg, "hazard", ["hazards"])
 
 
 def load(source: str, system: str, book: str, directory: str,
@@ -1061,7 +1079,9 @@ def build(source: str, system: str, book: str, cfg: dict,
     # Equipment and hazards come from directories the player kinds do not use.
     # Governing: ADR-0007, SPEC-0011 REQ "Converter Configuration Only"
     equipment = load_all("equipment", "item")
-    hazards = load_all(cfg.get("hazard_directory", "hazards"), "hazard", doc_type="hazard")
+    # Governing: SPEC-0015 REQ "Converter Configuration" (a list of directories, in order)
+    hazards = [h for directory in hazard_directories(cfg)
+               for h in load_all(directory, "hazard", doc_type="hazard")]
     # Creatures come from the system's bestiary as Foundry `npc` documents; a
     # system without a bestiary directory simply has no creatures.
     # Governing: ADR-0007, SPEC-0012 REQ "Converter Configuration Only",
@@ -1487,10 +1507,11 @@ def run(argv: list[str]) -> None:
         if not os.path.isdir(os.path.join(packs_dir, name)):
             fail(f"error: {os.path.join(packs_dir, name)}: not found "
                  f"(sparse-checkout packs/{args.system}/{name}?)")
-    # A listed creature directory that is missing would read as a bestiary
-    # with no creatures, so it stops the run before any pack is written.
-    # Governing: SPEC-0014 REQ "Error Handling Standards"
-    for name in creature_directories(cfg):
+    # A listed creature or hazard directory that is missing would read as a
+    # book with none, so it stops the run before any pack is written.
+    # Governing: SPEC-0014 REQ "Error Handling Standards",
+    #   SPEC-0015 REQ "Error Handling Standards"
+    for name in dict.fromkeys(creature_directories(cfg) + hazard_directories(cfg)):
         if not os.path.isdir(os.path.join(packs_dir, name)):
             fail(f"error: {os.path.join(packs_dir, name)}: not found "
                  f"(sparse-checkout packs/{args.system}/{name}?)")

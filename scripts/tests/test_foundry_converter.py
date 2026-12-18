@@ -551,13 +551,58 @@ def test_gm_core_is_appended_after_the_player_books():
         ("Pathfinder Player Core", "pf2e-player-core"),
         ("Pathfinder Player Core 2", "pf2e-player-core-2"),
         ("Pathfinder GM Core", "pf2e-gm-core"),
-        ("Pathfinder Monster Core", "pf2e-monster-core")]
+        ("Pathfinder Monster Core", "pf2e-monster-core"),
+        ("Pathfinder Monster Core 2", "pf2e-monster-core-2")]
 
 
-# Governing: SPEC-0014 REQ "Converter Configuration"
-def test_monster_core_reads_its_own_bestiary_as_a_list():
-    assert list(conv.SYSTEMS["pf2e"]["books"])[-1] == "Pathfinder Monster Core"
-    assert conv.creature_directories(conv.SYSTEMS["pf2e"]) == ["pathfinder-monster-core"]
+# Governing: SPEC-0014 REQ "Converter Configuration",
+#   SPEC-0015 REQ "Converter Configuration"
+def test_the_bestiaries_are_read_as_a_list_in_book_order():
+    assert list(conv.SYSTEMS["pf2e"]["books"])[-2:] == [
+        "Pathfinder Monster Core", "Pathfinder Monster Core 2"]
+    assert conv.creature_directories(conv.SYSTEMS["pf2e"]) == [
+        "pathfinder-monster-core", "pathfinder-monster-core-2"]
+
+
+# Governing: SPEC-0015 REQ "Converter Configuration"
+def test_monster_core_2s_hazards_are_read_after_the_hazards_directory():
+    assert conv.hazard_directories(conv.SYSTEMS["pf2e"]) == [
+        "hazards", "pathfinder-monster-core-2"]
+
+
+# Governing: SPEC-0015 REQ "Converter Configuration"
+@pytest.mark.parametrize("cfg, directories", [
+    ({"hazard_directories": ["a", "b"]}, ["a", "b"]),
+    ({"hazard_directory": "alien-core-bestiary"}, ["alien-core-bestiary"]),
+    ({}, ["hazards"])])
+def test_hazard_directories_take_a_list_or_a_single_string(cfg, directories):
+    assert conv.hazard_directories(cfg) == directories
+
+
+# Governing: SPEC-0015 REQ "Converter Configuration"
+def test_starfinders_single_hazard_directory_still_reads_as_one():
+    assert conv.hazard_directories(conv.SYSTEMS["sf2e"]) == ["alien-core-bestiary"]
+
+
+# Governing: SPEC-0015 REQ "Converter Configuration"
+def test_hazards_from_each_directory_are_read_in_order(tmp_path):
+    # One GM Core hazard in `hazards`, one Monster Core 2 hazard in its
+    # bestiary beside a creature: each book reads only its own hazard.
+    def hazard(name: str, book: str) -> dict:
+        return {"name": name, "type": "hazard", "system": {
+            "details": {"publication": {"title": book, "license": "ORC"}}}}
+    pf2e = tmp_path / "packs" / "pf2e"
+    for directory, doc in (("hazards", hazard("Pit", "Pathfinder GM Core")),
+                           ("pathfinder-monster-core-2", hazard("Snare", "Pathfinder Monster Core 2"))):
+        (pf2e / directory).mkdir(parents=True)
+        (pf2e / directory / "doc.json").write_text(json.dumps(doc))
+    cfg = conv.SYSTEMS["pf2e"]
+    res = conv.Reserved(cfg["terms"])
+    found = {book: [h["name"] for directory in conv.hazard_directories(cfg)
+                    for h in conv.load(str(tmp_path), "pf2e", book, directory, res,
+                                       doc_type="hazard")[0]]
+             for book in ("Pathfinder GM Core", "Pathfinder Monster Core 2")}
+    assert found == {"Pathfinder GM Core": ["Pit"], "Pathfinder Monster Core 2": ["Snare"]}
 
 
 # Governing: SPEC-0014 REQ "Converter Configuration"
@@ -640,7 +685,8 @@ def write_pf2e_source(source: Path, en: dict | None = None) -> None:
     """What a `pf2e` run needs besides its books: the directories it must find,
     and the language files it reads `@Localize` text from."""
     for name in conv.SYSTEMS["pf2e"]["required_directories"] \
-            + conv.creature_directories(conv.SYSTEMS["pf2e"]):
+            + conv.creature_directories(conv.SYSTEMS["pf2e"]) \
+            + conv.hazard_directories(conv.SYSTEMS["pf2e"]):
         (source / "packs" / "pf2e" / name).mkdir(parents=True, exist_ok=True)
     lang = source / "static" / "lang"
     lang.mkdir(parents=True, exist_ok=True)
@@ -685,8 +731,9 @@ def test_without_language_files_a_key_reads_as_its_words(monkeypatch):
 def test_missing_language_files_fail_naming_the_directory(tmp_path, monkeypatch, capsys):
     # Governing: SPEC-0014 REQ "Error Handling Standards" (creature directories too)
     for name in conv.SYSTEMS["pf2e"]["required_directories"] \
-            + conv.creature_directories(conv.SYSTEMS["pf2e"]):
-        (tmp_path / "packs" / "pf2e" / name).mkdir(parents=True)
+            + conv.creature_directories(conv.SYSTEMS["pf2e"]) \
+            + conv.hazard_directories(conv.SYSTEMS["pf2e"]):
+        (tmp_path / "packs" / "pf2e" / name).mkdir(parents=True, exist_ok=True)
     out = tmp_path / "repo"
     monkeypatch.setattr(conv, "ROOT", out)
     with pytest.raises(SystemExit) as stop:
@@ -720,6 +767,41 @@ def test_a_missing_creature_directory_fails_naming_it_and_writes_no_pack(
         conv.run([str(tmp_path)])
     assert stop.value.code != 0
     assert "packs/pf2e/pathfinder-monster-core" in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
+
+
+# Governing: SPEC-0015 REQ "Error Handling Standards"
+def test_a_missing_monster_core_2_directory_fails_naming_it_and_writes_no_pack(
+        tmp_path, monkeypatch, capsys):
+    # The directory holds both the book's creatures and its hazards.
+    write_pf2e_source(tmp_path)
+    (tmp_path / "packs" / "pf2e" / "pathfinder-monster-core-2").rmdir()
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path)])
+    assert stop.value.code != 0
+    assert "packs/pf2e/pathfinder-monster-core-2" in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
+
+
+# Governing: SPEC-0015 REQ "Error Handling Standards"
+def test_monster_core_2_without_orc_items_fails_naming_it_and_writes_no_pack(
+        tmp_path, monkeypatch, capsys):
+    # Every earlier book has an item; Monster Core 2 has none.
+    write_pf2e_source(tmp_path)
+    directory = tmp_path / "packs" / "pf2e" / "feats"
+    directory.mkdir(parents=True, exist_ok=True)
+    for book in list(conv.SYSTEMS["pf2e"]["books"])[:-1]:
+        feat = foundry_feat(f"{book} Feat", "<p>You gain a +1 status bonus to Will saves.</p>")
+        feat["system"]["publication"] = {"title": book, "license": "ORC"}
+        (directory / f"{conv.slug(book)}.json").write_text(json.dumps(feat))
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path)])
+    assert stop.value.code != 0
+    assert '"Pathfinder Monster Core 2"' in capsys.readouterr().err
     assert not (out / "content-packs").exists()
 
 
@@ -784,10 +866,10 @@ def foundry_gear(name: str, book: str) -> dict:
 
 # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
 def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
-    # Monster Core needs an ORC item of its own, or the run stops naming it.
+    # Each bestiary needs an ORC item of its own, or the run stops naming it.
     # Governing: SPEC-0014 REQ "Error Handling Standards"
     for book, slug_ in (("Pathfinder Player Core", "pc"), ("Pathfinder Player Core 2", "pc2"),
-                        ("Pathfinder Monster Core", "mc")):
+                        ("Pathfinder Monster Core", "mc"), ("Pathfinder Monster Core 2", "mc2")):
         feats = tmp_path / "packs" / "pf2e" / "feats"
         feats.mkdir(parents=True, exist_ok=True)
         feat = foundry_feat(f"Feat {slug_}", "<p>You gain a +1 status bonus to Will saves.</p>")
