@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-18T04:32:35+00:00",
+  "generated": "2026-12-18T04:41:11+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -398,8 +398,8 @@
         {
           "name": "item.json",
           "path": "content-packs/pf2e-gm-core/item.json",
-          "sha256": "dba0cf8cee15063ac2d497d02a1ce8073b95c6d44a2a0959a39ceeffb5b83a2e",
-          "bytes": 515345
+          "sha256": "ddb0fe9acabdd599d9063a4ca6fbb03c13201db29c96e19ecb14605c3464bf2d",
+          "bytes": 500505
         },
         {
           "name": "spell.json",
@@ -408,7 +408,7 @@
           "bytes": 872
         }
       ],
-      "entry_count": 782,
+      "entry_count": 766,
       "content_types": [
         "hazard",
         "item",

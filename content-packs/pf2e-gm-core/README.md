@@ -7,8 +7,8 @@ Reference content for the [`pathfinder-2e`](../../character-sheets/pathfinder-2e
 
 | File | Entries | What it holds |
 | --- | --- | --- |
-| `item.json` | 750 | Magic and alchemical items, worn and held items, runes, staves and wands, armor, shields, weapons, ammunition, and treasure (coins, art objects and gems), with level, price, Bulk, traits and usage |
-| `hazard.json` | 31 | Traps, environmental and haunt hazards: level, complexity, stealth and disable, AC, saves, Hardness and HP, routine and reset |
+| `item.json` | 734 | Magic and alchemical items, worn and held items, runes, staves and wands, armor, shields, weapons, ammunition, and treasure (coins, art objects and gems), with level, price, Bulk, traits and usage |
+| `hazard.json` | 31 | Traps, environmental and haunt hazards: level, complexity, disable, AC, saves, Hardness and HP, routine and reset |
 | `spell.json` | 1 | Hidden Mind, the one spell the book publishes |
 
 The `item` and `hazard` files are reference types the pack declares itself, not ones
@@ -44,7 +44,7 @@ python3 scripts/build_index.py
 
 The converter claims ids across every book in that run, the player books first, so
 neither player pack's ids change. Where a name is already taken, the later entry
-takes its type as a suffix: GM Core's Invisibility potion is `invisibility-item`,
+takes its type as a suffix: GM Core's Invisibility armor rune is `invisibility-item`,
 because Player Core's Invisibility spell has `invisibility`. `--book "Pathfinder GM
 Core"` builds this book alone, for a look only: its ids can differ, so its output is
 never committed. A checkout without `packs/pf2e/equipment` or `packs/pf2e/hazards`
@@ -66,28 +66,45 @@ list as the player packs
   phrase naming the setting goes. When that phrase scopes the rule and cannot go
   without changing it, the whole entry is left out.
 
-Eight entries are left out:
+Twenty-four entries are left out:
 
 | Entry | Type | Why |
 | --- | --- | --- |
 | Divine art piece created by Shelyn | item | Named after Shelyn |
+| Tankard owned by Cayden Cailean | item | Named after Cayden Cailean |
+| Leather flagon with Caydenite symbol | item | Named after Cayden Cailean |
+| Bronze brazier with Asmodean artwork | item | Named after Asmodeus |
 | Forgefather's Seal | item | Torag's artifact |
 | Mirror of Sorshen | item | Named after Sorshen, a runelord |
 | Shot of the First Vault | item | Named after Abadar's First Vault |
-| Tankard owned by Cayden Cailean | item | Named after Cayden Cailean |
+| Frozen Lava of Barrowsiege, Blackpeak, Droskar's Crag, Ka, Mhar Massif, Pale Mountain and Sakalayo | item (7) | Named after a volcano of the setting |
+| Eternal Eruption of the same seven | item (7) | Named after a volcano of the setting |
 | Forge Warden | item | Its rule names Torag |
 | Serithtial | item | Its rule names Iomedae |
 | Armageddon Orb | hazard | Its rule names Asmodeus |
 
-Before publication the generated text was read for setting names the list misses.
-Four were added to it: Sorshen, the First Vault and Forgefather's Seal, which leave
-out the three artifacts above, and Gozren, which takes the colour sentence "This
-item looks like a normal trident carved with Gozren motifs" out of the Trident of
-Lightning. The seal is listed in full, not as "Forgefather", which would also take
-Starfinder's Teachings of the Forgefather feat. None of the four changes either
-player pack or any Starfinder pack. The Philosopher's Extractor, an artifact named
-for no one, is kept. Languages such as Chthonian, Diabolic and Empyrean are kept as
-rules terms, as the player packs keep them.
+Before publication the generated text was read for setting names the list misses,
+and these were added to it:
+
+- Sorshen, the First Vault and Forgefather's Seal, which leave out the three
+  artifacts above. The seal is listed in full, not as "Forgefather", which would
+  also take Starfinder's Teachings of the Forgefather feat.
+- The seven volcanoes: Barrowsiege, Blackpeak, Droskar, Mhar, Pale Mountain,
+  Sakalayo, and Ka, listed only as "Lava of Ka" and "Eruption of Ka" because the
+  word alone is too short to filter on.
+- Asmodean and Caydenite, adjectives of two deities already listed.
+- Gozren, which takes the colour sentence "This item looks like a normal trident
+  carved with Gozren motifs" out of the Trident of Lightning.
+
+None of them changes either player pack or any Starfinder pack. The Philosopher's
+Extractor, an artifact named for no one, is kept, and so are the Pharaoh's Ward
+hazard and the Elemental Planes, which name no place of the setting. Languages
+such as Chthonian, Diabolic and Empyrean are kept as rules terms, as the player
+packs keep them.
+
+A hazard's AC, HP and saves are written as Foundry records them, by the same
+builder as Starfinder's: a haunt or rune Foundry gives no HP can read "AC 10" and
+"Fortitude 0", and a missing save reads "None".
 
 ## Licence
 

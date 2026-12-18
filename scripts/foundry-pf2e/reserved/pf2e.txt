@@ -119,3 +119,16 @@ Hei Feng
 Sorshen
 First Vault
 Forgefather's Seal
+# GM Core's volcanoes ("Frozen Lava of ...", "Eternal Eruption of ...") and
+# its treasure's adjectives for Asmodeus and Cayden Cailean. Ka is too short a
+# word to list alone, so only its volcano names are.
+# Governing: SPEC-0013 REQ "Rules Text Only Under Reserved Material"
+Barrowsiege
+Blackpeak
+Droskar
+Mhar
+Pale Mountain
+Sakalayo
+(?:Lava|Eruption) of Ka
+Asmode\w*
+Caydenite
