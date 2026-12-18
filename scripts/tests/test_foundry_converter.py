@@ -385,6 +385,20 @@ def test_the_gm_core_meta_declares_item_and_hazard():
     assert set(meta["content_types"]) == {"item", "hazard"}
 
 
+# Governing: SPEC-0011 REQ "The item content type", SPEC-0013 REQ "Reference Types Reused From Starfinder"
+@pytest.mark.parametrize("price, text", [
+    ({"per": 10, "value": {"sp": 1}}, "1 sp per 10"),         # Arrows (10)
+    ({"per": 5, "value": {"cp": 1}}, "1 cp per 5"),
+    ({"per": 1000, "value": {"gp": 2, "sp": 5}}, "2 gp, 5 sp per 1,000"),
+    ({"per": 1, "value": {"gp": 3, "sp": 2}}, "3 gp, 2 sp"),
+    ({"value": {"gp": 3}}, "3 gp"),
+    ({"per": 10, "value": {}}, ""),
+    (None, ""),
+])
+def test_a_price_set_for_a_bundle_names_the_count(price, text):
+    assert conv.price_text(price) == text
+
+
 # Governing: SPEC-0012 REQ "The creature content type"
 def test_the_alien_core_meta_declares_creature():
     meta = json.loads((REPO / "content-packs" / "sf2e-alien-core" / "_meta.json").read_text())

@@ -117,6 +117,11 @@ A field an entry has no value for — usage, most often — is an empty string, 
 omitted. A coin's `bulk` MUST read `1 per 1,000 coins`, because Foundry stores
 the 1 that a thousand coins weigh and applies the thousand in code.
 
+A price Foundry sets for a bundle MUST name the bundle's count, as SPEC-0011's
+`price` row says: Arrows, `{"per": 10, "value": {"sp": 1}}` in Foundry, read
+`1 sp per 10`, because the book prints "Arrows (10) 1 sp". A `per` of 1 or none
+leaves the price alone.
+
 `item` and `hazard` MUST NOT be names the `pathfinder-2e` sheet declares.
 
 #### Scenario: A gem
@@ -124,6 +129,12 @@ the 1 that a thousand coins weigh and applies the thousand in code.
 - **WHEN** the converter builds a GM Core treasure entry
 - **THEN** its entry reads category `Treasure`, carries its level and price, and
   carries every field the `item` type declares
+
+#### Scenario: Ammunition sold by the bundle
+
+- **WHEN** the converter builds Arrows, Bolts, Sling Bullets, Blowgun Darts, a
+  Candle or Chalk
+- **THEN** its `price` ends ` per 10` (or the bundle's own count)
 
 #### Scenario: Same fields in both systems
 
