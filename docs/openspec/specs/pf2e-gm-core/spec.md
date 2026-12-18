@@ -27,8 +27,9 @@ Compendium tab on 1.12.0 or later. The `pathfinder-2e` sheet is untouched: it
 declares ancestry, heritage, background, class, feature, feat and spell, and no
 `item` or `hazard`.
 
-In the same change, and as ADR-0007's first step requires, `pf2e-player-core`
-and `pf2e-player-core-2` gain an `item.json` of their own books' gear, and the
+In the same change, and as ADR-0007's first step requires, `pf2e-player-core-2`
+gains an `item.json` of its own book's gear (Player Core's is built but withheld;
+see "Player Packs Gain Their Equipment"), and the
 `pf2e` packs move from Foundry commit `6b1bc5fd0` (2026-12-02) to `b750770`
 (2026-12-15).
 
@@ -108,8 +109,7 @@ the page the wording came from and the date it was copied.
 The pack MUST declare the `item` and `hazard` content types in `_meta.json` with
 the same fields, types and Foundry sources SPEC-0011 "The item content type" and
 "The hazard content type" define. The converter MUST build them with the same
-builders. `pf2e-player-core` and `pf2e-player-core-2` MUST declare the same
-`item` type when they gain `item.json`.
+builders. A player pack that gains `item.json` MUST declare the same `item` type.
 
 `item.category` MUST name the Foundry item type in words, as the Starfinder
 packs do: `Treasure` for coins, art objects and gems, `Backpack` for containers.
@@ -154,21 +154,34 @@ text only. The pack MUST NOT include the other book's entry.
 
 ### Requirement: Player Packs Gain Their Equipment
 
-`pf2e-player-core` and `pf2e-player-core-2` MUST each gain an `item.json` holding
-their own book's ORC equipment, and an `item` entry in their `_meta.json`'s
-`content_types`. No existing entry or id in either pack MAY be removed or
-renamed by this addition.
+`pf2e-player-core-2` MUST gain an `item.json` holding its own book's ORC
+equipment, and an `item` entry in its `_meta.json`'s `content_types`. No existing
+entry or id MAY be removed or renamed by this addition.
 
-Because their contents change, `pf2e-player-core`'s `version` MUST rise from
-`1.0.1` to `1.1.0` and `pf2e-player-core-2`'s from `1.0.0` to `1.1.0`, so
-Grimoire offers the update. Each README MUST gain the `item` row in its entry
-table and the note that the type needs Grimoire 1.12.0 or later.
+`pf2e-player-core` MUST NOT gain an `item.json` while Grimoire's own contract test
+(`backend/tests/test_pathfinder_pack.py` in Grimoire) holds that pack to exactly
+the sheet's seven types. The converter MUST still build and claim Player Core's
+equipment in the combined run, so its ids, and every later book's suffixes, stay
+the same when the gear ships; it MUST withhold the file through a per-pack
+`withheld_kinds` configuration, not by skipping the book's items.
 
-#### Scenario: Player Core gear
+Because their contents change, `pf2e-player-core-2`'s `version` MUST rise from
+`1.0.0` to `1.1.0`, and `pf2e-player-core`'s from `1.0.1` to `1.0.2` for its
+text changes, so Grimoire offers the update. `pf2e-player-core-2`'s README MUST
+gain the `item` row in its entry table and the note that the type needs Grimoire
+1.12.0 or later; `pf2e-player-core`'s README MUST say why its gear is withheld.
+
+#### Scenario: Player Core 2 gear
 
 - **WHEN** the converter builds all PF2E books
-- **THEN** `pf2e-player-core/item.json` holds Player Core's weapons, armor and
+- **THEN** `pf2e-player-core-2/item.json` holds Player Core 2's weapons, armor and
   gear, and its other content files keep every id they had
+
+#### Scenario: Player Core gear withheld
+
+- **WHEN** the converter builds all PF2E books
+- **THEN** no `pf2e-player-core/item.json` is written, and a GM Core item whose
+  name matches a Player Core item still takes the `-item` suffix
 
 ### Requirement: Converter Configuration Only
 

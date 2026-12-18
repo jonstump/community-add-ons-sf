@@ -81,6 +81,12 @@ SYSTEMS = {
         # neither file holds still reads as its words.
         # Governing: SPEC-0013 REQ "Foundry Pin Moves to b750770"
         "lang_files": ["en", "re-en"],
+        # Kinds a pack is built with but does not write. Grimoire's own contract
+        # test holds pf2e-player-core to the sheet's seven types, so its gear is
+        # claimed in the run - its ids stay put for when it ships - but no
+        # item.json is written.
+        # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
+        "withheld_kinds": {"pf2e-player-core": ["item"]},
     },
     "sf2e": {
         # Governing: ADR-0006, SPEC-0010 REQ "Converter Configuration Only",
@@ -1436,6 +1442,9 @@ def run(argv: list[str]) -> None:
             # than an empty one. Every earlier book has all seven types.
             # Governing: ADR-0006, SPEC-0010 REQ "One Book, ORC Only"
             if not entries:
+                continue
+            # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
+            if kind in cfg.get("withheld_kinds", {}).get(pack_id, []):
                 continue
             (pack / f"{kind}.json").write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n")
             print(f"{kind:11} {len(entries)}" if len(packs) == 1

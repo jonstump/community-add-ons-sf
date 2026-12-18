@@ -25,6 +25,12 @@ def load_module(name: str, relative: str):
 conv = load_module("import_pf2e", "scripts/foundry-pf2e/import_pf2e.py")
 
 
+# The language files are module state that `run` fills; every test starts empty.
+@pytest.fixture(autouse=True)
+def no_language_files(monkeypatch):
+    monkeypatch.setattr(conv, "LANG", [])
+
+
 @pytest.fixture(scope="module")
 def sf2e():
     return conv.Reserved(conv.SYSTEMS["sf2e"]["terms"])
@@ -591,3 +597,38 @@ def test_an_inline_roll_names_the_ability_modifier():
 
 def test_a_plain_inline_roll_is_left_as_written():
     assert conv.text("<p>Roll [[/r 1d4+1]] on the table</p>") == "Roll 1d4+1 on the table"
+
+
+# --- withheld kinds -----------------------------------------------------------------
+
+
+def foundry_gear(name: str, book: str) -> dict:
+    return {"name": name, "type": "equipment", "system": {
+        "publication": {"title": book, "license": "ORC"},
+        "description": {"value": "<p>You hold it.</p>"}, "level": {"value": 0},
+        "price": {"value": {"gp": 1}}, "bulk": {"value": 1},
+        "traits": {"value": [], "rarity": "common"}, "usage": {"value": "held-in-one-hand"}}}
+
+
+# Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
+def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
+    for book, slug_ in (("Pathfinder Player Core", "pc"), ("Pathfinder Player Core 2", "pc2")):
+        feats = tmp_path / "packs" / "pf2e" / "feats"
+        feats.mkdir(parents=True, exist_ok=True)
+        feat = foundry_feat(f"Feat {slug_}", "<p>You gain a +1 status bonus to Will saves.</p>")
+        feat["system"]["publication"]["title"] = book
+        (feats / f"feat-{slug_}.json").write_text(json.dumps(feat))
+    gear = tmp_path / "packs" / "pf2e" / "equipment"
+    gear.mkdir(parents=True)
+    # The same name in both books: Player Core claims it even though it is withheld.
+    (gear / "rope-pc.json").write_text(json.dumps(foundry_gear("Rope", "Pathfinder Player Core")))
+    (gear / "rope-pc2.json").write_text(json.dumps(foundry_gear("Rope", "Pathfinder Player Core 2")))
+    write_lang_files(tmp_path)
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    conv.run([str(tmp_path)])
+    packs_dir = out / "content-packs"
+    assert not (packs_dir / "pf2e-player-core" / "item.json").exists()
+    assert (packs_dir / "pf2e-player-core" / "feat.json").exists()
+    rows = json.loads((packs_dir / "pf2e-player-core-2" / "item.json").read_text())
+    assert [r["_id"] for r in rows] == ["rope-item"]
