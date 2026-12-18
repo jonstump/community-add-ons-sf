@@ -30,8 +30,8 @@ writes.
 ### Goals
 
 - GM Core's magic items, treasure and hazards readable in the Pathfinder Compendium.
-- Player Core and Player Core 2 gear readable there too, closing ADR-0007's
-  largest gap.
+- Player Core 2 gear readable there too, and Player Core's ids claimed for when
+  its gear can ship, closing most of ADR-0007's largest gap.
 - The same `item` and `hazard` types in both systems.
 - No id lost from the two published player packs.
 
@@ -45,22 +45,29 @@ writes.
 
 ## Decisions
 
-### Player-pack equipment lands in the GM Core change
+### Player-pack equipment lands in the GM Core change, except Player Core's
 
-**Choice**: `pf2e-player-core` and `pf2e-player-core-2` gain `item.json` in the
-same change that adds `pf2e-gm-core`, as SPEC-0011 did for Starfinder.
+**Choice**: `pf2e-player-core-2` gains `item.json` in this change, as SPEC-0011
+did for Starfinder. `pf2e-player-core`'s gear is built and its ids claimed, but
+its file is withheld.
 
-**Rationale**: the converter already produces these files from a combined run,
-so leaving them out would need code to suppress them. ADR-0007 makes equipment
-the first step. Both versions rise to 1.1.0 so Grimoire offers the update.
+**Rationale**: the converter already produces these files from a combined run.
+But Grimoire's own contract test, run by this repository's `grimoire-contract`
+job, asserts that `pf2e-player-core` holds exactly the `pathfinder-2e` sheet's
+seven types and their entry count; an `item.json` there fails it (found in #116).
+No such test covers `pf2e-player-core-2` or the Starfinder packs. Claiming the
+ids anyway means the gear can ship later, once Grimoire's test allows a pack's
+own reference types, without moving any id. `pf2e-player-core-2` rises to 1.1.0;
+`pf2e-player-core` to 1.0.2 for its text changes.
 
 **Alternatives considered**:
 
-- A separate spec for player-pack equipment: cleaner upstream PRs, but the GM
-  Core run would have to suppress items for two books, and that code would be
-  removed again in the next change.
-- Never adding equipment to upstream's pack: it leaves Player Core's weapons and
-  armor out of every catalog, which ADR-0007 calls the largest gap.
+- Withholding both player packs' gear: consistent, but leaves out Player Core 2's
+  gear for a test that does not cover it.
+- Keeping Player Core's gear and changing Grimoire's test upstream: the contract
+  job would stay red, and no PR could merge, until Grimoire merged the change.
+- Skipping Player Core's items in the build: later books' suffixes would change
+  when the gear ships.
 
 ### Move the `pf2e` Foundry pin to `b750770`
 
@@ -114,19 +121,24 @@ sequenceDiagram
     C->>C: claim ids (suffix on clash)
     C->>F: read equipment, hazards, spells (ORC, GM Core)
     C->>C: claim ids (suffix on clash)
-    C->>P1: rewrite 7 files (ids survive) + new item.json
+    C->>P1: rewrite 7 files (ids survive); item.json withheld
     C->>P2: rewrite 7 files (ids survive) + new item.json
     C->>P3: write item.json, hazard.json, spell.json
-    M->>M: review text diffs in P1, P2; bump versions to 1.1.0
+    M->>M: review text diffs in P1, P2; bump P1 to 1.0.2, P2 to 1.1.0
     M->>B: build indexes
     B-->>M: index.json + digests
 ```
 
 ## Risks / Trade-offs
 
-- **Foundry errata loses rules text** (Nature's Enmity's defense went empty in
-  the dry run). → Every changed entry is listed and reviewed before merge; a
-  loss is fixed in the converter or confirmed against Foundry.
+- **Foundry errata loses rules text** (Web's defense went empty in the dry run;
+  Foundry dropped its single save on purpose). → Every changed entry is listed
+  and reviewed before merge; a loss is fixed in the converter or confirmed
+  against Foundry.
+- **Language-file text applies to Pathfinder only.** Resolving `@Localize` from
+  `static/lang` is switched on for `pf2e` alone, so the Starfinder packs stay
+  byte-identical; Starfinder's keys still read as their words until a
+  Starfinder change turns it on.
 - **The upstream PR touches upstream's `pf2e-player-core`.** → The change only
   adds a file, raises the version and carries listed errata; no id moves. The PR
   description says so.
@@ -137,7 +149,8 @@ sequenceDiagram
 
 ## Migration Plan
 
-`pf2e-gm-core` is new. The two player packs gain `item.json` and a minor version;
+`pf2e-gm-core` is new. `pf2e-player-core-2` gains `item.json` and a minor version,
+and `pf2e-player-core` a patch version for its text changes;
 Grimoire offers the update, and existing characters' stored ids are untouched.
 Rollback: remove the pack, the `item.json` files and `item` declarations, revert
 the versions and the books-map entry, regenerate at the previous pin, and
@@ -145,6 +158,8 @@ rebuild the indexes.
 
 ## Open Questions
 
+- When should Player Core's gear ship? It needs Grimoire's `test_pathfinder_pack.py`
+  to allow a pack's own reference types next to the sheet's seven.
 - Vehicles: a `vehicle` type for GM Core's 23 vehicles, or never? A later spec decides.
 - NPC Core: ADR-0007 names it; it is not yet specified.
 

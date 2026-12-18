@@ -75,6 +75,18 @@ SYSTEMS = {
         # Pathfinder keeps its hazards in a `hazards` directory of their own.
         # Governing: ADR-0007, SPEC-0011 REQ "Converter Configuration Only"
         "hazard_directory": "hazards",
+        # Foundry keeps some rules text in its language files and writes only
+        # `@Localize[key]` into the description (Spell Repertoire's per-class
+        # paragraphs). These files, read in order, give that text back. A key
+        # neither file holds still reads as its words.
+        # Governing: SPEC-0013 REQ "Foundry Pin Moves to b750770"
+        "lang_files": ["en", "re-en"],
+        # Kinds a pack is built with but does not write. Grimoire's own contract
+        # test holds pf2e-player-core to the sheet's seven types, so its gear is
+        # claimed in the run - its ids stay put for when it ships - but no
+        # item.json is written.
+        # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
+        "withheld_kinds": {"pf2e-player-core": ["item"]},
     },
     "sf2e": {
         # Governing: ADR-0006, SPEC-0010 REQ "Converter Configuration Only",
@@ -424,6 +436,33 @@ def _localize(match: re.Match) -> str:
     return " ".join(re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", key).replace("_", " ").split())
 
 
+# The system's language files, read by `run` when its config names them. Empty
+# means every `@Localize` reads as its key's words, as Starfinder's still do.
+LANG: list[dict] = []
+
+
+def lang_text(key: str) -> str | None:
+    """A language key's text from the first file that holds it, or None."""
+    for table in LANG:
+        node = table
+        for part in key.split("."):
+            node = node.get(part) if isinstance(node, dict) else None
+            if node is None:
+                break
+        if isinstance(node, str):
+            return node
+    return None
+
+
+def _localize_from_lang(match: re.Match) -> str:
+    # A label in braces wins, as for every other macro; a key no file holds is
+    # left for `_localize` to read as words.
+    if match.group(2):
+        return match.group(2)
+    found = lang_text(match.group(1))
+    return match.group(0) if found is None else found
+
+
 def text(markup: str | None, kind: str = "") -> str:
     """Foundry description HTML as plain paragraphs.
 
@@ -431,6 +470,15 @@ def text(markup: str | None, kind: str = "") -> str:
     read as the spell's rank.
     """
     s = markup or ""
+    # Language-file text first, so the macros inside it are read like the rest.
+    # It can itself hold a `@Localize`, so expand a few times.
+    # Governing: SPEC-0013 REQ "Foundry Pin Moves to b750770"
+    if LANG:
+        for _ in range(3):
+            expanded = re.sub(r"@Localize\[([^\]]+)\](?:\{([^}]*)\})?", _localize_from_lang, s)
+            if expanded == s:
+                break
+            s = expanded
     # A paragraph that is only a link to Foundry's rules pages ("Druid", closing a
     # class) points at the book, and is not text: it goes, label and all.
     s = re.sub(r"<p>\s*@UUID\[[^\]]*JournalEntry[^\]]*\](?:\{[^}]*\})?\s*</p>", "", s)
@@ -1161,7 +1209,11 @@ def build(source: str, system: str, book: str, cfg: dict,
             "_id": claim(it["name"], "item"), "name": it["name"],
             "level": (s.get("level") or {}).get("value", 0),
             "price": price_text((s.get("price") or {}).get("value")),
-            "bulk": bulk_text((s.get("bulk") or {}).get("value")),
+            # Foundry stores a coin's Bulk as the 1 that 1,000 coins weigh, and
+            # applies the 1,000 in code; the book prints the rule, so the entry does.
+            # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
+            "bulk": ("1 per 1,000 coins" if s.get("category") == "coin"
+                     else bulk_text((s.get("bulk") or {}).get("value"))),
             "traits": tr, "rarity": rarity(s),
             "usage": usage_text((s.get("usage") or {}).get("value")),
             "category": title(it.get("type", "")),
@@ -1328,6 +1380,15 @@ def run(argv: list[str]) -> None:
     # Governing: SPEC-0003 REQ "Error Handling Standards"
     if not os.path.isdir(packs_dir):
         fail(f"error: {packs_dir}: not found (sparse-checkout packs/{args.system}/...?)")
+    # Governing: SPEC-0013 REQ "Foundry Pin Moves to b750770",
+    #   SPEC-0003 REQ "Error Handling Standards"
+    LANG.clear()
+    for name in cfg.get("lang_files", []):
+        lang = os.path.join(args.source, "static", "lang", f"{name}.json")
+        if not os.path.isfile(lang):
+            fail(f"error: {lang}: not found (sparse-checkout static/lang?)")
+        with open(lang, encoding="utf-8") as handle:
+            LANG.append(json.load(handle))
 
     # One id namespace for the whole run, since a sheet installs a system's packs
     # together, and every book is built before any pack is written.
@@ -1381,6 +1442,9 @@ def run(argv: list[str]) -> None:
             # than an empty one. Every earlier book has all seven types.
             # Governing: ADR-0006, SPEC-0010 REQ "One Book, ORC Only"
             if not entries:
+                continue
+            # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
+            if kind in cfg.get("withheld_kinds", {}).get(pack_id, []):
                 continue
             (pack / f"{kind}.json").write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n")
             print(f"{kind:11} {len(entries)}" if len(packs) == 1

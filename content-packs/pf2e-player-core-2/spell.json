@@ -267,7 +267,7 @@
   "targets": "1 creature",
   "defense": "Fortitude",
   "duration": "1 minute",
-  "description": "You point at a target in range, and its skin grows searing blisters filled with caustic fluid. The target must attempt a Fortitude save.\n\nCritical Success The target is unaffected.\n\nSuccess The target grows one blister. You can spend a single action, which has the concentrate trait, to pop a blister. The target and each creature in a 15-foot cone originating from the target takes 7d6 acid damage (basic Fortitude save). You choose the direction of the cone, which can't include the target. When no blisters are left, the spell ends.\n\nFailure As success, but the target grows two blisters.\n\nCritical Failure As success, but the target grows four blisters.\n\nHeightened (+1) The damage of a popped blister increases by 1d6."
+  "description": "You point at a target in range, and its skin grows searing blisters filled with caustic fluid. The target must attempt a Fortitude save.\n\nCritical Success The target is unaffected.\n\nSuccess The target grows one blister. You can spend a single action, which has the concentrate trait, to pop a blister. The target and each creature in a 15-foot cone originating from the target takes (the spell's rank + 2)d6 acid damage (basic Fortitude save). You choose the direction of the cone, which can't include the target. When no blisters are left, the spell ends.\n\nFailure As success, but the target grows two blisters.\n\nCritical Failure As success, but the target grows four blisters.\n\nHeightened (+1) The damage of a popped blister increases by 1d6."
  },
  {
   "_id": "blistering-invective",
@@ -1540,9 +1540,9 @@
   "range": "120 feet",
   "area": "500-foot burst",
   "targets": "up to 5 creatures",
-  "defense": "Reflex",
+  "defense": "basic Reflex",
   "duration": "10 minutes",
-  "description": "Animals, plants, and fungi in the area turn against the targets. Each target suffers from the following effects as long as it remains in the area.\n\n- Vegetation springs up from every surface, giving each target a –10-foot circumstance penalty to its Speed any time it's adjacent to the plants and fungi.\n- Aggressive animals attack unpredictably. At the start of its turn, each target rolls a DC 8 Flat. On a failure, it's attacked by creatures that deal 2d10 slashing damage. The target attempts a basic Reflex save and is Off-Guard for 1 round on any outcome other than a critical success.\n- The target loses any connection to nature or natural creatures. The target must succeed at a DC 5 Flat when casting any primal spell or the spell fails. Furthermore, animal, fungus, and plant creatures become hostile to it, even one with a strong bond to the target, such as an animal companion.\n\nThe GM might decide that you can't subject some creatures, such as an emissary of a nature deity, to the ire of nature."
+  "description": "Animals, plants, and fungi in the area turn against the targets. Each target suffers from the following effects as long as it remains in the area.\n\n- Vegetation springs up from every surface, giving each target a –10-foot circumstance penalty to its Speed any time it's adjacent to the plants and fungi.\n\n- Aggressive animals attack unpredictably. At the start of its turn, each target rolls a DC 8 Flat. On a failure, it's attacked by creatures that deal 2d10 slashing damage. The target attempts a basic Reflex save and is Off-Guard for 1 round on any outcome other than a critical success.\n\n- The target loses any connection to nature or natural creatures. The target must succeed at a DC 5 Flat when casting any primal spell or the spell fails. Furthermore, animal, fungus, and plant creatures become hostile to it, even one with a strong bond to the target, such as an animal companion.\n\nThe GM might decide that you can't subject some creatures, such as an emissary of a nature deity, to the ire of nature."
  },
  {
   "_id": "noxious-vapors",
@@ -2455,7 +2455,7 @@
   "range": "30 feet",
   "area": "10-foot burst",
   "targets": "",
-  "defense": "Reflex",
+  "defense": "",
   "duration": "1 minute",
   "description": "You create a sticky web in the area that impedes creatures' movement. Squares filled with the web are difficult terrain. Each time a creature in the web begins to use a move action or enters the web during a move action it's using, it must attempt an Athletics check or Reflex save against your spell DC to avoid taking a circumstance penalty to its Speeds or becoming immobilized. A creature that gets out of the web ceases to take a circumstance penalty to its Speed from the web. Each square can be cleared of the web by a single attack or effect that deals at least 5 slashing damage or 1 fire damage. A square has AC 5, and it automatically fails its saving throws.\n\nCritical Success The creature is unaffected, and it doesn't need to attempt further Athletics checks or saving throws against the web this turn. If it used an Athletics check, it clears the web from every square it leaves during its movement.\n\nSuccess The creature is unaffected during its action. If it used an Athletics check, it clears the web from every square it leaves during its movement.\n\nFailure The creature takes a –10-foot circumstance penalty to its Speeds until the start of its next turn.\n\nCritical Failure The creature is Immobilized until the start of its next turn, after which it takes a –10-foot circumstance penalty to its Speeds for 1 round. It can attempt to Escape to remove its immobilized condition.\n\nHeightened (4th) The spell's area increases to a 20-foot burst, and its range increases to 60 feet."
  },
