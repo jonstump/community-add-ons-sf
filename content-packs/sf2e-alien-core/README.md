@@ -97,7 +97,9 @@ saw, because their creatures had been left out whole: the planets **Liavara**,
 **Malfane**, **Embroi**, **Calen** and **Ghavaniska**, the god **Eloritu**, the villain
 **Amnieka**, and the factions the **Corpse Fleet** and the **Free Captains**.
 **Aballon** now also takes "Aballonian". These are added too, and the four earlier packs
-still regenerate byte-identical. **Hellknight**, the order of knights, is added to
+still regenerate byte-identical. Review added **First Ones**, the precursors the anacites study.
+"Devourer" (Veolisk's "Devourer cult bases") stays: `pf2e-player-core` and
+`sf2e-tech-core` carry it. **Hellknight**, the order of knights, is added to
 `pf2e.txt` as well. That one does change an earlier pack, by decision:
 `sf2e-tech-core` loses Hellknight Plate, and its Electroflail loses its opening
 "A favored weapon of Hellknights" phrase.

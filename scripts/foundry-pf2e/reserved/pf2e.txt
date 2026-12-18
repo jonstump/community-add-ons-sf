@@ -165,3 +165,12 @@ Kwanlai
 Tian
 # the order of knights; Starfinder carries them too (issue #111)
 Hellknights?
+# found in Monster Core's kept lore by review (PR #126): the ancient empire and
+# its fall, the faction from the Dark Tangent, the kholo's goddess, the norns'
+# order, and the Garden atop Heaven's mountain
+Azlanti
+Earthfall
+Dominion of the Black
+Old Mother
+Followers of Fate
+Garden(?= at the mountain)

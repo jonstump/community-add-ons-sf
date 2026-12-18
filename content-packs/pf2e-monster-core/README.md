@@ -100,7 +100,16 @@ A creature's own prose is lore, not rules: its rules are its stat block. Every
 sentence of that prose naming the setting is dropped and the creature stays, so a lore
 sentence that happens to carry a number or the word "choose" no longer costs the pack
 the creature. That kept lore added two more terms, the tengu's nation **Kwanlai** and
-**Tian** (of Tian Xia), neither of which any other pack uses.
+**Tian** (of Tian Xia), neither of which any other pack uses. A review of the kept
+lore added **Azlanti**, **Earthfall**, the **Dominion of the Black**, the **Old
+Mother**, the **Followers of Fate** and Heaven's **Garden**; none changes another pack.
+
+Still in the text, on purpose or for want of a safe term: "Eldest" and "Apocalypse
+Rider" (above); "the Quest for Sky" (Hryngar Bombardier), which
+[`sf2e-galactic-ancestries`](../sf2e-galactic-ancestries/) also carries; a bare "the
+Dominion" (Jah-Tohl), since Starfinder uses the word in ability names; and Vordine's
+"Trident of Dis" Strike, which is the ability's own name. A sentence dropped from a
+creature's lore can leave the next one opening on "these" or "as a result".
 
 ## Licence
 

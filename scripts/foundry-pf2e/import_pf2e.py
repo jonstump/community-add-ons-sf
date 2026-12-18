@@ -604,8 +604,12 @@ class Reserved:
         # "You gain Azlanti as a bonus language, and you can select ..."
         self._first_clause = re.compile(r"^[^,]*?" + t + r"[^,]*,\s+and\s+(?=you\b)", re.IGNORECASE)
         # "A favored weapon of Hellknights of the Order of the Eclipse, the spiked
-        # head of this flail ...": an opening phrase set off before the subject
-        self._opening_phrase = re.compile(r"^(?:A|An)\s[^,]*?" + t + r"[^,]*,\s+(?=the\b)")
+        # head of this flail ...": an opening "A <word> <word> of ..." set off
+        # before the subject. Only that shape, and never with a number in it, so a
+        # phrase that scopes the rule ("A creature within 30 feet of the Swarm,
+        # the target ...", "An ally who worships Pharasma, the target ...") stays.
+        self._opening_phrase = re.compile(
+            r"^(?:A|An)\s(?:[A-Za-z-]+\s){1,2}of\s[^,\d]*?" + t + r"[^,\d]*,\s+(?=the\b)")
 
     def search(self, value: str) -> re.Match | None:
         return self.pattern.search(value)
