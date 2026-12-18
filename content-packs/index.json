@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-18T21:54:54+00:00",
+  "generated": "2026-12-18T22:03:59+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -478,8 +478,8 @@
         {
           "name": "creature.json",
           "path": "content-packs/pf2e-monster-core-2/creature.json",
-          "sha256": "d4bd6ffb28728ae67f02876943bad0328568dc27c1b4473d737dd1de2f58d642",
-          "bytes": 2796259
+          "sha256": "8cc5605fe1bf3ab7967f3308e6c65e66a274f74a6ec50fe318db6de5c3d6e994",
+          "bytes": 2793171
         },
         {
           "name": "hazard.json",
@@ -500,7 +500,7 @@
           "bytes": 1944
         }
       ],
-      "entry_count": 429,
+      "entry_count": 428,
       "content_types": [
         "creature",
         "hazard",

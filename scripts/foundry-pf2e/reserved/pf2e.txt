@@ -217,3 +217,15 @@ Xotani
 # so the entry is left out whole by its name (owner's decision, issue #114).
 # The capital P keeps the owb's and the caligni caller's lore about owb prophets.
 Owb Prophet
+# found in Monster Core 2 by the PR #128 review: regions, seas and coasts, the
+# Arcadian adjective, Rovagug's prison, the Jistka Imperium named alone, the
+# Horsemen's titles
+Crown of the World
+Sightless Sea
+Isle of Terror
+Grinding Coast
+Empty Court
+Arcadian
+Dead Vault
+Imperium
+Horsem[ae]n of [A-Z]\w+

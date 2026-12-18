@@ -8,7 +8,7 @@ meant to be installed with them:
 
 | File | Entries | What it holds |
 | --- | --- | --- |
-| `creature.json` | 424 | The book's creatures, with level, size, traits, AC, Hit Points, Hardness, speed, ability modifiers, Perception and senses, saves, skills, immunities, resistances and weaknesses, languages, and their Strikes, actions and spells |
+| `creature.json` | 423 | The book's creatures, with level, size, traits, AC, Hit Points, Hardness, speed, ability modifiers, Perception and senses, saves, skills, immunities, resistances and weaknesses, languages, and their Strikes, actions and spells |
 | `hazard.json` | 1 | Sportlebore, the book's one hazard, with its AC, Hit Points, saves, complexity, disable, reset and routine |
 | `item.json` | 2 | Flawless Celestial Shawl and Rhoka Sword, the items the book prints with its creatures |
 | `spell.json` | 2 | Div Pact and Owb Pact, the rituals the book publishes |
@@ -90,7 +90,11 @@ and these were added to it:
   **Iovett**, **Reshmit**, **Enkaar** and **Thalaphyrr**;
 - the Spawn of Rovagug **Chemnosit**, **Kothogaz**, **Ulunat** and **Xotani**, and
   the two the book prints as creatures, **Volnagur** and **Sorvuth-Ka**, which are
-  left out by name.
+  left out by name;
+- the regions and seas **Crown of the World**, **Sightless Sea**, **Isle of
+  Terror**, **Grinding Coast** and **Isles of the Empty Court**, the adjective
+  **Arcadian**, the **Dead Vault** that holds Rovagug, the Jistka **Imperium** named
+  on its own, and the Horsemen's titles (**Horseman of Death** and the like).
 
 None of them changes any other Pathfinder or Starfinder pack.
 
@@ -100,13 +104,17 @@ patrons' names gone the list reads as nothing, so the whole creature goes. The o
 and the caligni caller keep their lore about owb prophets.
 
 Kept on purpose: the names H.P. Lovecraft wrote, which are public domain and not
-Paizo's - Leng (Denizen of Leng), Tindalos (Hound of Tindalos), Dagon, Nyarlathotep,
-Azathoth, Yog-Sothoth and the mi-go - and Xibalba, from Maya myth. Languages such as
+Paizo's - Leng (Denizen of Leng), Tindalos (Hound of Tindalos), the Dreamlands,
+Dagon, Nyarlathotep, Azathoth, Yog-Sothoth and the mi-go - and the names from
+real-world myth, Xibalba (Maya) and Ahriman (Zoroastrian). The jotunborn sage's
+"Iivlar Weaving" keeps its name, which is the ability's own: listing the term would
+take the ability's rule with it. "The Fray", the jotunborn's realm, stays as
+[`pf2e-player-core-2`](../pf2e-player-core-2/) keeps it. Languages such as
 Aklo, Necril, Sakvroth, Jotun, Requian, Petran, Sussuran, Shadowtongue, Muan,
 Talican and Alghollthu are kept as rules terms, as the earlier packs keep them, and
 so is the Rhoka Sword, an item the book prints.
 
-Twenty-one entries are left out:
+Twenty-two entries are left out:
 
 | Entry | Type | Why |
 | --- | --- | --- |
@@ -116,6 +124,7 @@ Twenty-one entries are left out:
 | Shade (Astral Plane) | creature | Named after the Astral Plane |
 | Shade (Axis) | creature | Named after Axis, a plane |
 | Shade (Boneyard) | creature | Named after the Boneyard, a plane |
+| Shade (Dead Vault) | creature | Named after the Dead Vault, Rovagug's prison |
 | Shade (Elysium) | creature | Named after Elysium, a plane |
 | Shade (Heaven) | creature | Named after Heaven, a plane |
 | Shade (Hell) | creature | Named after Hell, a plane |
