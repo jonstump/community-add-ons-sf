@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-18T17:39:08+00:00",
+  "generated": "2026-12-18T21:42:53+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -462,6 +462,56 @@
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
       "attribution": "ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Pathfinder Monster Core \u00a9 2024 Paizo Inc., Authors: Alexander Augunas, Dennis Baker, Kate Baker, Joshua Birdsong, Joseph Blomquist, Logan Bonner, Jason Bulmahn, James Case, John Compton, Paris Crenshaw, Adam Daigle, Darrin Drader, Brian Duckwitz, Robert N. Emerson, Scott Fernandez, Eleanor Ferron, Leo Glass, Matthew Goodall, BJ Hensley, Thurston Hillman, Vanessa Hoskins, James Jacobs, Jenny Jarzabski, Miko Kallio, Jason Keeley, Jeff Lee, Lyz Liddell, Luis Loza, Ron Lundeen, Robert G. McCreary, Philippe-Antoine Menard, Jacob W. Michaels, Dave Nelson, Jason Nelson, Tim Nightengale, Stephen Radney-MacFarland, Mikhail Rekun, Patrick Renie, Alex Riggs, David N. Ross, Michael Sayre, Mark Seifter, Chris S. Sims, Amber Stewart, Jeffrey Swank, William Thompson, Jason Tondro, Clark Valentine, Landon Winkler, Tonya Woldridge, and Linda Zayas-Palmer. Reserved Material: Pathfinder and its trademarks are Paizo Inc.'s, and this pack is not published, endorsed, or specifically approved by Paizo Inc. Converted from the Pathfinder Second Edition system for Foundry Virtual Tabletop (https://github.com/foundryvtt/pf2e), whose code is licensed under the Apache License 2.0.",
+      "source_url": "https://github.com/foundryvtt/pf2e"
+    },
+    {
+      "pack_id": "pf2e-monster-core-2",
+      "schema_id": "pathfinder-2e",
+      "name": "Pathfinder Monster Core 2",
+      "files": [
+        {
+          "name": "_meta.json",
+          "path": "content-packs/pf2e-monster-core-2/_meta.json",
+          "sha256": "fd9bda2ec09742e1fa49320013630baa504a7f40158dac739ab5a16e7e85a94d",
+          "bytes": 6232
+        },
+        {
+          "name": "creature.json",
+          "path": "content-packs/pf2e-monster-core-2/creature.json",
+          "sha256": "d4bd6ffb28728ae67f02876943bad0328568dc27c1b4473d737dd1de2f58d642",
+          "bytes": 2796259
+        },
+        {
+          "name": "hazard.json",
+          "path": "content-packs/pf2e-monster-core-2/hazard.json",
+          "sha256": "97bc9d8c45e376b67b43b6495996978ce098c9450ceb6dc4eb211ce01f6bd2dc",
+          "bytes": 547
+        },
+        {
+          "name": "item.json",
+          "path": "content-packs/pf2e-monster-core-2/item.json",
+          "sha256": "509644f024d178cd2441185464c625d53bbc30868d63d5e04226cd1a1eef0ede",
+          "bytes": 1314
+        },
+        {
+          "name": "spell.json",
+          "path": "content-packs/pf2e-monster-core-2/spell.json",
+          "sha256": "73e5c360e2569c90170a952f99a9ba8fdf8bb491275efb9c397277b8fc6da0b0",
+          "bytes": 1944
+        }
+      ],
+      "entry_count": 429,
+      "content_types": [
+        "creature",
+        "hazard",
+        "item",
+        "spell"
+      ],
+      "version": "1.0.0",
+      "description": "The creatures of Pathfinder Monster Core 2, with the hazard, items and rituals the book prints, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
+      "license": "ORC",
+      "license_url": "https://paizo.com/orclicense",
+      "attribution": "TODO-ORC-NOTICE",
       "source_url": "https://github.com/foundryvtt/pf2e"
     },
     {

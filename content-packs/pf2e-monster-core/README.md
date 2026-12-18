@@ -36,6 +36,7 @@ cd pf2e && git sparse-checkout set packs/pf2e/ancestries packs/pf2e/ancestry-fea
     packs/pf2e/heritages packs/pf2e/backgrounds packs/pf2e/classes \
     packs/pf2e/class-features packs/pf2e/feats packs/pf2e/spells \
     packs/pf2e/equipment packs/pf2e/hazards packs/pf2e/pathfinder-monster-core \
+    packs/pf2e/pathfinder-monster-core-2 \
     static/lang
 git checkout b750770f17eb85c2e220be2eaffdfc66ccce749b
 # then, from this repository

@@ -15,6 +15,7 @@ types itself (see [A pack's own content types](#a-packs-own-content-types)).
 | [`pf2e-player-core-2`](pf2e-player-core-2/) | `pathfinder-2e` | ORC | 1699 |
 | [`pf2e-gm-core`](pf2e-gm-core/) | `pathfinder-2e` | ORC | 766 |
 | [`pf2e-monster-core`](pf2e-monster-core/) | `pathfinder-2e` | ORC | 496 |
+| [`pf2e-monster-core-2`](pf2e-monster-core-2/) | `pathfinder-2e` | ORC | 429 |
 | [`sf2e-player-core`](sf2e-player-core/) | `starfinder-2e` | ORC | 1319 |
 | [`sf2e-tech-core`](sf2e-tech-core/) | `starfinder-2e` | ORC | 953 |
 | [`sf2e-galactic-ancestries`](sf2e-galactic-ancestries/) | `starfinder-2e` | ORC | 970 |

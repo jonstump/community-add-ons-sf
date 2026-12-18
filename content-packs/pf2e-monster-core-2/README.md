@@ -1,0 +1,150 @@
+# Pathfinder Monster Core 2
+
+Reference content for the [`pathfinder-2e`](../../character-sheets/pathfinder-2e/) sheet, from
+*Pathfinder Monster Core 2*, the second remastered bestiary. It adds to
+[`pf2e-player-core`](../pf2e-player-core/), [`pf2e-player-core-2`](../pf2e-player-core-2/),
+[`pf2e-gm-core`](../pf2e-gm-core/) and [`pf2e-monster-core`](../pf2e-monster-core/) and is
+meant to be installed with them:
+
+| File | Entries | What it holds |
+| --- | --- | --- |
+| `creature.json` | 424 | The book's creatures, with level, size, traits, AC, Hit Points, Hardness, speed, ability modifiers, Perception and senses, saves, skills, immunities, resistances and weaknesses, languages, and their Strikes, actions and spells |
+| `hazard.json` | 1 | Sportlebore, the book's one hazard, with its AC, Hit Points, saves, complexity, disable, reset and routine |
+| `item.json` | 2 | Flawless Celestial Shawl and Rhoka Sword, the items the book prints with its creatures |
+| `spell.json` | 2 | Div Pact and Owb Pact, the rituals the book publishes |
+
+The `creature`, `hazard` and `item` files are reference types the pack declares
+itself, not ones the sheet picks from: Grimoire **1.12.0 or later** shows them,
+read-only, in the Pathfinder Compendium tab. Older releases install the rest of the
+pack as before. They are the types the earlier GM-side packs declare: `creature` as
+[`pf2e-monster-core`](../pf2e-monster-core/), and `hazard` and `item` as
+[`pf2e-gm-core`](../pf2e-gm-core/).
+
+## Where it comes from
+
+The [Pathfinder Second Edition system for Foundry VTT](https://github.com/foundryvtt/pf2e)
+keeps Paizo's rules content as JSON, and records each item's book and licence. The
+pack takes **Pathfinder Monster Core 2 only**, and only items marked ORC. Creatures
+are read only from the book's own bestiary directory, `pathfinder-monster-core-2`: the
+adjusted copies Foundry keeps in adventure bestiaries under the same title are not
+built. The book keeps its hazard in that bestiary too, beside its creatures, so
+hazards are read from `hazards` and then from `pathfinder-monster-core-2`; each book
+takes only its own. Anything an entry refers to from another book stays as text.
+
+Every Pathfinder pack is built together, in one run, from Foundry commit
+`b750770` (2026-12-15):
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git
+cd pf2e && git sparse-checkout set packs/pf2e/ancestries packs/pf2e/ancestry-features \
+    packs/pf2e/heritages packs/pf2e/backgrounds packs/pf2e/classes \
+    packs/pf2e/class-features packs/pf2e/feats packs/pf2e/spells \
+    packs/pf2e/equipment packs/pf2e/hazards packs/pf2e/pathfinder-monster-core \
+    packs/pf2e/pathfinder-monster-core-2 \
+    static/lang
+git checkout b750770f17eb85c2e220be2eaffdfc66ccce749b
+# then, from this repository
+python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e
+python3 scripts/build_index.py
+```
+
+The converter claims ids across every book in that run, the player books, GM Core
+and Monster Core first, so none of their ids change. No entry of this book shares a
+name with an earlier one, so none takes a type suffix. `--book "Pathfinder Monster
+Core 2"` builds this book alone, for a look only: its ids can differ, so its output is
+never committed. A checkout without `packs/pf2e/pathfinder-monster-core-2` stops the
+run with an error naming the directory.
+
+Foundry's descriptions are HTML with its own inline macros. The converter turns
+them into plain paragraphs, the same way as for the other packs. A creature's
+description is its public notes - the prose the book prints under its entry - with
+the creature's own items folded in below, each under its name: its Strikes, its
+actions, the family abilities Foundry copies onto it, and the spells and rituals it
+knows. A creature with no prose is described by its level, size and traits.
+
+## Rules text only
+
+Paizo licenses Pathfinder's rules under ORC but keeps its world - deities, places,
+planes, organisations - as Reserved Material. So the pack carries rules text only,
+filtered by the same list as the other Pathfinder packs
+([`reserved/pf2e.txt`](../../scripts/foundry-pf2e/reserved/pf2e.txt)):
+
+- An entry named after the setting is left out.
+- A sentence that names the setting is dropped. If it states a rule, only the
+  phrase naming the setting goes. When that phrase scopes the rule and cannot go
+  without changing it, the whole entry is left out.
+- A creature's own prose is lore, not rules: every sentence of it that names the
+  setting is dropped and the creature stays.
+
+Before publication the generated text was read for setting names the list misses,
+and these were added to it:
+
+- the nations, cities and peoples **Minkai**, **Korvosa**, **Varisian**, the
+  **Acadamae**, **Ulfen**, **Sarkorian**, **Erutaki**, **Segada** and **Medina
+  Mudii'a**, and **Thassilon** with its adjective;
+- the languages **Hallit**, **Vudrani** and **Thassilonian**, which are left out of
+  a creature's languages, and **Taldane**, named in one creature's lore;
+- the deities and demon lords **Atreia**, **Daikitsu**, **Nalinivati**, **Ragdya**,
+  **Easivra**, **Nhimbaloth**, **Vyriavaxus**, **Xar-Azmak** and **Trelmarixian**;
+- the **Forsaken**, the demigods the owbs serve, and four of them by name:
+  **Iovett**, **Reshmit**, **Enkaar** and **Thalaphyrr**;
+- the Spawn of Rovagug **Chemnosit**, **Kothogaz**, **Ulunat** and **Xotani**, and
+  the two the book prints as creatures, **Volnagur** and **Sorvuth-Ka**, which are
+  left out by name.
+
+None of them changes any other Pathfinder or Starfinder pack.
+
+**Owb Prophet** is left out by name too. Its abilities are a list of the Forsaken it
+can serve, each with the spell and favored weapon that patron grants; with the
+patrons' names gone the list reads as nothing, so the whole creature goes. The owb
+and the caligni caller keep their lore about owb prophets.
+
+Kept on purpose: the names H.P. Lovecraft wrote, which are public domain and not
+Paizo's - Leng (Denizen of Leng), Tindalos (Hound of Tindalos), Dagon, Nyarlathotep,
+Azathoth, Yog-Sothoth and the mi-go - and Xibalba, from Maya myth. Languages such as
+Aklo, Necril, Sakvroth, Jotun, Requian, Petran, Sussuran, Shadowtongue, Muan,
+Talican and Alghollthu are kept as rules terms, as the earlier packs keep them, and
+so is the Rhoka Sword, an item the book prints.
+
+Twenty-one entries are left out:
+
+| Entry | Type | Why |
+| --- | --- | --- |
+| Divine Warden of Pharasma | creature | Named after Pharasma, a goddess |
+| Owb Prophet | creature | Its abilities are the Forsaken's patron list (above) |
+| Shade (Abaddon) | creature | Named after Abaddon, a plane |
+| Shade (Astral Plane) | creature | Named after the Astral Plane |
+| Shade (Axis) | creature | Named after Axis, a plane |
+| Shade (Boneyard) | creature | Named after the Boneyard, a plane |
+| Shade (Elysium) | creature | Named after Elysium, a plane |
+| Shade (Heaven) | creature | Named after Heaven, a plane |
+| Shade (Hell) | creature | Named after Hell, a plane |
+| Shade (Maelstrom) | creature | Named after the Maelstrom, a plane |
+| Shade (Netherworld) | creature | Named after the Netherworld, a plane |
+| Shade (Nirvana) | creature | Named after Nirvana, a plane |
+| Shade (Outer Rifts) | creature | Named after the Outer Rifts, a plane |
+| Shade (Plane of Air) | creature | Named after the Plane of Air |
+| Shade (Plane of Earth) | creature | Named after the Plane of Earth |
+| Shade (Plane of Fire) | creature | Named after the Plane of Fire |
+| Shade (Plane of Metal) | creature | Named after the Plane of Metal |
+| Shade (Plane of Water) | creature | Named after the Plane of Water |
+| Shade (Plane of Wood) | creature | Named after the Plane of Wood |
+| Sorvuth-Ka | creature | A named Spawn of Rovagug |
+| Volnagur | creature | A named Spawn of Rovagug |
+
+A sentence dropped from a creature's lore can leave the next one opening on "these"
+or "as a result".
+
+## Licence
+
+**ORC License.** The pack's `attribution` carries the ORC notice and Paizo's
+attribution for Monster Core 2 verbatim, and Grimoire shows it wherever the content
+appears. The copyright line and authors were copied from the ORC notice printed on
+page TODO-PAGE of *Pathfinder Monster Core 2* on TODO-DATE.
+
+- <https://paizo.com/orclicense>
+
+Pathfinder is a trademark of Paizo Inc., which is Reserved Material under the ORC
+License; this pack is not published, endorsed, or specifically approved by Paizo.
+Foundry's code is Apache-2.0; its artwork is not used. **Text only** - no art,
+logos or page images.

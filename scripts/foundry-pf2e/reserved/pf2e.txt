@@ -174,3 +174,46 @@ Dominion of the Black
 Old Mother
 Followers of Fate
 Garden(?= at the mountain)
+# found in Monster Core 2's lore by review (issue #114): its nations, cities,
+# peoples and languages, the deities and demon lords its creatures serve, the
+# Forsaken the owbs follow and their patrons, and the Spawn of Rovagug - two of
+# whom are the book's own creatures and are left out by name. The Elder Mythos
+# names Lovecraft wrote are public domain and stay; Nhimbaloth is Paizo's.
+Forsaken
+Nhimbaloth
+Volnagur
+Sorvuth-[Kk]a
+Minkai
+Korvosa
+Varisians?
+Acadamae
+Taldane
+Ulfen
+Sarkorians?
+Erutaki
+Segada
+Medina Mudii'a
+Thassilon\w*
+Hallit
+Vudrani
+Atreia
+Daikitsu
+Nalinivati
+Ragdya
+Easivra
+Vyriavaxus
+Xar-Azmak
+Trelmarixian
+Iovett
+Reshmit
+Enkaar
+Thalaphyrr
+Chemnosit
+Kothogaz
+Ulunat
+Xotani
+# The owb prophet is built on its Forsaken patron: its abilities are a list of
+# that pantheon's demigods, which reads as nothing once their names are gone,
+# so the entry is left out whole by its name (owner's decision, issue #114).
+# The capital P keeps the owb's and the caligni caller's lore about owb prophets.
+Owb Prophet
