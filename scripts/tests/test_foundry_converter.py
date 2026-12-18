@@ -359,8 +359,11 @@ def test_an_ancestry_without_a_flaw_says_none():
 # Governing: SPEC-0009 REQ "One Book, ORC Only" (pf2e-player-core-2 held to the same text checks)
 # Governing: SPEC-0010 REQ "One Book, ORC Only" (sf2e-galactic-ancestries held to the same text checks)
 # Governing: SPEC-0012 REQ "One Book, ORC Only" (sf2e-alien-core held to the same text checks)
-PACKS = ("pf2e-player-core", "pf2e-player-core-2", "sf2e-player-core", "sf2e-tech-core",
-         "sf2e-galactic-ancestries", "sf2e-gm-core", "sf2e-alien-core")
+# Governing: SPEC-0015 REQ "One Book, ORC Only" (the PF2E GM-side packs too)
+PF2E_PACKS = ("pf2e-player-core", "pf2e-player-core-2", "pf2e-gm-core", "pf2e-monster-core",
+              "pf2e-monster-core-2")
+PACKS = PF2E_PACKS + ("sf2e-player-core", "sf2e-tech-core", "sf2e-galactic-ancestries",
+                      "sf2e-gm-core", "sf2e-alien-core")
 
 
 def pack_entries(pack: str):
@@ -395,6 +398,45 @@ def test_the_starfinder_packs_name_no_reserved_term(pack, sf2e):
         for field, value in entry.items():
             if isinstance(value, str):
                 assert not sf2e.search(value), (kind, entry["name"], field)
+
+
+# Governing: SPEC-0015 REQ "Rules Text Only Under Reserved Material"
+@pytest.mark.parametrize("pack", PF2E_PACKS)
+def test_the_pathfinder_packs_name_no_reserved_term(pack):
+    pf2e = conv.Reserved(conv.SYSTEMS["pf2e"]["terms"])
+    for kind, entry in pack_entries(pack):
+        for field, value in entry.items():
+            if isinstance(value, str):
+                assert not pf2e.search(value), (kind, entry["name"], field)
+
+
+# Governing: SPEC-0015 REQ "Combined Build With Stable Ids"
+def test_the_pathfinder_packs_do_not_reuse_each_others_ids():
+    ids = [{e["_id"] for _, e in pack_entries(p)} for p in PF2E_PACKS]
+    for i, first in enumerate(ids):
+        for second in ids[i + 1:]:
+            assert not first & second
+
+
+# Governing: SPEC-0015 REQ "Reference Types Reused"
+def test_monster_core_2_declares_its_reference_types_as_the_earlier_packs_do():
+    def types(pack):
+        return json.loads((REPO / "content-packs" / pack / "_meta.json").read_text())["content_types"]
+    meta = types("pf2e-monster-core-2")
+    assert set(meta) == {"creature", "item", "hazard"}
+    assert meta["creature"] == types("pf2e-monster-core")["creature"]
+    assert meta["item"] == types("pf2e-gm-core")["item"]
+    assert meta["hazard"] == types("pf2e-gm-core")["hazard"]
+
+
+# Governing: SPEC-0015 REQ "Reference Types Reused" (scenario "The book's hazard")
+def test_sportlebore_is_a_hazard_with_every_declared_field_and_not_a_creature():
+    meta = json.loads((REPO / "content-packs" / "pf2e-monster-core-2" / "_meta.json").read_text())
+    entries = list(pack_entries("pf2e-monster-core-2"))
+    hazards = [e for kind, e in entries if kind == "hazard" and e["name"] == "Sportlebore"]
+    assert len(hazards) == 1
+    assert set(meta["content_types"]["hazard"]["fields"]) <= set(hazards[0])
+    assert not [e for kind, e in entries if kind == "creature" and e["name"] == "Sportlebore"]
 
 
 def test_the_starfinder_packs_do_not_reuse_each_others_ids():
