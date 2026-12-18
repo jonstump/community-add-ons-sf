@@ -1,0 +1,332 @@
+---
+status: draft
+date: 2026-12-17
+implements: [ADR-0007]
+requires: [SPEC-0009, SPEC-0011]
+---
+
+# SPEC-0013: Pathfinder GM Core Content Pack
+
+## Graph Edges
+
+- **Implements:** [ADR-0007](../../../adrs/ADR-0007-gm-side-books-as-compendium-reference-packs.md) — the GM-side Pathfinder book becomes a read-only Compendium reference pack, and the player packs gain their equipment (ADR-0007 steps 1 and 2)
+- **Requires:** [SPEC-0009](../pf2e-player-core-2/spec.md) — reuses the `pf2e` books map, its combined build and its regression gate
+- **Requires:** [SPEC-0011](../sf2e-gm-core/spec.md) — reuses the `item` and `hazard` reference types and their builders
+
+## Overview
+
+This spec adds `pf2e-gm-core`, a content pack for the upstream `pathfinder-2e`
+sheet, and is the first Pathfinder pack under ADR-0007. It holds *Pathfinder GM
+Core*'s equipment, treasure and hazards, converted from Foundry VTT's pf2e
+system by the existing `scripts/foundry-pf2e/import_pf2e.py`. It is the third
+book in the `pf2e` books map, after Player Core and Player Core 2.
+
+Like `sf2e-gm-core`, the pack declares its own `item` and `hazard` content types
+in `_meta.json`, and Grimoire shows them, read-only, in the Pathfinder
+Compendium tab on 1.12.0 or later. The `pathfinder-2e` sheet is untouched: it
+declares ancestry, heritage, background, class, feature, feat and spell, and no
+`item` or `hazard`.
+
+In the same change, and as ADR-0007's first step requires, `pf2e-player-core`
+and `pf2e-player-core-2` gain an `item.json` of their own books' gear, and the
+`pf2e` packs move from Foundry commit `6b1bc5fd0` (2026-12-02) to `b750770`
+(2026-12-15).
+
+Unlike Starfinder's, Foundry records a "Pathfinder GM Core" publication title,
+so the pack is built from one title. At commit `b750770` that title holds, under
+ORC, before Reserved Material filtering:
+
+| Foundry directory | Foundry type | Documents | Goes to |
+|---|---|---|---|
+| `equipment` | weapon, armor, shield, equipment, backpack, ammo, consumable | 609 | `item` |
+| `equipment` | treasure | 148 | `item` |
+| `hazards` | hazard | 32 | `hazard` |
+| `spells` | spell | 1 | `spell` |
+| `vehicles` | vehicle | 23 | out of scope |
+| `actions`, `adventure-specific-actions` | action | 42 | out of scope |
+| `*-effects` | effect | 79 | out of scope (Foundry automation, not rules text) |
+
+A dry run of today's converter at `b750770` built 221 items for Player Core and
+283 for Player Core 2, kept every existing id in both packs, and changed the
+text of five existing entries (see "Foundry Pin Moves to b750770").
+
+Out of scope:
+
+- the `pathfinder-2e` sheet itself, which stays unchanged;
+- vehicles and GM Core's subsystem actions, which need content types of their own;
+- *Monster Core* and *Monster Core 2*, which are SPEC-0014 and SPEC-0015;
+- *NPC Core*, which ADR-0007 lists but which is not yet specified;
+- the Starfinder packs, which stay on Foundry commit `6b1bc5fd0`.
+
+## Requirements
+
+### Requirement: Pack Identity
+
+The pack MUST be published as `content-packs/pf2e-gm-core/`. Its `_meta.json`
+MUST set:
+
+- `"pack_id": "pf2e-gm-core"`;
+- `"schema_id": "pathfinder-2e"`;
+- `"name": "Pathfinder GM Core"`;
+- an initial `"version": "1.0.0"`;
+- `"license": "ORC"`;
+- `"license_url": "https://paizo.com/orclicense"`;
+- `"source_url": "https://github.com/foundryvtt/pf2e"`;
+- `"source": "gm-core"`.
+
+Its description MUST say that it holds ORC-licensed content from that one book
+only, in the form `pf2e-player-core-2` uses.
+
+#### Scenario: Pack published
+
+- **WHEN** `python3 scripts/build_index.py` runs after the pack is added
+- **THEN** `content-packs/index.json` lists `pf2e-gm-core` for the
+  `pathfinder-2e` sheet, and the build reports no errors
+
+### Requirement: Attribution From the Book
+
+The pack's `attribution` MUST follow the structure of `pf2e-player-core-2`'s, in
+this order:
+
+1. Paizo's ORC Notice;
+2. the book's own Attribution line and then its copyright line and authors;
+3. the Reserved Material disclaimer;
+4. the Foundry Apache-2.0 provenance sentence.
+
+The copyright line and authors MUST be copied word for word from the ORC notice
+printed in the owner's copy of *Pathfinder GM Core*. They MUST NOT come from
+memory, from Foundry, or from a third-party listing. The pack README MUST record
+the page the wording came from and the date it was copied.
+
+#### Scenario: Attribution not from the book
+
+- **WHEN** the authors list was taken from somewhere other than the book's ORC notice
+- **THEN** the change does not meet this spec
+
+### Requirement: Reference Types Reused From Starfinder
+
+The pack MUST declare the `item` and `hazard` content types in `_meta.json` with
+the same fields, types and Foundry sources SPEC-0011 "The item content type" and
+"The hazard content type" define. The converter MUST build them with the same
+builders. `pf2e-player-core` and `pf2e-player-core-2` MUST declare the same
+`item` type when they gain `item.json`.
+
+`item.category` MUST name the Foundry item type in words, including `Treasure`
+for art objects and gems and `Container` for backpacks. Treasure has no Bulk or
+usage of its own in most entries; those fields are then empty strings, not
+omitted.
+
+`item` and `hazard` MUST NOT be names the `pathfinder-2e` sheet declares.
+
+#### Scenario: A gem
+
+- **WHEN** the converter builds a GM Core treasure entry
+- **THEN** its entry reads category `Treasure`, carries its level and price, and
+  carries every field the `item` type declares
+
+#### Scenario: Same fields in both systems
+
+- **WHEN** a reviewer compares `pf2e-gm-core`'s and `sf2e-gm-core`'s `content_types`
+- **THEN** the `item` and `hazard` declarations are identical
+
+### Requirement: One Book, ORC Only
+
+The pack MUST hold only items whose Foundry publication title is "Pathfinder GM
+Core" and whose licence is "ORC".
+
+It MUST hold the content files `item.json`, `hazard.json` and `spell.json`. A
+sheet type the book does not have gets no file. Vehicles, actions and effects
+MUST NOT be written.
+
+An entry that refers to content from another book MUST keep that reference as
+text only. The pack MUST NOT include the other book's entry.
+
+#### Scenario: A Player Core weapon
+
+- **WHEN** Foundry records a weapon as from *Pathfinder Player Core*
+- **THEN** it is in `pf2e-player-core`'s `item.json` and not in this pack
+
+#### Scenario: A vehicle
+
+- **WHEN** Foundry records a vehicle as from *Pathfinder GM Core*
+- **THEN** no file of this pack holds it
+
+### Requirement: Player Packs Gain Their Equipment
+
+`pf2e-player-core` and `pf2e-player-core-2` MUST each gain an `item.json` holding
+their own book's ORC equipment, and an `item` entry in their `_meta.json`'s
+`content_types`. No existing entry or id in either pack MAY be removed or
+renamed by this addition.
+
+Because their contents change, `pf2e-player-core`'s `version` MUST rise from
+`1.0.1` to `1.1.0` and `pf2e-player-core-2`'s from `1.0.0` to `1.1.0`, so
+Grimoire offers the update. Each README MUST gain the `item` row in its entry
+table and the note that the type needs Grimoire 1.12.0 or later.
+
+#### Scenario: Player Core gear
+
+- **WHEN** the converter builds all PF2E books
+- **THEN** `pf2e-player-core/item.json` holds Player Core's weapons, armor and
+  gear, and its other content files keep every id they had
+
+### Requirement: Converter Configuration Only
+
+The converter's `pf2e` system configuration MUST gain the book `"Pathfinder GM
+Core": "pf2e-gm-core"`, **after** "Pathfinder Player Core 2" in its `books` map.
+Its existing `hazard_directory` of `hazards` already covers the book's hazards.
+
+The id-claiming, filtering and text-cleaning logic MUST NOT change, except where
+"Foundry Pin Moves to b750770" requires a fix to keep rules text intact.
+
+#### Scenario: Book appended after Player Core 2
+
+- **WHEN** all PF2E books are built in one run
+- **THEN** the two player packs' ids are unchanged, and a GM Core name that
+  clashes with an earlier entry of another type takes that type as a suffix
+
+### Requirement: Foundry Pin Moves to b750770
+
+The `pf2e` packs MUST be regenerated from Foundry commit
+`b750770f17eb85c2e220be2eaffdfc66ccce749b`. The Starfinder packs MUST NOT be
+regenerated in this change and stay on `6b1bc5fd0`.
+
+Every id in the committed `pf2e-player-core` and `pf2e-player-core-2` MUST still
+exist after the move, in the same content file. An entry whose text changes MUST
+be listed in the PR description with the reason: Foundry's own errata, or a
+converter fix. A change that loses rules text — a save turned empty, a heading
+run into the body — MUST be fixed in the converter, or shown to match Foundry's
+data, before the PR merges.
+
+A dry run on 2026-12-17 changed five entries: three spells and one feature in
+`pf2e-player-core`, one spell in `pf2e-player-core-2`. Among them, Nature's
+Enmity's `defense` went from `Reflex` to empty, and a class feature's text
+gained headings run together ("Spell Swapping … Part One"). Both MUST be
+reviewed under this requirement.
+
+#### Scenario: Ids survive the move
+
+- **WHEN** the PF2E packs are regenerated at `b750770`
+- **THEN** every id committed before the change is in the same file after it
+
+#### Scenario: Starfinder untouched
+
+- **WHEN** the change is merged
+- **THEN** no file under `content-packs/sf2e-*` differs from before
+
+### Requirement: Combined Build With Stable Ids
+
+The PF2E packs MUST be generated in one converter run over every book in the
+`books` map, sharing one id namespace. Once the pin has moved, a second run at
+`b750770` MUST reproduce every PF2E pack byte-identical. A pack built on its own
+with `--book` MUST NOT be committed, because its suffixes can differ.
+
+#### Scenario: Regeneration is stable
+
+- **WHEN** the converter regenerates all PF2E books twice from `b750770`
+- **THEN** the second run produces no diff
+
+### Requirement: Rules Text Only Under Reserved Material
+
+The pack MUST apply the `pf2e` Reserved Material denylist
+(`scripts/foundry-pf2e/reserved/pf2e.txt`) as `pf2e-player-core-2` does: it drops
+entries named after the setting, takes the phrase naming the setting out of a
+rule sentence, and leaves out an entry whose rule the setting scopes. Named
+relics, artifacts and deity-linked items are Reserved Material.
+
+Before publication, a reviewer MUST read the generated pack for setting names the
+denylist misses. A term added to the denylist MUST be checked against the two
+player packs; if it changes their text, that change MUST be listed under "Foundry
+Pin Moves to b750770".
+
+Each README — this pack's and the two player packs' — MUST list every entry it
+drops, with the reason the converter gives.
+
+#### Scenario: A named artifact
+
+- **WHEN** the converter meets an item named after a reserved term
+- **THEN** it is not written to the pack, and the README lists it as omitted
+
+### Requirement: Pack README
+
+The pack MUST have a `README.md` in the form of `pf2e-player-core-2`'s, holding:
+
+- a table of entries per content file;
+- where the content comes from, with the sparse-checkout and converter commands
+  that regenerate **all** PF2E packs together, the sparse-checkout list gaining
+  `packs/pf2e/equipment` and `packs/pf2e/hazards`, and Foundry commit `b750770`;
+- a note that the `item` and `hazard` reference types need Grimoire **1.12.0 or
+  later** to show in the Compendium;
+- the rules-text-only policy and the dropped entries;
+- the licence section.
+
+The two player packs' READMEs MUST be updated to the same commands and commit.
+
+#### Scenario: Regenerating from the README
+
+- **WHEN** a maintainer follows the README's commands on `b750770`
+- **THEN** all PF2E packs are regenerated with no diff
+
+### Requirement: Catalogue Registration
+
+The change MUST:
+
+- regenerate and commit `content-packs/index.json`;
+- add the pack to the tables in `content-packs/README.md`,
+  `character-sheets/README.md` (the `pathfinder-2e` row's content pack column)
+  and the repository's `README.md`.
+
+The `validate` and `grimoire-contract` CI jobs MUST pass.
+
+#### Scenario: Contract job
+
+- **WHEN** the PR adding the pack runs CI
+- **THEN** `validate` and `grimoire-contract` both pass
+
+### Requirement: Error Handling Standards
+
+The converter MUST keep SPEC-0003 "Error Handling Standards" for the new book.
+If the checkout has no ORC items for "Pathfinder GM Core", the converter MUST
+exit non-zero naming the book, and MUST write no pack files.
+
+#### Scenario: Equipment directory missing from the sparse checkout
+
+- **WHEN** the checkout lacks `packs/pf2e/equipment`
+- **THEN** the converter exits non-zero naming the directory, and leaves every committed pack untouched
+
+## Security Requirements
+
+The pack adds no HTTP surface. Every topic is governed by
+[SPEC-0001](../character-sheet-format/spec.md) "Security Requirements", as
+applied to packs in [SPEC-0003](../starfinder-2e/spec.md) "Security
+Requirements". This capability does not change that baseline.
+
+### Authentication
+
+There are no endpoints. The pack is static files, published in
+`content-packs/index.json` and checked by digest on install.
+
+| Endpoint | Auth | Justification |
+|----------|------|---------------|
+| (none: static files in `content-packs/index.json`) | Public | The repository is the public add-on registry, and files are checked by digest on install |
+
+### Rate Limiting
+
+Not applicable: Grimoire owns it. No deviation.
+
+### Security Headers
+
+Not applicable: a pack has no layout or stylesheet. No deviation.
+
+### Request Body Size Limits
+
+Per SPEC-0002 "Content Entries": at most 20,000 entries and 32 MiB per content
+file. The largest file, `item.json` at under 760 entries, is well within that.
+No deviation.
+
+### CSRF Protection
+
+There are no forms or state-changing endpoints. No deviation.
+
+### Redirect Validation
+
+Only `https:` URLs are used in `_meta.json`. No deviation.
