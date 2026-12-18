@@ -476,6 +476,61 @@ def test_an_id_repeated_inside_one_file_is_still_an_error(tmp_path, monkeypatch)
     assert any("twice" in e for e in errors), errors
 
 
+# --- build_index.py: every entry property is declared by its content type -------------
+# Governing: SPEC-0002 REQ "Content Declared by the Sheet"
+
+
+def build_pack_with_class(tmp_path, monkeypatch, schema_id, extra, pack_types=None):
+    """Build one pack holding a single pathfinder-2e class entry plus `extra`."""
+    build_index = load_module("build_index", "scripts/build_index.py")
+    directory = tmp_path / "content-packs" / "one"
+    directory.mkdir(parents=True)
+    meta = json.loads((REPO / "content-packs" / "pf2e-player-core" / "_meta.json").read_text())
+    meta = {**meta, "pack_id": "one", "schema_id": schema_id}
+    meta.pop("content_types", None)
+    if pack_types:
+        meta["content_types"] = pack_types
+    (directory / "_meta.json").write_text(json.dumps(meta))
+    (directory / "class.json").write_text(json.dumps(
+        [{"_id": "fighter", "_source": "test", "name": "Fighter", **extra}]))
+    shutil.copytree(REPO / "schema", tmp_path / "schema")
+    sheets = tmp_path / "character-sheets"
+    shutil.copytree(REPO / "character-sheets" / "pathfinder-2e", sheets / "pathfinder-2e")
+    monkeypatch.setattr(build_index, "ROOT", tmp_path)
+    monkeypatch.setattr(build_index, "PACK_DIR", tmp_path / "content-packs")
+    monkeypatch.setattr(build_index, "SHEET_DIR", sheets)
+    _, errors = build_index.build_content_packs()
+    return errors
+
+
+def test_an_undeclared_property_fails_naming_pack_type_and_property(tmp_path, monkeypatch):
+    errors = build_pack_with_class(tmp_path, monkeypatch, "pathfinder-2e",
+                                   {"stamina_per_level": 6})
+    hits = [e for e in errors if "stamina_per_level" in e]
+    assert hits, errors
+    assert "'one'" in hits[0] and "'class'" in hits[0]
+
+
+def test_declared_properties_pass(tmp_path, monkeypatch):
+    errors = build_pack_with_class(tmp_path, monkeypatch, "pathfinder-2e", {})
+    assert not [e for e in errors if "not declared" in e], errors
+
+
+def test_a_sheet_outside_the_repo_skips_the_property_check(tmp_path, monkeypatch):
+    errors = build_pack_with_class(tmp_path, monkeypatch, "elsewhere",
+                                   {"stamina_per_level": 6})
+    assert not [e for e in errors if "not declared" in e], errors
+
+
+def test_the_sheet_declaration_wins_over_the_packs_for_the_same_type(tmp_path, monkeypatch):
+    errors = build_pack_with_class(
+        tmp_path, monkeypatch, "pathfinder-2e", {"stamina_per_level": 6},
+        pack_types={"class": {"label": "Class", "identity_field": "name", "fields": {
+            "name": {"type": "text", "label": "Name"},
+            "stamina_per_level": {"type": "number", "label": "Stamina"}}}})
+    assert [e for e in errors if "stamina_per_level" in e], errors
+
+
 # --- Player Core 2: traditions, --book and a missing book -----------------------------
 # Governing: SPEC-0009 REQ "Converter Configuration Only",
 #   SPEC-0009 REQ "Combined Build With Stable Ids", SPEC-0009 REQ "Error Handling Standards"
