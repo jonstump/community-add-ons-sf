@@ -147,6 +147,17 @@ def test_colour_dropped_beside_a_rule_does_not_leave_the_entry_out(sf2e):
     assert sf2e.scrub(body) == "You can Stride twice."
 
 
+# Governing: SPEC-0014 REQ "Rules Text Only Under Reserved Material"
+def test_creature_lore_drops_the_sentence_and_keeps_the_creature(sf2e):
+    # A creature's prose is lore; its rules are the stat block. A sentence with
+    # a number or "choose" in it is not a rule there, and nothing is left out.
+    body = ("These beings choose 3 worthy souls from the Drift each year.\n\n"
+            "They are tall and luminous. Few survive the Swarm.")
+    assert sf2e.scrub(body, lore=True) == "They are tall and luminous."
+    with pytest.raises(conv.RuleLost):
+        sf2e.scrub(body)
+
+
 # --- a build stops, or leaves an entry out ------------------------------------------
 
 

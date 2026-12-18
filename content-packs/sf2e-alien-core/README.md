@@ -8,7 +8,7 @@ and [`sf2e-gm-core`](../sf2e-gm-core/):
 
 | File | Entries | What it holds |
 | --- | --- | --- |
-| `creature.json` | 194 | The book's creatures, with level, size, traits, AC, Hit Points, Hardness, speed, ability modifiers, Perception and senses, saves, skills, immunities, resistances and weaknesses, languages, and their Strikes, actions and spells |
+| `creature.json` | 224 | The book's creatures, with level, size, traits, AC, Hit Points, Hardness, speed, ability modifiers, Perception and senses, saves, skills, immunities, resistances and weaknesses, languages, and their Strikes, actions and spells |
 
 The book's creatures are Foundry `npc` documents, so the pack holds one content
 file. The same book's gear, feats and the system's hazards live in
@@ -82,6 +82,8 @@ deities, the Drift - as Reserved Material. So the pack carries rules text only:
   a list. When the phrase scopes the rule and cannot go without changing it, the whole
   entry is left out and listed below. So is an entry that loses every sentence of its
   rule, with nothing left but colour.
+- A creature's own prose is lore, not rules: its rules are its stat block. Every
+  sentence of that prose naming the setting is dropped, and the creature stays.
 
 The denylist was seeded from the earlier books, so it did not yet know this book's
 setting names. A read of the generated text added them to `sf2e.txt`: the planet
@@ -89,6 +91,13 @@ setting names. A read of the generated text added them to `sf2e.txt`: the planet
 **Ukulam** and **Elindrae**, and the faction that sends the alloids, the **Dominion
 of the Black**. Every one of them is absent from the four earlier packs, so all four
 regenerate byte-identical.
+
+Keeping creature lore (issue #111) let through more names the earlier review never
+saw, because their creatures had been left out whole: the planets **Liavara**,
+**Malfane**, **Embroi**, **Calen** and **Ghavaniska**, the god **Eloritu**, the villain
+**Amnieka**, and the factions the **Corpse Fleet** and the **Free Captains**.
+**Aballon** now also takes "Aballonian". These are added too, and the four earlier packs
+still regenerate byte-identical.
 
 Left out by name (a name matching a reserved term):
 
@@ -100,6 +109,12 @@ Left out by name (a name matching a reserved term):
 | Jinsul Pontiff | Jinsul |
 | Jinsul Trooper | Jinsul |
 | Jinsul Warblooded | Jinsul |
+| Corpse Fleet Infantry | Corpse Fleet |
+| Corpse Fleet Officer | Corpse Fleet |
+| Corpse Fleet Recruiter | Corpse Fleet |
+| Free Captain | Free Captain |
+| Free Captain Gunner | Free Captain |
+| Free Captain Knave | Free Captain |
 | Ksarik | Ksarik |
 | Pachinyam Swarm | Swarm |
 | Proog Swarm | Swarm |
@@ -107,47 +122,6 @@ Left out by name (a name matching a reserved term):
 | Tashtari | Tashtari |
 | Tashtari Alpha | Tashtari |
 | Terror of Ukulam | Ukulam |
-
-Left out because a sentence that states its rule names the setting and the rule cannot be kept without it:
-
-| Entry | Term in the rule |
-| --- | --- |
-| Athraxer | Swarm |
-| Bastorox | Swarm |
-| Corchaaz | Tabrid Minor |
-| Corpse Fleet Recruiter | Pact Worlds |
-| Corzad | Aucturn |
-| Corzador | Aucturn |
-| Deprimogon | Hell |
-| Dreamer | Gap |
-| Emganat | Swarm |
-| Erabryth | Boneyard |
-| Excuba | Drift |
-| Ferrofluid Ooze | Pact Worlds |
-| Free Captain | Pact Worlds |
-| Free Captain Gunner | Pact Worlds |
-| Gubbin | Gap |
-| Hellknight Armiger | Hell |
-| Hellknight Degradant | Hell |
-| Hellknight Signifer | Golarion |
-| Ichor Lord | Newborn |
-| Illumantula | Stewards |
-| Koruvi Endling | Veskarium |
-| Liberoba Midwife | Newborn |
-| Orocoran | Aucturn |
-| Pachinyam | Daimalko |
-| Plasma Ooze | Pact Worlds |
-| Presulea Midwife | Newborn |
-| Rendworm | Pact Worlds |
-| Spined Renkroda | Castrovel |
-| Thasteron Khefak | Drift |
-| Thermatrod | Plane of Fire |
-| Thresher Lord | Swarm |
-| Veolisk | Golarion |
-| Vracinea | Castrovel |
-| Wahtunshna | Hell |
-| Whiskered Renkroda | Castrovel |
-| Yearling Arabuk | Akiton |
 
 Kept on purpose: the species names the book's own creatures carry - *garaggakal*,
 *haeshi-shaa*, *squox*, *jygyk*, *atlapak*, *surnoch*, *daipex*, *xenowarden* and

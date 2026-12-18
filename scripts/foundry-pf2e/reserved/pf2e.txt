@@ -160,3 +160,6 @@ Elucredassa
 [Rr]unelords?
 Apollyon
 Charon
+# the tengu's home nation, and the people of Tian Xia (issue #111)
+Kwanlai
+Tian

@@ -7,7 +7,7 @@ and [`pf2e-gm-core`](../pf2e-gm-core/) and is meant to be installed with them:
 
 | File | Entries | What it holds |
 | --- | --- | --- |
-| `creature.json` | 444 | The book's creatures, with level, size, traits, AC, Hit Points, Hardness, speed, ability modifiers, Perception and senses, saves, skills, immunities, resistances and weaknesses, languages, and their Strikes, actions and spells |
+| `creature.json` | 489 | The book's creatures, with level, size, traits, AC, Hit Points, Hardness, speed, ability modifiers, Perception and senses, saves, skills, immunities, resistances and weaknesses, languages, and their Strikes, actions and spells |
 | `item.json` | 4 | Cytillesh Toolkit, Darkening Poison, Hag Eye and Shears, the items the book prints with its creatures |
 | `spell.json` | 3 | Angelic Messenger, Demonic Pact and Diabolic Pact, the rituals the book publishes |
 
@@ -87,7 +87,7 @@ Sakvroth, Iruxi, Amurrun and Alghollthu are kept as rules terms, as the player p
 keep them, and so are the Universe, the Elemental Planes, the Ethereal Plane and the
 River of Souls, which the player books use as rules terms.
 
-Forty-nine entries are left out:
+Four entries are left out:
 
 | Entry | Type | Why |
 | --- | --- | --- |
@@ -95,33 +95,12 @@ Forty-nine entries are left out:
 | Hell Hound | creature | Named after Hell |
 | Treerazer | creature | Named after Treerazer, a demon lord |
 | Blackaxe | item | Treerazer's artifact; its rule names Treerazer |
-| Aesra, Giylea, Qarna, Rekhep, Zoaem | creature (5) | A sentence that reads as a rule names Heaven |
-| Empyreal Dragon (Young, Adult, Ancient) | creature (3) | A sentence that reads as a rule names Heaven |
-| Coarti, Phistophilus | creature (2) | A sentence that reads as a rule names Hell |
-| Diabolic Dragon (Young, Adult, Ancient) | creature (3) | A sentence that reads as a rule names Hell |
-| Azarketi Crab Catcher | creature | A sentence that reads as a rule names Absalom |
-| Azarketi Tide Tamer, Gimmerling, Sprigjack, Twigjack | creature (4) | A sentence that reads as a rule names Golarion |
-| Sedacthy Marauder, Scout and Speaker | creature (3) | A sentence that reads as a rule names Golarion |
-| Azuretzi, Voidworm | creature (2) | A sentence that reads as a rule names the Maelstrom |
-| Benthic Worm, Caligni Hunter, Cave Worm, Mukradi | creature (4) | A sentence that reads as a rule names the Darklands |
-| Boggard Swampseer | creature | A sentence that reads as a rule names Gogunta |
-| Cloud Giant, Greater Shadow | creature (2) | A sentence that reads as a rule names the Netherworld |
-| Draxie | creature | A sentence that reads as a rule names Elucredassa |
-| Elemental Hurricane, Living Whirlwind, Phade, Zephyr Hawk | creature (4) | A sentence that reads as a rule names the Plane of Air |
-| Gargoyle | creature | A sentence that reads as a rule names Asmodeus |
-| Gnome Bard, Umbral Gnome Rockwarden, Scout and Warrior | creature (4) | A sentence that reads as a rule names Nivi |
-| Morrigna, Nosoi | creature (2) | A sentence that reads as a rule names the Boneyard |
-| Tengu Sneak | creature | A sentence that reads as a rule names Tian Xia |
-| Witchwarg | creature | A sentence that reads as a rule names Irrisen |
-| Yamaraj | creature | A sentence that reads as a rule names Pharasma |
 
-"A sentence that reads as a rule" is the converter's test, shared with every other
-pack: a sentence naming the setting that also carries a rules word - a number,
-"immune", "choose", "gain" - is treated as a rule and, when the name cannot be lifted
-out, the entry is left out rather than shipped with a changed rule. In a creature's
-lore this catches colour too ("Many dense forests on Golarion have at least a handful
-of twigjacks"). The spellcaster versions of the Diabolic and Empyreal Dragons are kept,
-because Foundry gives them a shorter version of the lore without that sentence.
+A creature's own prose is lore, not rules: its rules are its stat block. Every
+sentence of that prose naming the setting is dropped and the creature stays, so a lore
+sentence that happens to carry a number or the word "choose" no longer costs the pack
+the creature. That kept lore added two more terms, the tengu's nation **Kwanlai** and
+**Tian** (of Tian Xia), neither of which any other pack uses.
 
 ## Licence
 

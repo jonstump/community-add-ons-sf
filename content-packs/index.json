@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-18T08:37:49+00:00",
+  "generated": "2026-12-18T17:01:54+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -435,8 +435,8 @@
         {
           "name": "creature.json",
           "path": "content-packs/pf2e-monster-core/creature.json",
-          "sha256": "f6bd7783b8037767b6cf03a29e6f1985a44faaaf90c91f406be5b399ce3989a2",
-          "bytes": 2774388
+          "sha256": "effe7432821e68b3a194ef679c096c09642ef70f6976711fa5fc0fae1929b21d",
+          "bytes": 3044087
         },
         {
           "name": "item.json",
@@ -451,7 +451,7 @@
           "bytes": 2744
         }
       ],
-      "entry_count": 451,
+      "entry_count": 496,
       "content_types": [
         "creature",
         "item",
@@ -627,11 +627,11 @@
         {
           "name": "creature.json",
           "path": "content-packs/sf2e-alien-core/creature.json",
-          "sha256": "bddf83ab8ff6b86b48ff1cbb35bdf02c1b0cb79f12cb5990be48c9745e18fa4d",
-          "bytes": 1078642
+          "sha256": "29a68c103e0e03f102f3cc4d1c4a05fbdda426b9d39ef34ff52b0b5866672d31",
+          "bytes": 1214508
         }
       ],
-      "entry_count": 194,
+      "entry_count": 224,
       "content_types": [
         "creature"
       ],

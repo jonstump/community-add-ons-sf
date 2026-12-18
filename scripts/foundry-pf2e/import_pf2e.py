@@ -621,8 +621,13 @@ class Reserved:
             fixed = phrase.sub("", fixed)
         return None if self.search(fixed) else re.sub(r"\s+([,.;])", r"\1", fixed).strip()
 
-    def scrub(self, body: str) -> str:
+    def scrub(self, body: str, lore: bool = False) -> str:
         """Drop every sentence, list item, table row or section that names the setting.
+
+        With `lore`, the body is colour by definition - a creature's description,
+        whose rules are its stat block - so every sentence naming the setting is
+        dropped and `RuleLost` is never raised: a lore sentence that mentions a
+        number or "choose" is not a rule.
 
         A section under a heading that names it - Avatar's forms, one per deity -
         goes with its heading, up to the next heading, and an introduction left
@@ -660,7 +665,7 @@ class Reserved:
                     found = self.search(sentence)
                     if not found:
                         sentences.append(sentence)
-                    elif _STATES_RULE.search(sentence) and not _EXAMPLE.search(sentence):
+                    elif not lore and _STATES_RULE.search(sentence) and not _EXAMPLE.search(sentence):
                         fixed = self._without_phrase(sentence)
                         if fixed is None:
                             raise RuleLost(sentence, found.group(0))
@@ -675,7 +680,7 @@ class Reserved:
             kept_paragraphs.pop()
         # Nothing left at all is not this case: the caller stops the build on an
         # empty description, which wants a person to look.
-        if dropped and kept_paragraphs and not any(
+        if dropped and kept_paragraphs and not lore and not any(
                 _RULE_WORDS.search(k) for k in kept_paragraphs if not k.startswith("Heightened")):
             raise RuleLost(*dropped)
         return "\n\n".join(kept_paragraphs)
@@ -688,8 +693,8 @@ class Reserved:
         """A list field (languages, lores, prerequisites) loses each member that names the setting."""
         return [n for n in names if n and not self.search(n)]
 
-    def rules(self, markup: str, kind: str = "") -> str:
-        return self.scrub(text(markup, kind))
+    def rules(self, markup: str, kind: str = "", lore: bool = False) -> str:
+        return self.scrub(text(markup, kind), lore)
 
 
 #: Words that mark a sentence as a rule rather than colour. Deliberately broad:
@@ -1094,17 +1099,13 @@ def build(source: str, system: str, book: str, cfg: dict,
     # some statted beasts carry none, and the entry below describes them by
     # their level, size and traits instead.
     # Governing: ADR-0007, SPEC-0012 REQ "The creature content type"
-    creature_text: dict[str, str] = {}
-    for f in creatures:
-        if f["name"] in left_out:
-            continue
-        try:
-            creature_text[f["name"]] = res.rules(
-                (f["system"].get("details") or {}).get("publicNotes")
-                or (f["system"].get("details") or {}).get("blurb"))
-        except RuleLost as lost:
-            left_out.add(f["name"])
-            omitted.append((f["name"], "creature", f"rule names {lost.term}"))
+    # A creature's own prose is lore - its rules are the stat block - so a
+    # sentence naming the setting goes and the creature stays.
+    # Governing: SPEC-0014 REQ "Rules Text Only Under Reserved Material"
+    creature_text: dict[str, str] = {
+        f["name"]: res.rules((f["system"].get("details") or {}).get("publicNotes")
+                             or (f["system"].get("details") or {}).get("blurb"), lore=True)
+        for f in creatures if f["name"] not in left_out}
 
     # A feat that requires an entry left out goes with it, so a whole
     # archetype leaves when its dedication's name is Reserved Material: the
@@ -1371,10 +1372,11 @@ def build(source: str, system: str, book: str, cfg: dict,
         description = creature_text[cr["name"]]
         # The creature's own items ride along, each under its name. A name that
         # is a heading loses the whole heading when it names the setting, the
-        # way a trait list does; Foundry names its effect items "Effect: X".
+        # way a trait list does; Foundry names its effect items "Effect: X" or
+        # "Spell Effect: X".
         for sub in cr.get("items") or []:
             try:
-                sub_name = res.rules(sub.get("name", "")).removeprefix("Effect: ")
+                sub_name = re.sub(r"^(?:Spell )?Effect: ", "", res.rules(sub.get("name", "")))
                 sub_desc = res.rules((sub.get("system") or {}).get("description", {}).get("value"))
             except RuleLost:
                 # The item's whole description is colour once the setting is
