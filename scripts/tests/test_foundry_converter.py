@@ -232,6 +232,9 @@ def test_a_type_the_book_does_not_have_gets_no_file(tmp_path, monkeypatch):
     source = tmp_path / "foundry"
     directory = source / "packs" / "sf2e" / "feats"
     directory.mkdir(parents=True)
+    # Governing: SPEC-0014 REQ "Error Handling Standards" (a listed creature
+    #   directory must be checked out)
+    (source / "packs" / "sf2e" / "alien-core-bestiary").mkdir()
     (directory / "galactic-feat.json").write_text(json.dumps({
         "name": "Galactic Feat", "system": {
             "publication": {"title": "Starfinder Galactic Ancestries", "license": "ORC"},
@@ -469,7 +472,28 @@ def test_gm_core_is_appended_after_the_player_books():
     assert list(conv.SYSTEMS["pf2e"]["books"].items()) == [
         ("Pathfinder Player Core", "pf2e-player-core"),
         ("Pathfinder Player Core 2", "pf2e-player-core-2"),
-        ("Pathfinder GM Core", "pf2e-gm-core")]
+        ("Pathfinder GM Core", "pf2e-gm-core"),
+        ("Pathfinder Monster Core", "pf2e-monster-core")]
+
+
+# Governing: SPEC-0014 REQ "Converter Configuration"
+def test_monster_core_reads_its_own_bestiary_as_a_list():
+    assert list(conv.SYSTEMS["pf2e"]["books"])[-1] == "Pathfinder Monster Core"
+    assert conv.creature_directories(conv.SYSTEMS["pf2e"]) == ["pathfinder-monster-core"]
+
+
+# Governing: SPEC-0014 REQ "Converter Configuration"
+@pytest.mark.parametrize("cfg, directories", [
+    ({"creature_directories": ["a", "b"]}, ["a", "b"]),
+    ({"creature_directory": "alien-core-bestiary"}, ["alien-core-bestiary"]),
+    ({}, [])])
+def test_creature_directories_take_a_list_or_a_single_string(cfg, directories):
+    assert conv.creature_directories(cfg) == directories
+
+
+# Governing: SPEC-0014 REQ "Converter Configuration"
+def test_starfinders_single_creature_directory_still_reads_as_one():
+    assert conv.creature_directories(conv.SYSTEMS["sf2e"]) == ["alien-core-bestiary"]
 
 
 # Governing: SPEC-0012 REQ "Converter Configuration Only",
@@ -537,7 +561,8 @@ def test_a_missing_book_fails_naming_it_and_writes_no_pack(tmp_path, monkeypatch
 def write_pf2e_source(source: Path, en: dict | None = None) -> None:
     """What a `pf2e` run needs besides its books: the directories it must find,
     and the language files it reads `@Localize` text from."""
-    for name in conv.SYSTEMS["pf2e"]["required_directories"]:
+    for name in conv.SYSTEMS["pf2e"]["required_directories"] \
+            + conv.creature_directories(conv.SYSTEMS["pf2e"]):
         (source / "packs" / "pf2e" / name).mkdir(parents=True, exist_ok=True)
     lang = source / "static" / "lang"
     lang.mkdir(parents=True, exist_ok=True)
@@ -580,7 +605,9 @@ def test_without_language_files_a_key_reads_as_its_words(monkeypatch):
 
 
 def test_missing_language_files_fail_naming_the_directory(tmp_path, monkeypatch, capsys):
-    for name in conv.SYSTEMS["pf2e"]["required_directories"]:
+    # Governing: SPEC-0014 REQ "Error Handling Standards" (creature directories too)
+    for name in conv.SYSTEMS["pf2e"]["required_directories"] \
+            + conv.creature_directories(conv.SYSTEMS["pf2e"]):
         (tmp_path / "packs" / "pf2e" / name).mkdir(parents=True)
     out = tmp_path / "repo"
     monkeypatch.setattr(conv, "ROOT", out)
@@ -601,6 +628,40 @@ def test_a_missing_equipment_directory_fails_naming_it(tmp_path, monkeypatch, ca
         conv.run([str(tmp_path)])
     assert stop.value.code != 0
     assert "packs/pf2e/equipment" in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
+
+
+# Governing: SPEC-0014 REQ "Error Handling Standards"
+def test_a_missing_creature_directory_fails_naming_it_and_writes_no_pack(
+        tmp_path, monkeypatch, capsys):
+    write_pf2e_source(tmp_path)
+    (tmp_path / "packs" / "pf2e" / "pathfinder-monster-core").rmdir()
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path)])
+    assert stop.value.code != 0
+    assert "packs/pf2e/pathfinder-monster-core" in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
+
+
+# Governing: SPEC-0014 REQ "Error Handling Standards"
+def test_monster_core_without_orc_items_fails_naming_it_and_writes_no_pack(
+        tmp_path, monkeypatch, capsys):
+    # Every earlier book has an item; Monster Core has none.
+    write_pf2e_source(tmp_path)
+    directory = tmp_path / "packs" / "pf2e" / "feats"
+    directory.mkdir(parents=True, exist_ok=True)
+    for book in ("Pathfinder Player Core", "Pathfinder Player Core 2", "Pathfinder GM Core"):
+        feat = foundry_feat(f"{book} Feat", "<p>You gain a +1 status bonus to Will saves.</p>")
+        feat["system"]["publication"] = {"title": book, "license": "ORC"}
+        (directory / f"{conv.slug(book)}.json").write_text(json.dumps(feat))
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path)])
+    assert stop.value.code != 0
+    assert '"Pathfinder Monster Core"' in capsys.readouterr().err
     assert not (out / "content-packs").exists()
 
 
@@ -645,7 +706,10 @@ def foundry_gear(name: str, book: str) -> dict:
 
 # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
 def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
-    for book, slug_ in (("Pathfinder Player Core", "pc"), ("Pathfinder Player Core 2", "pc2")):
+    # Monster Core needs an ORC item of its own, or the run stops naming it.
+    # Governing: SPEC-0014 REQ "Error Handling Standards"
+    for book, slug_ in (("Pathfinder Player Core", "pc"), ("Pathfinder Player Core 2", "pc2"),
+                        ("Pathfinder Monster Core", "mc")):
         feats = tmp_path / "packs" / "pf2e" / "feats"
         feats.mkdir(parents=True, exist_ok=True)
         feat = foundry_feat(f"Feat {slug_}", "<p>You gain a +1 status bonus to Will saves.</p>")

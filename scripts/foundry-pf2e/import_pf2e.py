@@ -58,9 +58,18 @@ SYSTEMS = {
         #   SPEC-0009 REQ "Combined Build With Stable Ids"
         # GM Core appends after the player books, so their ids hold.
         # Governing: SPEC-0013 REQ "Converter Configuration Only"
+        # Monster Core appends after GM Core, so the three earlier packs' ids
+        # hold and its creatures take the suffix on a name clash.
+        # Governing: SPEC-0014 REQ "Converter Configuration"
         "books": {"Pathfinder Player Core": "pf2e-player-core",
                   "Pathfinder Player Core 2": "pf2e-player-core-2",
-                  "Pathfinder GM Core": "pf2e-gm-core"},
+                  "Pathfinder GM Core": "pf2e-gm-core",
+                  "Pathfinder Monster Core": "pf2e-monster-core"},
+        # Pathfinder keeps each bestiary in a directory of its own, read in
+        # order. Only the book's own bestiary is read: adventure bestiaries
+        # carry adjusted copies that would duplicate its names.
+        # Governing: SPEC-0014 REQ "Converter Configuration"
+        "creature_directories": ["pathfinder-monster-core"],
         "skills": ["Acrobatics", "Arcana", "Athletics", "Crafting", "Deception", "Diplomacy",
                    "Intimidation", "Medicine", "Nature", "Occultism", "Performance", "Religion",
                    "Society", "Stealth", "Survival", "Thievery"],
@@ -734,6 +743,20 @@ def lead_trimmed(body: str, whole_paragraphs: bool = False) -> str:
 # --- sources ---------------------------------------------------------------------
 
 
+def creature_directories(cfg: dict) -> list[str]:
+    """The system's creature directories, in the order they are read.
+
+    `creature_directories` is a list; the older `creature_directory` string
+    still works and means a one-element list, so Starfinder's config is
+    unchanged. A system with neither has no creatures.
+    """
+    # Governing: SPEC-0014 REQ "Converter Configuration"
+    directories = cfg.get("creature_directories", cfg.get("creature_directory"))
+    if not directories:
+        return []
+    return [directories] if isinstance(directories, str) else list(directories)
+
+
 def load(source: str, system: str, book: str, directory: str,
          res: Reserved, doc_type: str | None = None) -> tuple[list[dict], int, list[tuple[str, str]]]:
     """One Foundry pack directory's items that `book` published under ORC.
@@ -1028,9 +1051,10 @@ def build(source: str, system: str, book: str, cfg: dict,
     hazards = load_all(cfg.get("hazard_directory", "hazards"), "hazard", doc_type="hazard")
     # Creatures come from the system's bestiary as Foundry `npc` documents; a
     # system without a bestiary directory simply has no creatures.
-    # Governing: ADR-0007, SPEC-0012 REQ "Converter Configuration Only"
-    creatures = load_all(cfg["creature_directory"], "creature", doc_type="npc") \
-        if cfg.get("creature_directory") else []
+    # Governing: ADR-0007, SPEC-0012 REQ "Converter Configuration Only",
+    #   SPEC-0014 REQ "Converter Configuration" (a list of directories, in order)
+    creatures = [c for directory in creature_directories(cfg)
+                 for c in load_all(directory, "creature", doc_type="npc")]
 
     # Every description is written before any entry is placed, so an entry left
     # out for its rule is known before the chain check and the id claims.
@@ -1450,6 +1474,13 @@ def run(argv: list[str]) -> None:
         fail(f"error: {packs_dir}: not found (sparse-checkout packs/{args.system}/...?)")
     # Governing: SPEC-0013 REQ "Error Handling Standards"
     for name in cfg.get("required_directories", []):
+        if not os.path.isdir(os.path.join(packs_dir, name)):
+            fail(f"error: {os.path.join(packs_dir, name)}: not found "
+                 f"(sparse-checkout packs/{args.system}/{name}?)")
+    # A listed creature directory that is missing would read as a bestiary
+    # with no creatures, so it stops the run before any pack is written.
+    # Governing: SPEC-0014 REQ "Error Handling Standards"
+    for name in creature_directories(cfg):
         if not os.path.isdir(os.path.join(packs_dir, name)):
             fail(f"error: {os.path.join(packs_dir, name)}: not found "
                  f"(sparse-checkout packs/{args.system}/{name}?)")
