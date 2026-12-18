@@ -107,7 +107,8 @@ the creature. That kept lore added two more terms, the tengu's nation **Kwanlai*
 **ORC License.** The pack's `attribution` carries the ORC notice and Paizo's
 attribution for Monster Core verbatim, and Grimoire shows it wherever the content
 appears. The copyright line and authors were copied from the ORC notice printed on
-page TODO-ORC-NOTICE of *Pathfinder Monster Core* on TODO-ORC-NOTICE.
+page 372 of *Pathfinder Monster Core* on 2026-12-18. Like the player books, Monster
+Core credits its authors only, with no designers line.
 
 - <https://paizo.com/orclicense>
 
