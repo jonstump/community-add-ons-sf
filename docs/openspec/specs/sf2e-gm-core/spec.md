@@ -115,7 +115,7 @@ carries. The converter writes:
 |---|---|---|
 | `name` | text | the item's name |
 | `level` | number | `system.level.value` |
-| `price` | text | `system.price.value` denoms, highest first |
+| `price` | text | `system.price.value` denoms, highest first; when `system.price.per` is above 1, ` per N` follows (`1 sp per 10`) |
 | `bulk` | text | `system.bulk.value`; 0.1 reads `L` |
 | `traits` | text | `system.traits.value`, setting-named traits left out |
 | `rarity` | text | `system.traits.rarity` |
@@ -132,6 +132,12 @@ feature, feat and spell.
 - **WHEN** the converter builds a weapon
 - **THEN** its entry carries name, level, price, bulk, traits, rarity, usage,
   category and description, and nothing the type does not declare
+
+#### Scenario: A price set for a bundle
+
+- **WHEN** the converter builds an item whose Foundry price is `{"per": 10, "value": {"sp": 1}}`
+- **THEN** its `price` reads `1 sp per 10`, as the book prints Arrows (10) for 1 sp
+- **AND** an item whose `per` is 1 or absent reads its price alone
 
 ### Requirement: The hazard content type
 

@@ -866,12 +866,24 @@ def rarity(system: dict) -> str:
 _CURRENCY = [("pp", "pp"), ("gp", "gp"), ("sp", "sp"), ("cp", "cp")]
 
 
-def price_text(value) -> str:
-    """Foundry's price denoms as a book would print them: `3 gp, 2 sp`, or ``."""
+def price_text(price) -> str:
+    """Foundry's `system.price` as a book would print it: `3 gp, 2 sp`, or ``.
+
+    A price Foundry sets for a bundle - Arrows (10) for 1 sp - carries `per`;
+    the book's count goes after it, `1 sp per 10`, so one arrow is not 1 sp.
+    """
+    # Governing: SPEC-0011 REQ "The item content type", SPEC-0013 REQ "Reference Types Reused From Starfinder"
+    if not isinstance(price, dict):
+        return ""
+    value = price.get("value")
     if not isinstance(value, dict) or not value:
         return ""
     parts = [f"{value[key]} {label}" for key, label in _CURRENCY if value.get(key)]
-    return ", ".join(parts)
+    text = ", ".join(parts)
+    per = price.get("per")
+    if text and isinstance(per, int) and per > 1:
+        text += f" per {per:,}"
+    return text
 
 
 def bulk_text(value) -> str:
@@ -1265,7 +1277,7 @@ def build(source: str, system: str, book: str, cfg: dict,
         out["item"].append({
             "_id": claim(it["name"], "item"), "name": it["name"],
             "level": (s.get("level") or {}).get("value", 0),
-            "price": price_text((s.get("price") or {}).get("value")),
+            "price": price_text(s.get("price")),
             # Foundry stores a coin's Bulk as the 1 that 1,000 coins weigh, and
             # applies the 1,000 in code; the book prints the rule, so the entry does.
             # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
