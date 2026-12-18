@@ -883,18 +883,68 @@ def bulk_text(value) -> str:
     return str(int(value)) if isinstance(value, float) and value.is_integer() else str(value)
 
 
-_USAGE_SMALL = {"in", "a", "an", "the", "of", "or", "to", "with", "and", "one", "two"}
+_USAGE_SMALL = {"in", "a", "an", "the", "of", "or", "to", "with", "and", "one", "two",
+                "more"}
+
+# Usage ids Foundry abbreviates, spelled out. The language file is not in the
+# sparse checkout. The holy and unholy ids are named the wrong way round in
+# Foundry: the Holy rune, which no unholy weapon can take, has `wo-holy-rune`.
+# These follow the rule, as Foundry's labels do, not the id.
+# Governing: SPEC-0011 REQ "The item content type"
+_USAGE_ABBREVIATED = {
+    "etched-onto-lm-nonmetal-armor": "etched-onto-light-or-medium-nonmetal-armor",
+    "etched-onto-med-heavy-armor": "etched-onto-medium-or-heavy-armor",
+    "etched-onto-weapon-wo-holy-rune": "etched-onto-a-weapon-without-an-unholy-rune",
+    "etched-onto-weapon-wo-unholy-rune": "etched-onto-a-weapon-without-a-holy-rune",
+    "held-in-one-plus-hands": "held-in-one-or-more-hands",
+}
 
 
 def usage_text(value) -> str:
     """A usage id as words: `held-in-one-hand` reads "Held in one hand"."""
     if not value:
         return ""
+    value = _USAGE_ABBREVIATED.get(str(value), str(value))
     # Foundry writes some usage ids without the space ("worngloves").
-    value = re.sub(r"^worn(?=[a-z])", "worn ", str(value))
+    value = re.sub(r"^worn(?=[a-z])", "worn ", value)
     words = value.replace("-", " ").split()
     return " ".join(w if i and w in _USAGE_SMALL else w[:1].upper() + w[1:]
                     for i, w in enumerate(words))
+
+
+# Foundry gives every hazard an AC of 10 until one is entered.
+_HAZARD_DEFAULT_AC = 10
+
+
+def hazard_stats(system_data: dict) -> dict:
+    """A hazard's AC, Hit Points, hardness and saves, leaving out Foundry's placeholders.
+
+    Foundry's own `hasHealth` is `hp.max > 0`, worked out when the actor loads;
+    the stored flag is often stale. A hazard without Hit Points shows no
+    defences, so its AC 10, hardness 0 and saves of 0 are placeholders and are
+    left blank. An AC other than 10 is kept even then: a few hazards have an AC
+    and no Hit Points. A null save is left out, as Foundry's sheet does. `hp` and
+    `hardness` are left out when there are none, so they never read `null`.
+    """
+    # Governing: SPEC-0011 REQ "The hazard content type"
+    attrs = system_data.get("attributes") or {}
+    saves = system_data.get("saves") or {}
+    hp = attrs.get("hp") or {}
+    has_health = (hp.get("max") or hp.get("value") or 0) > 0
+    ac = (attrs.get("ac") or {}).get("value")
+    if not ac or (not has_health and ac == _HAZARD_DEFAULT_AC):
+        ac = None
+    stats = {"ac": str(ac) if ac is not None else ""}
+    if has_health:
+        stats["hp"] = hp.get("value") or hp.get("max")
+        if attrs.get("hardness") is not None:
+            stats["hardness"] = attrs["hardness"]
+    stats["hp_details"] = str(hp.get("details") or "").strip() if has_health else ""
+    stats["saves"] = ", ".join(
+        f"{label} {(saves.get(key) or {}).get('value')}"
+        for key, label in (("fortitude", "Fortitude"), ("reflex", "Reflex"), ("will", "Will"))
+        if has_health and (saves.get(key) or {}).get("value") is not None)
+    return stats
 
 
 def build(source: str, system: str, book: str, cfg: dict,
@@ -1234,8 +1284,6 @@ def build(source: str, system: str, book: str, cfg: dict,
             continue
         s = hz["system"]
         details = s.get("details") or {}
-        attrs = s.get("attributes") or {}
-        saves = s.get("saves") or {}
         try:
             description = res.rules(details.get("description"))
             disable = res.rules(details.get("disable"))
@@ -1245,6 +1293,13 @@ def build(source: str, system: str, book: str, cfg: dict,
             left_out.add(hz["name"])
             omitted.append((hz["name"], "hazard", f"rule names {lost.term}"))
             continue
+        stats = hazard_stats(s)
+        # The HP note is text like any other ("Joint Hardness: 16, Joint HP: 64").
+        # One that names the setting is dropped on its own, not with its hazard.
+        try:
+            stats["hp_details"] = res.rules(stats["hp_details"])
+        except RuleLost:
+            stats["hp_details"] = ""
         # The hazard's own reactions ride along under its routine.
         for sub in s.get("items") or []:
             sub_name = sub.get("name", "")
@@ -1252,17 +1307,11 @@ def build(source: str, system: str, book: str, cfg: dict,
             if sub_name and sub_desc:
                 routine = f"{routine}\n\n{sub_name}\n\n{sub_desc}" if routine \
                     else f"{sub_name}\n\n{sub_desc}"
-        ac = (attrs.get("ac") or {}).get("value")
         out["hazard"].append({
             "_id": claim(hz["name"], "hazard"), "name": hz["name"],
             "level": (details.get("level") or {}).get("value", 0),
             "traits": traits(s, res), "rarity": rarity(s),
-            "ac": str(ac) if ac is not None else "",
-            "hp": (attrs.get("hp") or {}).get("value", 0),
-            "hardness": attrs.get("hardness", 0),
-            "saves": ", ".join(f"{label} {(saves.get(key) or {}).get('value', 0)}"
-                               for key, label in (("fortitude", "Fortitude"),
-                                                  ("reflex", "Reflex"), ("will", "Will"))),
+            **stats,
             "complexity": "Complex" if details.get("isComplex") else "Simple",
             "disable": disable, "reset": reset, "routine": routine,
             "description": description})

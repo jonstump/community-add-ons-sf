@@ -119,7 +119,7 @@ carries. The converter writes:
 | `bulk` | text | `system.bulk.value`; 0.1 reads `L` |
 | `traits` | text | `system.traits.value`, setting-named traits left out |
 | `rarity` | text | `system.traits.rarity` |
-| `usage` | text | `system.usage.value` as words |
+| `usage` | text | `system.usage.value` as words, abbreviated ids spelled out |
 | `category` | text | the Foundry item type: Weapon, Armor, Consumable, and so on |
 | `description` | textarea | `system.description.value`, rules text only |
 
@@ -146,14 +146,46 @@ its disable, reset and routine sit under `system.details`. The converter writes:
 | `traits` | text | `system.traits.value`, setting-named traits left out |
 | `rarity` | text | `system.traits.rarity` |
 | `ac` | text | `system.attributes.ac.value`, empty when the hazard has none |
-| `hp` | number | `system.attributes.hp.value` |
-| `hardness` | number | `system.attributes.hardness` |
-| `saves` | text | Fortitude, Reflex and Will |
+| `hp` | number | `system.attributes.hp.value`, left out when the hazard has none |
+| `hardness` | number | `system.attributes.hardness`, left out when the hazard has none |
+| `hp_details` | text | `system.attributes.hp.details`, rules text only |
+| `saves` | text | Fortitude, Reflex and Will, each left out when it is null |
 | `complexity` | text | `Complex` when `system.details.isComplex`, else `Simple` |
 | `disable` | text | `system.details.disable`, rules text only |
 | `reset` | text | `system.details.reset`, rules text only |
 | `routine` | text | `system.details.routine`, plus the hazard's own reactions |
 | `description` | textarea | `system.details.description`, rules text only |
+
+A hazard has Hit Points when `system.attributes.hp.max` is above 0. This is how
+Foundry works out `hasHealth` when the actor loads; the stored flag is often
+stale. Foundry fills a hazard with placeholders until stats are entered: AC 10,
+0 Hit Points, hardness 0 and saves of 0. The converter MUST NOT write those as
+stats. When the hazard has no Hit Points:
+
+- `ac` MUST be empty, unless the AC is set and is not 10;
+- `hp` and `hardness` MUST be left out of the entry;
+- `hp_details` and `saves` MUST be empty.
+
+When it has Hit Points, a null save MUST be left out of `saves`, never written as
+"None", and a null hardness MUST be left out, never written as `null`. A number
+field the hazard has no value for is left out rather than written as 0, so the
+Compendium shows it blank. `hp_details` that names the setting is emptied, and
+its hazard is kept.
+
+#### Scenario: A haunt with no defences
+
+- **WHEN** the converter builds a hazard whose `hp.max` is 0, with Foundry's AC 10 and saves of 0
+- **THEN** its entry has an empty `ac`, `saves` and `hp_details`, and no `hp` or `hardness`
+
+#### Scenario: A trap with a null save
+
+- **WHEN** the converter builds a hazard with Hit Points whose Will save is null
+- **THEN** its `saves` reads "Fortitude 12, Reflex 8" and does not mention Will
+
+#### Scenario: A trap with an HP note
+
+- **WHEN** the converter builds a hazard whose `hp.details` is "Joint Hardness: 16, Joint HP: 64 (BT 32)"
+- **THEN** its `hp_details` carries that text
 
 #### Scenario: A complex hazard
 

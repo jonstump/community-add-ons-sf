@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-18T04:41:11+00:00",
+  "generated": "2026-12-18T05:36:39+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -386,20 +386,20 @@
         {
           "name": "_meta.json",
           "path": "content-packs/pf2e-gm-core/_meta.json",
-          "sha256": "c8f7f469d221148c205e65eb9145e97ecc17a393a80f85f43ef95707bdaf2072",
-          "bytes": 4522
+          "sha256": "9f48d413617e5f6ce91f463f1b900f1ba1bc9b41ba6c80df35f1a134defccb2f",
+          "bytes": 4615
         },
         {
           "name": "hazard.json",
           "path": "content-packs/pf2e-gm-core/hazard.json",
-          "sha256": "84f25f375fb49c6422196b2127e85a404237fa3be3927377cc26708501ea8148",
-          "bytes": 23559
+          "sha256": "46a01ec41c6a292eeb7d1f6be67d38c095f2f74bf402e5526df20e7a1aa37bef",
+          "bytes": 23587
         },
         {
           "name": "item.json",
           "path": "content-packs/pf2e-gm-core/item.json",
-          "sha256": "ddb0fe9acabdd599d9063a4ca6fbb03c13201db29c96e19ecb14605c3464bf2d",
-          "bytes": 500505
+          "sha256": "072d3485f3afde26a298c4a6dc014893715d991d1c226bc43fdfdb416a393539",
+          "bytes": 500578
         },
         {
           "name": "spell.json",
@@ -414,7 +414,7 @@
         "item",
         "spell"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "The equipment, magic items, treasure, hazards and spell of Pathfinder GM Core (the remastered Game Master's book), converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
@@ -500,7 +500,7 @@
         {
           "name": "_meta.json",
           "path": "content-packs/pf2e-player-core-2/_meta.json",
-          "sha256": "61920bb1521722d4cd236428cc713d3859fc6a5d1474efa32bbc5341476d2eea",
+          "sha256": "43907216eb075ccecb2815586be91bbbefb4714711e79eb7b03fbdd6b5f4b2fd",
           "bytes": 3145
         },
         {
@@ -542,8 +542,8 @@
         {
           "name": "item.json",
           "path": "content-packs/pf2e-player-core-2/item.json",
-          "sha256": "a93b140f3e1bc41803e30949afd0c51bae413333287d408d68d42b380ff559c5",
-          "bytes": 220839
+          "sha256": "19483f2956b0b40d2bf71da5f7c32f083a94bb7e23b0b4981ec6de0379465de5",
+          "bytes": 220842
         },
         {
           "name": "spell.json",
@@ -563,7 +563,7 @@
         "item",
         "spell"
       ],
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "The ancestries, heritages, backgrounds, classes, class features, feats, spells and equipment of Pathfinder Player Core 2, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
@@ -664,8 +664,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-gm-core/_meta.json",
-          "sha256": "e7b3a01b2dae88de1045527a126e2aaf876a888e26c9c1e8bb55d6a88a9cd1e0",
-          "bytes": 3391
+          "sha256": "60adfd144b028a24139d2ffa4f8cd9c85484d96a6e13d3d43282377b31a68489",
+          "bytes": 3456
         },
         {
           "name": "ancestry.json",
@@ -688,8 +688,8 @@
         {
           "name": "hazard.json",
           "path": "content-packs/sf2e-gm-core/hazard.json",
-          "sha256": "1510f46dd35656420b0fa2807ac4ec9ef657f2c4b38a21c43eba24f38696451a",
-          "bytes": 5273
+          "sha256": "0a8a19f639b160343fe5e32240f37cda2401c3f12e3c820100b7c9dce2d7fb49",
+          "bytes": 5125
         },
         {
           "name": "heritage.json",
@@ -713,7 +713,7 @@
         "heritage",
         "item"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "The gear, feats, ancestries, heritages, ancestry features and hazards of Starfinder GM Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",

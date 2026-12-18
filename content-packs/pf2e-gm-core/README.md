@@ -102,9 +102,11 @@ hazard and the Elemental Planes, which name no place of the setting. Languages
 such as Chthonian, Diabolic and Empyrean are kept as rules terms, as the player
 packs keep them.
 
-A hazard's AC, HP and saves are written as Foundry records them, by the same
-builder as Starfinder's: a haunt or rune Foundry gives no HP can read "AC 10" and
-"Fortitude 0", and a missing save reads "None".
+A hazard's AC, HP, Hardness and saves are written only when Foundry gives it Hit
+Points, by the same builder as Starfinder's. A haunt or rune with none has its AC
+and saves blank, not Foundry's placeholder "AC 10" and "Fortitude 0". A save
+Foundry leaves empty is left out, and an HP note such as "Joint Hardness: 16,
+Joint HP: 64 (BT 32)" is kept as the hazard's HP Details.
 
 ## Licence
 
