@@ -62,6 +62,13 @@ the creature's own items folded in below, each under its name: its Strikes, its
 actions, the family abilities Foundry copies onto it, and the spells and rituals it
 knows. A creature with no prose is described by its level, size and traits.
 
+### A save of 0
+
+Foundry stores a save of 0 both for a real +0 and for a save the hazard does not
+have, and nothing in its data tells the two apart. A hazard with Hit Points
+therefore shows every save Foundry records, 0 included. Sportlebore, the book's one hazard, shows Fortitude 0, Reflex 0 and Will 0. Check the
+book's stat block before relying on a save of 0.
+
 ## Rules text only
 
 Paizo licenses Pathfinder's rules under ORC but keeps its world - deities, places,

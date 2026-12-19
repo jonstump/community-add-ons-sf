@@ -968,6 +968,32 @@ def test_a_stale_has_health_flag_does_not_hide_real_stats():
 
 
 # Governing: SPEC-0011 REQ "The hazard content type"
+def test_hit_points_are_decided_by_hp_max_alone():
+    # hp.value is not a fallback: a hazard whose hp.max is 0 has no Hit Points.
+    system = foundry_hazard_system(ac=16, hp_max=0, saves=(10, 4, 2))
+    system["attributes"]["hp"]["value"] = 24
+    stats = conv.hazard_stats(system)
+    assert stats == {"ac": "16", "hp_details": "", "saves": ""}
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+@pytest.mark.parametrize("hp_max", [None, "", "lots", "24", [], {}, True,
+                                    float("inf"), float("nan"), -5])
+def test_a_hp_max_that_is_not_a_number_counts_as_no_hit_points(hp_max):
+    system = foundry_hazard_system(ac=16, saves=(10, 4, 2))
+    system["attributes"]["hp"]["max"] = hp_max
+    assert conv.hazard_stats(system) == {"ac": "16", "hp_details": "", "saves": ""}
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_hp_is_written_as_a_number_from_hp_max_when_hp_value_is_not_set():
+    for value in (0, None, "", "24"):
+        system = foundry_hazard_system(ac=16, hp_max=24)
+        system["attributes"]["hp"]["value"] = value
+        assert conv.hazard_stats(system)["hp"] == 24, value
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
 def test_a_null_save_is_left_out():
     stats = conv.hazard_stats(foundry_hazard_system(ac=22, hp_max=64, hardness=16,
                                                     saves=(24, 15, None)))

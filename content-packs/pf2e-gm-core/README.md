@@ -55,6 +55,16 @@ stops the run with an error naming the directory.
 Foundry's descriptions are HTML with its own inline macros. The converter turns
 them into plain paragraphs, the same way as for the player packs.
 
+### A save of 0
+
+Foundry stores a save of 0 both for a real +0 and for a save the hazard does not
+have, and nothing in its data tells the two apart. A hazard with Hit Points
+therefore shows every save Foundry records, 0 included. Fourteen of this pack's
+hazards show a save of 0. Some are real: Hallucination Powder Trap's Fortitude 0
+and Reflex 0. Others are likely saves the book does not print, such as the Will 0
+on Bottomless Pit, Drowning Pit, Hidden Pit, Spear Launcher and Poisonous Mold.
+Check the book's stat block before relying on a save of 0.
+
 ## Rules text only
 
 Paizo licenses Pathfinder's rules under ORC but keeps its world - deities, places,
