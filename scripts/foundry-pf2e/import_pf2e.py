@@ -41,6 +41,7 @@ import argparse
 import glob
 import html
 import json
+import math
 import os
 import pathlib
 import re
@@ -982,25 +983,20 @@ def usage_text(value) -> str:
 _HAZARD_DEFAULT_AC = 10
 
 
-def _hazard_hp_max(hp: dict) -> float:
-    """`hp.max` as a number, or 0 when it is missing or not a number."""
-    value = hp.get("max")
-    if isinstance(value, bool):
+def _hazard_number(value) -> float:
+    """`value` when it is a finite int or float, otherwise 0."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
         return 0
-    if isinstance(value, (int, float)):
-        return value
-    try:
-        return float(value)
-    except (TypeError, ValueError):
-        return 0
+    return value if math.isfinite(value) else 0
 
 
 def hazard_stats(system_data: dict) -> dict:
     """A hazard's AC, Hit Points, hardness and saves, leaving out Foundry's placeholders.
 
     Foundry's own `hasHealth` is `hp.max > 0`, worked out when the actor loads;
-    the stored flag is often stale, and `hp.value` is not consulted. A `hp.max`
-    that is not a number counts as no Hit Points. A hazard without Hit Points shows no
+    the stored flag is often stale, and `hp.value` does not decide it. A `hp.max`
+    that is not a finite number counts as no Hit Points, so text never reaches
+    the number field. A hazard without Hit Points shows no
     defences, so its AC 10, hardness 0 and saves of 0 are placeholders and are
     left blank. An AC other than 10 is kept even then: a few hazards have an AC
     and no Hit Points. A null save is left out, as Foundry's sheet does. `hp` and
@@ -1010,13 +1006,15 @@ def hazard_stats(system_data: dict) -> dict:
     attrs = system_data.get("attributes") or {}
     saves = system_data.get("saves") or {}
     hp = attrs.get("hp") or {}
-    has_health = _hazard_hp_max(hp) > 0
+    hp_max = _hazard_number(hp.get("max"))
+    has_health = hp_max > 0
     ac = (attrs.get("ac") or {}).get("value")
     if not ac or (not has_health and ac == _HAZARD_DEFAULT_AC):
         ac = None
     stats = {"ac": str(ac) if ac is not None else ""}
     if has_health:
-        stats["hp"] = hp.get("value") or hp.get("max")
+        current = _hazard_number(hp.get("value"))
+        stats["hp"] = current if current > 0 else hp_max
         if attrs.get("hardness") is not None:
             stats["hardness"] = attrs["hardness"]
     stats["hp_details"] = str(hp.get("details") or "").strip() if has_health else ""
