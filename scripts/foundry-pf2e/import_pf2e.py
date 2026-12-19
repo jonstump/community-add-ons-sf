@@ -982,11 +982,25 @@ def usage_text(value) -> str:
 _HAZARD_DEFAULT_AC = 10
 
 
+def _hazard_hp_max(hp: dict) -> float:
+    """`hp.max` as a number, or 0 when it is missing or not a number."""
+    value = hp.get("max")
+    if isinstance(value, bool):
+        return 0
+    if isinstance(value, (int, float)):
+        return value
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return 0
+
+
 def hazard_stats(system_data: dict) -> dict:
     """A hazard's AC, Hit Points, hardness and saves, leaving out Foundry's placeholders.
 
     Foundry's own `hasHealth` is `hp.max > 0`, worked out when the actor loads;
-    the stored flag is often stale. A hazard without Hit Points shows no
+    the stored flag is often stale, and `hp.value` is not consulted. A `hp.max`
+    that is not a number counts as no Hit Points. A hazard without Hit Points shows no
     defences, so its AC 10, hardness 0 and saves of 0 are placeholders and are
     left blank. An AC other than 10 is kept even then: a few hazards have an AC
     and no Hit Points. A null save is left out, as Foundry's sheet does. `hp` and
@@ -996,7 +1010,7 @@ def hazard_stats(system_data: dict) -> dict:
     attrs = system_data.get("attributes") or {}
     saves = system_data.get("saves") or {}
     hp = attrs.get("hp") or {}
-    has_health = (hp.get("max") or hp.get("value") or 0) > 0
+    has_health = _hazard_hp_max(hp) > 0
     ac = (attrs.get("ac") or {}).get("value")
     if not ac or (not has_health and ac == _HAZARD_DEFAULT_AC):
         ac = None
