@@ -57,6 +57,71 @@ resulting modifiers, and warns if one is above +4 at 1st level.
 Ability fields hold **modifiers**, not scores, which is how PF2e character
 sheets are normally filled in.
 
+## Creating and levelling up
+
+A new character opens at level 0 on **Create your character**, a paged window.
+It asks, in order, for:
+
+1. ancestry and heritage (only that ancestry's and versatile heritages);
+2. background;
+3. class and key attribute;
+4. attribute boosts: the ancestry's (or two free boosts and no flaw), the
+   background's, the class's and four free ones;
+5. extra trained skills for Intelligence;
+6. a 1st-level ancestry feat and class feat;
+7. cantrips and 1st-rank spells, for a spellcaster.
+
+Confirming the window picks the entries, so each one's grants run as if you
+had picked it by hand. It also sets the attributes, sets level 1 and
+starting Hit Points. Put the window off, and it opens again next time.
+Characters made before this version keep their level and never see it.
+
+The buttons along the top are the table actions:
+
+- **Rest** (Hit Points by Constitution × level, spell slots and Focus Points
+  back, doomed down by 1);
+- **Refocus**;
+- **Hero Point** up and down;
+- **Treat wounds**;
+- **Recover from dying** (it asks first);
+- **Level up**.
+
+Level up asks for Hit Points, with the class's average offered, then only
+what the new level brings by the class's progression: four boosts, a skill
+increase, class, skill, general and ancestry feats, and spells up to the new
+highest rank. It also grants that level's class features. A boost to an
+attribute already at +4 ticks its *partial boost* box, and the second such
+boost raises it.
+
+The creator, level-up and actions need Grimoire 1.12.0 or later.
+
+## Rules checker
+
+The sheet warns, without blocking, when the character breaks a rule the packs
+give it enough data to check:
+
+- **Attribute boosts**: at 1st to 4th level, the six modifiers must add up to
+  what the ancestry, background, class and free boosts give (Attribute Total
+  against Boosts Expected); an ancestry-boosted attribute must be at least +1,
+  a flawed one at most +3 at 1st level, and the key attribute at least +1.
+  *Ancestry Boosts* switches to the two-free-boosts option, and the *partial
+  boost* boxes track a boost spent on an attribute already at +4.
+- **Feats**: a feat above your level, an unmet attribute, skill-rank or feat
+  prerequisite, or more class, ancestry, skill or general feats than the
+  class's progression allows. Freeform feats are not checked.
+- **Spells**: a spell above your highest rank, a spell off your tradition's
+  list (focus spells excepted), or a tradition that is not your class's.
+- **Proficiencies**: armor or an equipped weapon your class is untrained in, a
+  skill your class or background trains that is missing, and master or
+  legendary skills before 7th or 15th level.
+- **Bulk and investment**: encumbered past `5 + Strength`, an error past
+  `10 + Strength`, and more than 10 invested items. *Gear* holds catalog items,
+  whose Bulk counts with their quantity.
+- **Key attribute**: one the class does not offer.
+
+The checks that read pack data need a pack built with it; with an older pack
+they stay quiet. The formulas are written by `scripts/build_pf2e_sf2e_checker.py`.
+
 ## Licence
 
 Pathfinder Second Edition's rules are available under the **ORC License**.

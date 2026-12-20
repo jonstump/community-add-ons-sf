@@ -28,6 +28,7 @@ for completion and inline errors.
 - [Defaults, conditions and validators](#defaults-conditions-and-validators)
 - [Content types](#content-types)
 - [What a pick does: `on_pick`](#what-a-pick-does-on_pick)
+- [Prompts and actions](#prompts-and-actions)
 - [Simple layout](#simple-layout)
 - [Custom HTML layout](#custom-html-layout)
 - [Stylesheet](#stylesheet)
@@ -502,6 +503,7 @@ character; every other key names a **property of the picked entry**.
 | `{ "grant": "t", "ref": "p", "name": "q" }` | `content_list` | Adds the entry whose id is in `p`; if the catalog has no such entry, adds `q` as a freeform entry. Either key may be given alone |
 | `{ "grant": "t", "from": "p", "names": "q", "carry": { … } }` | `content_list` | Adds several entries: `p` lists ids (a list, or comma-separated text), `q` the names to fall back to in the same order. `carry` copies properties of the pick onto the freeform entries it adds: `{ "species": "name" }` sets each trait's `species` to the picked species' `name` |
 | `{ "choose": "t", "from": "p", "count": n, "label": "…" }` | `multiselect` | Asks the player to choose `count` values (1-20, or a property holding the number) from list property `p`. They can always put it off |
+| `{ "prompt": "name" }` | - | Opens one of the sheet's [prompts](#prompts-and-actions), which reads the picked entry as `row` |
 
 Everything a pick adds is remembered, so changing the pick takes it back off -
 but only what it added, never something the player gave themselves. A rule may
@@ -509,6 +511,100 @@ not target its own field. Up to 20 rules per field.
 
 Grimoire refuses to install a sheet whose rule reads a property its content type
 does not declare, so a typo is caught at install rather than at the table.
+
+## Prompts and actions
+
+Grimoire 1.12.0 and later run three more kinds of sheet behaviour, all of them
+plain data like `on_pick`: **prompts** (windows that ask a few questions and
+write the answers), a **start prompt** (the prompt a new character opens on),
+and **actions** (buttons that make several writes at once). A field's
+**`on_change`** takes the same writes, and follows a change the player makes to
+that field by hand. A sheet that uses any of them should set
+`grimoire_min_version` to `1.12.0`; older Grimoire refuses it at install.
+
+```json
+"start_prompt": { "prompt": "create", "when": "level == 0" },
+"prompts": {
+  "level_up": {
+    "label": "Level up",
+    "steps": [
+      { "key": "hp", "type": "number", "label": "Hit points gained",
+        "default": "ref(klass, 'hp_per_level') + constitution",
+        "average": "ref(klass, 'hp_per_level') + constitution", "min": 1 },
+      { "key": "feat", "type": "entry", "content_type": "feat",
+        "filter": "entry.level <= level + 1" }
+    ],
+    "apply": [
+      { "set": "level", "to": "level + 1" },
+      { "set": "hp_current", "to": "hp_current + answer.hp" },
+      { "pick": "feats", "entry": "answer.feat" }
+    ]
+  }
+},
+"actions": [
+  { "name": "rest", "label": "Rest", "steps": [
+    { "set": "hp_current", "to": "hp_max" },
+    { "each": "spells", "set": { "prepared": "false" } }
+  ] },
+  { "name": "level_up", "label": "Level up", "steps": [ { "prompt": "level_up" } ] }
+]
+```
+
+### Steps
+
+A prompt's `steps` are its questions, at most 20, each with a `key` and a
+`type`. Its formulas read the sheet, the answers so far as `answer.<key>`, and
+the entry whose pick opened the prompt as `row`. A step's `visible_if` hides it
+until an earlier answer calls for it, and its `label_formula`, when it works out
+to some text, replaces its `label`.
+
+| `type` | Asks for | Answer |
+| --- | --- | --- |
+| `choose` | `count` values (1-20, or a formula; 0 hides it) from `options`, or from the `target` multiselect's own options, leaving out what `target` already has | a list of values |
+| `distribute` | points spread over `options` in one of the `patterns`, each a comma-separated list of amounts: `["1,1,1,1"]` is four different options one point each | `{option: amount}` |
+| `entry` | one catalog entry of `content_type`, narrowed by `filters` (fixed values) and a `filter` formula reading the candidate as `entry` | the entry's properties plus `_ref` |
+| `entries` | `count` catalog entries, chosen as `entry` chooses one | a list of entries |
+| `number` | a number, starting from `default`, with a button for `average`, held to `min` and `max` | a number |
+| `select` | one of `options` | the value |
+
+`options` is a list written out (text, numbers or `{ "value", "label" }`), or a
+formula giving a list or comma-separated text, so `concat()` can build options
+from earlier answers. At most 100 options are written out.
+
+A `paged` prompt shows its steps a page at a time. A step's `page` names its
+page, and `pages` describes them: `{ "boosts": { "label": "Ability boosts",
+"later": "boosts_later" } }`. A page the player skips keeps its `later` prompt
+among the choices still to make.
+
+### Writes
+
+A prompt's `apply`, an action's `steps` (at most 50) and a field's `on_change`
+are lists of writes, each with exactly one verb:
+
+| Write | What it does |
+| --- | --- |
+| `{ "set": "f", "to": formula }` | Writes one `text`, `number`, `textarea`, `checkbox` or `select` field |
+| `{ "each": "list", "where": formula, "set": { "col": formula } }` | Writes columns (or per-entry fields) of the rows `where` picks, reading each as `row` |
+| `{ "append": "list", "values": { "col": formula } }` | Adds a row to a `list` |
+| `{ "prompt": "name" }` | Opens a prompt once the writes are made (not from `on_skip`) |
+| `{ "add": "multiselect", "values": formula }` | Prompts only. Adds the values listed, skipping ones it has |
+| `{ "pick": "field", "entry": formula, "values": { … } }` | Prompts only. Picks an `entry` answer (or each of an `entries` answer) into a `content_ref` or `content_list`, and follows its `on_pick` as a pick by hand |
+| `{ "unpick": "content_list", "entry": formula }` | Prompts only. Takes that entry's row out |
+| `{ "grant": "f", "from": formula, "names": formula, "carry": { … }, "source": "field" }` | Prompts only. An `on_pick` grant whose properties are formulas, such as a level's class features. `source` names the `content_ref` it is recorded under, so a new pick there takes it back |
+
+Every formula reads the sheet as it stood when the prompt opened or the button
+was pressed, plus the answers. So a `grant` may not read a field the same prompt
+picks: read the answer the pick comes from instead. Writes (`set`, `each`,
+`append`, `add`) run first, then picks and unpicks in order, then grants. A
+prompt's `on_skip` lists the writes to make when it is put aside instead.
+
+An action has a `name`, a `label` (under 80 characters), its `steps`, and
+optionally a `confirm` question asked first. Draw it with `<g-action
+name="rest">`, or open a prompt directly with `<g-action prompt="level_up">`.
+Grimoire refuses a `<g-action>` naming an action or prompt the sheet lacks.
+
+`start_prompt` opens its prompt by itself while `when` holds. If the player
+puts it off, it opens again next time.
 
 ## Simple layout
 
@@ -724,6 +820,8 @@ server.
 | `list` columns / rows | 20 / 500 |
 | `on_pick` rules per field | 20 |
 | `choose` count | 1-20 |
+| Prompts / steps per prompt | 30 / 20 |
+| Actions / writes per action | 30 / 50 |
 | Layout HTML | 1 MiB, 32000 elements, 64 deep |
 | Stylesheet | 128 KiB |
 | Whole sheet document | 2 MiB |

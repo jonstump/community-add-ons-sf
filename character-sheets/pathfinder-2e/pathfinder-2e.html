@@ -60,6 +60,16 @@
     </div>
   </header>
 
+  <div class="actions">
+    <g-action name="rest" label="Rest"></g-action>
+    <g-action name="refocus" label="Refocus"></g-action>
+    <g-action name="hero_point_gain" label="+ Hero Point"></g-action>
+    <g-action name="hero_point_spend" label="- Hero Point"></g-action>
+    <g-action name="treat_wounds" label="Treat wounds"></g-action>
+    <g-action name="recover" label="Recover from dying"></g-action>
+    <g-action name="level_up" label="Level up"></g-action>
+  </div>
+
   <section class="attributes">
     <section class="attr">
       <h3 class="attr-name">Strength</h3>
@@ -91,6 +101,13 @@
       <span class="attr-value"><g-value name="charisma_display" /></span>
       <g-field name="charisma" label="" variant="compact" />
     </section>
+  </section>
+
+  <section class="box">
+    <h3 class="box-heading">Boosts</h3>
+    <div class="cell"><span class="tiny">Ancestry Boosts</span><g-field name="ancestry_boost_mode" label="" /></div>
+    <div class="cell"><span class="tiny">Attribute Total / Boosts Expected</span><g-value name="ability_total" /> / <g-value name="ability_total_expected" /></div>
+    <div class="cell"><span class="tiny">Partial boosts</span><g-field name="strength_partial" label="Str" /> <g-field name="dexterity_partial" label="Dex" /> <g-field name="constitution_partial" label="Con" /> <g-field name="intelligence_partial" label="Int" /> <g-field name="wisdom_partial" label="Wis" /> <g-field name="charisma_partial" label="Cha" /></div>
   </section>
 
   <div class="page-one">
@@ -236,6 +253,7 @@
         <span class="tiny">Caster Level</span><span class="tiny">Cantrips</span>
         <g-field name="caster_level" label="" variant="compact" /><g-field name="cantrips_total" label="" variant="compact" />
       </div>
+      <p class="hint">Highest spell rank: <g-value name="max_spell_rank" /></p>
     </div>
   </section>
 
@@ -271,6 +289,10 @@
       <section class="box">
         <h3 class="box-heading">Equipment</h3>
         <g-field name="equipment" label="" />
+
+        <h3 class="box-heading">Gear</h3>
+        <g-field name="gear" label="" />
+        <p class="hint">Bulk maximum: <g-value name="bulk_max" /></p>
         <div class="trio">
           <span class="tiny">Bulk</span><span class="tiny">Limit</span><span class="tiny">Invested</span>
           <span class="big small"><g-value name="bulk_carried" /></span>

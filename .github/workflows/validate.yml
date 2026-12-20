@@ -92,3 +92,15 @@ jobs:
           GRIMOIRE_PATH: ${{ github.workspace }}/grimoire
           REQUIRE_GRIMOIRE: "true"
         run: python -m pytest scripts/tests/test_hephaistos_importer.py -q -p no:cacheprovider
+
+      # The pathfinder-2e and starfinder-2e sheets installed through Grimoire's
+      # own validator, with their layouts inlined, so a prompt, action or
+      # formula Grimoire would refuse fails here rather than at install, and
+      # every rules-checker validator, creator and level-up formula run against
+      # legal and breaking fixtures.
+      - name: Test the PF2E and SF2E sheets against Grimoire's engine
+        working-directory: community-add-ons
+        env:
+          GRIMOIRE_PATH: ${{ github.workspace }}/grimoire
+          REQUIRE_GRIMOIRE: "true"
+        run: python -m pytest scripts/tests/test_pf2e_sf2e_sheets.py scripts/tests/test_pf2e_sf2e_checker.py scripts/tests/test_pf2e_sf2e_creator.py -q -p no:cacheprovider

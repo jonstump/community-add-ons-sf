@@ -167,6 +167,12 @@
                     "choose"
                   ],
                   "description": "Ask the player to choose 'count' values from the entry's 'from' list, into a multiselect."
+                },
+                {
+                  "required": [
+                    "prompt"
+                  ],
+                  "description": "Open one of the sheet's prompts, reading the picked entry as 'row'."
                 }
               ],
               "properties": {
@@ -218,6 +224,10 @@
                     "type": "string"
                   },
                   "description": "Values copied from the picked entry onto each granted freeform entry, as {target field: picked property} - the species' name as each trait's source."
+                },
+                "prompt": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
                 }
               }
             }
@@ -325,6 +335,105 @@
                 }
               ]
             }
+          },
+          "on_change": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "description": "One write. Exactly one of: 'set' (a field, with 'to'), 'each' (a list or content_list's rows, with 'set' and optional 'where'), 'append' (a list, with 'values'), 'prompt' (open a prompt). A prompt's 'apply' may also use 'add' (a multiselect, with 'values'), 'pick' (a content field, with 'entry' and optional 'values'), 'unpick' (a content_list, with 'entry') and 'grant' (with 'from', 'names', 'carry', 'source'). Formulas read the sheet as it stood when the prompt opened or the button was pressed; in 'each' the row is 'row', in a prompt the answers are 'answer.<key>'.",
+              "additionalProperties": false,
+              "properties": {
+                "set": {
+                  "description": "A field name (alone, with 'to'), or inside 'each' an object of column formulas.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "minProperties": 1,
+                      "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "each": {
+                  "type": "string"
+                },
+                "where": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "append": {
+                  "type": "string"
+                },
+                "values": {
+                  "description": "'append' and 'pick': an object of column formulas. 'add': a formula listing values.",
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "object",
+                      "minProperties": 1,
+                      "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                },
+                "prompt": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                "add": {
+                  "type": "string"
+                },
+                "pick": {
+                  "type": "string"
+                },
+                "unpick": {
+                  "type": "string"
+                },
+                "entry": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "grant": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "names": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "carry": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "source": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Writes, and prompts, that follow a change the player makes to this field by hand. They read the sheet with the new value. Needs Grimoire 1.12.0 or later."
           }
         }
       }
@@ -431,6 +540,543 @@
           },
           "field": {
             "type": "string"
+          }
+        }
+      }
+    },
+    "start_prompt": {
+      "type": "object",
+      "required": [
+        "prompt",
+        "when"
+      ],
+      "additionalProperties": false,
+      "description": "The prompt the sheet opens by itself while 'when' holds - a new character's creation. Put off, it opens again next time. Needs Grimoire 1.12.0 or later.",
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "when": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "prompts": {
+      "type": "object",
+      "maxProperties": 30,
+      "propertyNames": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "description": "Windows that ask the player a few questions and write the answers: a level gained, a character created. Opened by 'start_prompt', an on_pick or on_change rule, an action step, or a <g-action prompt=\"...\">. Needs Grimoire 1.12.0 or later.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "label",
+          "steps",
+          "apply"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "paged": {
+            "type": "boolean",
+            "description": "Show the steps a page at a time."
+          },
+          "pages": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "later": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                  "description": "Another prompt, kept among the choices still to make when the player skips this page."
+                }
+              }
+            }
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "type"
+              ],
+              "additionalProperties": false,
+              "description": "One question. 'choose': 'count' values from 'options' or the 'target' multiselect's. 'distribute': points over 'options' in one of 'patterns' (\"1,1\"); the answer is {option: amount}. 'entry' / 'entries': catalog entries of 'content_type', narrowed by 'filters' and a 'filter' formula reading the candidate as 'entry'; the answer is the entry's properties plus '_ref'. 'number': a number from 'default', with a button for 'average'. 'select': one of 'options'.",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                "type": {
+                  "enum": [
+                    "choose",
+                    "distribute",
+                    "entry",
+                    "entries",
+                    "number",
+                    "select"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "label_formula": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "visible_if": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "page": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                "target": {
+                  "type": "string"
+                },
+                "options": {
+                  "description": "A list written out (text, numbers or {value, label}), or a formula giving a list or comma-separated text.",
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 100,
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": [
+                              "string",
+                              "integer"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "value"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "value": {
+                                "type": [
+                                  "string",
+                                  "integer"
+                                ]
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "count": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  ]
+                },
+                "patterns": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 10,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^\\d{1,2}(,\\d{1,2}){0,9}$"
+                  }
+                },
+                "content_type": {
+                  "type": "string"
+                },
+                "filters": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "integer"
+                    ]
+                  }
+                },
+                "filter": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "default": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "average": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "apply": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "description": "One write. Exactly one of: 'set' (a field, with 'to'), 'each' (a list or content_list's rows, with 'set' and optional 'where'), 'append' (a list, with 'values'), 'prompt' (open a prompt). A prompt's 'apply' may also use 'add' (a multiselect, with 'values'), 'pick' (a content field, with 'entry' and optional 'values'), 'unpick' (a content_list, with 'entry') and 'grant' (with 'from', 'names', 'carry', 'source'). Formulas read the sheet as it stood when the prompt opened or the button was pressed; in 'each' the row is 'row', in a prompt the answers are 'answer.<key>'.",
+              "additionalProperties": false,
+              "properties": {
+                "set": {
+                  "description": "A field name (alone, with 'to'), or inside 'each' an object of column formulas.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "minProperties": 1,
+                      "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "each": {
+                  "type": "string"
+                },
+                "where": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "append": {
+                  "type": "string"
+                },
+                "values": {
+                  "description": "'append' and 'pick': an object of column formulas. 'add': a formula listing values.",
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "object",
+                      "minProperties": 1,
+                      "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                },
+                "prompt": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                "add": {
+                  "type": "string"
+                },
+                "pick": {
+                  "type": "string"
+                },
+                "unpick": {
+                  "type": "string"
+                },
+                "entry": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "grant": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "names": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "carry": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "source": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "on_skip": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "description": "One write. Exactly one of: 'set' (a field, with 'to'), 'each' (a list or content_list's rows, with 'set' and optional 'where'), 'append' (a list, with 'values'), 'prompt' (open a prompt). A prompt's 'apply' may also use 'add' (a multiselect, with 'values'), 'pick' (a content field, with 'entry' and optional 'values'), 'unpick' (a content_list, with 'entry') and 'grant' (with 'from', 'names', 'carry', 'source'). Formulas read the sheet as it stood when the prompt opened or the button was pressed; in 'each' the row is 'row', in a prompt the answers are 'answer.<key>'.",
+              "additionalProperties": false,
+              "properties": {
+                "set": {
+                  "description": "A field name (alone, with 'to'), or inside 'each' an object of column formulas.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "minProperties": 1,
+                      "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "each": {
+                  "type": "string"
+                },
+                "where": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "append": {
+                  "type": "string"
+                },
+                "values": {
+                  "description": "'append' and 'pick': an object of column formulas. 'add': a formula listing values.",
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "object",
+                      "minProperties": 1,
+                      "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                },
+                "prompt": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                "add": {
+                  "type": "string"
+                },
+                "pick": {
+                  "type": "string"
+                },
+                "unpick": {
+                  "type": "string"
+                },
+                "entry": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "grant": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "names": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "carry": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "source": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Writes made instead when the prompt is put aside. May not open a prompt."
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "maxItems": 30,
+      "description": "Buttons that change several values at once - a rest. Drawn with <g-action name=\"...\">. Needs Grimoire 1.12.0 or later.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "steps"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "confirm": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Asked before the steps run."
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "description": "One write. Exactly one of: 'set' (a field, with 'to'), 'each' (a list or content_list's rows, with 'set' and optional 'where'), 'append' (a list, with 'values'), 'prompt' (open a prompt). A prompt's 'apply' may also use 'add' (a multiselect, with 'values'), 'pick' (a content field, with 'entry' and optional 'values'), 'unpick' (a content_list, with 'entry') and 'grant' (with 'from', 'names', 'carry', 'source'). Formulas read the sheet as it stood when the prompt opened or the button was pressed; in 'each' the row is 'row', in a prompt the answers are 'answer.<key>'.",
+              "additionalProperties": false,
+              "properties": {
+                "set": {
+                  "description": "A field name (alone, with 'to'), or inside 'each' an object of column formulas.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "minProperties": 1,
+                      "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "each": {
+                  "type": "string"
+                },
+                "where": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "append": {
+                  "type": "string"
+                },
+                "values": {
+                  "description": "'append' and 'pick': an object of column formulas. 'add': a formula listing values.",
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "object",
+                      "minProperties": 1,
+                      "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  ]
+                },
+                "prompt": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                },
+                "add": {
+                  "type": "string"
+                },
+                "pick": {
+                  "type": "string"
+                },
+                "unpick": {
+                  "type": "string"
+                },
+                "entry": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "grant": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "names": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "carry": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "source": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       }
