@@ -78,3 +78,8 @@ def evaluate(source: str, context: dict):
     from backend.services.characters.expressions import evaluate as _evaluate
 
     return _evaluate(source, context)
+
+
+def run_validators(sheet: dict, data: dict, entries: dict | None = None) -> list[dict]:
+    """Every validator that fires, with its message and severity."""
+    return svc.run_validators(sheet, data, entries)
