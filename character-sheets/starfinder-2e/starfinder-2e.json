@@ -2,7 +2,7 @@
   "$schema": "../../schema/character-sheet.schema.json",
   "id": "starfinder-2e",
   "name": "Starfinder 2e",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "system": "Starfinder 2e",
   "description": "A character sheet for Starfinder 2e: proficiency ranks that add your level once trained, three saves, ranged strikes with ammunition, bulk-based encumbrance, credits, and rank-based spellcasting. Picking an ancestry, background or class fills in what it gives; every value can still be set by hand.",
   "author": "jonstump",
@@ -10,6 +10,7 @@
   "license": "ORC",
   "license_url": "https://paizo.com/orclicense",
   "attribution": "This product is based on the Starfinder Second Edition rules, published by Paizo Inc. under the ORC License. Starfinder is a trademark of Paizo Inc. See https://paizo.com/orclicense.",
+  "grimoire_min_version": "1.12.0",
   "content_types": {
     "ancestry": {
       "label": "Ancestry",
@@ -1045,9 +1046,9 @@
     "level": {
       "type": "number",
       "label": "Level",
-      "min": 1,
+      "min": 0,
       "max": 20,
-      "default": 1
+      "default": 0
     },
     "xp": {
       "type": "number",
@@ -2447,6 +2448,669 @@
     {
       "rule": "ref(klass, 'name') == '' or len(ref(klass, 'key_options')) == 0 or key_ability == '' or contains(ref(klass, 'key_options'), key_ability)",
       "message": "Your key attribute is not one your class allows."
+    }
+  ],
+  "start_prompt": {
+    "prompt": "create",
+    "when": "level == 0"
+  },
+  "prompts": {
+    "create": {
+      "label": "Create your character",
+      "paged": true,
+      "pages": {
+        "ancestry": {
+          "label": "Ancestry and heritage"
+        },
+        "background": {
+          "label": "Background"
+        },
+        "klass": {
+          "label": "Class"
+        },
+        "boosts": {
+          "label": "Attribute boosts"
+        },
+        "skills": {
+          "label": "Skills"
+        },
+        "feats": {
+          "label": "Feats"
+        },
+        "spells": {
+          "label": "Spells"
+        }
+      },
+      "steps": [
+        {
+          "key": "ancestry",
+          "type": "entry",
+          "page": "ancestry",
+          "label": "Ancestry",
+          "content_type": "ancestry"
+        },
+        {
+          "key": "heritage",
+          "type": "entry",
+          "page": "ancestry",
+          "label": "Heritage",
+          "content_type": "heritage",
+          "filter": "entry.ancestry == answer.ancestry.name or entry.ancestry == 'Versatile'"
+        },
+        {
+          "key": "background",
+          "type": "entry",
+          "page": "background",
+          "label": "Background",
+          "content_type": "background"
+        },
+        {
+          "key": "klass",
+          "type": "entry",
+          "page": "klass",
+          "label": "Class",
+          "content_type": "class"
+        },
+        {
+          "key": "key",
+          "type": "select",
+          "page": "klass",
+          "label": "Key attribute",
+          "options": "len(answer.klass.key_options) > 0 ? answer.klass.key_options : 'strength,dexterity,constitution,intelligence,wisdom,charisma'"
+        },
+        {
+          "key": "ancestry_mode",
+          "type": "select",
+          "page": "boosts",
+          "label": "Ancestry boosts",
+          "options": [
+            {
+              "value": "standard",
+              "label": "The ancestry's boosts and flaw"
+            },
+            {
+              "value": "free",
+              "label": "Two free boosts, no flaw"
+            }
+          ]
+        },
+        {
+          "key": "ancestry_free",
+          "type": "distribute",
+          "page": "boosts",
+          "label": "Ancestry free boost",
+          "visible_if": "answer.ancestry_mode != 'free' and answer.ancestry.free_boosts == 1",
+          "options": "concat(contains(answer.ancestry.boost_list, 'strength') ? '' : ',strength', contains(answer.ancestry.boost_list, 'dexterity') ? '' : ',dexterity', contains(answer.ancestry.boost_list, 'constitution') ? '' : ',constitution', contains(answer.ancestry.boost_list, 'intelligence') ? '' : ',intelligence', contains(answer.ancestry.boost_list, 'wisdom') ? '' : ',wisdom', contains(answer.ancestry.boost_list, 'charisma') ? '' : ',charisma')",
+          "patterns": [
+            "1"
+          ]
+        },
+        {
+          "key": "ancestry_free_two",
+          "type": "distribute",
+          "page": "boosts",
+          "label": "Ancestry free boosts",
+          "visible_if": "answer.ancestry_mode == 'free' or answer.ancestry.free_boosts == 2",
+          "options": "answer.ancestry_mode == 'free' ? 'strength,dexterity,constitution,intelligence,wisdom,charisma' : concat(contains(answer.ancestry.boost_list, 'strength') ? '' : ',strength', contains(answer.ancestry.boost_list, 'dexterity') ? '' : ',dexterity', contains(answer.ancestry.boost_list, 'constitution') ? '' : ',constitution', contains(answer.ancestry.boost_list, 'intelligence') ? '' : ',intelligence', contains(answer.ancestry.boost_list, 'wisdom') ? '' : ',wisdom', contains(answer.ancestry.boost_list, 'charisma') ? '' : ',charisma')",
+          "patterns": [
+            "1,1"
+          ]
+        },
+        {
+          "key": "background_choice",
+          "type": "select",
+          "page": "boosts",
+          "label": "Background boost",
+          "options": "len(answer.background.boost_choices) > 0 ? answer.background.boost_choices : 'strength,dexterity,constitution,intelligence,wisdom,charisma'"
+        },
+        {
+          "key": "background_free",
+          "type": "distribute",
+          "page": "boosts",
+          "label": "Background free boost",
+          "visible_if": "answer.background.free_boosts != 0",
+          "options": "concat(contains(answer.background_choice, 'strength') ? '' : ',strength', contains(answer.background_choice, 'dexterity') ? '' : ',dexterity', contains(answer.background_choice, 'constitution') ? '' : ',constitution', contains(answer.background_choice, 'intelligence') ? '' : ',intelligence', contains(answer.background_choice, 'wisdom') ? '' : ',wisdom', contains(answer.background_choice, 'charisma') ? '' : ',charisma')",
+          "patterns": [
+            "1"
+          ]
+        },
+        {
+          "key": "free",
+          "type": "distribute",
+          "page": "boosts",
+          "label": "Four free boosts",
+          "options": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ],
+          "patterns": [
+            "1,1,1,1"
+          ]
+        },
+        {
+          "key": "skills",
+          "type": "choose",
+          "page": "skills",
+          "label": "Trained skills from Intelligence",
+          "target": "skills_trained",
+          "count": "max(0, (answer.ancestry_mode == 'free' ? 0 : (contains(answer.ancestry.boost_list, 'intelligence') ? 1 : 0) - (contains(answer.ancestry.flaw_list, 'intelligence') ? 1 : 0)) + answer.ancestry_free.intelligence + answer.ancestry_free_two.intelligence + (answer.background_choice == 'intelligence' ? 1 : 0) + answer.background_free.intelligence + (answer.key == 'intelligence' ? 1 : 0) + answer.free.intelligence)"
+        },
+        {
+          "key": "ancestry_feat",
+          "type": "entry",
+          "page": "feats",
+          "label": "Ancestry feat",
+          "content_type": "feat",
+          "filters": {
+            "category": "Ancestry",
+            "level": 1
+          },
+          "filter": "contains(entry.traits, answer.ancestry.name) or (answer.heritage.name != '' and contains(entry.traits, answer.heritage.name))"
+        },
+        {
+          "key": "class_feat",
+          "type": "entry",
+          "page": "feats",
+          "label": "Class feat",
+          "content_type": "feat",
+          "filters": {
+            "category": "Class",
+            "level": 1
+          },
+          "filter": "contains(entry.traits, answer.klass.name)",
+          "visible_if": "len(answer.klass.progression) == 0 or at(answer.klass.progression, 0, 'class_feat')"
+        },
+        {
+          "key": "tradition",
+          "type": "select",
+          "page": "spells",
+          "label": "Spell tradition",
+          "options": [
+            "Arcane",
+            "Divine",
+            "Occult",
+            "Primal"
+          ],
+          "visible_if": "(answer.klass.caster == '' ? answer.klass.spellcaster : answer.klass.caster != 'none') and answer.klass.tradition == ''"
+        },
+        {
+          "key": "cantrips",
+          "type": "entries",
+          "page": "spells",
+          "label": "Cantrips",
+          "content_type": "spell",
+          "count": 5,
+          "visible_if": "(answer.klass.caster == '' ? answer.klass.spellcaster : answer.klass.caster != 'none')",
+          "filter": "(entry.kind == 'cantrip' or (entry.kind == '' and entry.rank == 0)) and (len(entry.tradition_list) > 0 ? contains(entry.tradition_list, (answer.klass.tradition != '' ? answer.klass.tradition : answer.tradition)) : contains(entry.traditions, (answer.klass.tradition != '' ? answer.klass.tradition : answer.tradition)))"
+        },
+        {
+          "key": "spells",
+          "type": "entries",
+          "page": "spells",
+          "label": "1st-rank spells",
+          "content_type": "spell",
+          "count": 2,
+          "visible_if": "(answer.klass.caster == '' ? answer.klass.spellcaster : answer.klass.caster != 'none')",
+          "filter": "(entry.kind == 'spell' or entry.kind == '') and entry.rank == 1 and (len(entry.tradition_list) > 0 ? contains(entry.tradition_list, (answer.klass.tradition != '' ? answer.klass.tradition : answer.tradition)) : contains(entry.traditions, (answer.klass.tradition != '' ? answer.klass.tradition : answer.tradition)))"
+        }
+      ],
+      "apply": [
+        {
+          "set": "ancestry_boost_mode",
+          "to": "answer.ancestry_mode"
+        },
+        {
+          "set": "strength",
+          "to": "(answer.ancestry_mode == 'free' ? 0 : (contains(answer.ancestry.boost_list, 'strength') ? 1 : 0) - (contains(answer.ancestry.flaw_list, 'strength') ? 1 : 0)) + answer.ancestry_free.strength + answer.ancestry_free_two.strength + (answer.background_choice == 'strength' ? 1 : 0) + answer.background_free.strength + (answer.key == 'strength' ? 1 : 0) + answer.free.strength"
+        },
+        {
+          "set": "dexterity",
+          "to": "(answer.ancestry_mode == 'free' ? 0 : (contains(answer.ancestry.boost_list, 'dexterity') ? 1 : 0) - (contains(answer.ancestry.flaw_list, 'dexterity') ? 1 : 0)) + answer.ancestry_free.dexterity + answer.ancestry_free_two.dexterity + (answer.background_choice == 'dexterity' ? 1 : 0) + answer.background_free.dexterity + (answer.key == 'dexterity' ? 1 : 0) + answer.free.dexterity"
+        },
+        {
+          "set": "constitution",
+          "to": "(answer.ancestry_mode == 'free' ? 0 : (contains(answer.ancestry.boost_list, 'constitution') ? 1 : 0) - (contains(answer.ancestry.flaw_list, 'constitution') ? 1 : 0)) + answer.ancestry_free.constitution + answer.ancestry_free_two.constitution + (answer.background_choice == 'constitution' ? 1 : 0) + answer.background_free.constitution + (answer.key == 'constitution' ? 1 : 0) + answer.free.constitution"
+        },
+        {
+          "set": "intelligence",
+          "to": "(answer.ancestry_mode == 'free' ? 0 : (contains(answer.ancestry.boost_list, 'intelligence') ? 1 : 0) - (contains(answer.ancestry.flaw_list, 'intelligence') ? 1 : 0)) + answer.ancestry_free.intelligence + answer.ancestry_free_two.intelligence + (answer.background_choice == 'intelligence' ? 1 : 0) + answer.background_free.intelligence + (answer.key == 'intelligence' ? 1 : 0) + answer.free.intelligence"
+        },
+        {
+          "set": "wisdom",
+          "to": "(answer.ancestry_mode == 'free' ? 0 : (contains(answer.ancestry.boost_list, 'wisdom') ? 1 : 0) - (contains(answer.ancestry.flaw_list, 'wisdom') ? 1 : 0)) + answer.ancestry_free.wisdom + answer.ancestry_free_two.wisdom + (answer.background_choice == 'wisdom' ? 1 : 0) + answer.background_free.wisdom + (answer.key == 'wisdom' ? 1 : 0) + answer.free.wisdom"
+        },
+        {
+          "set": "charisma",
+          "to": "(answer.ancestry_mode == 'free' ? 0 : (contains(answer.ancestry.boost_list, 'charisma') ? 1 : 0) - (contains(answer.ancestry.flaw_list, 'charisma') ? 1 : 0)) + answer.ancestry_free.charisma + answer.ancestry_free_two.charisma + (answer.background_choice == 'charisma' ? 1 : 0) + answer.background_free.charisma + (answer.key == 'charisma' ? 1 : 0) + answer.free.charisma"
+        },
+        {
+          "set": "key_ability",
+          "to": "answer.key"
+        },
+        {
+          "set": "spell_tradition",
+          "to": "(answer.klass.caster == '' ? answer.klass.spellcaster : answer.klass.caster != 'none') ? (answer.klass.tradition != '' ? answer.klass.tradition : answer.tradition) : spell_tradition"
+        },
+        {
+          "set": "hp_current",
+          "to": "answer.ancestry.hp + answer.klass.hp_per_level + ((answer.ancestry_mode == 'free' ? 0 : (contains(answer.ancestry.boost_list, 'constitution') ? 1 : 0) - (contains(answer.ancestry.flaw_list, 'constitution') ? 1 : 0)) + answer.ancestry_free.constitution + answer.ancestry_free_two.constitution + (answer.background_choice == 'constitution' ? 1 : 0) + answer.background_free.constitution + (answer.key == 'constitution' ? 1 : 0) + answer.free.constitution)"
+        },
+        {
+          "set": "level",
+          "to": "1"
+        },
+        {
+          "add": "skills_trained",
+          "values": "answer.skills"
+        },
+        {
+          "pick": "ancestry",
+          "entry": "answer.ancestry"
+        },
+        {
+          "pick": "heritage",
+          "entry": "answer.heritage"
+        },
+        {
+          "pick": "background",
+          "entry": "answer.background"
+        },
+        {
+          "pick": "klass",
+          "entry": "answer.klass"
+        },
+        {
+          "pick": "feats",
+          "entry": "answer.ancestry_feat"
+        },
+        {
+          "pick": "feats",
+          "entry": "answer.class_feat"
+        },
+        {
+          "pick": "spells",
+          "entry": "answer.cantrips"
+        },
+        {
+          "pick": "spells",
+          "entry": "answer.spells"
+        }
+      ]
+    },
+    "level_up": {
+      "label": "Level up",
+      "paged": true,
+      "pages": {
+        "hp": {
+          "label": "Hit points"
+        },
+        "boosts": {
+          "label": "Attribute boosts"
+        },
+        "skills": {
+          "label": "Skill increase"
+        },
+        "feats": {
+          "label": "Feats"
+        },
+        "spells": {
+          "label": "Spells"
+        }
+      },
+      "steps": [
+        {
+          "key": "hp",
+          "type": "number",
+          "page": "hp",
+          "label": "Hit points gained",
+          "default": "ref(klass, 'hp_per_level') + constitution",
+          "average": "ref(klass, 'hp_per_level') + constitution",
+          "min": 1
+        },
+        {
+          "key": "boosts",
+          "type": "distribute",
+          "page": "boosts",
+          "label": "Four attribute boosts",
+          "visible_if": "len(ref(klass, 'progression')) > 0 ? at(ref(klass, 'progression'), level, 'ability_boosts') : (level == 4 or level == 9 or level == 14 or level == 19)",
+          "options": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ],
+          "patterns": [
+            "1,1,1,1"
+          ]
+        },
+        {
+          "key": "skill_increase",
+          "type": "select",
+          "page": "skills",
+          "label": "Skill increase",
+          "visible_if": "len(ref(klass, 'progression')) > 0 and at(ref(klass, 'progression'), level, 'skill_increase')",
+          "options": [
+            "Acrobatics",
+            "Arcana",
+            "Athletics",
+            "Computers",
+            "Crafting",
+            "Deception",
+            "Diplomacy",
+            "Intimidation",
+            "Medicine",
+            "Nature",
+            "Occultism",
+            "Performance",
+            "Piloting",
+            "Religion",
+            "Society",
+            "Stealth",
+            "Survival",
+            "Thievery"
+          ]
+        },
+        {
+          "key": "class_feat",
+          "type": "entry",
+          "page": "feats",
+          "label": "Class feat",
+          "content_type": "feat",
+          "visible_if": "len(ref(klass, 'progression')) > 0 and at(ref(klass, 'progression'), level, 'class_feat')",
+          "filter": "entry.level <= level + 1 and (entry.category == 'Class' or entry.category == 'Archetype')"
+        },
+        {
+          "key": "skill_feat",
+          "type": "entry",
+          "page": "feats",
+          "label": "Skill feat",
+          "content_type": "feat",
+          "visible_if": "len(ref(klass, 'progression')) > 0 and at(ref(klass, 'progression'), level, 'skill_feat')",
+          "filter": "entry.level <= level + 1 and entry.category == 'Skill'"
+        },
+        {
+          "key": "general_feat",
+          "type": "entry",
+          "page": "feats",
+          "label": "General feat",
+          "content_type": "feat",
+          "visible_if": "len(ref(klass, 'progression')) > 0 and at(ref(klass, 'progression'), level, 'general_feat')",
+          "filter": "entry.level <= level + 1 and (entry.category == 'General' or entry.category == 'Skill')"
+        },
+        {
+          "key": "ancestry_feat",
+          "type": "entry",
+          "page": "feats",
+          "label": "Ancestry feat",
+          "content_type": "feat",
+          "visible_if": "len(ref(klass, 'progression')) > 0 and at(ref(klass, 'progression'), level, 'ancestry_feat')",
+          "filter": "entry.level <= level + 1 and entry.category == 'Ancestry' and (contains(entry.traits, ref(ancestry, 'name')) or (ref(heritage, 'name') != '' and contains(entry.traits, ref(heritage, 'name'))))"
+        },
+        {
+          "key": "spells",
+          "type": "entries",
+          "page": "spells",
+          "label": "New spells",
+          "content_type": "spell",
+          "count": 2,
+          "visible_if": "(ref(klass, 'caster') == '' ? is_caster : ref(klass, 'caster') != 'none')",
+          "filter": "(entry.kind == 'spell' or (entry.kind == '' and entry.rank > 0)) and entry.rank <= (len(ref(klass, 'progression')) > 0 ? at(ref(klass, 'progression'), level, 'max_rank') : min(10, ceil((level + 1) / 2))) and (len(entry.tradition_list) > 0 ? contains(entry.tradition_list, spell_tradition) : contains(entry.traditions, spell_tradition))"
+        }
+      ],
+      "apply": [
+        {
+          "set": "level",
+          "to": "min(20, level + 1)"
+        },
+        {
+          "set": "hp_current",
+          "to": "hp_current + answer.hp"
+        },
+        {
+          "set": "strength",
+          "to": "answer.boosts.strength > 0 ? (strength >= 4 ? (strength_partial ? strength + 1 : strength) : strength + 1) : strength"
+        },
+        {
+          "set": "strength_partial",
+          "to": "answer.boosts.strength > 0 and strength >= 4 ? not strength_partial : strength_partial"
+        },
+        {
+          "set": "dexterity",
+          "to": "answer.boosts.dexterity > 0 ? (dexterity >= 4 ? (dexterity_partial ? dexterity + 1 : dexterity) : dexterity + 1) : dexterity"
+        },
+        {
+          "set": "dexterity_partial",
+          "to": "answer.boosts.dexterity > 0 and dexterity >= 4 ? not dexterity_partial : dexterity_partial"
+        },
+        {
+          "set": "constitution",
+          "to": "answer.boosts.constitution > 0 ? (constitution >= 4 ? (constitution_partial ? constitution + 1 : constitution) : constitution + 1) : constitution"
+        },
+        {
+          "set": "constitution_partial",
+          "to": "answer.boosts.constitution > 0 and constitution >= 4 ? not constitution_partial : constitution_partial"
+        },
+        {
+          "set": "intelligence",
+          "to": "answer.boosts.intelligence > 0 ? (intelligence >= 4 ? (intelligence_partial ? intelligence + 1 : intelligence) : intelligence + 1) : intelligence"
+        },
+        {
+          "set": "intelligence_partial",
+          "to": "answer.boosts.intelligence > 0 and intelligence >= 4 ? not intelligence_partial : intelligence_partial"
+        },
+        {
+          "set": "wisdom",
+          "to": "answer.boosts.wisdom > 0 ? (wisdom >= 4 ? (wisdom_partial ? wisdom + 1 : wisdom) : wisdom + 1) : wisdom"
+        },
+        {
+          "set": "wisdom_partial",
+          "to": "answer.boosts.wisdom > 0 and wisdom >= 4 ? not wisdom_partial : wisdom_partial"
+        },
+        {
+          "set": "charisma",
+          "to": "answer.boosts.charisma > 0 ? (charisma >= 4 ? (charisma_partial ? charisma + 1 : charisma) : charisma + 1) : charisma"
+        },
+        {
+          "set": "charisma_partial",
+          "to": "answer.boosts.charisma > 0 and charisma >= 4 ? not charisma_partial : charisma_partial"
+        },
+        {
+          "add": "skills_trained",
+          "values": "(contains(skills_legendary, answer.skill_increase) ? 4 : (contains(skills_master, answer.skill_increase) ? 3 : (contains(skills_expert, answer.skill_increase) ? 2 : (contains(skills_trained, answer.skill_increase) ? 1 : 0)))) == 0 ? answer.skill_increase : ''"
+        },
+        {
+          "add": "skills_expert",
+          "values": "(contains(skills_legendary, answer.skill_increase) ? 4 : (contains(skills_master, answer.skill_increase) ? 3 : (contains(skills_expert, answer.skill_increase) ? 2 : (contains(skills_trained, answer.skill_increase) ? 1 : 0)))) == 1 ? answer.skill_increase : ''"
+        },
+        {
+          "add": "skills_master",
+          "values": "(contains(skills_legendary, answer.skill_increase) ? 4 : (contains(skills_master, answer.skill_increase) ? 3 : (contains(skills_expert, answer.skill_increase) ? 2 : (contains(skills_trained, answer.skill_increase) ? 1 : 0)))) == 2 ? answer.skill_increase : ''"
+        },
+        {
+          "add": "skills_legendary",
+          "values": "(contains(skills_legendary, answer.skill_increase) ? 4 : (contains(skills_master, answer.skill_increase) ? 3 : (contains(skills_expert, answer.skill_increase) ? 2 : (contains(skills_trained, answer.skill_increase) ? 1 : 0)))) == 3 ? answer.skill_increase : ''"
+        },
+        {
+          "pick": "feats",
+          "entry": "answer.class_feat"
+        },
+        {
+          "pick": "feats",
+          "entry": "answer.skill_feat"
+        },
+        {
+          "pick": "feats",
+          "entry": "answer.general_feat"
+        },
+        {
+          "pick": "feats",
+          "entry": "answer.ancestry_feat"
+        },
+        {
+          "pick": "spells",
+          "entry": "answer.spells"
+        },
+        {
+          "grant": "features",
+          "from": "at(ref(klass, 'progression'), level, 'feature_ids')",
+          "names": "at(ref(klass, 'progression'), level, 'feature_names')",
+          "carry": {
+            "origin": "ref(klass, 'name')"
+          },
+          "source": "klass"
+        }
+      ]
+    },
+    "treat_wounds": {
+      "label": "Treat wounds",
+      "steps": [
+        {
+          "key": "healed",
+          "type": "number",
+          "label": "Hit points healed",
+          "default": "0",
+          "min": 0
+        }
+      ],
+      "apply": [
+        {
+          "set": "hp_current",
+          "to": "min(hp_max, hp_current + answer.healed)"
+        }
+      ]
+    }
+  },
+  "actions": [
+    {
+      "name": "rest",
+      "label": "Rest for the night",
+      "steps": [
+        {
+          "set": "hp_current",
+          "to": "min(hp_max, hp_current + max(1, constitution) * level)"
+        },
+        {
+          "set": "slots_1_used",
+          "to": "0"
+        },
+        {
+          "set": "slots_2_used",
+          "to": "0"
+        },
+        {
+          "set": "slots_3_used",
+          "to": "0"
+        },
+        {
+          "set": "slots_4_used",
+          "to": "0"
+        },
+        {
+          "set": "slots_5_used",
+          "to": "0"
+        },
+        {
+          "set": "slots_6_used",
+          "to": "0"
+        },
+        {
+          "set": "slots_7_used",
+          "to": "0"
+        },
+        {
+          "set": "slots_8_used",
+          "to": "0"
+        },
+        {
+          "set": "slots_9_used",
+          "to": "0"
+        },
+        {
+          "set": "slots_10_used",
+          "to": "0"
+        },
+        {
+          "set": "focus_used",
+          "to": "0"
+        },
+        {
+          "set": "doomed",
+          "to": "max(0, doomed - 1)"
+        },
+        {
+          "set": "wounded",
+          "to": "hp_current + max(1, constitution) * level >= hp_max ? 0 : wounded"
+        }
+      ]
+    },
+    {
+      "name": "refocus",
+      "label": "Refocus",
+      "steps": [
+        {
+          "set": "focus_used",
+          "to": "max(0, focus_used - 1)"
+        }
+      ]
+    },
+    {
+      "name": "hero_point_gain",
+      "label": "Gain a Hero Point",
+      "steps": [
+        {
+          "set": "hero_points",
+          "to": "min(3, hero_points + 1)"
+        }
+      ]
+    },
+    {
+      "name": "hero_point_spend",
+      "label": "Spend a Hero Point",
+      "steps": [
+        {
+          "set": "hero_points",
+          "to": "max(0, hero_points - 1)"
+        }
+      ]
+    },
+    {
+      "name": "recover",
+      "label": "Recover from dying",
+      "confirm": "Recover from dying? Your wounded value goes up by 1.",
+      "steps": [
+        {
+          "set": "dying",
+          "to": "0"
+        },
+        {
+          "set": "wounded",
+          "to": "wounded + 1"
+        }
+      ]
+    },
+    {
+      "name": "treat_wounds",
+      "label": "Treat wounds",
+      "steps": [
+        {
+          "prompt": "treat_wounds"
+        }
+      ]
+    },
+    {
+      "name": "level_up",
+      "label": "Level up",
+      "steps": [
+        {
+          "prompt": "level_up"
+        }
+      ]
     }
   ],
   "layout_file": "starfinder-2e.html",
