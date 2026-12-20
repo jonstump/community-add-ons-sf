@@ -113,12 +113,14 @@ SYSTEMS = {
         # neither file holds still reads as its words.
         # Governing: SPEC-0013 REQ "Foundry Pin Moves to b750770"
         "lang_files": ["en", "re-en"],
-        # Kinds a pack is built with but does not write. Grimoire's own contract
-        # test holds pf2e-player-core to the sheet's seven types, so its gear is
-        # claimed in the run - its ids stay put for when it ships - but no
-        # item.json is written.
-        # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
-        "withheld_kinds": {"pf2e-player-core": ["item"]},
+        # Kinds a pack is built with but does not write. pf2e-player-core used
+        # to withhold its gear, because Grimoire's contract test held it to the
+        # sheet's seven types. The sheet now declares `item` too, and that test
+        # loads every declared type, so Player Core's gear ships, with the ids
+        # it was claiming all along.
+        # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment",
+        #   SPEC-0016 REQ "Declared, Versioned and Indexed Together"
+        "withheld_kinds": {},
         # Directories a run must find. A missing one would otherwise just read
         # as a book without that kind, and quietly empty GM Core's item.json.
         # Governing: SPEC-0013 REQ "Error Handling Standards"

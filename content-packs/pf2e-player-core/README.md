@@ -12,10 +12,7 @@ Content for the [`pathfinder-2e`](../../character-sheets/pathfinder-2e/) sheet, 
 | `feature.json` | 166 | Class features by level, and ancestry features |
 | `feat.json` | 846 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
 | `spell.json` | 489 | Spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
-
-Player Core's equipment is not in this pack yet. Grimoire's own contract test
-holds this pack to the sheet's seven types, so the converter claims the gear's
-ids in its run, keeping them stable, but writes no `item.json`.
+| `item.json` | 221 | Weapons, armor, shields and gear, with price, Bulk, usage, and the armor and weapon numbers the sheet's checker reads |
 
 ## Where it comes from
 
