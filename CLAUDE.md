@@ -71,7 +71,7 @@ When orchestrating multiple SDD plugin skills in a single session (e.g., running
 This fork started with Starfinder 2E only. It now adds several systems and content packs, each going upstream as its own PR:
 
 - **Starfinder 2E:** the sheet, the starship sheet, the importer, the GM screen, the note templates and the ORC content packs (ADR-0006).
-- **Pathfinder 2E:** ORC content packs, one per rulebook (ADR-0005). The upstream `pathfinder-2e` sheet itself is not changed.
+- **Pathfinder 2E:** ORC content packs, one per rulebook (ADR-0005). The upstream `pathfinder-2e` sheet is changed only for the character creator and rules checker (ADR-0009, SPEC-0016), which goes upstream as its own PR.
 - **GM-side PF2E and SF2E books:** read-only Compendium reference packs, built after the player books (ADR-0007).
 - **ADR-0004 systems:** Forged in the Dark (Blades SRD), Wicked Ones, Valiant Ones and Dungeon World.
 
