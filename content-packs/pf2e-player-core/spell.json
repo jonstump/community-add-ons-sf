@@ -4,6 +4,11 @@
   "name": "Acid Grip",
   "rank": 2,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Acid, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -19,6 +24,11 @@
   "name": "Aerial Form",
   "rank": 4,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -34,6 +44,8 @@
   "name": "Agile Feet",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -49,6 +61,12 @@
   "name": "Air Bubble",
   "rank": 1,
   "traditions": "Arcane, Divine, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Air, Concentrate",
   "rarity": "Common",
   "cast": "reaction",
@@ -64,6 +82,13 @@
   "name": "Alarm",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "10 minutes",
@@ -79,6 +104,8 @@
   "name": "Allegro",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Bard, Cantrip, Composition, Concentrate, Emotion, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -94,6 +121,8 @@
   "name": "Animal Feature",
   "rank": 2,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Manipulate, Morph, Ranger",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -109,6 +138,10 @@
   "name": "Animal Form",
   "rank": 2,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -124,6 +157,10 @@
   "name": "Animal Messenger",
   "rank": 2,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "1 minute",
@@ -139,6 +176,8 @@
   "name": "Animate Object",
   "rank": 2,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -154,6 +193,11 @@
   "name": "Ant Haul",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -169,6 +213,8 @@
   "name": "Appearance of Wealth",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Illusion, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -184,6 +230,11 @@
   "name": "Aqueous Orb",
   "rank": 3,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Water",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -199,6 +250,11 @@
   "name": "Arctic Rift",
   "rank": 8,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Cold, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -214,6 +270,8 @@
   "name": "Artistic Flourish",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -229,6 +287,8 @@
   "name": "Athletic Rush",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -244,6 +304,8 @@
   "name": "Atone",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -259,6 +321,11 @@
   "name": "Augury",
   "rank": 2,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Prediction",
   "rarity": "Common",
   "cast": "10 minutes",
@@ -274,6 +341,10 @@
   "name": "Avatar",
   "rank": 10,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -289,6 +360,8 @@
   "name": "Awaken Animal",
   "rank": 6,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "Mental",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -304,6 +377,11 @@
   "name": "Bane",
   "rank": 1,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Aura, Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -319,6 +397,13 @@
   "name": "Banishment",
   "rank": 5,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incapacitation, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -334,6 +419,12 @@
   "name": "Bind Undead",
   "rank": 3,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -349,6 +440,8 @@
   "name": "Binding Circle",
   "rank": 6,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -364,6 +457,8 @@
   "name": "Bit of Luck",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Fortune, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -379,6 +474,11 @@
   "name": "Blazing Bolt",
   "rank": 2,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Attack, Concentrate, Fire, Manipulate",
   "rarity": "Common",
   "cast": "1 to 3",
@@ -394,6 +494,11 @@
   "name": "Bless",
   "rank": 1,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Aura, Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -409,6 +514,10 @@
   "name": "Blessed Boundary",
   "rank": 6,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Force, Manipulate, Sanctified",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -424,6 +533,8 @@
   "name": "Blight",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "Plant, Void",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -439,6 +550,13 @@
   "name": "Blindness",
   "rank": 3,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incapacitation, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -454,6 +572,12 @@
   "name": "Blood Vendetta",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Curse",
   "rarity": "Common",
   "cast": "reaction",
@@ -469,6 +593,8 @@
   "name": "Blood Ward",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Hex, Manipulate, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -484,6 +610,11 @@
   "name": "Blur",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -499,6 +630,10 @@
   "name": "Breath of Life",
   "rank": 5,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Vitality",
   "rarity": "Common",
   "cast": "reaction",
@@ -514,6 +649,11 @@
   "name": "Breathe Fire",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fire, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -529,6 +669,8 @@
   "name": "Cackle",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Hex, Witch",
   "rarity": "Uncommon",
   "cast": "free",
@@ -544,6 +686,8 @@
   "name": "Call Spirit",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "",
   "rarity": "Uncommon",
   "cast": "1 hour",
@@ -559,6 +703,11 @@
   "name": "Calm",
   "rank": 2,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Incapacitation, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -574,6 +723,11 @@
   "name": "Canticle of Everlasting Grief",
   "rank": 8,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Auditory, Concentrate, Curse, Emotion, Fear, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -589,6 +743,8 @@
   "name": "Captivating Adoration",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Aura, Cleric, Concentrate, Emotion, Focus, Manipulate, Mental, Visual",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -604,6 +760,11 @@
   "name": "Cataclysm",
   "rank": 10,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Acid, Air, Cold, Concentrate, Earth, Electricity, Fire, Manipulate, Water",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -619,6 +780,11 @@
   "name": "Caustic Blast",
   "rank": 0,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Acid, Cantrip, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -634,6 +800,11 @@
   "name": "Chain Lightning",
   "rank": 6,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Electricity, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -649,6 +820,12 @@
   "name": "Charm",
   "rank": 1,
   "traditions": "Arcane, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Incapacitation, Manipulate, Mental, Subtle",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -664,6 +841,8 @@
   "name": "Charming Push",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Incapacitation, Mental, Wizard",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -679,6 +858,8 @@
   "name": "Charming Touch",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Emotion, Focus, Incapacitation, Manipulate, Mental, Subtle",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -694,6 +875,10 @@
   "name": "Chilling Darkness",
   "rank": 3,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Attack, Cold, Concentrate, Darkness, Manipulate, Unholy",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -709,6 +894,11 @@
   "name": "Clairaudience",
   "rank": 3,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Scrying",
   "rarity": "Common",
   "cast": "1 minute",
@@ -724,6 +914,11 @@
   "name": "Clairvoyance",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Scrying",
   "rarity": "Common",
   "cast": "1 minute",
@@ -739,6 +934,12 @@
   "name": "Cleanse Affliction",
   "rank": 2,
   "traditions": "Divine, Occult, Primal",
+  "tradition_list": [
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -754,6 +955,11 @@
   "name": "Cleanse Cuisine",
   "rank": 1,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -769,6 +975,12 @@
   "name": "Clear Mind",
   "rank": 2,
   "traditions": "Divine, Occult, Primal",
+  "tradition_list": [
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -784,6 +996,8 @@
   "name": "Clinging Ice",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Cantrip, Cold, Hex, Manipulate, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -799,6 +1013,8 @@
   "name": "Cloak of Shadow",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Aura, Cleric, Darkness, Focus, Manipulate, Shadow",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -814,6 +1030,8 @@
   "name": "Collective Memories",
   "rank": 7,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -829,6 +1047,12 @@
   "name": "Command",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Auditory, Concentrate, Linguistic, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -844,6 +1068,8 @@
   "name": "Commanding Lash",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Linguistic, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -859,6 +1085,8 @@
   "name": "Commune",
   "rank": 6,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "Prediction",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -874,6 +1102,8 @@
   "name": "Community Restoration",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Healing, Wizard",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -889,6 +1119,8 @@
   "name": "Competitive Edge",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Emotion, Focus, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -904,6 +1136,11 @@
   "name": "Confusion",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -919,6 +1156,8 @@
   "name": "Consecrate",
   "rank": 2,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "Consecration",
   "rarity": "Uncommon",
   "cast": "3 days",
@@ -934,6 +1173,10 @@
   "name": "Contingency",
   "rank": 7,
   "traditions": "Arcane",
+  "tradition_list": [
+   "Arcane"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "10 minutes",
@@ -949,6 +1192,11 @@
   "name": "Control Water",
   "rank": 5,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Water",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -964,6 +1212,8 @@
   "name": "Control Weather",
   "rank": 8,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -979,6 +1229,8 @@
   "name": "Cornucopia",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Druid, Focus, Healing, Manipulate, Plant, Vitality",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -994,6 +1246,8 @@
   "name": "Counter Performance",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Bard, Composition, Concentrate, Focus, Fortune, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -1009,6 +1263,8 @@
   "name": "Courageous Anthem",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Bard, Cantrip, Composition, Concentrate, Emotion, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -1024,6 +1280,11 @@
   "name": "Cozy Cabin",
   "rank": 3,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Wood",
   "rarity": "Common",
   "cast": "1 minute",
@@ -1039,6 +1300,12 @@
   "name": "Create Food",
   "rank": 2,
   "traditions": "Arcane, Divine, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "1 hour",
@@ -1054,6 +1321,8 @@
   "name": "Create Undead",
   "rank": 2,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "Unholy",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -1069,6 +1338,12 @@
   "name": "Create Water",
   "rank": 1,
   "traditions": "Arcane, Divine, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Water",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1084,6 +1359,11 @@
   "name": "Creation",
   "rank": 4,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "1 minute",
@@ -1099,6 +1379,8 @@
   "name": "Creative Splash",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Illusion, Manipulate, Visual",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1114,6 +1396,10 @@
   "name": "Crisis of Faith",
   "rank": 3,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1129,6 +1415,8 @@
   "name": "Cry of Destruction",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Manipulate, Sonic",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1144,6 +1432,8 @@
   "name": "Curse of Death",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Curse, Death, Focus, Hex, Manipulate, Void, Witch",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1159,6 +1449,12 @@
   "name": "Cursed Metamorphosis",
   "rank": 6,
   "traditions": "Arcane, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Curse, Incapacitation, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1174,6 +1470,8 @@
   "name": "Darkened Sight",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Darkness, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1189,6 +1487,13 @@
   "name": "Darkness",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Darkness, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -1204,6 +1509,13 @@
   "name": "Darkvision",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1219,6 +1531,12 @@
   "name": "Daze",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Manipulate, Mental, Nonlethal",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1234,6 +1552,8 @@
   "name": "Dazzling Flash",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Light, Manipulate, Visual",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1249,6 +1569,13 @@
   "name": "Deafness",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1264,6 +1591,8 @@
   "name": "Death's Call",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -1279,6 +1608,8 @@
   "name": "Deceiver's Cloak",
   "rank": 3,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Hex, Illusion, Manipulate, Witch",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1294,6 +1625,8 @@
   "name": "Delusional Pride",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Emotion, Focus, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1309,6 +1642,11 @@
   "name": "Desiccate",
   "rank": 8,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Void",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1324,6 +1662,8 @@
   "name": "Destructive Aura",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Aura, Cleric, Concentrate, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1339,6 +1679,13 @@
   "name": "Detect Magic",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Detection, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1354,6 +1701,11 @@
   "name": "Detect Poison",
   "rank": 1,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Detection, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1369,6 +1721,11 @@
   "name": "Detect Scrying",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Detection, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1384,6 +1741,11 @@
   "name": "Detonate Magic",
   "rank": 9,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1399,6 +1761,10 @@
   "name": "Dinosaur Form",
   "rank": 4,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1414,6 +1780,8 @@
   "name": "Dirge of Doom",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Bard, Cantrip, Composition, Concentrate, Emotion, Fear, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -1429,6 +1797,11 @@
   "name": "Disappearance",
   "rank": 8,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Illusion, Manipulate, Subtle",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1444,6 +1817,8 @@
   "name": "Discern Secrets",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Cantrip, Hex, Manipulate, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -1459,6 +1834,11 @@
   "name": "Disguise Magic",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate",
   "rarity": "Common",
   "cast": "1 minute",
@@ -1474,6 +1854,10 @@
   "name": "Disintegrate",
   "rank": 6,
   "traditions": "Arcane",
+  "tradition_list": [
+   "Arcane"
+  ],
+  "kind": "spell",
   "traits": "Attack, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1489,6 +1873,13 @@
   "name": "Dispel Magic",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1504,6 +1895,12 @@
   "name": "Dispelling Globe",
   "rank": 4,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1519,6 +1916,8 @@
   "name": "Disperse into Air",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Air, Cleric, Focus, Manipulate, Polymorph",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -1534,6 +1933,10 @@
   "name": "Divine Decree",
   "rank": 7,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Sanctified, Spirit",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1549,6 +1952,10 @@
   "name": "Divine Immolation",
   "rank": 5,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fire, Manipulate, Sanctified, Spirit",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1564,6 +1971,10 @@
   "name": "Divine Inspiration",
   "rank": 8,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1579,6 +1990,10 @@
   "name": "Divine Lance",
   "rank": 0,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "cantrip",
   "traits": "Attack, Cantrip, Concentrate, Manipulate, Sanctified, Spirit",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1594,6 +2009,10 @@
   "name": "Divine Wrath",
   "rank": 4,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Sanctified, Spirit",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1609,6 +2028,11 @@
   "name": "Dizzying Colors",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Incapacitation, Manipulate, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1624,6 +2048,12 @@
   "name": "Dominate",
   "rank": 6,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incapacitation, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1639,6 +2069,8 @@
   "name": "Downpour",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Manipulate, Water",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1654,6 +2086,13 @@
   "name": "Dragon Form",
   "rank": 6,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1669,6 +2108,12 @@
   "name": "Dream Message",
   "rank": 3,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "10 minutes",
@@ -1684,6 +2129,8 @@
   "name": "Dreamer's Call",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Illusion, Incapacitation, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1699,6 +2146,10 @@
   "name": "Dreaming Potential",
   "rank": 5,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "10 minutes",
@@ -1714,6 +2165,11 @@
   "name": "Duplicate Foe",
   "rank": 7,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -1729,6 +2185,11 @@
   "name": "Earthbind",
   "rank": 3,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Earth, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1744,6 +2205,11 @@
   "name": "Earthquake",
   "rank": 8,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Earth, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1759,6 +2225,8 @@
   "name": "Earthworks",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Earth, Focus, Manipulate, Wizard",
   "rarity": "Uncommon",
   "cast": "1 to 3",
@@ -1774,6 +2242,12 @@
   "name": "Eclipse Burst",
   "rank": 7,
   "traditions": "Arcane, Divine, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Cold, Concentrate, Darkness, Manipulate, Void",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1789,6 +2263,11 @@
   "name": "Electric Arc",
   "rank": 0,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Electricity, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1804,6 +2283,8 @@
   "name": "Elemental Betrayal",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Hex, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -1819,6 +2300,11 @@
   "name": "Elemental Form",
   "rank": 5,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1834,6 +2320,11 @@
   "name": "Embed Message",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1849,6 +2340,8 @@
   "name": "Enduring Might",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -1864,6 +2357,8 @@
   "name": "Energy Absorption",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Wizard",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -1879,6 +2374,13 @@
   "name": "Energy Aegis",
   "rank": 7,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "1 minute",
@@ -1894,6 +2396,12 @@
   "name": "Enfeeble",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1909,6 +2417,11 @@
   "name": "Enlarge",
   "rank": 2,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1924,6 +2437,8 @@
   "name": "Enlarge Companion",
   "rank": 2,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Manipulate, Polymorph, Ranger",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1939,6 +2454,11 @@
   "name": "Entangling Flora",
   "rank": 2,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Plant, Wood",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1954,6 +2474,11 @@
   "name": "Enthrall",
   "rank": 3,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Auditory, Concentrate, Emotion, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1969,6 +2494,12 @@
   "name": "Environmental Endurance",
   "rank": 2,
   "traditions": "Arcane, Divine, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "10 minutes",
@@ -1984,6 +2515,8 @@
   "name": "Ephemeral Tracking",
   "rank": 3,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Manipulate, Ranger",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1999,6 +2532,8 @@
   "name": "Eradicate Undeath",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Manipulate, Vitality",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -2014,6 +2549,13 @@
   "name": "Everlight",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Light, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -2029,6 +2571,8 @@
   "name": "Evil Eye",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Cantrip, Curse, Hex, Manipulate, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -2044,6 +2588,11 @@
   "name": "Execute",
   "rank": 7,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Death, Manipulate, Void",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2059,6 +2608,10 @@
   "name": "Fabricated Truth",
   "rank": 10,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incapacitation, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -2074,6 +2627,8 @@
   "name": "Face in the Crowd",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate, Visual",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -2089,6 +2644,11 @@
   "name": "Falling Stars",
   "rank": 9,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2104,6 +2664,11 @@
   "name": "False Vision",
   "rank": 5,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -2119,6 +2684,11 @@
   "name": "False Vitality",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2134,6 +2704,8 @@
   "name": "Fatal Aria",
   "rank": 10,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Bard, Composition, Concentrate, Death, Emotion, Focus, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -2149,6 +2721,13 @@
   "name": "Fear",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Fear, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2164,6 +2743,11 @@
   "name": "Feet to Fins",
   "rank": 3,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Morph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2179,6 +2763,11 @@
   "name": "Field of Life",
   "rank": 6,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate, Vitality",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2194,6 +2783,11 @@
   "name": "Fiery Body",
   "rank": 7,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fire, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2209,6 +2803,11 @@
   "name": "Figment",
   "rank": 0,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Illusion, Manipulate, Subtle",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2224,6 +2823,8 @@
   "name": "Fire Ray",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Attack, Cleric, Concentrate, Fire, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -2239,6 +2840,11 @@
   "name": "Fire Shield",
   "rank": 4,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fire, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2254,6 +2860,11 @@
   "name": "Fireball",
   "rank": 3,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fire, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2269,6 +2880,8 @@
   "name": "Flame Barrier",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -2284,6 +2897,11 @@
   "name": "Fleet Step",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2299,6 +2917,11 @@
   "name": "Flicker",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Teleportation",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2314,6 +2937,11 @@
   "name": "Floating Flame",
   "rank": 2,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fire, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2329,6 +2957,13 @@
   "name": "Fly",
   "rank": 4,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2344,6 +2979,11 @@
   "name": "Forbidding Ward",
   "rank": 0,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2359,6 +2999,11 @@
   "name": "Force Barrage",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Force, Manipulate",
   "rarity": "Common",
   "cast": "1 to 3",
@@ -2374,6 +3019,8 @@
   "name": "Force Bolt",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Force, Manipulate, Wizard",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -2389,6 +3036,12 @@
   "name": "Foresight",
   "rank": 9,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental, Prediction",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2404,6 +3057,8 @@
   "name": "Fortify Summoning",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Wizard",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -2419,6 +3074,8 @@
   "name": "Fortissimo Composition",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Bard, Concentrate, Focus, Spellshape",
   "rarity": "Uncommon",
   "cast": "free",
@@ -2434,6 +3091,11 @@
   "name": "Freeze Time",
   "rank": 10,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -2449,6 +3111,11 @@
   "name": "Frostbite",
   "rank": 0,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Cold, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2464,6 +3131,12 @@
   "name": "Gate",
   "rank": 10,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Teleportation",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -2479,6 +3152,8 @@
   "name": "Geas",
   "rank": 3,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "Curse, Mental",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -2494,6 +3169,11 @@
   "name": "Gecko Grip",
   "rank": 2,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2509,6 +3189,11 @@
   "name": "Gentle Landing",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Air, Concentrate",
   "rarity": "Common",
   "cast": "reaction",
@@ -2524,6 +3209,11 @@
   "name": "Ghostly Carrier",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2539,6 +3229,11 @@
   "name": "Ghostly Weapon",
   "rank": 3,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2554,6 +3249,8 @@
   "name": "Glimpse the Truth",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Aura, Cleric, Focus, Manipulate, Revelation",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -2569,6 +3266,11 @@
   "name": "Goblin Pox",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Disease, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2584,6 +3286,11 @@
   "name": "Gouging Claw",
   "rank": 0,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Attack, Cantrip, Concentrate, Manipulate, Morph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2599,6 +3306,8 @@
   "name": "Gravity Weapon",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Ranger",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -2614,6 +3323,11 @@
   "name": "Grease",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2629,6 +3343,11 @@
   "name": "Grim Tendrils",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Void",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2644,6 +3363,12 @@
   "name": "Guidance",
   "rank": 0,
   "traditions": "Divine, Occult, Primal",
+  "tradition_list": [
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate",
   "rarity": "Common",
   "cast": "[one action]",
@@ -2659,6 +3384,11 @@
   "name": "Gust of Wind",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Air, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2674,6 +3404,11 @@
   "name": "Hallucination",
   "rank": 5,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Illusion, Incapacitation, Manipulate, Mental, Subtle",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2689,6 +3424,8 @@
   "name": "Hand of the Apprentice",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Attack, Focus, Manipulate, Wizard",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -2704,6 +3441,10 @@
   "name": "Harm",
   "rank": 1,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Manipulate, Void",
   "rarity": "Common",
   "cast": "1 to 3",
@@ -2719,6 +3460,12 @@
   "name": "Haste",
   "rank": 3,
   "traditions": "Arcane, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2734,6 +3481,11 @@
   "name": "Heal",
   "rank": 1,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Healing, Manipulate, Vitality",
   "rarity": "Common",
   "cast": "1 to 3",
@@ -2749,6 +3501,8 @@
   "name": "Heal Animal",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Druid, Focus, Healing, Manipulate, Vitality",
   "rarity": "Uncommon",
   "cast": "1 or 2",
@@ -2764,6 +3518,8 @@
   "name": "Heal Companion",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Healing, Ranger, Vitality",
   "rarity": "Uncommon",
   "cast": "1 or 2",
@@ -2779,6 +3535,8 @@
   "name": "Healer's Blessing",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -2794,6 +3552,11 @@
   "name": "Heroism",
   "rank": 3,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2809,6 +3572,11 @@
   "name": "Holy Light",
   "rank": 3,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Attack, Concentrate, Fire, Holy, Light, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2824,6 +3592,10 @@
   "name": "Honeyed Words",
   "rank": 4,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2839,6 +3611,8 @@
   "name": "House of Imaginary Walls",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Bard, Cantrip, Composition, Illusion, Manipulate, Visual",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -2854,6 +3628,11 @@
   "name": "Howling Blizzard",
   "rank": 5,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Air, Cold, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2869,6 +3648,12 @@
   "name": "Humanoid Form",
   "rank": 2,
   "traditions": "Arcane, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2884,6 +3669,8 @@
   "name": "Hunter's Luck",
   "rank": 2,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Fortune, Ranger",
   "rarity": "Uncommon",
   "cast": "free",
@@ -2899,6 +3686,8 @@
   "name": "Hunter's Vision",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Ranger",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -2914,6 +3703,8 @@
   "name": "Hurtling Stone",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Attack, Cleric, Earth, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -2929,6 +3720,11 @@
   "name": "Hydraulic Push",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Attack, Concentrate, Manipulate, Water",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2944,6 +3740,10 @@
   "name": "Hydraulic Torrent",
   "rank": 4,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Water",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -2959,6 +3759,8 @@
   "name": "Hymn of Healing",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Bard, Composition, Concentrate, Focus, Healing, Vitality",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -2974,6 +3776,10 @@
   "name": "Hypercognition",
   "rank": 3,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate",
   "rarity": "Common",
   "cast": "[one action]",
@@ -2989,6 +3795,11 @@
   "name": "Hypnotize",
   "rank": 3,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Illusion, Manipulate, Subtle, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3004,6 +3815,8 @@
   "name": "Ignite Ambition",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Emotion, Focus, Mental, Subtle",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -3019,6 +3832,11 @@
   "name": "Ignition",
   "rank": 0,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Attack, Cantrip, Concentrate, Fire, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3034,6 +3852,10 @@
   "name": "Ill Omen",
   "rank": 1,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Curse, Manipulate, Misfortune",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3049,6 +3871,11 @@
   "name": "Illusory Creature",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Auditory, Concentrate, Illusion, Manipulate, Olfactory, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3064,6 +3891,11 @@
   "name": "Illusory Disguise",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3079,6 +3911,11 @@
   "name": "Illusory Object",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3094,6 +3931,11 @@
   "name": "Illusory Scene",
   "rank": 5,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Auditory, Concentrate, Illusion, Manipulate, Olfactory, Visual",
   "rarity": "Common",
   "cast": "10 minutes",
@@ -3109,6 +3951,8 @@
   "name": "Impaling Briars",
   "rank": 8,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Druid, Focus, Manipulate, Plant, Wood",
   "rarity": "Uncommon",
   "cast": "[three actions]",
@@ -3124,6 +3968,11 @@
   "name": "Impaling Spike",
   "rank": 5,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Metal",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3139,6 +3988,11 @@
   "name": "Implosion",
   "rank": 9,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3154,6 +4008,13 @@
   "name": "Indestructibility",
   "rank": 10,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3169,6 +4030,10 @@
   "name": "Infuse Vitality",
   "rank": 1,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Vitality",
   "rarity": "Common",
   "cast": "1 to 3",
@@ -3184,6 +4049,11 @@
   "name": "Insect Form",
   "rank": 3,
   "traditions": "Primal, Arcane",
+  "tradition_list": [
+   "Primal",
+   "Arcane"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3199,6 +4069,8 @@
   "name": "Interdisciplinary Incantation",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Wizard",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -3214,6 +4086,13 @@
   "name": "Interplanar Teleport",
   "rank": 7,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Teleportation",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -3229,6 +4108,11 @@
   "name": "Invisibility",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Illusion, Manipulate, Subtle",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3244,6 +4128,8 @@
   "name": "Invisibility Cloak",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Illusion, Manipulate, Wizard",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -3259,6 +4145,12 @@
   "name": "Invoke Spirits",
   "rank": 5,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Fear, Manipulate, Mental, Void",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3274,6 +4166,11 @@
   "name": "Item Facade",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3289,6 +4186,11 @@
   "name": "Jump",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Manipulate, Move",
   "rarity": "Common",
   "cast": "[one action]",
@@ -3304,6 +4206,11 @@
   "name": "Knock",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3319,6 +4226,8 @@
   "name": "Know the Enemy",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Fortune, Manipulate",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -3334,6 +4243,12 @@
   "name": "Know the Way",
   "rank": 0,
   "traditions": "Divine, Occult, Primal",
+  "tradition_list": [
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Detection, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3349,6 +4264,11 @@
   "name": "Laughing Fit",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3364,6 +4284,11 @@
   "name": "Levitate",
   "rank": 3,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3379,6 +4304,8 @@
   "name": "Life Boost",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Healing, Hex, Manipulate, Vitality, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -3394,6 +4321,13 @@
   "name": "Light",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Light, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3409,6 +4343,11 @@
   "name": "Lightning Bolt",
   "rank": 3,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Electricity, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3424,6 +4363,11 @@
   "name": "Liminal Doorway",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Extradimensional, Manipulate",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -3439,6 +4383,8 @@
   "name": "Lingering Composition",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Bard, Concentrate, Focus, Spellshape",
   "rarity": "Uncommon",
   "cast": "free",
@@ -3454,6 +4400,8 @@
   "name": "Localized Quake",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Earth, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -3469,6 +4417,12 @@
   "name": "Locate",
   "rank": 3,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Detection, Manipulate",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -3484,6 +4438,12 @@
   "name": "Lock",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3499,6 +4459,8 @@
   "name": "Loremaster's Etude",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Bard, Composition, Focus, Fortune, Manipulate",
   "rarity": "Uncommon",
   "cast": "free",
@@ -3514,6 +4476,8 @@
   "name": "Lucky Break",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Fortune",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -3529,6 +4493,10 @@
   "name": "Mad Monkeys",
   "rank": 3,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3544,6 +4512,8 @@
   "name": "Magic Hide",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Manipulate, Ranger",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -3559,6 +4529,11 @@
   "name": "Magic Passage",
   "rank": 5,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Earth, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -3574,6 +4549,8 @@
   "name": "Magic's Vessel",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -3589,6 +4566,8 @@
   "name": "Malicious Shadow",
   "rank": 3,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Attack, Concentrate, Focus, Hex, Manipulate, Shadow, Witch",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -3604,6 +4583,8 @@
   "name": "Malignant Sustenance",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Manipulate, Void",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -3619,6 +4600,13 @@
   "name": "Manifestation",
   "rank": 10,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -3634,6 +4622,12 @@
   "name": "Mariner's Curse",
   "rank": 5,
   "traditions": "Arcane, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Curse, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3649,6 +4643,13 @@
   "name": "Marvelous Mount",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "10 minutes",
@@ -3664,6 +4665,12 @@
   "name": "Mask of Terror",
   "rank": 7,
   "traditions": "Arcane, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Fear, Illusion, Manipulate, Mental, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3679,6 +4686,12 @@
   "name": "Massacre",
   "rank": 9,
   "traditions": "Arcane, Divine, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Death, Manipulate, Void",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3694,6 +4707,13 @@
   "name": "Mending",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "10 minutes",
@@ -3709,6 +4729,12 @@
   "name": "Message",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "cantrip",
   "traits": "Auditory, Cantrip, Concentrate, Illusion, Linguistic, Mental, Subtle",
   "rarity": "Common",
   "cast": "[one action]",
@@ -3724,6 +4750,11 @@
   "name": "Metamorphosis",
   "rank": 9,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3739,6 +4770,10 @@
   "name": "Migration",
   "rank": 8,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "10 minutes",
@@ -3754,6 +4789,11 @@
   "name": "Mind Probe",
   "rank": 5,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Linguistic, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "1 minute",
@@ -3769,6 +4809,11 @@
   "name": "Mind Reading",
   "rank": 3,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Detection, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -3784,6 +4829,11 @@
   "name": "Mindlink",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3799,6 +4849,12 @@
   "name": "Mirage",
   "rank": 4,
   "traditions": "Arcane, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -3814,6 +4870,11 @@
   "name": "Mislead",
   "rank": 6,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3829,6 +4890,11 @@
   "name": "Mist",
   "rank": 2,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Water",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -3844,6 +4910,11 @@
   "name": "Moment of Renewal",
   "rank": 8,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3859,6 +4930,11 @@
   "name": "Monstrosity Form",
   "rank": 8,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3874,6 +4950,10 @@
   "name": "Moon Frenzy",
   "rank": 5,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Morph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3889,6 +4969,8 @@
   "name": "Moonbeam",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Attack, Cleric, Concentrate, Fire, Focus, Light, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -3904,6 +4986,11 @@
   "name": "Mountain Resilience",
   "rank": 4,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Earth, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3919,6 +5006,13 @@
   "name": "Mystic Armor",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3934,6 +5028,8 @@
   "name": "Mystic Beacon",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -3949,6 +5045,10 @@
   "name": "Nature Incarnate",
   "rank": 10,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -3964,6 +5064,8 @@
   "name": "Nature's Bounty",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate, Plant, Vitality",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -3979,6 +5081,10 @@
   "name": "Nature's Pathway",
   "rank": 5,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental, Plant, Teleportation",
   "rarity": "Uncommon",
   "cast": "1 minute",
@@ -3994,6 +5100,8 @@
   "name": "Needle of Vengeance",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Hex, Manipulate, Mental, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -4009,6 +5117,11 @@
   "name": "Never Mind",
   "rank": 6,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Curse, Incapacitation, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4024,6 +5137,11 @@
   "name": "Nightmare",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate, Mental",
   "rarity": "Common",
   "cast": "10 minutes",
@@ -4039,6 +5157,12 @@
   "name": "Noise Blast",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Sonic",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4054,6 +5178,8 @@
   "name": "Nudge Fate",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Hex, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -4069,6 +5195,11 @@
   "name": "Oaken Resilience",
   "rank": 2,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Plant, Wood",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4084,6 +5215,8 @@
   "name": "Ode to Ouroboros",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Bard, Composition, Concentrate, Focus",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -4099,6 +5232,10 @@
   "name": "One with Plants",
   "rank": 2,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Plant, Polymorph, Wood",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4114,6 +5251,11 @@
   "name": "One with Stone",
   "rank": 3,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Earth, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4129,6 +5271,12 @@
   "name": "Outcast's Curse",
   "rank": 4,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Curse, Manipulate, Mental, Misfortune",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4144,6 +5292,8 @@
   "name": "Overstuff",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -4159,6 +5309,11 @@
   "name": "Overwhelming Presence",
   "rank": 9,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Auditory, Concentrate, Incapacitation, Manipulate, Mental, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4174,6 +5329,11 @@
   "name": "Paralyze",
   "rank": 3,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incapacitation, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4189,6 +5349,10 @@
   "name": "Paranoia",
   "rank": 2,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4204,6 +5368,8 @@
   "name": "Patron's Puppet",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Hex, Witch",
   "rarity": "Uncommon",
   "cast": "free",
@@ -4219,6 +5385,11 @@
   "name": "Peaceful Bubble",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -4234,6 +5405,13 @@
   "name": "Peaceful Rest",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4249,6 +5427,8 @@
   "name": "Perfected Body",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -4264,6 +5444,8 @@
   "name": "Perfected Mind",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -4279,6 +5461,8 @@
   "name": "Personal Blizzard",
   "rank": 3,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cold, Focus, Hex, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -4294,6 +5478,11 @@
   "name": "Pest Form",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4309,6 +5498,13 @@
   "name": "Pet Cache",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Extradimensional, Manipulate",
   "rarity": "Common",
   "cast": "[one action]",
@@ -4324,6 +5520,11 @@
   "name": "Petrify",
   "rank": 6,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Earth, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4339,6 +5540,11 @@
   "name": "Phantasmagoria",
   "rank": 9,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Death, Illusion, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4354,6 +5560,11 @@
   "name": "Phantasmal Calamity",
   "rank": 6,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4369,6 +5580,11 @@
   "name": "Phantasmal Minion",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -4384,6 +5600,10 @@
   "name": "Phantom Pain",
   "rank": 1,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate, Mental, Nonlethal",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4399,6 +5619,8 @@
   "name": "Phase Familiar",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Hex, Manipulate, Witch",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -4414,6 +5636,8 @@
   "name": "Pied Piping",
   "rank": 10,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Bard, Composition, Concentrate, Focus, Incapacitation, Mental, Sonic",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -4429,6 +5653,12 @@
   "name": "Pinpoint",
   "rank": 8,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Detection, Manipulate",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -4444,6 +5674,8 @@
   "name": "Planar Displacement",
   "rank": 7,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "Teleportation",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -4459,6 +5691,11 @@
   "name": "Planar Palace",
   "rank": 7,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Extradimensional, Manipulate",
   "rarity": "Uncommon",
   "cast": "1 minute",
@@ -4474,6 +5711,12 @@
   "name": "Planar Seal",
   "rank": 7,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -4489,6 +5732,8 @@
   "name": "Planar Servitor",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -4504,6 +5749,12 @@
   "name": "Planar Tether",
   "rank": 4,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4519,6 +5770,10 @@
   "name": "Plant Form",
   "rank": 5,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Plant, Polymorph, Wood",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4534,6 +5789,8 @@
   "name": "Plant Growth",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "Plant, Vitality, Wood",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -4549,6 +5806,10 @@
   "name": "Possession",
   "rank": 7,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incapacitation, Manipulate, Mental, Possession",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -4564,6 +5825,8 @@
   "name": "Precious Metals",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate, Metal",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -4579,6 +5842,13 @@
   "name": "Prestidigitation",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4594,6 +5864,8 @@
   "name": "Primal Call",
   "rank": 6,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -4609,6 +5881,8 @@
   "name": "Primal Summons",
   "rank": 6,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Druid, Focus",
   "rarity": "Uncommon",
   "cast": "free",
@@ -4624,6 +5898,11 @@
   "name": "Project Image",
   "rank": 7,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Illusion, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4639,6 +5918,11 @@
   "name": "Protection",
   "rank": 1,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4654,6 +5938,8 @@
   "name": "Protective Wards",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Aura, Focus, Manipulate, Wizard",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -4669,6 +5955,8 @@
   "name": "Protector's Sacrifice",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -4684,6 +5972,8 @@
   "name": "Protector's Sphere",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Aura, Cleric, Concentrate, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -4699,6 +5989,8 @@
   "name": "Pulse of Civilization",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Manipulate, Scrying",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -4714,6 +6006,11 @@
   "name": "Pummeling Rubble",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Earth, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4729,6 +6026,10 @@
   "name": "Punishing Winds",
   "rank": 8,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Air, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -4744,6 +6045,8 @@
   "name": "Pushing Gust",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Air, Cleric, Concentrate, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -4759,6 +6062,11 @@
   "name": "Quandary",
   "rank": 8,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Extradimensional, Manipulate, Teleportation",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4774,6 +6082,10 @@
   "name": "Raise Dead",
   "rank": 6,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -4789,6 +6101,8 @@
   "name": "Rallying Anthem",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Bard, Cantrip, Composition, Concentrate, Emotion, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -4804,6 +6118,8 @@
   "name": "Ranger's Bramble",
   "rank": 3,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Manipulate, Plant, Ranger",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -4819,6 +6135,13 @@
   "name": "Read Aura",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Detection, Manipulate",
   "rarity": "Common",
   "cast": "1 minute",
@@ -4834,6 +6157,8 @@
   "name": "Read Fate",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Manipulate, Prediction",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -4849,6 +6174,11 @@
   "name": "Read Omens",
   "rank": 4,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Prediction",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -4864,6 +6194,8 @@
   "name": "Rebuke Death",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Healing, Manipulate, Vitality",
   "rarity": "Uncommon",
   "cast": "1 to 3",
@@ -4879,6 +6211,11 @@
   "name": "Regenerate",
   "rank": 7,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate, Vitality",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4894,6 +6231,13 @@
   "name": "Remake",
   "rank": 10,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Uncommon",
   "cast": "1 hour",
@@ -4909,6 +6253,12 @@
   "name": "Repulsion",
   "rank": 6,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Aura, Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4924,6 +6274,13 @@
   "name": "Resist Energy",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -4939,6 +6296,8 @@
   "name": "Restorative Moment",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Hex, Manipulate, Witch",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -4954,6 +6313,8 @@
   "name": "Resurrect",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "Healing",
   "rarity": "Uncommon",
   "cast": "1 day",
@@ -4969,6 +6330,8 @@
   "name": "Retributive Pain",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate, Mental, Nonlethal",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -4984,6 +6347,11 @@
   "name": "Retrocognition",
   "rank": 7,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "1 minute",
@@ -4999,6 +6367,13 @@
   "name": "Revealing Light",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Light, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5014,6 +6389,11 @@
   "name": "Revival",
   "rank": 10,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate, Vitality",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5029,6 +6409,10 @@
   "name": "Rewrite Memory",
   "rank": 4,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -5044,6 +6428,11 @@
   "name": "Ring of Truth",
   "rank": 3,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Detection, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -5059,6 +6448,8 @@
   "name": "Rune Trap",
   "rank": 3,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -5074,6 +6465,8 @@
   "name": "Rune of Observation",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Wizard",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -5089,6 +6482,13 @@
   "name": "Runic Body",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5104,6 +6504,13 @@
   "name": "Runic Weapon",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5119,6 +6526,12 @@
   "name": "Safe Passage",
   "rank": 3,
   "traditions": "Arcane, Divine, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -5134,6 +6547,8 @@
   "name": "Safeguard Secret",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -5149,6 +6564,11 @@
   "name": "Sanctuary",
   "rank": 1,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5164,6 +6584,8 @@
   "name": "Savor the Sting",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate, Mental, Nonlethal",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -5179,6 +6601,8 @@
   "name": "Scholarly Recollection",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Fortune",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -5194,6 +6618,12 @@
   "name": "Scouting Eye",
   "rank": 5,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Scrying",
   "rarity": "Common",
   "cast": "1 minute",
@@ -5209,6 +6639,8 @@
   "name": "Scramble Body",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Manipulate, Wizard",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -5224,6 +6656,11 @@
   "name": "Scrying",
   "rank": 6,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Scrying",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -5239,6 +6676,12 @@
   "name": "See the Unseen",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Revelation",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5254,6 +6697,11 @@
   "name": "Seize Soul",
   "rank": 9,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Unholy",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -5269,6 +6717,12 @@
   "name": "Sending",
   "rank": 5,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -5284,6 +6738,11 @@
   "name": "Shadow Blast",
   "rank": 5,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Shadow",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5299,6 +6758,11 @@
   "name": "Shape Stone",
   "rank": 4,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Earth, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5314,6 +6778,11 @@
   "name": "Shape Wood",
   "rank": 2,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Plant, Wood",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5329,6 +6798,10 @@
   "name": "Share Life",
   "rank": 2,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5344,6 +6817,8 @@
   "name": "Shared Nightmare",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Emotion, Focus, Incapacitation, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -5359,6 +6834,11 @@
   "name": "Shatter",
   "rank": 2,
   "traditions": "Occult, Primal",
+  "tradition_list": [
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Sonic",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5374,6 +6854,12 @@
   "name": "Shield",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Force",
   "rarity": "Common",
   "cast": "[one action]",
@@ -5389,6 +6875,8 @@
   "name": "Shifting Form",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Manipulate, Morph, Wizard",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -5404,6 +6892,11 @@
   "name": "Shrink",
   "rank": 2,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5419,6 +6912,8 @@
   "name": "Shroud of Night",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Cantrip, Darkness, Hex, Manipulate, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -5434,6 +6929,13 @@
   "name": "Sigil",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5449,6 +6951,11 @@
   "name": "Silence",
   "rank": 2,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Illusion, Manipulate, Subtle",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5464,6 +6971,11 @@
   "name": "Sleep",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incapacitation, Manipulate, Mental, Sleep",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5479,6 +6991,11 @@
   "name": "Slither",
   "rank": 5,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Shadow",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -5494,6 +7011,12 @@
   "name": "Slow",
   "rank": 3,
   "traditions": "Arcane, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5509,6 +7032,8 @@
   "name": "Song of Marching",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Bard, Cantrip, Composition, Concentrate, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -5524,6 +7049,8 @@
   "name": "Song of Strength",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Bard, Cantrip, Composition, Concentrate, Emotion, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -5539,6 +7066,10 @@
   "name": "Soothe",
   "rank": 1,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Healing, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5554,6 +7085,8 @@
   "name": "Soothing Ballad",
   "rank": 7,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Bard, Composition, Concentrate, Emotion, Focus, Healing, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -5569,6 +7102,8 @@
   "name": "Soothing Mist",
   "rank": 2,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Healing, Manipulate, Ranger, Vitality",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -5584,6 +7119,8 @@
   "name": "Soothing Words",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Emotion, Focus, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -5599,6 +7136,12 @@
   "name": "Sound Body",
   "rank": 2,
   "traditions": "Divine, Occult, Primal",
+  "tradition_list": [
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate, Vitality",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5614,6 +7157,10 @@
   "name": "Speak with Animals",
   "rank": 2,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5629,6 +7176,12 @@
   "name": "Speak with Plants",
   "rank": 3,
   "traditions": "Divine, Occult, Primal",
+  "tradition_list": [
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Plant, Wood",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5644,6 +7197,12 @@
   "name": "Speak with Stones",
   "rank": 5,
   "traditions": "Divine, Occult, Primal",
+  "tradition_list": [
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Earth, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5659,6 +7218,12 @@
   "name": "Spellwrack",
   "rank": 6,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Curse, Force, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5674,6 +7239,11 @@
   "name": "Spider Sting",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Poison",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5689,6 +7259,8 @@
   "name": "Spiral of Horrors",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Aura, Concentrate, Emotion, Fear, Focus, Manipulate, Mental, Wizard",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -5704,6 +7276,11 @@
   "name": "Spirit Blast",
   "rank": 6,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Spirit",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5719,6 +7296,11 @@
   "name": "Spirit Link",
   "rank": 1,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate, Spirit",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5734,6 +7316,11 @@
   "name": "Spiritual Armament",
   "rank": 2,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Attack, Concentrate, Manipulate, Sanctified, Spirit",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5749,6 +7336,10 @@
   "name": "Spiritual Guardian",
   "rank": 5,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Sanctified, Spirit",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5764,6 +7355,11 @@
   "name": "Stabilize",
   "rank": 0,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Healing, Manipulate, Vitality",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5779,6 +7375,12 @@
   "name": "Status",
   "rank": 2,
   "traditions": "Divine, Occult, Primal",
+  "tradition_list": [
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Detection, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5794,6 +7396,8 @@
   "name": "Stoke the Heart",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Emotion, Hex, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -5809,6 +7413,8 @@
   "name": "Storm Lord",
   "rank": 9,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Air, Concentrate, Druid, Electricity, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -5824,6 +7430,8 @@
   "name": "Stormwind Flight",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Air, Concentrate, Druid, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -5839,6 +7447,11 @@
   "name": "Stupefy",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5854,6 +7467,11 @@
   "name": "Subconscious Suggestion",
   "rank": 5,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incapacitation, Linguistic, Manipulate, Mental, Subtle",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5869,6 +7487,8 @@
   "name": "Sudden Shift",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -5884,6 +7504,11 @@
   "name": "Suggestion",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incapacitation, Linguistic, Manipulate, Mental, Subtle",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -5899,6 +7524,11 @@
   "name": "Summon Animal",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -5914,6 +7544,10 @@
   "name": "Summon Celestial",
   "rank": 5,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -5929,6 +7563,10 @@
   "name": "Summon Construct",
   "rank": 1,
   "traditions": "Arcane",
+  "tradition_list": [
+   "Arcane"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -5944,6 +7582,13 @@
   "name": "Summon Dragon",
   "rank": 5,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -5959,6 +7604,11 @@
   "name": "Summon Elemental",
   "rank": 2,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -5974,6 +7624,10 @@
   "name": "Summon Entity",
   "rank": 5,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -5989,6 +7643,11 @@
   "name": "Summon Fey",
   "rank": 1,
   "traditions": "Occult, Primal",
+  "tradition_list": [
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -6004,6 +7663,10 @@
   "name": "Summon Fiend",
   "rank": 5,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon, Unholy",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -6019,6 +7682,10 @@
   "name": "Summon Giant",
   "rank": 5,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -6034,6 +7701,12 @@
   "name": "Summon Instrument",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -6049,6 +7722,10 @@
   "name": "Summon Monitor",
   "rank": 5,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -6064,6 +7741,10 @@
   "name": "Summon Plant or Fungus",
   "rank": 1,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -6079,6 +7760,12 @@
   "name": "Summon Undead",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -6094,6 +7781,11 @@
   "name": "Sunburst",
   "rank": 7,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fire, Light, Manipulate, Vitality",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6109,6 +7801,12 @@
   "name": "Sure Footing",
   "rank": 2,
   "traditions": "Divine, Occult, Primal",
+  "tradition_list": [
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6124,6 +7822,11 @@
   "name": "Sure Strike",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fortune",
   "rarity": "Common",
   "cast": "[one action]",
@@ -6139,6 +7842,8 @@
   "name": "Sweet Dream",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Auditory, Cleric, Concentrate, Focus, Linguistic, Manipulate, Mental, Sleep",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -6154,6 +7859,8 @@
   "name": "Symphony of the Unfettered Heart",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Bard, Composition, Concentrate, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -6169,6 +7876,10 @@
   "name": "Synaptic Pulse",
   "rank": 5,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incapacitation, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6184,6 +7895,11 @@
   "name": "Tailwind",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Air, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6199,6 +7915,8 @@
   "name": "Take its Course",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -6214,6 +7932,11 @@
   "name": "Talking Corpse",
   "rank": 4,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -6229,6 +7952,11 @@
   "name": "Tangle Vine",
   "rank": 0,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Attack, Cantrip, Concentrate, Manipulate, Plant, Wood",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6244,6 +7972,11 @@
   "name": "Tangling Creepers",
   "rank": 6,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Plant, Wood",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -6259,6 +7992,11 @@
   "name": "Telekinetic Hand",
   "rank": 0,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6274,6 +8012,11 @@
   "name": "Telekinetic Haul",
   "rank": 5,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6289,6 +8032,11 @@
   "name": "Telekinetic Maneuver",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Attack, Concentrate, Force, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6304,6 +8052,11 @@
   "name": "Telekinetic Projectile",
   "rank": 0,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "cantrip",
   "traits": "Attack, Cantrip, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6319,6 +8072,11 @@
   "name": "Telepathy",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Linguistic, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6334,6 +8092,11 @@
   "name": "Teleport",
   "rank": 6,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Teleportation",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -6349,6 +8112,8 @@
   "name": "Tempest Surge",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Air, Concentrate, Druid, Electricity, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -6364,6 +8129,8 @@
   "name": "Tempt Fate",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Fortune, Manipulate",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -6379,6 +8146,8 @@
   "name": "Terrain Transposition",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Manipulate, Ranger, Teleportation",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -6394,6 +8163,11 @@
   "name": "Thunderstrike",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Electricity, Manipulate, Sonic",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6409,6 +8183,8 @@
   "name": "Tidal Surge",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate, Water",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -6424,6 +8200,8 @@
   "name": "Touch of Obedience",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -6439,6 +8217,8 @@
   "name": "Touch of Undeath",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate, Void",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -6454,6 +8234,8 @@
   "name": "Touch of the Moon",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Light, Manipulate",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -6469,6 +8251,11 @@
   "name": "Toxic Cloud",
   "rank": 5,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Death, Manipulate, Poison",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -6484,6 +8271,12 @@
   "name": "Translate",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6499,6 +8292,11 @@
   "name": "Translocate",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Teleportation",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6514,6 +8312,8 @@
   "name": "Traveler's Transit",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -6529,6 +8329,10 @@
   "name": "Tree of Seasons",
   "rank": 6,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Plant, Wood",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6544,6 +8348,8 @@
   "name": "Trickster's Twin",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Illusion, Manipulate, Visual",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -6559,6 +8365,8 @@
   "name": "Triple Time",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Bard, Cantrip, Composition, Emotion, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -6574,6 +8382,11 @@
   "name": "True Target",
   "rank": 7,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fortune, Prediction",
   "rarity": "Common",
   "cast": "[one action]",
@@ -6589,6 +8402,13 @@
   "name": "Truesight",
   "rank": 6,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Revelation",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6604,6 +8424,12 @@
   "name": "Truespeech",
   "rank": 5,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -6619,6 +8445,11 @@
   "name": "Umbral Journey",
   "rank": 5,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Shadow, Teleportation",
   "rarity": "Uncommon",
   "cast": "1 minute",
@@ -6634,6 +8465,11 @@
   "name": "Uncontrollable Dance",
   "rank": 8,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incapacitation, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6649,6 +8485,10 @@
   "name": "Unfathomable Song",
   "rank": 9,
   "traditions": "Occult",
+  "tradition_list": [
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Auditory, Concentrate, Emotion, Fear, Incapacitation, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6664,6 +8504,12 @@
   "name": "Unfettered Movement",
   "rank": 4,
   "traditions": "Arcane, Divine, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6679,6 +8525,10 @@
   "name": "Unfettered Pack",
   "rank": 7,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6694,6 +8544,8 @@
   "name": "Unimpeded Stride",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -6709,6 +8561,8 @@
   "name": "Unity",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Fortune",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -6724,6 +8578,11 @@
   "name": "Unrelenting Observation",
   "rank": 8,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Scrying",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6739,6 +8598,8 @@
   "name": "Untamed Form",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Druid, Focus, Manipulate, Polymorph",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -6754,6 +8615,8 @@
   "name": "Untamed Shift",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Druid, Focus, Manipulate, Morph",
   "rarity": "Uncommon",
   "cast": "1 or 2",
@@ -6769,6 +8632,8 @@
   "name": "Uplifting Overture",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Bard, Cantrip, Composition, Concentrate, Emotion, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -6784,6 +8649,12 @@
   "name": "Vampiric Exsanguination",
   "rank": 6,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Death, Manipulate, Void",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6799,6 +8670,12 @@
   "name": "Vampiric Feast",
   "rank": 3,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Death, Manipulate, Void",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6814,6 +8691,10 @@
   "name": "Vanishing Tracks",
   "rank": 1,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6829,6 +8710,12 @@
   "name": "Vapor Form",
   "rank": 4,
   "traditions": "Arcane, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Air, Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6844,6 +8731,8 @@
   "name": "Veil of Confidence",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -6859,6 +8748,8 @@
   "name": "Veil of Dreams",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Hex, Manipulate, Mental, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -6874,6 +8765,12 @@
   "name": "Veil of Privacy",
   "rank": 3,
   "traditions": "Arcane, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Uncommon",
   "cast": "10 minutes",
@@ -6889,6 +8786,13 @@
   "name": "Ventriloquism",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Auditory, Concentrate, Illusion, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6904,6 +8808,11 @@
   "name": "Vibrant Pattern",
   "rank": 6,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Illusion, Incapacitation, Manipulate, Subtle, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6919,6 +8828,8 @@
   "name": "Vibrant Thorns",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate, Morph, Plant, Wood",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -6934,6 +8845,11 @@
   "name": "Vision of Death",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Death, Emotion, Fear, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6949,6 +8865,11 @@
   "name": "Vital Beacon",
   "rank": 4,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate, Vitality",
   "rarity": "Common",
   "cast": "1 minute",
@@ -6964,6 +8885,11 @@
   "name": "Vitality Lash",
   "rank": 0,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Manipulate, Vitality",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6979,6 +8905,12 @@
   "name": "Void Warp",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Manipulate, Void",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -6994,6 +8926,10 @@
   "name": "Volcanic Eruption",
   "rank": 7,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fire, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -7009,6 +8945,11 @@
   "name": "Wails of the Damned",
   "rank": 9,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Auditory, Concentrate, Death, Manipulate, Void",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -7024,6 +8965,8 @@
   "name": "Waking Nightmare",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Emotion, Fear, Focus, Manipulate, Mental",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -7039,6 +8982,11 @@
   "name": "Wall of Fire",
   "rank": 4,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fire, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -7054,6 +9002,11 @@
   "name": "Wall of Force",
   "rank": 6,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Force, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -7069,6 +9022,11 @@
   "name": "Wall of Ice",
   "rank": 5,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Cold, Concentrate, Manipulate, Water",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -7084,6 +9042,11 @@
   "name": "Wall of Stone",
   "rank": 5,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Earth, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -7099,6 +9062,11 @@
   "name": "Wall of Thorns",
   "rank": 3,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Plant, Wood",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -7114,6 +9082,11 @@
   "name": "Wall of Wind",
   "rank": 3,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Air, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -7129,6 +9102,11 @@
   "name": "Warp Mind",
   "rank": 7,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Incapacitation, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -7144,6 +9122,12 @@
   "name": "Water Breathing",
   "rank": 2,
   "traditions": "Arcane, Divine, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Water",
   "rarity": "Common",
   "cast": "1 minute",
@@ -7159,6 +9143,12 @@
   "name": "Water Walk",
   "rank": 2,
   "traditions": "Arcane, Divine, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Water",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -7174,6 +9164,11 @@
   "name": "Wave of Despair",
   "rank": 5,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -7189,6 +9184,11 @@
   "name": "Weapon Storm",
   "rank": 4,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -7204,6 +9204,8 @@
   "name": "Weapon Surge",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate, Sanctified",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -7219,6 +9221,8 @@
   "name": "Whispering Quiet",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Focus, Manipulate, Sonic",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -7234,6 +9238,8 @@
   "name": "Wilding Word",
   "rank": 0,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "cantrip",
   "traits": "Cantrip, Hex, Mental, Witch",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -7249,6 +9255,8 @@
   "name": "Wish",
   "rank": 10,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "",
   "rarity": "Rare",
   "cast": "1 day",
@@ -7264,6 +9272,8 @@
   "name": "Word of Freedom",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus, Mental",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -7279,6 +9289,8 @@
   "name": "Word of Truth",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Focus",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -7294,6 +9306,10 @@
   "name": "Wrathful Storm",
   "rank": 9,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Air, Cold, Concentrate, Electricity, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -7309,6 +9325,8 @@
   "name": "Zeal for Battle",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Cleric, Concentrate, Emotion, Focus, Fortune, Mental",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -7324,6 +9342,11 @@
   "name": "Zealous Conviction",
   "rank": 6,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",

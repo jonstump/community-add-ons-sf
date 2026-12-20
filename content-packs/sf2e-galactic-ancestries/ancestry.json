@@ -12,6 +12,14 @@
   "vision": "Darkvision",
   "feature_ids": "restless, anosmatic",
   "feature_names": "Restless, Anosmatic",
+  "boost_list": [
+   "dexterity",
+   "constitution"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Constitution, Dexterity, Free. Attribute flaw: Wisdom.\n\nLanguages: Common, Bantridi.\n\nDarkvision.\n\nTraits: Aberration, Bantrid."
  },
  {
@@ -27,6 +35,14 @@
   "vision": "Darkvision",
   "feature_ids": "empathetic-whiskers, breath-control",
   "feature_names": "Empathetic Whiskers, Breath Control",
+  "boost_list": [
+   "constitution",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Constitution, Charisma, Free. Attribute flaw: Strength.\n\nLanguages: Common, Brenneri.\n\nDarkvision.\n\nTraits: Brenneri, Humanoid."
  },
  {
@@ -42,6 +58,14 @@
   "vision": "Normal",
   "feature_ids": "gravitonic-attunement, regenerative-evolution",
   "feature_names": "Gravitonic Attunement, Regenerative Evolution",
+  "boost_list": [
+   "constitution",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 6. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Constitution, Charisma, Free. Attribute flaw: Wisdom.\n\nLanguages: Common, Copaxi.\n\nTraits: Copaxi, Humanoid."
  },
  {
@@ -57,6 +81,14 @@
   "vision": "Darkvision",
   "feature_ids": "clan-crystal",
   "feature_names": "Clan Crystal",
+  "boost_list": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "charisma"
+  ],
   "description": "Hit Points: 10. Size: Medium. Speed: 20 feet.\n\nAttribute boosts: Constitution, Wisdom, Free. Attribute flaw: Charisma.\n\nLanguages: Common, Dwarven, Orcish.\n\nDarkvision.\n\nTraits: Dwarf, Humanoid."
  },
  {
@@ -72,6 +104,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "dexterity",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "constitution"
+  ],
   "description": "Hit Points: 6. Size: Medium. Speed: 30 feet.\n\nAttribute boosts: Dexterity, Intelligence, Free. Attribute flaw: Constitution.\n\nLanguages: Common, Elven.\n\nLow Light Vision.\n\nTraits: Elf, Humanoid."
  },
  {
@@ -87,6 +127,14 @@
   "vision": "Normal",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "charisma"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 20 feet.\n\nAttribute boosts: Constitution, Wisdom, Free. Attribute flaw: Charisma.\n\nLanguages: Common, Entu.\n\nTraits: Entu Colony."
  },
  {
@@ -102,6 +150,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "oozy",
   "feature_names": "Oozy",
+  "boost_list": [
+   "constitution",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "charisma"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 20 feet.\n\nAttribute boosts: Constitution, Intelligence, Free. Attribute flaw: Charisma.\n\nLanguages: Common.\n\nLow Light Vision.\n\nTraits: Fonqugon, Ooze."
  },
  {
@@ -117,6 +173,9 @@
   "vision": "Low Light Vision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [],
+  "free_boosts": 2,
+  "flaw_list": [],
   "description": "Hit Points: 6. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Free, Free.\n\nLanguages: Common, Formian.\n\nLow Light Vision.\n\nTraits: Formian."
  },
  {
@@ -132,6 +191,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "fire-breath",
   "feature_names": "Fire Breath",
+  "boost_list": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Constitution, Wisdom, Free. Attribute flaw: Strength.\n\nLanguages: Common, Gfolian.\n\nLow Light Vision.\n\nTraits: Amphibious, Beast, Gfolian."
  },
  {
@@ -147,6 +214,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "constitution",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 8. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Constitution, Charisma, Free. Attribute flaw: Strength.\n\nLanguages: Common, Fey, Gnomish.\n\nLow Light Vision.\n\nTraits: Gnome, Humanoid."
  },
  {
@@ -162,6 +237,14 @@
   "vision": "Darkvision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Charisma, Free. Attribute flaw: Wisdom.\n\nLanguages: Common, Goblin.\n\nDarkvision.\n\nTraits: Goblin, Humanoid."
  },
  {
@@ -177,6 +260,14 @@
   "vision": "Normal",
   "feature_ids": "keen-eyes",
   "feature_names": "Keen Eyes",
+  "boost_list": [
+   "dexterity",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Wisdom, Free. Attribute flaw: Strength.\n\nLanguages: Common, Halfling.\n\nTraits: Halfling, Humanoid."
  },
  {
@@ -192,6 +283,14 @@
   "vision": "Darkvision",
   "feature_ids": "mantle",
   "feature_names": "Mantle",
+  "boost_list": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "charisma"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Constitution, Wisdom, Free. Attribute flaw: Charisma.\n\nLanguages: Common, Vesk.\n\nDarkvision.\n\nTraits: Aberration, Ijtikri."
  },
  {
@@ -207,6 +306,14 @@
   "vision": "Darkvision",
   "feature_ids": "posture",
   "feature_names": "Posture",
+  "boost_list": [
+   "strength",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "dexterity"
+  ],
   "description": "Hit Points: 8. Size: Large. Speed: 20 feet.\n\nAttribute boosts: Strength, Intelligence, Free. Attribute flaw: Dexterity.\n\nLanguages: Common, Izalguun.\n\nDarkvision.\n\nTraits: Beast, Humanoid, Izalguun."
  },
  {
@@ -222,6 +329,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "intelligence"
+  ],
   "description": "Hit Points: 8. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Constitution, Wisdom, Free. Attribute flaw: Intelligence.\n\nLanguages: Common, Fey.\n\nLow Light Vision.\n\nTraits: Leshy, Plant."
  },
  {
@@ -237,6 +352,14 @@
   "vision": "Normal",
   "feature_ids": "contained-emotions",
   "feature_names": "Contained Emotions",
+  "boost_list": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Charisma, Free. Attribute flaw: Strength.\n\nLanguages: Common, Madrosarai.\n\nTraits: Humanoid, Madrosarai."
  },
  {
@@ -252,6 +375,9 @@
   "vision": "Low Light Vision",
   "feature_ids": "prehensile-tail-feature, dermal-hearing",
   "feature_names": "Prehensile Tail, Dermal Hearing",
+  "boost_list": [],
+  "free_boosts": 2,
+  "flaw_list": [],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Free, Free.\n\nLanguages: Common.\n\nLow Light Vision.\n\nTraits: Humanoid, Maraquoi."
  },
  {
@@ -267,6 +393,14 @@
   "vision": "Normal",
   "feature_ids": "soulfeel, emotionsense",
   "feature_names": "Soulfeel, Emotionsense",
+  "boost_list": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Charisma, Free. Attribute flaw: Wisdom.\n\nLanguages: Common, Fey.\n\nTraits: Fey, Humanoid, Moyishuu."
  },
  {
@@ -282,6 +416,14 @@
   "vision": "Normal",
   "feature_ids": "gravitational-hands, solar-luminance",
   "feature_names": "Gravitational Hands, Solar Luminance",
+  "boost_list": [
+   "strength",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 6. Size: Tiny. Speed: 20 feet.\n\nAttribute boosts: Strength, Charisma, Free. Attribute flaw: Wisdom.\n\nLanguages: Common, Pyric.\n\nTraits: Cosmic, Novian."
  },
  {
@@ -297,6 +439,9 @@
   "vision": "Darkvision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [],
+  "free_boosts": 2,
+  "flaw_list": [],
   "description": "Hit Points: 10. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Free, Free.\n\nLanguages: Common, Orcish.\n\nDarkvision.\n\nTraits: Humanoid, Orc."
  },
  {
@@ -312,6 +457,14 @@
   "vision": "Darkvision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "dexterity",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "constitution"
+  ],
   "description": "Hit Points: 6. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Wisdom, Free. Attribute flaw: Constitution.\n\nLanguages: Common, Aklo.\n\nDarkvision.\n\nTraits: Aberration, Orocoran."
  },
  {
@@ -327,6 +480,14 @@
   "vision": "Darkvision",
   "feature_ids": "slime-squirt",
   "feature_names": "Slime Squirt",
+  "boost_list": [
+   "intelligence",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "constitution"
+  ],
   "description": "Hit Points: 6. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Intelligence, Wisdom, Free. Attribute flaw: Constitution.\n\nLanguages: Common, Osharu.\n\nDarkvision.\n\nTraits: Humanoid, Osharu."
  },
  {
@@ -342,6 +503,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "lfan",
   "feature_names": "LFAN",
+  "boost_list": [
+   "dexterity",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 6. Size: Tiny. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Intelligence, Free. Attribute flaw: Strength.\n\nLanguages: Common, Raxi.\n\nLow Light Vision.\n\nTraits: Plant, Raxilite."
  },
  {
@@ -357,6 +526,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "notched-ears",
   "feature_names": "Notched Ears",
+  "boost_list": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Constitution, Wisdom, Free. Attribute flaw: Strength.\n\nLanguages: Common, Draconic.\n\nLow Light Vision.\n\nTraits: Humanoid, Ryphorian."
  },
  {
@@ -372,6 +549,14 @@
   "vision": "Normal",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 20 feet.\n\nAttribute boosts: Dexterity, Charisma, Free. Attribute flaw: Wisdom.\n\nLanguages: Common, Talphirian, Vesk.\n\nTraits: Humanoid, Talphi."
  },
  {
@@ -387,6 +572,14 @@
   "vision": "Darkvision",
   "feature_ids": "vestigial-arms",
   "feature_names": "Vestigial Arms",
+  "boost_list": [
+   "strength",
+   "constitution"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "dexterity"
+  ],
   "description": "Hit Points: 10. Size: Large. Speed: 25 feet.\n\nAttribute boosts: Strength, Constitution, Free. Attribute flaw: Dexterity.\n\nLanguages: Common.\n\nDarkvision.\n\nTraits: Humanoid, Trox."
  },
  {
@@ -402,6 +595,13 @@
   "vision": "Darkvision",
   "feature_ids": "epistemological-approach, direct-approach",
   "feature_names": "Epistemological Approach, Direct Approach",
+  "boost_list": [
+   "constitution"
+  ],
+  "free_boosts": 2,
+  "flaw_list": [
+   "charisma"
+  ],
   "description": "Hit Points: 6. Size: Large. Speed: 20 feet.\n\nAttribute boosts: Constitution, Intelligence or Wisdom, Free. Attribute flaw: Charisma.\n\nLanguages: Common, Urog.\n\nDarkvision.\n\nTraits: Beast, Urog."
  },
  {
@@ -417,6 +617,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "psychic-reverb",
   "feature_names": "Psychic Reverb",
+  "boost_list": [
+   "strength",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 20 feet.\n\nAttribute boosts: Strength, Charisma, Free. Attribute flaw: Wisdom.\n\nLanguages: Common, Worlanisi.\n\nLow Light Vision.\n\nTraits: Humanoid, Worlanisi."
  }
 ]

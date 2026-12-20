@@ -12,6 +12,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "constructed",
   "feature_names": "Constructed",
+  "boost_list": [
+   "dexterity",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "charisma"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Intelligence, Free. Attribute flaw: Charisma.\n\nLanguages: Common.\n\nLow Light Vision.\n\nTraits: Android, Humanoid."
  },
  {
@@ -27,6 +35,14 @@
   "vision": "Normal",
   "feature_ids": "limited-telepathy, genetic-adaptation",
   "feature_names": "Limited Telepathy, Genetic Adaptation",
+  "boost_list": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "dexterity"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 5 feet.\n\nAttribute boosts: Constitution, Wisdom, Free. Attribute flaw: Dexterity.\n\nLanguages: Common.\n\nTraits: Aberration, Barathu."
  },
  {
@@ -42,6 +58,9 @@
   "vision": "Normal",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [],
+  "free_boosts": 2,
+  "flaw_list": [],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Free, Free.\n\nLanguages: Common.\n\nTraits: Human, Humanoid."
  },
  {
@@ -57,6 +76,14 @@
   "vision": "Normal",
   "feature_ids": "four-armed",
   "feature_names": "Four-Armed",
+  "boost_list": [
+   "strength",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "charisma"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Strength, Wisdom, Free. Attribute flaw: Charisma.\n\nLanguages: Common, Kasatha.\n\nTraits: Humanoid, Kasatha."
  },
  {
@@ -72,6 +99,11 @@
   "vision": "Normal",
   "feature_ids": "limited-telepathy",
   "feature_names": "Limited Telepathy",
+  "boost_list": [
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [],
   "description": "Hit Points: 6. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Charisma, Free. Attribute flaw: Charisma, Constitution, Dexterity, Intelligence, Strength, Wisdom.\n\nLanguages: Common.\n\nTraits: Humanoid, Lashunta."
  },
  {
@@ -87,6 +119,14 @@
   "vision": "Darkvision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "constitution"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Charisma, Dexterity, Free. Attribute flaw: Constitution.\n\nLanguages: Common, Pahtra, Vesk.\n\nDarkvision.\n\nTraits: Humanoid, Pahtra."
  },
  {
@@ -102,6 +142,14 @@
   "vision": "Normal",
   "feature_ids": "limited-telepathy",
   "feature_names": "Limited Telepathy",
+  "boost_list": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "charisma"
+  ],
   "description": "Hit Points: 10. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Constitution, Wisdom, Free. Attribute flaw: Charisma.\n\nLanguages: Common, Shirren.\n\nTraits: Humanoid, Shirren."
  },
  {
@@ -117,6 +165,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "six-armed",
   "feature_names": "Six-Armed",
+  "boost_list": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Charisma, Dexterity, Free. Attribute flaw: Wisdom.\n\nLanguages: Common, Vesk.\n\nLow Light Vision.\n\nTraits: Humanoid, Skittermander."
  },
  {
@@ -132,6 +188,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "strength",
+   "constitution"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 10. Size: Medium. Speed: 20 feet.\n\nAttribute boosts: Constitution, Strength, Free. Attribute flaw: Wisdom.\n\nLanguages: Common, Vesk.\n\nLow Light Vision.\n\nTraits: Humanoid, Vesk."
  },
  {
@@ -147,6 +211,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "dexterity",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Intelligence, Free. Attribute flaw: Strength.\n\nLanguages: Common, Ysoki.\n\nLow Light Vision.\n\nTraits: Humanoid, Ratfolk."
  }
 ]

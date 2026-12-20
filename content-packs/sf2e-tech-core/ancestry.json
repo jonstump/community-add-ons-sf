@@ -12,6 +12,14 @@
   "vision": "Normal",
   "feature_ids": "hardlight-healing, virtual-storage, hardlight-body",
   "feature_names": "Hardlight Healing, Virtual Storage, Hardlight Body",
+  "boost_list": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 6. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Charisma, Free. Attribute flaw: Strength.\n\nLanguages: Common.\n\nTraits: Construct, Living Hologram, Tech."
  },
  {
@@ -27,6 +35,13 @@
   "vision": "Normal",
   "feature_ids": "frame, robotic-body, healing-circuits",
   "feature_names": "Frame, Robotic Body, Healing Circuits",
+  "boost_list": [
+   "intelligence"
+  ],
+  "free_boosts": 2,
+  "flaw_list": [
+   "charisma"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Dexterity or Strength, Intelligence, Free. Attribute flaw: Charisma.\n\nLanguages: Common.\n\nTraits: Construct, Sro, Tech."
  },
  {
@@ -42,6 +57,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "skin-artistry",
   "feature_names": "Skin Artistry",
+  "boost_list": [
+   "constitution",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 30 feet.\n\nAttribute boosts: Constitution, Intelligence, Free. Attribute flaw: Strength.\n\nLanguages: Common.\n\nLow Light Vision.\n\nTraits: Humanoid, Verthani."
  }
 ]

@@ -9,6 +9,9 @@
   "rarity": "Rare",
   "usage": "Worn Garment",
   "category": "Equipment",
+  "item_type": "equipment",
+  "bulk_value": 0,
+  "invested_trait": true,
   "description": "Each flawless celestial shawl functions only for a specifc tennin and is the culmination of their immortal cultivation. The sash is made of celestial silken threads stronger than adamantine yet lighter than gossamer. The tennin can draw thread from the flawless celestial shawl to serve as a sterling artisan's toolkit and workshop to Craft. The sash can be used to work with precious materials of any grade. On any Crafting check the tennin attempts using the shawl, they use the outcome one degree of success better than the result of their roll.\n\nActivation—Reweave [three actions]\n\nThe tennin uses the sash to Repair an item. This Repair activity loses the exploration trait."
  },
  {
@@ -21,6 +24,13 @@
   "rarity": "Uncommon",
   "usage": "Held in one Hand",
   "category": "Weapon",
+  "item_type": "weapon",
+  "bulk_value": 2,
+  "weapon_category": "advanced",
+  "weapon_group": "sword",
+  "damage": "1d8 slashing",
+  "weapon_traits": "Deadly D8, Two Hand D10",
+  "invested_trait": false,
   "description": "The rhoka sword is the preferred weapon among urdefhans, and all of their kind know how to wield these instruments of war."
  }
 ]

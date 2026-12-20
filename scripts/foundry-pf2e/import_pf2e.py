@@ -86,6 +86,17 @@ SYSTEMS = {
                        # The champion's are its devotion spells.
                        "Oracle": "Divine", "Champion": "Divine"},
         "tradition_fallback": "your patron's",
+        # Which classes cast spells up to 10th rank (full), 9th (bounded) or
+        # not at all (none). Foundry's `spellcasting` flag marks the champion,
+        # whose only spells are focus spells, so it cannot decide this. A class
+        # missing here stops the build.
+        # Governing: SPEC-0016 REQ "Pack Enrichment for Creation Data",
+        #   SPEC-0016 REQ "Error Handling Standards", ADR-0009
+        "casters": {"Bard": "full", "Cleric": "full", "Druid": "full", "Oracle": "full",
+                    "Sorcerer": "full", "Witch": "full", "Wizard": "full",
+                    "Alchemist": "none", "Barbarian": "none", "Champion": "none",
+                    "Fighter": "none", "Investigator": "none", "Monk": "none",
+                    "Ranger": "none", "Rogue": "none", "Swashbuckler": "none"},
         # Classes whose chosen tradition comes from something other than a patron.
         "tradition_fallbacks": {"Sorcerer": "your bloodline's"},
         "terms": ["pf2e"],
@@ -150,6 +161,15 @@ SYSTEMS = {
         # Foundry's class data does not record.
         "traditions": {"Mystic": "", "Witchwarper": "", "Technomancer": "Arcane"},
         "tradition_fallback": "your chosen",
+        # Starfinder's three casters reach 10th rank (the technomancer's tenth
+        # comes from administrator privileges).
+        # Governing: SPEC-0016 REQ "Pack Enrichment for Creation Data", ADR-0009
+        "casters": {"Mystic": "full", "Technomancer": "full", "Witchwarper": "full",
+                    "Envoy": "none", "Mechanic": "none", "Operative": "none",
+                    "Soldier": "none", "Solarian": "none"},
+        # Starfinder gear carries a grade (commercial to ultimate).
+        # Governing: SPEC-0016 REQ "Pack Enrichment for Item Properties"
+        "grade": True,
         # Starfinder shares Pathfinder's planes and afterlife (the Boneyard,
         # Heaven, Hell, the Astral Plane), so both term files apply.
         "terms": ["pf2e", "sf2e"],
@@ -915,6 +935,255 @@ def rarity(system: dict) -> str:
     return title((system.get("traits") or {}).get("rarity") or "common")
 
 
+# --- creation data (SPEC-0016) ----------------------------------------------------
+# Governing: ADR-0009 (option A: the converter carries the creation data),
+#   SPEC-0016 REQ "Pack Enrichment for Creation Data"
+
+#: Foundry's attribute ids in the sheet's order; the sheet's values are the
+#: lowercase names ("constitution").
+_ATTRIBUTE_ORDER = ["str", "dex", "con", "int", "wis", "cha"]
+
+
+def ability_names(values) -> list[str]:
+    """Foundry attribute ids as the sheet's lowercase names, in the sheet's order."""
+    chosen = set(values or [])
+    return [ATTRIBUTES[a].lower() for a in _ATTRIBUTE_ORDER if a in chosen]
+
+
+def _slots(system: dict, key: str) -> list[list[str]]:
+    """The non-empty boost (or flaw) slots of an ancestry or background."""
+    return [list(slot.get("value") or []) for slot in (system.get(key) or {}).values()
+            if slot.get("value")]
+
+
+def _is_free(slot: list[str]) -> bool:
+    return set(_ATTRIBUTE_ORDER) <= set(slot)
+
+
+def ancestry_boost_data(system: dict) -> dict:
+    """`boost_list`, `free_boosts` and `flaw_list` from an ancestry's slots.
+
+    A slot of one attribute is a fixed boost. Any other slot is a boost the
+    player places, so it counts as a free boost: a slot that allows two
+    attributes (Urog's Intelligence or Wisdom) keeps the count right, and its
+    restriction is left to the text. A flaw slot that is not one attribute
+    (Lashunta's flaw of choice) cannot be listed and is left to the text.
+    """
+    boosts_ = _slots(system, "boosts")
+    fixed = [slot[0] for slot in boosts_ if len(slot) == 1]
+    flaws = [slot[0] for slot in _slots(system, "flaws") if len(slot) == 1]
+    return {"boost_list": ability_names(fixed),
+            "free_boosts": sum(1 for slot in boosts_ if len(slot) != 1),
+            "flaw_list": ability_names(flaws)}
+
+
+def background_boost_data(system: dict) -> dict:
+    """`boost_choices` and `free_boosts` from a background's slots.
+
+    A background's first boost is a choice between the attributes its
+    restricted slot lists; every other boost is free. A background whose slots
+    are all free (Amnesiac) offers all six for the first.
+    """
+    boosts_ = _slots(system, "boosts")
+    restricted = [slot for slot in boosts_ if not _is_free(slot)]
+    choices = restricted[0] if restricted else (_ATTRIBUTE_ORDER if boosts_ else [])
+    return {"boost_choices": ability_names(choices),
+            "free_boosts": max(0, len(boosts_) - 1)}
+
+
+#: Foundry's attack proficiencies, as the class's weapon properties.
+_ATTACKS = {"simple": "simple_weapons", "martial": "martial_weapons",
+            "advanced": "advanced_weapons", "unarmed": "unarmed_attacks"}
+
+
+def caster_kind(name: str, cfg: dict) -> str:
+    """The class's row in the config's `casters` table; a class it lacks stops the build.
+
+    Foundry's `spellcasting` flag cannot say this: it marks the champion, whose
+    only spells are focus spells, as a caster.
+    """
+    # Governing: SPEC-0016 REQ "Error Handling Standards"
+    casters = cfg.get("casters") or {}
+    if name not in casters:
+        fail(f'error: class "{name}": not in the caster table; add it to '
+             'SYSTEMS[...]["casters"] in scripts/foundry-pf2e/import_pf2e.py '
+             "as full, bounded or none")
+    return casters[name]
+
+
+def max_spell_rank(level: int, caster: str) -> int:
+    if caster == "full":
+        return min(10, math.ceil(level / 2))
+    if caster == "bounded":
+        return min(9, math.ceil(level / 2))
+    return 0
+
+
+def progression(system: dict, caster: str, feature_id) -> list[dict]:
+    """A class's 20 level rows.
+
+    `feature_id(name)` is the feature's id in the build, or None for one that
+    was not built (left out, or from another book).
+    """
+    # Governing: SPEC-0016 REQ "Pack Enrichment for Class Progressions"
+    def levels(key: str) -> set[int]:
+        return set((system.get(key) or {}).get("value") or [])
+
+    feats = {flag: levels(key) for flag, key in (
+        ("class_feat", "classFeatLevels"), ("skill_feat", "skillFeatLevels"),
+        ("general_feat", "generalFeatLevels"), ("ancestry_feat", "ancestryFeatLevels"),
+        ("skill_increase", "skillIncreaseLevels"))}
+    granted = sorted((system.get("items") or {}).values(), key=lambda i: (i.get("level", 0), i["name"]))
+    rows = []
+    for level in range(1, 21):
+        names = [i["name"] for i in granted if i.get("level") == level and feature_id(i["name"])]
+        rows.append({
+            "level": level,
+            "feature_ids": ", ".join(feature_id(n) for n in names),
+            "feature_names": ", ".join(n.replace(",", "") for n in names),
+            **{flag: level in at for flag, at in feats.items()},
+            "ability_boosts": level in (5, 10, 15, 20),
+            "max_rank": max_spell_rank(level, caster)})
+    return rows
+
+
+# --- feat prerequisites -----------------------------------------------------------
+# Governing: SPEC-0016 REQ "Pack Enrichment for Feat Prerequisites"
+
+_SKILL_RANKS = {"trained": 1, "expert": 2, "master": 3, "legendary": 4}
+_ABILITY_CLAUSE = re.compile(r"(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) \+(\d+)")
+_SKILL_CLAUSE = re.compile(r"(trained|expert|master|legendary) in (.+)", re.IGNORECASE)
+_LEVEL_CLAUSE = re.compile(r"(?:level (\d+)|(\d+)(?:st|nd|rd|th) level)", re.IGNORECASE)
+#: "Acrobatics and Thievery", "Society, and Thievery", "Stealth, Survival and Nature".
+_AND_LIST = re.compile(r"\s*,?\s+and\s+|\s*,\s*")
+
+
+def parse_prerequisites(clauses: list[str], level: int, skills: list[str],
+                        feat_ids: dict[str, str]) -> tuple[dict, list[str]]:
+    """A feat's prerequisite clauses as the structured lists, and the clauses not understood.
+
+    Each clause is matched whole, or not at all: "trained in Athletics",
+    "expert in Acrobatics and Thievery", "Strength +2", "5th level", or the
+    exact name of a feat in the build ("Nimbus Ward and Solar Shield" when
+    both are). An "or", a Lore, Perception, a class feature, an ability's
+    short name - anything else stays only in `prerequisites`, and nothing is
+    guessed.
+    """
+    abilities: list[dict] = []
+    skill_rows: list[dict] = []
+    feat_rows: list[dict] = []
+    needed_level = level
+    unparsed: list[str] = []
+    by_skill = {s.lower(): s for s in skills}
+    for raw in clauses:
+        clause = raw.strip().rstrip(".")
+        if not clause:
+            continue
+        if found := _ABILITY_CLAUSE.fullmatch(clause):
+            abilities.append({"ability": found.group(1).lower(), "min": int(found.group(2))})
+            continue
+        if found := _LEVEL_CLAUSE.fullmatch(clause):
+            needed_level = max(needed_level, int(found.group(1) or found.group(2)))
+            continue
+        if found := _SKILL_CLAUSE.fullmatch(clause):
+            if " or " not in found.group(2):
+                names = [n.strip() for n in _AND_LIST.split(found.group(2)) if n.strip()]
+                if names and all(n.lower() in by_skill for n in names):
+                    rank = _SKILL_RANKS[found.group(1).lower()]
+                    skill_rows += [{"skill": by_skill[n.lower()], "rank": rank} for n in names]
+                    continue
+        if clause in feat_ids:
+            feat_rows.append({"id": feat_ids[clause]})
+            continue
+        parts = [p.strip() for p in clause.split(" and ")]
+        if len(parts) > 1 and all(p in feat_ids for p in parts):
+            feat_rows += [{"id": feat_ids[p]} for p in parts]
+            continue
+        unparsed.append(raw)
+    return ({"prereq_level": needed_level, "prereq_abilities": abilities,
+             "prereq_skills": skill_rows, "prereq_feats": feat_rows}, unparsed)
+
+
+# --- spells and items -------------------------------------------------------------
+
+
+def spell_kind(trait_values) -> str:
+    """`focus`, `cantrip` or `spell`, from Foundry's traits; a focus cantrip is focus."""
+    # Governing: SPEC-0016 REQ "Pack Enrichment for Spell Lists"
+    values = set(trait_values or [])
+    return "focus" if "focus" in values else ("cantrip" if "cantrip" in values else "spell")
+
+
+def damage_text(damage: dict) -> str:
+    """A weapon's damage as a book prints it: `1d8 slashing`, `1 piercing`,
+    `1 acid plus 1d6 persistent acid`."""
+    parts = []
+    kind = damage.get("damageType") or ""
+    dice, die = damage.get("dice") or 0, damage.get("die") or ""
+    if die and dice:
+        parts.append(f"{dice}{die} {kind}".strip())
+    elif dice:
+        parts.append(f"{dice} {kind}".strip())
+    persistent = damage.get("persistent") or {}
+    if persistent.get("number") and persistent.get("faces"):
+        parts.append(f"{persistent['number']}d{persistent['faces']} persistent "
+                     f"{persistent.get('type') or kind}".strip())
+    return " plus ".join(parts)
+
+
+def _required(entry: dict, field: str, kind: str = "item"):
+    """`system[field]` of a Foundry entry; missing, it stops the build naming both."""
+    # Governing: SPEC-0016 REQ "Error Handling Standards"
+    value = entry["system"].get(field)
+    if value is None:
+        fail(f'error: {kind} "{entry["name"]}": Foundry field system.{field} is missing')
+    return value
+
+
+def item_properties(entry: dict, res: Reserved, grade: bool) -> dict:
+    """The SPEC-0016 item properties of one Foundry equipment entry.
+
+    Armor gets its armor numbers, a shield its AC bonus and Speed penalty, a
+    weapon its category, group, damage and traits; other gear gets none of
+    them rather than zeros that would read as real numbers.
+    """
+    # Governing: SPEC-0016 REQ "Pack Enrichment for Item Properties", ADR-0009
+    s = entry["system"]
+    kind = entry.get("type", "")
+    values = (s.get("traits") or {}).get("value") or []
+    props: dict = {"item_type": kind}
+    bulk = (s.get("bulk") or {}).get("value")
+    if s.get("category") == "coin":
+        # A coin weighs 1 Bulk per 1,000; Foundry stores the 1.
+        props["bulk_value"] = 0.001
+    elif bulk is not None:
+        # L is stored as 0.1 and negligible as 0, as the spec wants. A kit
+        # carries no Bulk of its own (Foundry sums its contents), so it has none.
+        props["bulk_value"] = bulk
+    if kind == "armor":
+        props.update({
+            "ac_bonus": _required(entry, "acBonus"), "dex_cap": _required(entry, "dexCap"),
+            "check_penalty": _required(entry, "checkPenalty"),
+            "speed_penalty": _required(entry, "speedPenalty"),
+            # No Strength entry means none is needed.
+            "strength_req": s.get("strength") or 0,
+            "armor_category": _required(entry, "category"),
+            "armor_group": s.get("group") or ""})
+    elif kind == "shield":
+        props.update({"ac_bonus": _required(entry, "acBonus"),
+                      "speed_penalty": _required(entry, "speedPenalty")})
+    elif kind == "weapon":
+        props.update({
+            "weapon_category": _required(entry, "category"),
+            "weapon_group": s.get("group") or "",
+            "damage": damage_text(_required(entry, "damage")),
+            "weapon_traits": traits(s, res)})
+    props["invested_trait"] = "invested" in values
+    if grade and s.get("grade"):
+        props["grade"] = s["grade"]
+    return props
+
+
 # --- equipment (item) and hazards ---------------------------------------------------
 
 # Governing: ADR-0007, SPEC-0011 REQ "The item content type"
@@ -1026,8 +1295,15 @@ def hazard_stats(system_data: dict) -> dict:
 
 
 def build(source: str, system: str, book: str, cfg: dict,
-          ids: dict[str, str]) -> tuple[dict[str, list[dict]], list[tuple[str, str, str]]]:
+          ids: dict[str, str], feat_names: dict[str, str] | None = None,
+          unparsed: list[tuple[str, str]] | None = None,
+          ) -> tuple[dict[str, list[dict]], list[tuple[str, str, str]]]:
     """One book's content rows by kind, and what was left out as (name, kind, why).
+
+    `feat_names` maps every feat name built so far in the run to its id, so a
+    prerequisite can name a feat from an earlier book; this book's feats are
+    added to it. `unparsed` collects (feat, clause) for each prerequisite
+    clause the parser left as text.
 
     This writes nothing. An entry is left out when its name is Reserved Material,
     when it requires one that was, or when a sentence that states its rule names
@@ -1174,18 +1450,32 @@ def build(source: str, system: str, book: str, cfg: dict,
                 changed = True
     # Feats come first in the output, so a feat keeps the plain id that
     # backgrounds point at.
+    feat_names = {} if feat_names is None else feat_names
+    unparsed = [] if unparsed is None else unparsed
+    clauses: dict[str, list[str]] = {}
     for f in feats:
         if f["name"] in left_out:
             continue
         s = f["system"]
         entry_id = claim(f["name"], "feat")
         by_name[("feat", f["name"])] = entry_id
+        feat_names.setdefault(f["name"], entry_id)
+        clauses[entry_id] = res.kept(res.scrub_clause(p.get("value", ""))
+                                     for p in (s.get("prerequisites") or {}).get("value") or [])
         out["feat"].append({
             "_id": entry_id, "name": f["name"], "level": (s.get("level") or {}).get("value", 1),
             "category": title(s.get("category", "")), "actions": actions(s), "traits": traits(s, res),
             "rarity": rarity(s),
-            "prerequisites": "; ".join(res.kept(res.scrub_clause(p.get("value", "")) for p in (s.get("prerequisites") or {}).get("value") or [])),
+            "prerequisites": "; ".join(clauses[entry_id]),
             "description": feat_text[f["name"]]})
+    # Every feat of the book is named before any prerequisite is read, so a
+    # feat can require one that sorts after it.
+    # Governing: SPEC-0016 REQ "Pack Enrichment for Feat Prerequisites", ADR-0009
+    for row in out["feat"]:
+        parsed, missed = parse_prerequisites(clauses[row["_id"]], row["level"], cfg["skills"],
+                                             feat_names)
+        row.update(parsed)
+        unparsed += [(row["name"], clause) for clause in missed]
 
     class_names = {c["name"].lower(): c["name"] for c in classes}
     for f in class_features:
@@ -1225,6 +1515,9 @@ def build(source: str, system: str, book: str, cfg: dict,
             # lists cantrips apart, so they are rank 0 here.
             "rank": 0 if "cantrip" in kinds else (s.get("level") or {}).get("value", 1),
             "traditions": ", ".join(title(t) for t in (s.get("traits") or {}).get("traditions") or []),
+            # Governing: SPEC-0016 REQ "Pack Enrichment for Spell Lists"
+            "tradition_list": [title(t) for t in (s.get("traits") or {}).get("traditions") or []],
+            "kind": spell_kind(kinds),
             "traits": traits(s, res), "rarity": rarity(s),
             "cast": ACTIONS.get(str((s.get("time") or {}).get("value", "")),
                                 str((s.get("time") or {}).get("value", ""))),
@@ -1251,6 +1544,8 @@ def build(source: str, system: str, book: str, cfg: dict,
             "vision": title(s.get("vision") or "normal"),
             "feature_ids": ", ".join(by_name[("feature", n)] for n in features),
             "feature_names": ", ".join(n.replace(",", "") for n in features),
+            # Governing: SPEC-0016 REQ "Pack Enrichment for Creation Data"
+            **ancestry_boost_data(s),
             "description": ancestry_text[a["name"]]})
 
     for h in heritages:
@@ -1288,6 +1583,8 @@ def build(source: str, system: str, book: str, cfg: dict,
             "either_skills": either,
             "lore": ", ".join(res.kept(trained.get("lore") or [])), "feat": feat,
             "feat_id": by_name.get(("feat", feat), ""), "rarity": rarity(s),
+            # Governing: SPEC-0016 REQ "Pack Enrichment for Creation Data"
+            **background_boost_data(s),
             "description": background_text[b["name"]]})
 
     for c in classes:
@@ -1302,6 +1599,15 @@ def build(source: str, system: str, book: str, cfg: dict,
         saves = s.get("savingThrows") or {}
         defenses = s.get("defenses") or {}
         trained = s.get("trainedSkills") or {}
+        # Governing: SPEC-0016 REQ "Pack Enrichment for Creation Data",
+        #   SPEC-0016 REQ "Pack Enrichment for Class Progressions", ADR-0009
+        caster = caster_kind(c["name"], cfg)
+        attacks = s.get("attacks") or {}
+        for foundry_key in _ATTACKS:
+            if not isinstance(attacks.get(foundry_key), int):
+                fail(f'error: class "{c["name"]}": Foundry field system.attacks.{foundry_key} is missing')
+        if not (s.get("keyAbility") or {}).get("value"):
+            fail(f'error: class "{c["name"]}": Foundry field system.keyAbility is missing')
         out["class"].append({
             "_id": claim(c["name"], "class"), "name": c["name"], "hp_per_level": s.get("hp", 8),
             "key_ability": ", ".join(ATTRIBUTES[k] for k in (s.get("keyAbility") or {}).get("value") or []),
@@ -1323,6 +1629,11 @@ def build(source: str, system: str, book: str, cfg: dict,
             "spellcaster": bool(s.get("spellcasting")),
             "feature_ids": ", ".join(by_name[("feature", n)] for n in first),
             "feature_names": ", ".join(n.replace(",", "") for n in first),
+            "key_options": ability_names(s["keyAbility"]["value"]),
+            # Ranks as the sheet's proficiency values, as the armor fields are.
+            **{prop: 2 * attacks[key] for key, prop in _ATTACKS.items()},
+            "caster": caster,
+            "progression": progression(s, caster, lambda n: by_name.get(("feature", n))),
             "description": class_text[c["name"]]})
 
     # Equipment becomes the pack's `item` reference type.
@@ -1351,6 +1662,8 @@ def build(source: str, system: str, book: str, cfg: dict,
             "traits": tr, "rarity": rarity(s),
             "usage": usage_text((s.get("usage") or {}).get("value")),
             "category": title(it.get("type", "")),
+            # Governing: SPEC-0016 REQ "Pack Enrichment for Item Properties"
+            **item_properties(it, res, bool(cfg.get("grade"))),
             "description": desc})
 
     # Hazards become the pack's `hazard` reference type. A hazard's publication
@@ -1566,8 +1879,14 @@ def run(argv: list[str]) -> None:
         log.append((pack_id, omitted_rows))
 
     creature_packs = cfg.get("creature_packs") or {}
+    # Governing: SPEC-0016 REQ "Pack Enrichment for Feat Prerequisites",
+    #   SPEC-0016 REQ "Error Handling Standards"
+    feat_names: dict[str, str] = {}
+    unparsed: dict[str, list[tuple[str, str]]] = {}
     for book, pack_id in books.items():
-        rows, omitted = build(args.source, args.system, book, cfg, ids)
+        missed: list[tuple[str, str]] = []
+        rows, omitted = build(args.source, args.system, book, cfg, ids, feat_names, missed)
+        unparsed.setdefault(pack_id, []).extend(missed)
         creature_home = creature_packs.get(book)
         if creature_home:
             creatures = rows.pop("creature")
@@ -1596,6 +1915,12 @@ def run(argv: list[str]) -> None:
             (pack / f"{kind}.json").write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n")
             print(f"{kind:11} {len(entries)}" if len(packs) == 1
                   else f"{pack_id} {kind:11} {len(entries)}")
+    # An unparsed prerequisite clause is not an error: it stays as text, and
+    # the count goes in the summary.
+    # Governing: SPEC-0016 REQ "Error Handling Standards"
+    for pack_id, missed in unparsed.items():
+        print(f"{pack_id} unparsed prerequisite clauses: {len(missed)}")
+    print(f"unparsed prerequisite clauses: {sum(len(m) for m in unparsed.values())}")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,8 @@
   "name": "A-Stellar Targetfinder Algorithm",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Manipulate, Technomancer",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -19,6 +21,11 @@
   "name": "Alchemical Shot",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Metal",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -34,6 +41,8 @@
   "name": "Amplify Vulnerability",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Manipulate, Technomancer",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -49,6 +58,10 @@
   "name": "Angelic Signal",
   "rank": 3,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate",
   "rarity": "Common",
   "cast": "reaction",
@@ -64,6 +77,11 @@
   "name": "Animate Armor",
   "rank": 4,
   "traditions": "Arcane, Divine",
+  "tradition_list": [
+   "Arcane",
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Summon",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -79,6 +97,11 @@
   "name": "Biomechanical Symbiosis",
   "rank": 2,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Electricity, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -94,6 +117,8 @@
   "name": "Black Hat Trick",
   "rank": 2,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Manipulate, Technomancer",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -109,6 +134,13 @@
   "name": "Blinding Emoji",
   "rank": 5,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Light, Manipulate, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -124,6 +156,10 @@
   "name": "Bolster Weapon",
   "rank": 2,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -139,6 +175,11 @@
   "name": "Bombarding Emojis",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Force, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -154,6 +195,8 @@
   "name": "Bonding Charge",
   "rank": 3,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Electricity, Focus, Force, Manipulate, Technomancer",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -169,6 +212,8 @@
   "name": "Boot Loop",
   "rank": 7,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "Auditory, Concentrate, Manipulate, Sonic",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -184,6 +229,12 @@
   "name": "Bugfix",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -192,13 +243,18 @@
   "targets": "",
   "defense": "",
   "duration": "",
-  "description": "You release a magically self-editing line of code into the target, tackling the root cause of any technical failings afflicting it. You attempt to counteract the glitching condition affecting the target. Regardless of the result, the target becomes immune to bugfix for 1 minute."
+  "description": "You release a magically self-editing line of code into the target, tackling the root cause of any technical failings afflicting it. You attempt to counteract the Glitching condition affecting the target. Regardless of the result, the target becomes immune to bugfix for 1 minute."
  },
  {
   "_id": "build-booster-ring",
   "name": "Build Booster Ring",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -214,6 +270,11 @@
   "name": "Build Bulkhead Stronghold",
   "rank": 10,
   "traditions": "Arcane, Divine",
+  "tradition_list": [
+   "Arcane",
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -229,6 +290,10 @@
   "name": "Build Healing Station",
   "rank": 3,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate, Vitality",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -244,6 +309,11 @@
   "name": "Build Sentries",
   "rank": 3,
   "traditions": "Arcane, Divine",
+  "tradition_list": [
+   "Arcane",
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fire, Manipulate",
   "rarity": "Common",
   "cast": "1 to 3",
@@ -259,6 +329,11 @@
   "name": "Build Shield Generator",
   "rank": 4,
   "traditions": "Arcane, Divine",
+  "tradition_list": [
+   "Arcane",
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -274,6 +349,11 @@
   "name": "Burstmoji",
   "rank": 4,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fire, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -289,6 +369,11 @@
   "name": "Cable Management",
   "rank": 4,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Metal",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -304,6 +389,12 @@
   "name": "Censormoji",
   "rank": 3,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "reaction",
@@ -312,13 +403,17 @@
   "targets": "the triggering creature",
   "defense": "Will",
   "duration": "",
-  "description": "Trigger A creature within range Casts a Spell or performs an action with the auditory trait. You interrupt a creature's speech with a censoring emoji resembling a speaker with a line through it or a giant red X around its mouth or speakers. The triggering creature must attempt a Will save.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature is Off-Guard until the end of your next turn.\n\nFailure The creature is Stupefied 1 and off-guard for 1 minute.\n\nCritical Failure The creature is Stupefied 3 and off-guard for 1 minute."
+  "description": "Trigger A creature within range Casts a Spell or performs an action with the auditory trait.\n\nYou interrupt a creature's speech with a censoring emoji resembling a speaker with a line through it or a giant red X around its mouth or speakers. The triggering creature must attempt a Will save.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature is Off-Guard until the end of your next turn.\n\nFailure The creature is Stupefied 1 and off-guard for 1 minute.\n\nCritical Failure The creature is Stupefied 3 and off-guard for 1 minute."
  },
  {
   "_id": "circuit-trace",
   "name": "Circuit Trace",
   "rank": 2,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Metal",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -334,6 +429,11 @@
   "name": "Comfortmoji",
   "rank": 1,
   "traditions": "Occult, Primal",
+  "tradition_list": [
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -349,6 +449,11 @@
   "name": "Conjure Junkrod",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "10 minutes",
@@ -364,6 +469,10 @@
   "name": "Corrupt Machine",
   "rank": 2,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Unholy",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -379,6 +488,12 @@
   "name": "Cosmic Eddy",
   "rank": 5,
   "traditions": "Divine, Occult, Primal",
+  "tradition_list": [
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Force, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -394,6 +509,10 @@
   "name": "Cosmic Radiation Rods",
   "rank": 4,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Radiation",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -409,6 +528,12 @@
   "name": "Crymoji",
   "rank": 1,
   "traditions": "Arcane, Divine, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Water",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -424,6 +549,11 @@
   "name": "Dancemoji",
   "rank": 3,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -439,6 +569,12 @@
   "name": "Detect Technology",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Detection, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -454,6 +590,10 @@
   "name": "Divine Firewall",
   "rank": 8,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Holy, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -469,6 +609,10 @@
   "name": "Divine Machine",
   "rank": 5,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -484,6 +628,12 @@
   "name": "Emoji Armament",
   "rank": 3,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Force, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -499,6 +649,12 @@
   "name": "Emoji Shield",
   "rank": 2,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -514,6 +670,11 @@
   "name": "Emoji Spam",
   "rank": 4,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -529,6 +690,12 @@
   "name": "Emoji Spray",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -544,6 +711,11 @@
   "name": "Emoji Tsunami",
   "rank": 7,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Force, Manipulate, Water",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -559,6 +731,13 @@
   "name": "Emoticon",
   "rank": 0,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "cantrip",
   "traits": "Attack, Cantrip, Concentrate, Force, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -574,6 +753,11 @@
   "name": "Exhale Toxins",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Poison",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -589,6 +773,13 @@
   "name": "Explosive Recall",
   "rank": 6,
   "traditions": "Arcane, Divine, Occult, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -604,6 +795,11 @@
   "name": "Flight of the Lightning Bees",
   "rank": 8,
   "traditions": "Occult, Primal",
+  "tradition_list": [
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Electricity, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -619,6 +815,8 @@
   "name": "Force-FieldPGA",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Manipulate, Technomancer",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -634,6 +832,11 @@
   "name": "Ghostmoji",
   "rank": 4,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Fear, Incapacitation, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -649,6 +852,11 @@
   "name": "Holographic Stand-In",
   "rank": 4,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -664,6 +872,11 @@
   "name": "Hot Swap",
   "rank": 3,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Teleportation",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -679,6 +892,11 @@
   "name": "Infectious Virus",
   "rank": 4,
   "traditions": "Occult, Primal",
+  "tradition_list": [
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Electricity, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -694,6 +912,11 @@
   "name": "Infuse Ammo",
   "rank": 3,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -709,6 +932,11 @@
   "name": "Instant Messaging",
   "rank": 3,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Linguistic, Manipulate, Mental, Visual",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -724,6 +952,10 @@
   "name": "Judgment Cannon",
   "rank": 7,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Sanctified, Spirit",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -739,6 +971,11 @@
   "name": "Junk Armor",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -754,6 +991,11 @@
   "name": "Junk Grenade",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Junk, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -769,6 +1011,11 @@
   "name": "Junk Restraints",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -784,6 +1031,11 @@
   "name": "Junk Weapon",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -799,6 +1051,11 @@
   "name": "Junkbot",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -814,6 +1071,11 @@
   "name": "Junkify",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -829,6 +1091,8 @@
   "name": "Jury-Rigged Turbocharge",
   "rank": 4,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Manipulate, Technomancer",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -844,6 +1108,11 @@
   "name": "Kill Dash Nine",
   "rank": 9,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -859,6 +1128,11 @@
   "name": "Light Shift",
   "rank": 4,
   "traditions": "Arcane, Divine",
+  "tradition_list": [
+   "Arcane",
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Light, Manipulate, Teleportation",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -874,6 +1148,8 @@
   "name": "Liminal Hyperlink",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Technomancer, Teleportation",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -889,6 +1165,11 @@
   "name": "Linked Sight",
   "rank": 0,
   "traditions": "Arcane, Divine",
+  "tradition_list": [
+   "Arcane",
+   "Divine"
+  ],
+  "kind": "cantrip",
   "traits": "Cantrip, Concentrate, Manipulate, Scrying",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -904,6 +1185,8 @@
   "name": "Magnetic Tuning",
   "rank": 3,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Aura, Concentrate, Focus, Manipulate, Technomancer",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -919,6 +1202,10 @@
   "name": "Mycorrhizal Supremacy",
   "rank": 9,
   "traditions": "Primal",
+  "tradition_list": [
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incapacitation, Manipulate, Mental, Plant",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -934,6 +1221,11 @@
   "name": "Nanite Snipe",
   "rank": 1,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Attack, Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -949,6 +1241,11 @@
   "name": "One with Junk",
   "rank": 3,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Polymorph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -964,6 +1261,11 @@
   "name": "Optic Blast",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Force, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -979,6 +1281,11 @@
   "name": "Optics Feed",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -994,6 +1301,11 @@
   "name": "Paywall",
   "rank": 5,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -1009,6 +1321,11 @@
   "name": "Positronic Helmet",
   "rank": 3,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Mental, Morph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1024,6 +1341,10 @@
   "name": "Prayermoji",
   "rank": 5,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Sanctified, Spirit",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1039,6 +1360,12 @@
   "name": "Read Memory",
   "rank": 1,
   "traditions": "Arcane, Divine, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1054,6 +1381,11 @@
   "name": "Reflective Paneling",
   "rank": 5,
   "traditions": "Arcane, Divine",
+  "tradition_list": [
+   "Arcane",
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1069,6 +1401,8 @@
   "name": "Repair Protocols",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Manipulate, Technomancer",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -1084,6 +1418,11 @@
   "name": "Reparative Nanites",
   "rank": 1,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Healing, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1099,6 +1438,11 @@
   "name": "Rewire Flesh",
   "rank": 5,
   "traditions": "Divine, Primal",
+  "tradition_list": [
+   "Divine",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1114,6 +1458,11 @@
   "name": "Robo-Fist",
   "rank": 2,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Morph",
   "rarity": "Common",
   "cast": "[one action]",
@@ -1129,6 +1478,11 @@
   "name": "Scrap Shell",
   "rank": 1,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "Reaction",
@@ -1144,6 +1498,8 @@
   "name": "Scrap Spray",
   "rank": 1,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1159,6 +1515,11 @@
   "name": "Shield Wall",
   "rank": 6,
   "traditions": "Arcane, Divine",
+  "tradition_list": [
+   "Arcane",
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -1174,6 +1535,8 @@
   "name": "Short-Circuit Reality",
   "rank": 3,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Technomancer, Teleportation",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1189,6 +1552,10 @@
   "name": "Spark of the Spirit",
   "rank": 6,
   "traditions": "Divine",
+  "tradition_list": [
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Electricity, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1204,6 +1571,8 @@
   "name": "Speedrun",
   "rank": 9,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Technomancer",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -1219,6 +1588,11 @@
   "name": "Summon Giant Robot",
   "rank": 9,
   "traditions": "Arcane, Divine",
+  "tradition_list": [
+   "Arcane",
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Incarnate, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -1234,6 +1608,8 @@
   "name": "Supercharge Armor",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Manipulate, Technomancer",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -1249,6 +1625,8 @@
   "name": "Supercharge Prism",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Force, Manipulate, Technomancer, Teleportation",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1264,6 +1642,8 @@
   "name": "Supercharge Satellite",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Manipulate, Technomancer",
   "rarity": "Uncommon",
   "cast": "[two actions]",
@@ -1279,6 +1659,8 @@
   "name": "Supercharge Synapses",
   "rank": 5,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Concentrate, Focus, Technomancer",
   "rarity": "Uncommon",
   "cast": "[one action]",
@@ -1294,6 +1676,11 @@
   "name": "Sure Tracking",
   "rank": 2,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1309,6 +1696,11 @@
   "name": "Surveillance Vision",
   "rank": 4,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Scrying",
   "rarity": "Common",
   "cast": "1 minute",
@@ -1324,6 +1716,11 @@
   "name": "Technological Combustion",
   "rank": 5,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Fire, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1339,6 +1736,11 @@
   "name": "Technophobia",
   "rank": 5,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Emotion, Fear, Manipulate, Mental",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1354,6 +1756,8 @@
   "name": "Torrent Spell",
   "rank": 3,
   "traditions": "",
+  "tradition_list": [],
+  "kind": "focus",
   "traits": "Focus, Manipulate, Technomancer",
   "rarity": "Uncommon",
   "cast": "reaction",
@@ -1369,6 +1773,11 @@
   "name": "Transfer Consciousness",
   "rank": 8,
   "traditions": "Occult, Primal",
+  "tradition_list": [
+   "Occult",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Possession",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1384,6 +1793,11 @@
   "name": "Turbulent Toys",
   "rank": 3,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1399,6 +1813,11 @@
   "name": "Upgrade Construct",
   "rank": 3,
   "traditions": "Arcane, Divine",
+  "tradition_list": [
+   "Arcane",
+   "Divine"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate, Morph",
   "rarity": "Common",
   "cast": "[two actions]",
@@ -1414,6 +1833,11 @@
   "name": "Wall of Coiling Lightning",
   "rank": 6,
   "traditions": "Arcane, Primal",
+  "tradition_list": [
+   "Arcane",
+   "Primal"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Electricity, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -1429,6 +1853,11 @@
   "name": "Wall of Junk",
   "rank": 5,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[three actions]",
@@ -1444,6 +1873,11 @@
   "name": "Wishborne Shot",
   "rank": 1,
   "traditions": "Divine, Occult",
+  "tradition_list": [
+   "Divine",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Common",
   "cast": "[two actions]",
