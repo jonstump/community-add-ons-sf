@@ -421,3 +421,9 @@ def test_soldier_piloting():
     soldier = fighter(klass=ref("soldier"), key_ability="constitution", strength=3, constitution=3)
     assert TRAINED not in fired(sf, {**soldier, "skills_trained": ["Religion", "Piloting"]})
     assert TRAINED in fired(sf, soldier)
+
+
+def test_ancestry_alone_is_clean(sheet):
+    """A versatile heritage on a dwarf, nothing else set: the boosts are not placed yet."""
+    data = {"level": 1, "ancestry": ref("dwarf"), "heritage": {"_ref": "aiuvarin"}}
+    assert fired(sheet, data) == []
