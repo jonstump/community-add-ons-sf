@@ -113,3 +113,13 @@ jobs:
           GRIMOIRE_PATH: ${{ github.workspace }}/grimoire
           REQUIRE_GRIMOIRE: "true"
         run: python -m pytest scripts/tests/test_forged_in_the_dark_sheet.py -q -p no:cacheprovider
+
+      # The pathfinder-2e and starfinder-2e sheets installed through Grimoire's
+      # own validator, with their layouts inlined, so a prompt, action or
+      # formula Grimoire would refuse fails here rather than at install.
+      - name: Test the PF2E and SF2E sheets against Grimoire's engine
+        working-directory: community-add-ons
+        env:
+          GRIMOIRE_PATH: ${{ github.workspace }}/grimoire
+          REQUIRE_GRIMOIRE: "true"
+        run: python -m pytest scripts/tests/test_pf2e_sf2e_sheets.py -q -p no:cacheprovider
