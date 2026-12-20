@@ -2288,7 +2288,7 @@
       "message": "Your attribute modifiers don't add up to what your ancestry, background, class and free boosts give (see Attribute Total and Boosts Expected)."
     },
     {
-      "rule": "ancestry_boost_mode == 'free' or level != 1 or not ((contains(ref(ancestry, 'boost_list'), 'strength') and strength < 1) or (contains(ref(ancestry, 'boost_list'), 'dexterity') and dexterity < 1) or (contains(ref(ancestry, 'boost_list'), 'constitution') and constitution < 1) or (contains(ref(ancestry, 'boost_list'), 'intelligence') and intelligence < 1) or (contains(ref(ancestry, 'boost_list'), 'wisdom') and wisdom < 1) or (contains(ref(ancestry, 'boost_list'), 'charisma') and charisma < 1))",
+      "rule": "ref(background, 'name') == '' or ancestry_boost_mode == 'free' or level != 1 or not ((contains(ref(ancestry, 'boost_list'), 'strength') and strength < 1) or (contains(ref(ancestry, 'boost_list'), 'dexterity') and dexterity < 1) or (contains(ref(ancestry, 'boost_list'), 'constitution') and constitution < 1) or (contains(ref(ancestry, 'boost_list'), 'intelligence') and intelligence < 1) or (contains(ref(ancestry, 'boost_list'), 'wisdom') and wisdom < 1) or (contains(ref(ancestry, 'boost_list'), 'charisma') and charisma < 1))",
       "message": "An attribute your ancestry boosts is below +1."
     },
     {
@@ -2296,7 +2296,7 @@
       "message": "Your key attribute is below +1."
     },
     {
-      "rule": "ancestry_boost_mode == 'free' or level != 1 or not ((contains(ref(ancestry, 'flaw_list'), 'strength') and strength > 3) or (contains(ref(ancestry, 'flaw_list'), 'dexterity') and dexterity > 3) or (contains(ref(ancestry, 'flaw_list'), 'constitution') and constitution > 3) or (contains(ref(ancestry, 'flaw_list'), 'intelligence') and intelligence > 3) or (contains(ref(ancestry, 'flaw_list'), 'wisdom') and wisdom > 3) or (contains(ref(ancestry, 'flaw_list'), 'charisma') and charisma > 3))",
+      "rule": "ref(background, 'name') == '' or ancestry_boost_mode == 'free' or level != 1 or not ((contains(ref(ancestry, 'flaw_list'), 'strength') and strength > 3) or (contains(ref(ancestry, 'flaw_list'), 'dexterity') and dexterity > 3) or (contains(ref(ancestry, 'flaw_list'), 'constitution') and constitution > 3) or (contains(ref(ancestry, 'flaw_list'), 'intelligence') and intelligence > 3) or (contains(ref(ancestry, 'flaw_list'), 'wisdom') and wisdom > 3) or (contains(ref(ancestry, 'flaw_list'), 'charisma') and charisma > 3))",
       "message": "An attribute your ancestry gives a flaw is above +3 at 1st level."
     },
     {

@@ -304,7 +304,7 @@ def validators(system: dict) -> list[dict]:
         " and free boosts give (see Attribute Total and Boosts Expected).",
     )
     add(
-        "ancestry_boost_mode == 'free' or level != 1 or not "
+        "ref(background, 'name') == '' or ancestry_boost_mode == 'free' or level != 1 or not "
         + any_of([f"(contains(ref(ancestry, 'boost_list'), '{a}') and {a} < 1)" for a in ABILITIES]),
         "An attribute your ancestry boosts is below +1.",
     )
@@ -313,7 +313,7 @@ def validators(system: dict) -> list[dict]:
         "Your key attribute is below +1.",
     )
     add(
-        "ancestry_boost_mode == 'free' or level != 1 or not "
+        "ref(background, 'name') == '' or ancestry_boost_mode == 'free' or level != 1 or not "
         + any_of([f"(contains(ref(ancestry, 'flaw_list'), '{a}') and {a} > 3)" for a in ABILITIES]),
         "An attribute your ancestry gives a flaw is above +3 at 1st level.",
     )

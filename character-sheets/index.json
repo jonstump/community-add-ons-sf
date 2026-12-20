@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-20T04:29:28Z",
+  "generated": "2026-12-20T04:43:44Z",
   "sheets": [
     {
       "id": "basic-fantasy",
@@ -250,7 +250,7 @@
       "name": "Pathfinder 2e",
       "version": "1.2.0",
       "path": "character-sheets/pathfinder-2e/pathfinder-2e.json",
-      "sha256": "43190e24a40234d9dcf317ed7cf251a04d5dd3b86623e20bc0d01738fc32439a",
+      "sha256": "81e29533eeb0bbea14a3b0e5483861b205b1931248016d1c14a4de6f25e32916",
       "custom_layout": true,
       "custom_mobile_layout": true,
       "field_count": 95,
@@ -296,7 +296,7 @@
       "name": "Starfinder 2e",
       "version": "1.2.0",
       "path": "character-sheets/starfinder-2e/starfinder-2e.json",
-      "sha256": "b44c815c92584a7b67c5f5ad9882a812c6d2bd11a05bec2e223665dfc7e9f184",
+      "sha256": "f9481198be75898b82f70c33da7d5e48899ad6c454da75a9a5e764e936c6e953",
       "custom_layout": true,
       "custom_mobile_layout": true,
       "field_count": 92,
