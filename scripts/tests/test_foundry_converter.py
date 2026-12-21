@@ -100,6 +100,9 @@ def test_pathfinder_terms_do_not_include_starfinders():
     # the first of two clauses
     ("You gain Azlanti as a bonus language, and you can select ancestry feats from the human ancestry.",
      "You can select ancestry feats from the human ancestry."),
+    # an opening phrase before the subject
+    ("A favored weapon of the Corpse Fleet, the head of this 2-foot flail crackles.",
+     "The head of this 2-foot flail crackles."),
 ])
 def test_only_the_phrase_naming_the_setting_goes(sf2e, before, after):
     assert sf2e.scrub(before) == after
@@ -125,6 +128,15 @@ def test_an_example_naming_the_setting_is_dropped_not_a_lost_rule(sf2e):
     assert sf2e.scrub(body) == "You gain a +1 bonus."
 
 
+@pytest.mark.parametrize("sentence", [
+    "A creature within 30 feet of the Swarm, the target takes 2d6 fire damage.",
+    "An ally who worships Pharasma, the target gains a +1 status bonus.",
+])
+def test_an_opening_phrase_that_scopes_a_rule_is_kept(sf2e, sentence):
+    with pytest.raises(conv.RuleLost):
+        sf2e.scrub("A first sentence.\n" + sentence)
+
+
 def test_a_phrase_that_scopes_a_rule_is_not_removed_to_widen_it(sf2e):
     # Dropping "about Verces" would turn a narrow bonus into a general one.
     with pytest.raises(conv.RuleLost):
@@ -145,6 +157,17 @@ def test_an_entry_left_with_colour_and_no_rule_is_left_out(sf2e):
 def test_colour_dropped_beside_a_rule_does_not_leave_the_entry_out(sf2e):
     body = "Your ancestors fled the Swarm. You can Stride twice."
     assert sf2e.scrub(body) == "You can Stride twice."
+
+
+# Governing: SPEC-0014 REQ "Rules Text Only Under Reserved Material"
+def test_creature_lore_drops_the_sentence_and_keeps_the_creature(sf2e):
+    # A creature's prose is lore; its rules are the stat block. A sentence with
+    # a number or "choose" in it is not a rule there, and nothing is left out.
+    body = ("These beings choose 3 worthy souls from the Drift each year.\n\n"
+            "They are tall and luminous. Few survive the Swarm.")
+    assert sf2e.scrub(body, lore=True) == "They are tall and luminous."
+    with pytest.raises(conv.RuleLost):
+        sf2e.scrub(body)
 
 
 # --- a build stops, or leaves an entry out ------------------------------------------
@@ -232,6 +255,9 @@ def test_a_type_the_book_does_not_have_gets_no_file(tmp_path, monkeypatch):
     source = tmp_path / "foundry"
     directory = source / "packs" / "sf2e" / "feats"
     directory.mkdir(parents=True)
+    # Governing: SPEC-0014 REQ "Error Handling Standards" (a listed creature
+    #   directory must be checked out)
+    (source / "packs" / "sf2e" / "alien-core-bestiary").mkdir()
     (directory / "galactic-feat.json").write_text(json.dumps({
         "name": "Galactic Feat", "system": {
             "publication": {"title": "Starfinder Galactic Ancestries", "license": "ORC"},
@@ -333,8 +359,11 @@ def test_an_ancestry_without_a_flaw_says_none():
 # Governing: SPEC-0009 REQ "One Book, ORC Only" (pf2e-player-core-2 held to the same text checks)
 # Governing: SPEC-0010 REQ "One Book, ORC Only" (sf2e-galactic-ancestries held to the same text checks)
 # Governing: SPEC-0012 REQ "One Book, ORC Only" (sf2e-alien-core held to the same text checks)
-PACKS = ("pf2e-player-core", "pf2e-player-core-2", "sf2e-player-core", "sf2e-tech-core",
-         "sf2e-galactic-ancestries", "sf2e-gm-core", "sf2e-alien-core")
+# Governing: SPEC-0015 REQ "One Book, ORC Only" (the PF2E GM-side packs too)
+PF2E_PACKS = ("pf2e-player-core", "pf2e-player-core-2", "pf2e-gm-core", "pf2e-monster-core",
+              "pf2e-monster-core-2")
+PACKS = PF2E_PACKS + ("sf2e-player-core", "sf2e-tech-core", "sf2e-galactic-ancestries",
+                      "sf2e-gm-core", "sf2e-alien-core")
 
 
 def pack_entries(pack: str):
@@ -371,6 +400,45 @@ def test_the_starfinder_packs_name_no_reserved_term(pack, sf2e):
                 assert not sf2e.search(value), (kind, entry["name"], field)
 
 
+# Governing: SPEC-0015 REQ "Rules Text Only Under Reserved Material"
+@pytest.mark.parametrize("pack", PF2E_PACKS)
+def test_the_pathfinder_packs_name_no_reserved_term(pack):
+    pf2e = conv.Reserved(conv.SYSTEMS["pf2e"]["terms"])
+    for kind, entry in pack_entries(pack):
+        for field, value in entry.items():
+            if isinstance(value, str):
+                assert not pf2e.search(value), (kind, entry["name"], field)
+
+
+# Governing: SPEC-0015 REQ "Combined Build With Stable Ids"
+def test_the_pathfinder_packs_do_not_reuse_each_others_ids():
+    ids = [{e["_id"] for _, e in pack_entries(p)} for p in PF2E_PACKS]
+    for i, first in enumerate(ids):
+        for second in ids[i + 1:]:
+            assert not first & second
+
+
+# Governing: SPEC-0015 REQ "Reference Types Reused"
+def test_monster_core_2_declares_its_reference_types_as_the_earlier_packs_do():
+    def types(pack):
+        return json.loads((REPO / "content-packs" / pack / "_meta.json").read_text())["content_types"]
+    meta = types("pf2e-monster-core-2")
+    assert set(meta) == {"creature", "item", "hazard"}
+    assert meta["creature"] == types("pf2e-monster-core")["creature"]
+    assert meta["item"] == types("pf2e-gm-core")["item"]
+    assert meta["hazard"] == types("pf2e-gm-core")["hazard"]
+
+
+# Governing: SPEC-0015 REQ "Reference Types Reused" (scenario "The book's hazard")
+def test_sportlebore_is_a_hazard_with_every_declared_field_and_not_a_creature():
+    meta = json.loads((REPO / "content-packs" / "pf2e-monster-core-2" / "_meta.json").read_text())
+    entries = list(pack_entries("pf2e-monster-core-2"))
+    hazards = [e for kind, e in entries if kind == "hazard" and e["name"] == "Sportlebore"]
+    assert len(hazards) == 1
+    assert set(meta["content_types"]["hazard"]["fields"]) <= set(hazards[0])
+    assert not [e for kind, e in entries if kind == "creature" and e["name"] == "Sportlebore"]
+
+
 def test_the_starfinder_packs_do_not_reuse_each_others_ids():
     packs = ("sf2e-player-core", "sf2e-tech-core", "sf2e-galactic-ancestries", "sf2e-gm-core",
              "sf2e-alien-core")
@@ -383,6 +451,20 @@ def test_the_starfinder_packs_do_not_reuse_each_others_ids():
 def test_the_gm_core_meta_declares_item_and_hazard():
     meta = json.loads((REPO / "content-packs" / "sf2e-gm-core" / "_meta.json").read_text())
     assert set(meta["content_types"]) == {"item", "hazard"}
+
+
+# Governing: SPEC-0011 REQ "The item content type", SPEC-0013 REQ "Reference Types Reused From Starfinder"
+@pytest.mark.parametrize("price, text", [
+    ({"per": 10, "value": {"sp": 1}}, "1 sp per 10"),         # Arrows (10)
+    ({"per": 5, "value": {"cp": 1}}, "1 cp per 5"),
+    ({"per": 1000, "value": {"gp": 2, "sp": 5}}, "2 gp, 5 sp per 1,000"),
+    ({"per": 1, "value": {"gp": 3, "sp": 2}}, "3 gp, 2 sp"),
+    ({"value": {"gp": 3}}, "3 gp"),
+    ({"per": 10, "value": {}}, ""),
+    (None, ""),
+])
+def test_a_price_set_for_a_bundle_names_the_count(price, text):
+    assert conv.price_text(price) == text
 
 
 # Governing: SPEC-0012 REQ "The creature content type"
@@ -436,6 +518,61 @@ def test_an_id_repeated_inside_one_file_is_still_an_error(tmp_path, monkeypatch)
     assert any("twice" in e for e in errors), errors
 
 
+# --- build_index.py: every entry property is declared by its content type -------------
+# Governing: SPEC-0002 REQ "Content Declared by the Sheet"
+
+
+def build_pack_with_class(tmp_path, monkeypatch, schema_id, extra, pack_types=None):
+    """Build one pack holding a single pathfinder-2e class entry plus `extra`."""
+    build_index = load_module("build_index", "scripts/build_index.py")
+    directory = tmp_path / "content-packs" / "one"
+    directory.mkdir(parents=True)
+    meta = json.loads((REPO / "content-packs" / "pf2e-player-core" / "_meta.json").read_text())
+    meta = {**meta, "pack_id": "one", "schema_id": schema_id}
+    meta.pop("content_types", None)
+    if pack_types:
+        meta["content_types"] = pack_types
+    (directory / "_meta.json").write_text(json.dumps(meta))
+    (directory / "class.json").write_text(json.dumps(
+        [{"_id": "fighter", "_source": "test", "name": "Fighter", **extra}]))
+    shutil.copytree(REPO / "schema", tmp_path / "schema")
+    sheets = tmp_path / "character-sheets"
+    shutil.copytree(REPO / "character-sheets" / "pathfinder-2e", sheets / "pathfinder-2e")
+    monkeypatch.setattr(build_index, "ROOT", tmp_path)
+    monkeypatch.setattr(build_index, "PACK_DIR", tmp_path / "content-packs")
+    monkeypatch.setattr(build_index, "SHEET_DIR", sheets)
+    _, errors = build_index.build_content_packs()
+    return errors
+
+
+def test_an_undeclared_property_fails_naming_pack_type_and_property(tmp_path, monkeypatch):
+    errors = build_pack_with_class(tmp_path, monkeypatch, "pathfinder-2e",
+                                   {"stamina_per_level": 6})
+    hits = [e for e in errors if "stamina_per_level" in e]
+    assert hits, errors
+    assert "'one'" in hits[0] and "'class'" in hits[0]
+
+
+def test_declared_properties_pass(tmp_path, monkeypatch):
+    errors = build_pack_with_class(tmp_path, monkeypatch, "pathfinder-2e", {})
+    assert not [e for e in errors if "not declared" in e], errors
+
+
+def test_a_sheet_outside_the_repo_skips_the_property_check(tmp_path, monkeypatch):
+    errors = build_pack_with_class(tmp_path, monkeypatch, "elsewhere",
+                                   {"stamina_per_level": 6})
+    assert not [e for e in errors if "not declared" in e], errors
+
+
+def test_the_sheet_declaration_wins_over_the_packs_for_the_same_type(tmp_path, monkeypatch):
+    errors = build_pack_with_class(
+        tmp_path, monkeypatch, "pathfinder-2e", {"stamina_per_level": 6},
+        pack_types={"class": {"label": "Class", "identity_field": "name", "fields": {
+            "name": {"type": "text", "label": "Name"},
+            "stamina_per_level": {"type": "number", "label": "Stamina"}}}})
+    assert [e for e in errors if "stamina_per_level" in e], errors
+
+
 # --- Player Core 2: traditions, --book and a missing book -----------------------------
 # Governing: SPEC-0009 REQ "Converter Configuration Only",
 #   SPEC-0009 REQ "Combined Build With Stable Ids", SPEC-0009 REQ "Error Handling Standards"
@@ -455,7 +592,73 @@ def test_gm_core_is_appended_after_the_player_books():
     assert list(conv.SYSTEMS["pf2e"]["books"].items()) == [
         ("Pathfinder Player Core", "pf2e-player-core"),
         ("Pathfinder Player Core 2", "pf2e-player-core-2"),
-        ("Pathfinder GM Core", "pf2e-gm-core")]
+        ("Pathfinder GM Core", "pf2e-gm-core"),
+        ("Pathfinder Monster Core", "pf2e-monster-core"),
+        ("Pathfinder Monster Core 2", "pf2e-monster-core-2")]
+
+
+# Governing: SPEC-0014 REQ "Converter Configuration",
+#   SPEC-0015 REQ "Converter Configuration"
+def test_the_bestiaries_are_read_as_a_list_in_book_order():
+    assert list(conv.SYSTEMS["pf2e"]["books"])[-2:] == [
+        "Pathfinder Monster Core", "Pathfinder Monster Core 2"]
+    assert conv.creature_directories(conv.SYSTEMS["pf2e"]) == [
+        "pathfinder-monster-core", "pathfinder-monster-core-2"]
+
+
+# Governing: SPEC-0015 REQ "Converter Configuration"
+def test_monster_core_2s_hazards_are_read_after_the_hazards_directory():
+    assert conv.hazard_directories(conv.SYSTEMS["pf2e"]) == [
+        "hazards", "pathfinder-monster-core-2"]
+
+
+# Governing: SPEC-0015 REQ "Converter Configuration"
+@pytest.mark.parametrize("cfg, directories", [
+    ({"hazard_directories": ["a", "b"]}, ["a", "b"]),
+    ({"hazard_directory": "alien-core-bestiary"}, ["alien-core-bestiary"]),
+    ({}, ["hazards"])])
+def test_hazard_directories_take_a_list_or_a_single_string(cfg, directories):
+    assert conv.hazard_directories(cfg) == directories
+
+
+# Governing: SPEC-0015 REQ "Converter Configuration"
+def test_starfinders_single_hazard_directory_still_reads_as_one():
+    assert conv.hazard_directories(conv.SYSTEMS["sf2e"]) == ["alien-core-bestiary"]
+
+
+# Governing: SPEC-0015 REQ "Converter Configuration"
+def test_hazards_from_each_directory_are_read_in_order(tmp_path):
+    # One GM Core hazard in `hazards`, one Monster Core 2 hazard in its
+    # bestiary beside a creature: each book reads only its own hazard.
+    def hazard(name: str, book: str) -> dict:
+        return {"name": name, "type": "hazard", "system": {
+            "details": {"publication": {"title": book, "license": "ORC"}}}}
+    pf2e = tmp_path / "packs" / "pf2e"
+    for directory, doc in (("hazards", hazard("Pit", "Pathfinder GM Core")),
+                           ("pathfinder-monster-core-2", hazard("Snare", "Pathfinder Monster Core 2"))):
+        (pf2e / directory).mkdir(parents=True)
+        (pf2e / directory / "doc.json").write_text(json.dumps(doc))
+    cfg = conv.SYSTEMS["pf2e"]
+    res = conv.Reserved(cfg["terms"])
+    found = {book: [h["name"] for directory in conv.hazard_directories(cfg)
+                    for h in conv.load(str(tmp_path), "pf2e", book, directory, res,
+                                       doc_type="hazard")[0]]
+             for book in ("Pathfinder GM Core", "Pathfinder Monster Core 2")}
+    assert found == {"Pathfinder GM Core": ["Pit"], "Pathfinder Monster Core 2": ["Snare"]}
+
+
+# Governing: SPEC-0014 REQ "Converter Configuration"
+@pytest.mark.parametrize("cfg, directories", [
+    ({"creature_directories": ["a", "b"]}, ["a", "b"]),
+    ({"creature_directory": "alien-core-bestiary"}, ["alien-core-bestiary"]),
+    ({}, [])])
+def test_creature_directories_take_a_list_or_a_single_string(cfg, directories):
+    assert conv.creature_directories(cfg) == directories
+
+
+# Governing: SPEC-0014 REQ "Converter Configuration"
+def test_starfinders_single_creature_directory_still_reads_as_one():
+    assert conv.creature_directories(conv.SYSTEMS["sf2e"]) == ["alien-core-bestiary"]
 
 
 # Governing: SPEC-0012 REQ "Converter Configuration Only",
@@ -523,7 +726,9 @@ def test_a_missing_book_fails_naming_it_and_writes_no_pack(tmp_path, monkeypatch
 def write_pf2e_source(source: Path, en: dict | None = None) -> None:
     """What a `pf2e` run needs besides its books: the directories it must find,
     and the language files it reads `@Localize` text from."""
-    for name in conv.SYSTEMS["pf2e"]["required_directories"]:
+    for name in conv.SYSTEMS["pf2e"]["required_directories"] \
+            + conv.creature_directories(conv.SYSTEMS["pf2e"]) \
+            + conv.hazard_directories(conv.SYSTEMS["pf2e"]):
         (source / "packs" / "pf2e" / name).mkdir(parents=True, exist_ok=True)
     lang = source / "static" / "lang"
     lang.mkdir(parents=True, exist_ok=True)
@@ -566,8 +771,11 @@ def test_without_language_files_a_key_reads_as_its_words(monkeypatch):
 
 
 def test_missing_language_files_fail_naming_the_directory(tmp_path, monkeypatch, capsys):
-    for name in conv.SYSTEMS["pf2e"]["required_directories"]:
-        (tmp_path / "packs" / "pf2e" / name).mkdir(parents=True)
+    # Governing: SPEC-0014 REQ "Error Handling Standards" (creature directories too)
+    for name in conv.SYSTEMS["pf2e"]["required_directories"] \
+            + conv.creature_directories(conv.SYSTEMS["pf2e"]) \
+            + conv.hazard_directories(conv.SYSTEMS["pf2e"]):
+        (tmp_path / "packs" / "pf2e" / name).mkdir(parents=True, exist_ok=True)
     out = tmp_path / "repo"
     monkeypatch.setattr(conv, "ROOT", out)
     with pytest.raises(SystemExit) as stop:
@@ -587,6 +795,75 @@ def test_a_missing_equipment_directory_fails_naming_it(tmp_path, monkeypatch, ca
         conv.run([str(tmp_path)])
     assert stop.value.code != 0
     assert "packs/pf2e/equipment" in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
+
+
+# Governing: SPEC-0014 REQ "Error Handling Standards"
+def test_a_missing_creature_directory_fails_naming_it_and_writes_no_pack(
+        tmp_path, monkeypatch, capsys):
+    write_pf2e_source(tmp_path)
+    (tmp_path / "packs" / "pf2e" / "pathfinder-monster-core").rmdir()
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path)])
+    assert stop.value.code != 0
+    assert "packs/pf2e/pathfinder-monster-core" in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
+
+
+# Governing: SPEC-0015 REQ "Error Handling Standards"
+def test_a_missing_monster_core_2_directory_fails_naming_it_and_writes_no_pack(
+        tmp_path, monkeypatch, capsys):
+    # The directory holds both the book's creatures and its hazards.
+    write_pf2e_source(tmp_path)
+    (tmp_path / "packs" / "pf2e" / "pathfinder-monster-core-2").rmdir()
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path)])
+    assert stop.value.code != 0
+    assert "packs/pf2e/pathfinder-monster-core-2" in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
+
+
+# Governing: SPEC-0015 REQ "Error Handling Standards"
+def test_monster_core_2_without_orc_items_fails_naming_it_and_writes_no_pack(
+        tmp_path, monkeypatch, capsys):
+    # Every earlier book has an item; Monster Core 2 has none.
+    write_pf2e_source(tmp_path)
+    directory = tmp_path / "packs" / "pf2e" / "feats"
+    directory.mkdir(parents=True, exist_ok=True)
+    for book in list(conv.SYSTEMS["pf2e"]["books"])[:-1]:
+        feat = foundry_feat(f"{book} Feat", "<p>You gain a +1 status bonus to Will saves.</p>")
+        feat["system"]["publication"] = {"title": book, "license": "ORC"}
+        (directory / f"{conv.slug(book)}.json").write_text(json.dumps(feat))
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path)])
+    assert stop.value.code != 0
+    assert '"Pathfinder Monster Core 2"' in capsys.readouterr().err
+    assert not (out / "content-packs").exists()
+
+
+# Governing: SPEC-0014 REQ "Error Handling Standards"
+def test_monster_core_without_orc_items_fails_naming_it_and_writes_no_pack(
+        tmp_path, monkeypatch, capsys):
+    # Every earlier book has an item; Monster Core has none.
+    write_pf2e_source(tmp_path)
+    directory = tmp_path / "packs" / "pf2e" / "feats"
+    directory.mkdir(parents=True, exist_ok=True)
+    for book in ("Pathfinder Player Core", "Pathfinder Player Core 2", "Pathfinder GM Core"):
+        feat = foundry_feat(f"{book} Feat", "<p>You gain a +1 status bonus to Will saves.</p>")
+        feat["system"]["publication"] = {"title": book, "license": "ORC"}
+        (directory / f"{conv.slug(book)}.json").write_text(json.dumps(feat))
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit) as stop:
+        conv.run([str(tmp_path)])
+    assert stop.value.code != 0
+    assert '"Pathfinder Monster Core"' in capsys.readouterr().err
     assert not (out / "content-packs").exists()
 
 
@@ -631,7 +908,10 @@ def foundry_gear(name: str, book: str) -> dict:
 
 # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
 def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
-    for book, slug_ in (("Pathfinder Player Core", "pc"), ("Pathfinder Player Core 2", "pc2")):
+    # Each bestiary needs an ORC item of its own, or the run stops naming it.
+    # Governing: SPEC-0014 REQ "Error Handling Standards"
+    for book, slug_ in (("Pathfinder Player Core", "pc"), ("Pathfinder Player Core 2", "pc2"),
+                        ("Pathfinder Monster Core", "mc"), ("Pathfinder Monster Core 2", "mc2")):
         feats = tmp_path / "packs" / "pf2e" / "feats"
         feats.mkdir(parents=True, exist_ok=True)
         feat = foundry_feat(f"Feat {slug_}", "<p>You gain a +1 status bonus to Will saves.</p>")
@@ -652,3 +932,119 @@ def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
     assert (packs_dir / "pf2e-player-core" / "feat.json").exists()
     rows = json.loads((packs_dir / "pf2e-player-core-2" / "item.json").read_text())
     assert [r["_id"] for r in rows] == ["rope-item"]
+
+
+# --- hazard stats and item usage ----------------------------------------------------
+
+
+def foundry_hazard_system(ac=10, hp_max=0, hardness=0, details="", saves=(0, 0, 0),
+                          has_health=False) -> dict:
+    fort, ref, will = saves
+    return {
+        "attributes": {"ac": {"value": ac}, "hardness": hardness, "hasHealth": has_health,
+                       "hp": {"details": details, "max": hp_max, "value": hp_max}},
+        "saves": {"fortitude": {"value": fort}, "reflex": {"value": ref},
+                  "will": {"value": will}}}
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_a_hazard_without_hit_points_has_no_placeholder_stats():
+    stats = conv.hazard_stats(foundry_hazard_system())
+    assert stats == {"ac": "", "hp_details": "", "saves": ""}
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_a_hazard_without_hit_points_keeps_a_real_ac():
+    assert conv.hazard_stats(foundry_hazard_system(ac=19))["ac"] == "19"
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_a_stale_has_health_flag_does_not_hide_real_stats():
+    # Foundry works out hasHealth from hp.max when the actor loads.
+    stats = conv.hazard_stats(foundry_hazard_system(ac=16, hp_max=24, hardness=5,
+                                                    saves=(10, 4, 2), has_health=False))
+    assert stats == {"ac": "16", "hp": 24, "hardness": 5, "hp_details": "",
+                     "saves": "Fortitude 10, Reflex 4, Will 2"}
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_hit_points_are_decided_by_hp_max_alone():
+    # hp.value is not a fallback: a hazard whose hp.max is 0 has no Hit Points.
+    system = foundry_hazard_system(ac=16, hp_max=0, saves=(10, 4, 2))
+    system["attributes"]["hp"]["value"] = 24
+    stats = conv.hazard_stats(system)
+    assert stats == {"ac": "16", "hp_details": "", "saves": ""}
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+@pytest.mark.parametrize("hp_max", [None, "", "lots", "24", [], {}, True,
+                                    float("inf"), float("nan"), -5])
+def test_a_hp_max_that_is_not_a_number_counts_as_no_hit_points(hp_max):
+    system = foundry_hazard_system(ac=16, saves=(10, 4, 2))
+    system["attributes"]["hp"]["max"] = hp_max
+    assert conv.hazard_stats(system) == {"ac": "16", "hp_details": "", "saves": ""}
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_hp_is_written_as_a_number_from_hp_max_when_hp_value_is_not_set():
+    for value in (0, None, "", "24"):
+        system = foundry_hazard_system(ac=16, hp_max=24)
+        system["attributes"]["hp"]["value"] = value
+        assert conv.hazard_stats(system)["hp"] == 24, value
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_a_null_save_is_left_out():
+    stats = conv.hazard_stats(foundry_hazard_system(ac=22, hp_max=64, hardness=16,
+                                                    saves=(24, 15, None)))
+    assert stats["saves"] == "Fortitude 24, Reflex 15"
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_a_null_hardness_is_left_out_rather_than_written_null():
+    stats = conv.hazard_stats(foundry_hazard_system(ac=18, hp_max=30, hardness=None))
+    assert "hardness" not in stats
+    assert stats["hp"] == 30
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_a_hazard_keeps_its_hp_details():
+    stats = conv.hazard_stats(foundry_hazard_system(
+        ac=27, hp_max=64, hardness=16, details="Joint Hardness: 16, Joint HP: 64 (BT 32)"))
+    assert stats["hp_details"] == "Joint Hardness: 16, Joint HP: 64 (BT 32)"
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_the_gm_core_meta_declares_every_hazard_stat():
+    meta = json.loads((REPO / "content-packs" / "sf2e-gm-core" / "_meta.json").read_text())
+    fields = meta["content_types"]["hazard"]["fields"]
+    for field in ("ac", "hp", "hardness", "hp_details", "saves"):
+        assert field in fields, field
+
+
+# Governing: SPEC-0011 REQ "The hazard content type"
+def test_no_hazard_pack_carries_a_placeholder_stat():
+    for pack in ("sf2e-gm-core", "pf2e-gm-core"):
+        path = REPO / "content-packs" / pack / "hazard.json"
+        if not path.exists():
+            continue
+        for row in json.loads(path.read_text()):
+            assert "None" not in row["saves"], (pack, row["name"])
+            assert row.get("hardness", 0) is not None, (pack, row["name"])
+            if "hp" not in row:
+                assert row["saves"] == "" and "hardness" not in row, (pack, row["name"])
+
+
+# Governing: SPEC-0011 REQ "The item content type"
+def test_an_abbreviated_usage_id_is_spelled_out():
+    assert conv.usage_text("etched-onto-lm-nonmetal-armor") == \
+        "Etched Onto Light or Medium Nonmetal Armor"
+    assert conv.usage_text("etched-onto-med-heavy-armor") == "Etched Onto Medium or Heavy Armor"
+    # Foundry's ids are backwards: the Holy rune has `wo-holy-rune` and needs a
+    # weapon that is not unholy.
+    assert conv.usage_text("etched-onto-weapon-wo-holy-rune") == \
+        "Etched Onto a Weapon Without an Unholy Rune"
+    assert conv.usage_text("etched-onto-weapon-wo-unholy-rune") == \
+        "Etched Onto a Weapon Without a Holy Rune"
+    assert conv.usage_text("held-in-one-plus-hands") == "Held in one or more Hands"
+    assert conv.usage_text("held-in-one-hand") == "Held in one Hand"

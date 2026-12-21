@@ -35,7 +35,9 @@ git clone --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git
 cd pf2e && git sparse-checkout set packs/pf2e/ancestries packs/pf2e/ancestry-features \
     packs/pf2e/heritages packs/pf2e/backgrounds packs/pf2e/classes \
     packs/pf2e/class-features packs/pf2e/feats packs/pf2e/spells \
-    packs/pf2e/equipment packs/pf2e/hazards static/lang
+    packs/pf2e/equipment packs/pf2e/hazards packs/pf2e/pathfinder-monster-core \
+    packs/pf2e/pathfinder-monster-core-2 \
+    static/lang
 git checkout b750770f17eb85c2e220be2eaffdfc66ccce749b
 # then, from this repository
 python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e
@@ -52,6 +54,16 @@ stops the run with an error naming the directory.
 
 Foundry's descriptions are HTML with its own inline macros. The converter turns
 them into plain paragraphs, the same way as for the player packs.
+
+### A save of 0
+
+Foundry stores a save of 0 both for a real +0 and for a save the hazard does not
+have, and nothing in its data tells the two apart. A hazard with Hit Points
+therefore shows every save Foundry records, 0 included. Fourteen of this pack's
+hazards show a save of 0. Some are real: Hallucination Powder Trap's Fortitude 0
+and Reflex 0. Others are likely saves the book does not print, such as the Will 0
+on Bottomless Pit, Drowning Pit, Hidden Pit, Spear Launcher and Poisonous Mold.
+Check the book's stat block before relying on a save of 0.
 
 ## Rules text only
 
@@ -102,9 +114,11 @@ hazard and the Elemental Planes, which name no place of the setting. Languages
 such as Chthonian, Diabolic and Empyrean are kept as rules terms, as the player
 packs keep them.
 
-A hazard's AC, HP and saves are written as Foundry records them, by the same
-builder as Starfinder's: a haunt or rune Foundry gives no HP can read "AC 10" and
-"Fortitude 0", and a missing save reads "None".
+A hazard's AC, HP, Hardness and saves are written only when Foundry gives it Hit
+Points, by the same builder as Starfinder's. A haunt or rune with none has its AC
+and saves blank, not Foundry's placeholder "AC 10" and "Fortitude 0". A save
+Foundry leaves empty is left out, and an HP note such as "Joint Hardness: 16,
+Joint HP: 64 (BT 32)" is kept as the hazard's HP Details.
 
 ## Licence
 

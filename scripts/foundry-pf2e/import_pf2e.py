@@ -41,6 +41,7 @@ import argparse
 import glob
 import html
 import json
+import math
 import os
 import pathlib
 import re
@@ -58,9 +59,22 @@ SYSTEMS = {
         #   SPEC-0009 REQ "Combined Build With Stable Ids"
         # GM Core appends after the player books, so their ids hold.
         # Governing: SPEC-0013 REQ "Converter Configuration Only"
+        # Monster Core appends after GM Core, so the three earlier packs' ids
+        # hold and its creatures take the suffix on a name clash.
+        # Governing: SPEC-0014 REQ "Converter Configuration"
         "books": {"Pathfinder Player Core": "pf2e-player-core",
                   "Pathfinder Player Core 2": "pf2e-player-core-2",
-                  "Pathfinder GM Core": "pf2e-gm-core"},
+                  "Pathfinder GM Core": "pf2e-gm-core",
+                  "Pathfinder Monster Core": "pf2e-monster-core",
+                  # Monster Core 2 appends after Monster Core, so the four
+                  # earlier packs' ids hold.
+                  # Governing: SPEC-0015 REQ "Converter Configuration"
+                  "Pathfinder Monster Core 2": "pf2e-monster-core-2"},
+        # Pathfinder keeps each bestiary in a directory of its own, read in
+        # order. Only the book's own bestiary is read: adventure bestiaries
+        # carry adjusted copies that would duplicate its names.
+        # Governing: SPEC-0014 REQ "Converter Configuration"
+        "creature_directories": ["pathfinder-monster-core", "pathfinder-monster-core-2"],
         "skills": ["Acrobatics", "Arcana", "Athletics", "Crafting", "Deception", "Diplomacy",
                    "Intimidation", "Medicine", "Nature", "Occultism", "Performance", "Religion",
                    "Society", "Stealth", "Survival", "Thievery"],
@@ -75,9 +89,13 @@ SYSTEMS = {
         # Classes whose chosen tradition comes from something other than a patron.
         "tradition_fallbacks": {"Sorcerer": "your bloodline's"},
         "terms": ["pf2e"],
-        # Pathfinder keeps its hazards in a `hazards` directory of their own.
-        # Governing: ADR-0007, SPEC-0011 REQ "Converter Configuration Only"
-        "hazard_directory": "hazards",
+        # Pathfinder keeps its hazards in a `hazards` directory of their own,
+        # except Monster Core 2's, which sit in its bestiary among its
+        # creatures. Each book's filter keeps only its own, so GM Core's
+        # hazards are read as before.
+        # Governing: ADR-0007, SPEC-0011 REQ "Converter Configuration Only",
+        #   SPEC-0015 REQ "Converter Configuration"
+        "hazard_directories": ["hazards", "pathfinder-monster-core-2"],
         # Foundry keeps some rules text in its language files and writes only
         # `@Localize[key]` into the description (Spell Repertoire's per-class
         # paragraphs). These files, read in order, give that text back. A key
@@ -594,6 +612,13 @@ class Reserved:
         self._condition = re.compile(r"^If\b[^,.]*?" + t + r"[^,.]*?,?\s+or\s+(?:if\s+)?(?=the\b)")
         # "You gain Azlanti as a bonus language, and you can select ..."
         self._first_clause = re.compile(r"^[^,]*?" + t + r"[^,]*,\s+and\s+(?=you\b)", re.IGNORECASE)
+        # "A favored weapon of Hellknights of the Order of the Eclipse, the spiked
+        # head of this flail ...": an opening "A <word> <word> of ..." set off
+        # before the subject. Only that shape, and never with a number in it, so a
+        # phrase that scopes the rule ("A creature within 30 feet of the Swarm,
+        # the target ...", "An ally who worships Pharasma, the target ...") stays.
+        self._opening_phrase = re.compile(
+            r"^(?:A|An)\s(?:[A-Za-z-]+\s){1,2}of\s[^,\d]*?" + t + r"[^,\d]*,\s+(?=the\b)")
 
     def search(self, value: str) -> re.Match | None:
         return self.pattern.search(value)
@@ -603,17 +628,23 @@ class Reserved:
         fixed = sentence
         if self._condition.search(fixed):
             fixed = self._condition.sub("If ", fixed, count=1)
-        if self._first_clause.search(fixed):
-            fixed = self._first_clause.sub("", fixed, count=1)
-            fixed = fixed[:1].upper() + fixed[1:]
+        for opening in (self._first_clause, self._opening_phrase):
+            if opening.search(fixed):
+                fixed = opening.sub("", fixed, count=1)
+                fixed = fixed[:1].upper() + fixed[1:]
         for phrase in self._phrases:
             if not self.search(fixed):
                 break
             fixed = phrase.sub("", fixed)
         return None if self.search(fixed) else re.sub(r"\s+([,.;])", r"\1", fixed).strip()
 
-    def scrub(self, body: str) -> str:
+    def scrub(self, body: str, lore: bool = False) -> str:
         """Drop every sentence, list item, table row or section that names the setting.
+
+        With `lore`, the body is colour by definition - a creature's description,
+        whose rules are its stat block - so every sentence naming the setting is
+        dropped and `RuleLost` is never raised: a lore sentence that mentions a
+        number or "choose" is not a rule.
 
         A section under a heading that names it - Avatar's forms, one per deity -
         goes with its heading, up to the next heading, and an introduction left
@@ -651,7 +682,7 @@ class Reserved:
                     found = self.search(sentence)
                     if not found:
                         sentences.append(sentence)
-                    elif _STATES_RULE.search(sentence) and not _EXAMPLE.search(sentence):
+                    elif not lore and _STATES_RULE.search(sentence) and not _EXAMPLE.search(sentence):
                         fixed = self._without_phrase(sentence)
                         if fixed is None:
                             raise RuleLost(sentence, found.group(0))
@@ -666,7 +697,7 @@ class Reserved:
             kept_paragraphs.pop()
         # Nothing left at all is not this case: the caller stops the build on an
         # empty description, which wants a person to look.
-        if dropped and kept_paragraphs and not any(
+        if dropped and kept_paragraphs and not lore and not any(
                 _RULE_WORDS.search(k) for k in kept_paragraphs if not k.startswith("Heightened")):
             raise RuleLost(*dropped)
         return "\n\n".join(kept_paragraphs)
@@ -679,8 +710,8 @@ class Reserved:
         """A list field (languages, lores, prerequisites) loses each member that names the setting."""
         return [n for n in names if n and not self.search(n)]
 
-    def rules(self, markup: str, kind: str = "") -> str:
-        return self.scrub(text(markup, kind))
+    def rules(self, markup: str, kind: str = "", lore: bool = False) -> str:
+        return self.scrub(text(markup, kind), lore)
 
 
 #: Words that mark a sentence as a rule rather than colour. Deliberately broad:
@@ -732,6 +763,30 @@ def lead_trimmed(body: str, whole_paragraphs: bool = False) -> str:
 
 
 # --- sources ---------------------------------------------------------------------
+
+
+def _directories(cfg: dict, kind: str, default: list[str]) -> list[str]:
+    """The system's directories for `kind`, in the order they are read.
+
+    `{kind}_directories` is a list; the older `{kind}_directory` string still
+    works and means a one-element list, so Starfinder's config is unchanged.
+    """
+    directories = cfg.get(f"{kind}_directories", cfg.get(f"{kind}_directory"))
+    if not directories:
+        return list(default)
+    return [directories] if isinstance(directories, str) else list(directories)
+
+
+def creature_directories(cfg: dict) -> list[str]:
+    """The system's creature directories; a system with none has no creatures."""
+    # Governing: SPEC-0014 REQ "Converter Configuration"
+    return _directories(cfg, "creature", [])
+
+
+def hazard_directories(cfg: dict) -> list[str]:
+    """The system's hazard directories, `hazards` when the config names none."""
+    # Governing: SPEC-0015 REQ "Converter Configuration"
+    return _directories(cfg, "hazard", ["hazards"])
 
 
 def load(source: str, system: str, book: str, directory: str,
@@ -866,12 +921,24 @@ def rarity(system: dict) -> str:
 _CURRENCY = [("pp", "pp"), ("gp", "gp"), ("sp", "sp"), ("cp", "cp")]
 
 
-def price_text(value) -> str:
-    """Foundry's price denoms as a book would print them: `3 gp, 2 sp`, or ``."""
+def price_text(price) -> str:
+    """Foundry's `system.price` as a book would print it: `3 gp, 2 sp`, or ``.
+
+    A price Foundry sets for a bundle - Arrows (10) for 1 sp - carries `per`;
+    the book's count goes after it, `1 sp per 10`, so one arrow is not 1 sp.
+    """
+    # Governing: SPEC-0011 REQ "The item content type", SPEC-0013 REQ "Reference Types Reused From Starfinder"
+    if not isinstance(price, dict):
+        return ""
+    value = price.get("value")
     if not isinstance(value, dict) or not value:
         return ""
     parts = [f"{value[key]} {label}" for key, label in _CURRENCY if value.get(key)]
-    return ", ".join(parts)
+    text = ", ".join(parts)
+    per = price.get("per")
+    if text and isinstance(per, int) and per > 1:
+        text += f" per {per:,}"
+    return text
 
 
 def bulk_text(value) -> str:
@@ -883,18 +950,79 @@ def bulk_text(value) -> str:
     return str(int(value)) if isinstance(value, float) and value.is_integer() else str(value)
 
 
-_USAGE_SMALL = {"in", "a", "an", "the", "of", "or", "to", "with", "and", "one", "two"}
+_USAGE_SMALL = {"in", "a", "an", "the", "of", "or", "to", "with", "and", "one", "two",
+                "more"}
+
+# Usage ids Foundry abbreviates, spelled out. The language file is not in the
+# sparse checkout. The holy and unholy ids are named the wrong way round in
+# Foundry: the Holy rune, which no unholy weapon can take, has `wo-holy-rune`.
+# These follow the rule, as Foundry's labels do, not the id.
+# Governing: SPEC-0011 REQ "The item content type"
+_USAGE_ABBREVIATED = {
+    "etched-onto-lm-nonmetal-armor": "etched-onto-light-or-medium-nonmetal-armor",
+    "etched-onto-med-heavy-armor": "etched-onto-medium-or-heavy-armor",
+    "etched-onto-weapon-wo-holy-rune": "etched-onto-a-weapon-without-an-unholy-rune",
+    "etched-onto-weapon-wo-unholy-rune": "etched-onto-a-weapon-without-a-holy-rune",
+    "held-in-one-plus-hands": "held-in-one-or-more-hands",
+}
 
 
 def usage_text(value) -> str:
     """A usage id as words: `held-in-one-hand` reads "Held in one hand"."""
     if not value:
         return ""
+    value = _USAGE_ABBREVIATED.get(str(value), str(value))
     # Foundry writes some usage ids without the space ("worngloves").
-    value = re.sub(r"^worn(?=[a-z])", "worn ", str(value))
+    value = re.sub(r"^worn(?=[a-z])", "worn ", value)
     words = value.replace("-", " ").split()
     return " ".join(w if i and w in _USAGE_SMALL else w[:1].upper() + w[1:]
                     for i, w in enumerate(words))
+
+
+# Foundry gives every hazard an AC of 10 until one is entered.
+_HAZARD_DEFAULT_AC = 10
+
+
+def _hazard_number(value) -> float:
+    """`value` when it is a finite int or float, otherwise 0."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return 0
+    return value if math.isfinite(value) else 0
+
+
+def hazard_stats(system_data: dict) -> dict:
+    """A hazard's AC, Hit Points, hardness and saves, leaving out Foundry's placeholders.
+
+    Foundry's own `hasHealth` is `hp.max > 0`, worked out when the actor loads;
+    the stored flag is often stale, and `hp.value` does not decide it. A `hp.max`
+    that is not a finite number counts as no Hit Points, so text never reaches
+    the number field. A hazard without Hit Points shows no
+    defences, so its AC 10, hardness 0 and saves of 0 are placeholders and are
+    left blank. An AC other than 10 is kept even then: a few hazards have an AC
+    and no Hit Points. A null save is left out, as Foundry's sheet does. `hp` and
+    `hardness` are left out when there are none, so they never read `null`.
+    """
+    # Governing: SPEC-0011 REQ "The hazard content type"
+    attrs = system_data.get("attributes") or {}
+    saves = system_data.get("saves") or {}
+    hp = attrs.get("hp") or {}
+    hp_max = _hazard_number(hp.get("max"))
+    has_health = hp_max > 0
+    ac = (attrs.get("ac") or {}).get("value")
+    if not ac or (not has_health and ac == _HAZARD_DEFAULT_AC):
+        ac = None
+    stats = {"ac": str(ac) if ac is not None else ""}
+    if has_health:
+        current = _hazard_number(hp.get("value"))
+        stats["hp"] = current if current > 0 else hp_max
+        if attrs.get("hardness") is not None:
+            stats["hardness"] = attrs["hardness"]
+    stats["hp_details"] = str(hp.get("details") or "").strip() if has_health else ""
+    stats["saves"] = ", ".join(
+        f"{label} {(saves.get(key) or {}).get('value')}"
+        for key, label in (("fortitude", "Fortitude"), ("reflex", "Reflex"), ("will", "Will"))
+        if has_health and (saves.get(key) or {}).get("value") is not None)
+    return stats
 
 
 def build(source: str, system: str, book: str, cfg: dict,
@@ -963,12 +1091,15 @@ def build(source: str, system: str, book: str, cfg: dict,
     # Equipment and hazards come from directories the player kinds do not use.
     # Governing: ADR-0007, SPEC-0011 REQ "Converter Configuration Only"
     equipment = load_all("equipment", "item")
-    hazards = load_all(cfg.get("hazard_directory", "hazards"), "hazard", doc_type="hazard")
+    # Governing: SPEC-0015 REQ "Converter Configuration" (a list of directories, in order)
+    hazards = [h for directory in hazard_directories(cfg)
+               for h in load_all(directory, "hazard", doc_type="hazard")]
     # Creatures come from the system's bestiary as Foundry `npc` documents; a
     # system without a bestiary directory simply has no creatures.
-    # Governing: ADR-0007, SPEC-0012 REQ "Converter Configuration Only"
-    creatures = load_all(cfg["creature_directory"], "creature", doc_type="npc") \
-        if cfg.get("creature_directory") else []
+    # Governing: ADR-0007, SPEC-0012 REQ "Converter Configuration Only",
+    #   SPEC-0014 REQ "Converter Configuration" (a list of directories, in order)
+    creatures = [c for directory in creature_directories(cfg)
+                 for c in load_all(directory, "creature", doc_type="npc")]
 
     # Every description is written before any entry is placed, so an entry left
     # out for its rule is known before the chain check and the id claims.
@@ -1008,17 +1139,13 @@ def build(source: str, system: str, book: str, cfg: dict,
     # some statted beasts carry none, and the entry below describes them by
     # their level, size and traits instead.
     # Governing: ADR-0007, SPEC-0012 REQ "The creature content type"
-    creature_text: dict[str, str] = {}
-    for f in creatures:
-        if f["name"] in left_out:
-            continue
-        try:
-            creature_text[f["name"]] = res.rules(
-                (f["system"].get("details") or {}).get("publicNotes")
-                or (f["system"].get("details") or {}).get("blurb"))
-        except RuleLost as lost:
-            left_out.add(f["name"])
-            omitted.append((f["name"], "creature", f"rule names {lost.term}"))
+    # A creature's own prose is lore - its rules are the stat block - so a
+    # sentence naming the setting goes and the creature stays.
+    # Governing: SPEC-0014 REQ "Rules Text Only Under Reserved Material"
+    creature_text: dict[str, str] = {
+        f["name"]: res.rules((f["system"].get("details") or {}).get("publicNotes")
+                             or (f["system"].get("details") or {}).get("blurb"), lore=True)
+        for f in creatures if f["name"] not in left_out}
 
     # A feat that requires an entry left out goes with it, so a whole
     # archetype leaves when its dedication's name is Reserved Material: the
@@ -1215,7 +1342,7 @@ def build(source: str, system: str, book: str, cfg: dict,
         out["item"].append({
             "_id": claim(it["name"], "item"), "name": it["name"],
             "level": (s.get("level") or {}).get("value", 0),
-            "price": price_text((s.get("price") or {}).get("value")),
+            "price": price_text(s.get("price")),
             # Foundry stores a coin's Bulk as the 1 that 1,000 coins weigh, and
             # applies the 1,000 in code; the book prints the rule, so the entry does.
             # Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
@@ -1234,8 +1361,6 @@ def build(source: str, system: str, book: str, cfg: dict,
             continue
         s = hz["system"]
         details = s.get("details") or {}
-        attrs = s.get("attributes") or {}
-        saves = s.get("saves") or {}
         try:
             description = res.rules(details.get("description"))
             disable = res.rules(details.get("disable"))
@@ -1245,6 +1370,13 @@ def build(source: str, system: str, book: str, cfg: dict,
             left_out.add(hz["name"])
             omitted.append((hz["name"], "hazard", f"rule names {lost.term}"))
             continue
+        stats = hazard_stats(s)
+        # The HP note is text like any other ("Joint Hardness: 16, Joint HP: 64").
+        # One that names the setting is dropped on its own, not with its hazard.
+        try:
+            stats["hp_details"] = res.rules(stats["hp_details"])
+        except RuleLost:
+            stats["hp_details"] = ""
         # The hazard's own reactions ride along under its routine.
         for sub in s.get("items") or []:
             sub_name = sub.get("name", "")
@@ -1252,17 +1384,11 @@ def build(source: str, system: str, book: str, cfg: dict,
             if sub_name and sub_desc:
                 routine = f"{routine}\n\n{sub_name}\n\n{sub_desc}" if routine \
                     else f"{sub_name}\n\n{sub_desc}"
-        ac = (attrs.get("ac") or {}).get("value")
         out["hazard"].append({
             "_id": claim(hz["name"], "hazard"), "name": hz["name"],
             "level": (details.get("level") or {}).get("value", 0),
             "traits": traits(s, res), "rarity": rarity(s),
-            "ac": str(ac) if ac is not None else "",
-            "hp": (attrs.get("hp") or {}).get("value", 0),
-            "hardness": attrs.get("hardness", 0),
-            "saves": ", ".join(f"{label} {(saves.get(key) or {}).get('value', 0)}"
-                               for key, label in (("fortitude", "Fortitude"),
-                                                  ("reflex", "Reflex"), ("will", "Will"))),
+            **stats,
             "complexity": "Complex" if details.get("isComplex") else "Simple",
             "disable": disable, "reset": reset, "routine": routine,
             "description": description})
@@ -1286,10 +1412,11 @@ def build(source: str, system: str, book: str, cfg: dict,
         description = creature_text[cr["name"]]
         # The creature's own items ride along, each under its name. A name that
         # is a heading loses the whole heading when it names the setting, the
-        # way a trait list does; Foundry names its effect items "Effect: X".
+        # way a trait list does; Foundry names its effect items "Effect: X" or
+        # "Spell Effect: X".
         for sub in cr.get("items") or []:
             try:
-                sub_name = res.rules(sub.get("name", "")).removeprefix("Effect: ")
+                sub_name = re.sub(r"^(?:Spell )?Effect: ", "", res.rules(sub.get("name", "")))
                 sub_desc = res.rules((sub.get("system") or {}).get("description", {}).get("value"))
             except RuleLost:
                 # The item's whole description is colour once the setting is
@@ -1389,6 +1516,14 @@ def run(argv: list[str]) -> None:
         fail(f"error: {packs_dir}: not found (sparse-checkout packs/{args.system}/...?)")
     # Governing: SPEC-0013 REQ "Error Handling Standards"
     for name in cfg.get("required_directories", []):
+        if not os.path.isdir(os.path.join(packs_dir, name)):
+            fail(f"error: {os.path.join(packs_dir, name)}: not found "
+                 f"(sparse-checkout packs/{args.system}/{name}?)")
+    # A listed creature or hazard directory that is missing would read as a
+    # book with none, so it stops the run before any pack is written.
+    # Governing: SPEC-0014 REQ "Error Handling Standards",
+    #   SPEC-0015 REQ "Error Handling Standards"
+    for name in dict.fromkeys(creature_directories(cfg) + hazard_directories(cfg)):
         if not os.path.isdir(os.path.join(packs_dir, name)):
             fail(f"error: {os.path.join(packs_dir, name)}: not found "
                  f"(sparse-checkout packs/{args.system}/{name}?)")

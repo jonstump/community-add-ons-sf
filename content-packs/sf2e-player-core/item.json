@@ -3783,7 +3783,7 @@
   "_id": "projectile-ammo",
   "name": "Projectile Ammo",
   "level": 0,
-  "price": "1 sp",
+  "price": "1 sp per 10",
   "bulk": "0",
   "traits": "Consumable",
   "rarity": "Common",

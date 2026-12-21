@@ -2,7 +2,7 @@
   "$schema": "../../schema/character-sheet.schema.json",
   "id": "forged-in-the-dark",
   "name": "Forged in the Dark",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "system": "Forged in the Dark",
   "description": "A character sheet for the Forged in the Dark engine, based on the Blades in the Dark SRD. It works with any playbook: type in what your book gives you.",
   "author": "jonstump",

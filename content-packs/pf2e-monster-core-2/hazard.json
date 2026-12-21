@@ -1,0 +1,19 @@
+[
+ {
+  "_id": "sportlebore",
+  "name": "Sportlebore",
+  "level": 7,
+  "traits": "Animal, Environmental",
+  "rarity": "Common",
+  "ac": "",
+  "hp": 10,
+  "hardness": 0,
+  "hp_details": "",
+  "saves": "Fortitude 0, Reflex 0, Will 0",
+  "complexity": "Simple",
+  "disable": "A creature that notices the sportlebore can remove it from the food it is hidden within automatically as an Interact action.",
+  "reset": "",
+  "routine": "",
+  "description": "A sportlebore hides amid the victuals on a plate of food or within a pack of trail rations."
+ }
+]

@@ -112,9 +112,25 @@ Stewards?
 # Governing: ADR-0007, SPEC-0012 REQ "Rules Text Only Under Reserved Material"
 # the planet the anacites call home, and the planet whose hierarchs briefly
 # retook the Scoured Stars (the jinsuls themselves keep their species name)
-Aballon
+Aballon\w*
 Jinsul\w*
 # the ooze-thing and its home, and the faction that sends the alloids
 Ukulam
 Elindrae
 Dominion of the Black
+
+# --- added when creature lore stopped dropping whole creatures (issue #111) ---
+# Governing: SPEC-0012 REQ "Rules Text Only Under Reserved Material"
+# planets and worlds the kept lore names
+Liavara
+Malfane
+Embroi
+Calen
+Ghavaniska
+# a god, a named villain, and two factions (a creature named for one goes too)
+Eloritu
+Amnieka
+Corpse Fleet
+Free Captains?
+# the vanished precursors the anacites study (PR #126)
+First Ones
