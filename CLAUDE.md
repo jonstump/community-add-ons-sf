@@ -74,6 +74,7 @@ This fork started with Starfinder 2E only. It now adds several systems and conte
 - **Pathfinder 2E:** ORC content packs, one per rulebook (ADR-0005). The upstream `pathfinder-2e` sheet is changed only for the character creator and rules checker (ADR-0009, SPEC-0016), which goes upstream as its own PR.
 - **GM-side PF2E and SF2E books:** read-only Compendium reference packs, built after the player books (ADR-0007).
 - **ADR-0004 systems:** Forged in the Dark (Blades SRD), Wicked Ones, Valiant Ones and Dungeon World.
+- **Grimoire for Foundry:** importing Grimoire characters as Foundry actors in `integrations/grimoire-foundry` (ADR-0008). It goes upstream as its own PR.
 
 Other upstream sheets and packs are out of scope. Gaps found there are recorded as spec exceptions, not fixed.
 
@@ -126,3 +127,4 @@ Upstream wants one PR per concern: the Starfinder sheet and importer (fork issue
 - **SPEC-0014 Project**: 55 (https://github.com/users/jonstump/projects/55)
 - **SPEC-0015 Project**: 56 (https://github.com/users/jonstump/projects/56)
 - **SPEC-0016 Project**: 57 (https://github.com/users/jonstump/projects/57)
+- **SPEC-0017 Project**: 58 (https://github.com/users/jonstump/projects/58)
