@@ -98,7 +98,7 @@ These facts constrain the design:
 
 ### Key tables open, the rest grouped
 
-**Choice**: Three untabbed panels (Checks and DCs, Dying and Recovery, Building Encounters), each one section joining its pages under `###` headings. Five themed tabbed panels (Combat, Senses and Exploration, Skills and Downtime, Starfinder, Subsystems), one section per page. The layout is a fixed 12-column grid, 50 rows deep, set by hand in the preset.
+**Choice**: Three untabbed panels (Checks and DCs, Dying and Recovery, Building Encounters), each one section joining its pages under `###` headings. Five themed tabbed panels (Combat, Senses and Exploration, Skills and Downtime, Starfinder, Subsystems), one section per page. The layout is a fixed 12-column grid, 61 rows deep, set by hand in the preset.
 
 **Rationale**:
 - The open panels hold what a GM checks every session: DCs, dying, encounter budget. Their combined text is small (under 3,500 characters each).
