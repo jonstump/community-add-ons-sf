@@ -27,7 +27,7 @@ another book: the dwarf's Clan Dagger is from the OGL Core Rulebook, so it is no
 here.
 
 Every Pathfinder pack is built together, in one run, from Foundry commit
-`b750770` (2026-12-15):
+`312d70f` (2026-12-14):
 
 ```bash
 git clone --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git
@@ -37,7 +37,7 @@ cd pf2e && git sparse-checkout set packs/pf2e/ancestries packs/pf2e/ancestry-fea
     packs/pf2e/equipment packs/pf2e/hazards packs/pf2e/pathfinder-monster-core \
     packs/pf2e/pathfinder-monster-core-2 \
     static/lang
-git checkout b750770f17eb85c2e220be2eaffdfc66ccce749b
+git checkout 312d70f4b2800b9ecf99e4fafab164eb904ca72b
 # then, from this repository
 python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e
 python3 scripts/build_index.py

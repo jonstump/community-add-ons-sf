@@ -45,6 +45,7 @@ import math
 import os
 import pathlib
 import re
+import subprocess
 import sys
 from typing import NoReturn
 
@@ -100,7 +101,7 @@ SYSTEMS = {
         # `@Localize[key]` into the description (Spell Repertoire's per-class
         # paragraphs). These files, read in order, give that text back. A key
         # neither file holds still reads as its words.
-        # Governing: SPEC-0013 REQ "Foundry Pin Moves to b750770"
+        # Governing: SPEC-0013 REQ "Foundry Pin Moves to 312d70f"
         "lang_files": ["en", "re-en"],
         # Kinds a pack is built with but does not write. Grimoire's own contract
         # test holds pf2e-player-core to the sheet's seven types, so its gear is
@@ -497,7 +498,7 @@ def text(markup: str | None, kind: str = "") -> str:
     s = markup or ""
     # Language-file text first, so the macros inside it are read like the rest.
     # It can itself hold a `@Localize`, so expand a few times.
-    # Governing: SPEC-0013 REQ "Foundry Pin Moves to b750770"
+    # Governing: SPEC-0013 REQ "Foundry Pin Moves to 312d70f"
     if LANG:
         for _ in range(3):
             expanded = re.sub(r"@Localize\[([^\]]+)\](?:\{([^}]*)\})?", _localize_from_lang, s)
@@ -1485,6 +1486,36 @@ def build(source: str, system: str, book: str, cfg: dict,
     return out, omitted
 
 
+#: The one public source the packs are built from; their READMEs pin a commit of it.
+PUBLIC_REPO = re.compile(r"github\.com[:/]foundryvtt/pf2e(?:\.git)?/?$")
+
+
+def check_source(source: str) -> str:
+    """The commit `source` is at, once it is known to be public foundryvtt/pf2e.
+
+    A pack's README pins a commit anyone can check out. A checkout of a fork,
+    or a commit that exists only locally, would build packs nobody else can
+    rebuild, so the run stops before writing anything.
+    """
+    # Governing: SPEC-0013 REQ "Foundry Pin Moves to 312d70f", SPEC-0009
+    def git(*args: str) -> str:
+        done = subprocess.run(["git", "-C", source, *args], capture_output=True, text=True)
+        return done.stdout.strip() if done.returncode == 0 else ""
+
+    url = git("remote", "get-url", "origin")
+    if not url:
+        fail(f"error: {source}: not a git checkout of foundryvtt/pf2e; clone "
+             "https://github.com/foundryvtt/pf2e.git and check out the commit the pack's README pins")
+    if not PUBLIC_REPO.search(url):
+        fail(f"error: {source}: its origin is {url}, not https://github.com/foundryvtt/pf2e; "
+             "build only from the public repository")
+    head = git("rev-parse", "HEAD")
+    if not git("branch", "-r", "--contains", head, "--list", "origin/*"):
+        fail(f"error: {source}: commit {head[:10]} is not on any branch of foundryvtt/pf2e "
+             "(git fetch origin, or check out a public commit)")
+    return head
+
+
 def run(argv: list[str]) -> None:
     parser = argparse.ArgumentParser(
         description="Build content packs from a sparse checkout of foundryvtt/pf2e.")
@@ -1510,6 +1541,8 @@ def run(argv: list[str]) -> None:
         print(f'warning: --book builds "{args.book}" alone, so its ids may differ from a '
               "combined build; do not commit its output", file=sys.stderr)
 
+    head = check_source(args.source)
+    print(f"building from foundryvtt/pf2e at {head}", file=sys.stderr)
     packs_dir = os.path.join(args.source, "packs", args.system)
     # Governing: SPEC-0003 REQ "Error Handling Standards"
     if not os.path.isdir(packs_dir):
@@ -1527,7 +1560,7 @@ def run(argv: list[str]) -> None:
         if not os.path.isdir(os.path.join(packs_dir, name)):
             fail(f"error: {os.path.join(packs_dir, name)}: not found "
                  f"(sparse-checkout packs/{args.system}/{name}?)")
-    # Governing: SPEC-0013 REQ "Foundry Pin Moves to b750770",
+    # Governing: SPEC-0013 REQ "Foundry Pin Moves to 312d70f",
     #   SPEC-0003 REQ "Error Handling Standards"
     LANG.clear()
     for name in cfg.get("lang_files", []):

@@ -23,7 +23,7 @@ few items, spells and the one hazard the book prints under its own title. It is
 the fifth book in the `pf2e` books map, after *Monster Core*, and follows
 SPEC-0014 in every respect but the book.
 
-At Foundry commit `b750770`, the "Pathfinder Monster Core 2" title holds, all
+At Foundry commit `312d70f`, the "Pathfinder Monster Core 2" title holds, all
 under ORC:
 
 | Foundry directory | Foundry type | Documents | Goes to |
@@ -153,13 +153,13 @@ The id-claiming, filtering and text-cleaning logic MUST NOT change.
 The PF2E packs MUST be generated in one converter run over every book in the
 `books` map, sharing one id namespace. Regenerating `pf2e-player-core`,
 `pf2e-player-core-2`, `pf2e-gm-core` and `pf2e-monster-core` in that run, at
-Foundry commit `b750770`, MUST produce their content files byte-identical to the
+Foundry commit `312d70f`, MUST produce their content files byte-identical to the
 ones committed before this change. A pack built on its own with `--book` MUST
 NOT be committed.
 
 #### Scenario: PF2E regression gate
 
-- **WHEN** the converter regenerates all PF2E books at `b750770`
+- **WHEN** the converter regenerates all PF2E books at `312d70f`
 - **THEN** the four earlier packs' content files are byte-identical to the committed ones
 
 ### Requirement: Rules Text Only Under Reserved Material
@@ -187,7 +187,7 @@ The pack MUST have a `README.md` in the form of `pf2e-monster-core`'s, holding:
 - a table of entries per content file;
 - the sparse-checkout and converter commands that regenerate **all** PF2E packs
   together, the sparse-checkout list gaining
-  `packs/pf2e/pathfinder-monster-core-2`, and Foundry commit `b750770`;
+  `packs/pf2e/pathfinder-monster-core-2`, and Foundry commit `312d70f`;
 - a note that the `creature`, `hazard` and `item` reference types need Grimoire
   **1.12.0 or later** to show in the Compendium;
 - the rules-text-only policy and the dropped entries;
@@ -197,7 +197,7 @@ The earlier PF2E READMEs' sparse-checkout lists MUST gain the same directory.
 
 #### Scenario: Regenerating from the README
 
-- **WHEN** a maintainer follows the README's commands on `b750770`
+- **WHEN** a maintainer follows the README's commands on `312d70f`
 - **THEN** all PF2E packs are regenerated with no diff
 
 ### Requirement: Catalogue Registration

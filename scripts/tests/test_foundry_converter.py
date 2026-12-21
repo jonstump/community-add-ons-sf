@@ -25,6 +25,16 @@ def load_module(name: str, relative: str):
 conv = load_module("import_pf2e", "scripts/foundry-pf2e/import_pf2e.py")
 
 
+#: The real check, for the source tests at the end; every other test builds from a
+#: fixture tree that is not a git checkout.
+check_source = conv.check_source
+
+
+@pytest.fixture(autouse=True)
+def any_source(monkeypatch):
+    monkeypatch.setattr(conv, "check_source", lambda source: "0" * 40)
+
+
 # The language files are module state that `run` fills; every test starts empty.
 @pytest.fixture(autouse=True)
 def no_language_files(monkeypatch):
@@ -739,7 +749,7 @@ def write_pf2e_source(source: Path, en: dict | None = None) -> None:
 # --- language-file text ------------------------------------------------------------
 
 
-# Governing: SPEC-0013 REQ "Foundry Pin Moves to b750770"
+# Governing: SPEC-0013 REQ "Foundry Pin Moves to 312d70f"
 @pytest.fixture
 def lang(monkeypatch):
     monkeypatch.setattr(conv, "LANG", [
@@ -1048,3 +1058,45 @@ def test_an_abbreviated_usage_id_is_spelled_out():
         "Etched Onto a Weapon Without a Holy Rune"
     assert conv.usage_text("held-in-one-plus-hands") == "Held in one or more Hands"
     assert conv.usage_text("held-in-one-hand") == "Held in one Hand"
+
+
+# --- the source is public foundryvtt/pf2e ---------------------------------------------
+# Governing: SPEC-0013 REQ "Foundry Pin Moves to 312d70f"
+
+
+def git_repo(path: Path, origin: str) -> Path:
+    import subprocess
+    run = lambda *a: subprocess.run(["git", "-C", str(path), *a], check=True, capture_output=True)
+    path.mkdir(parents=True, exist_ok=True)
+    run("init", "-q")
+    run("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "x")
+    run("remote", "add", "origin", origin)
+    return path
+
+
+def test_a_source_that_is_not_a_git_checkout_stops_the_run(tmp_path, capsys):
+    with pytest.raises(SystemExit):
+        check_source(str(tmp_path))
+    assert "not a git checkout" in capsys.readouterr().err
+
+
+def test_a_fork_of_foundry_stops_the_run(tmp_path, capsys):
+    repo = git_repo(tmp_path / "pf2e", "ssh://git@git.example.com:2222/me/foundry-pf2e.git")
+    with pytest.raises(SystemExit):
+        check_source(str(repo))
+    assert "not https://github.com/foundryvtt/pf2e" in capsys.readouterr().err
+
+
+def test_a_commit_only_in_the_local_checkout_stops_the_run(tmp_path, capsys):
+    # origin is the public repository, but nothing fetched from it holds HEAD.
+    repo = git_repo(tmp_path / "pf2e", "https://github.com/foundryvtt/pf2e.git")
+    with pytest.raises(SystemExit):
+        check_source(str(repo))
+    assert "is not on any branch of foundryvtt/pf2e" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("url", ["https://github.com/foundryvtt/pf2e.git",
+                                 "https://github.com/foundryvtt/pf2e",
+                                 "git@github.com:foundryvtt/pf2e.git"])
+def test_the_public_repository_is_recognised(url):
+    assert conv.PUBLIC_REPO.search(url)
