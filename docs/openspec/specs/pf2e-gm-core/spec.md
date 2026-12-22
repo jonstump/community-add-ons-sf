@@ -30,11 +30,11 @@ declares ancestry, heritage, background, class, feature, feat and spell, and no
 In the same change, and as ADR-0007's first step requires, `pf2e-player-core-2`
 gains an `item.json` of its own book's gear (Player Core's is built but withheld;
 see "Player Packs Gain Their Equipment"), and the
-`pf2e` packs move from Foundry commit `6b1bc5fd0` (2026-12-02) to `b750770`
-(2026-12-15).
+`pf2e` packs move from Foundry commit `6b1bc5fd0` (2026-12-02) to `312d70f`
+(2026-12-14).
 
 Unlike Starfinder's, Foundry records a "Pathfinder GM Core" publication title,
-so the pack is built from one title. At commit `b750770` that title holds, under
+so the pack is built from one title. At commit `312d70f` that title holds, under
 ORC, before Reserved Material filtering:
 
 | Foundry directory | Foundry type | Documents | Goes to |
@@ -47,9 +47,9 @@ ORC, before Reserved Material filtering:
 | `actions`, `adventure-specific-actions` | action | 42 | out of scope |
 | `*-effects` | effect | 79 | out of scope (Foundry automation, not rules text) |
 
-A dry run of today's converter at `b750770` built 221 items for Player Core and
+A dry run of today's converter at `312d70f` built 221 items for Player Core and
 283 for Player Core 2, kept every existing id in both packs, and changed the
-text of five existing entries (see "Foundry Pin Moves to b750770").
+text of five existing entries (see "Foundry Pin Moves to 312d70f").
 
 Out of scope:
 
@@ -201,7 +201,7 @@ Core": "pf2e-gm-core"`, **after** "Pathfinder Player Core 2" in its `books` map.
 Its existing `hazard_directory` of `hazards` already covers the book's hazards.
 
 The id-claiming, filtering and text-cleaning logic MUST NOT change, except where
-"Foundry Pin Moves to b750770" requires a fix to keep rules text intact.
+"Foundry Pin Moves to 312d70f" requires a fix to keep rules text intact.
 
 #### Scenario: Book appended after Player Core 2
 
@@ -209,11 +209,21 @@ The id-claiming, filtering and text-cleaning logic MUST NOT change, except where
 - **THEN** the two player packs' ids are unchanged, and a GM Core name that
   clashes with an earlier entry of another type takes that type as a suffix
 
-### Requirement: Foundry Pin Moves to b750770
+### Requirement: Foundry Pin Moves to 312d70f
 
 The `pf2e` packs MUST be regenerated from Foundry commit
-`b750770f17eb85c2e220be2eaffdfc66ccce749b`. The Starfinder packs MUST NOT be
-regenerated in this change and stay on `6b1bc5fd0`.
+`312d70f4b2800b9ecf99e4fafab164eb904ca72b`. The pin MUST be a commit of the public
+repository, `https://github.com/foundryvtt/pf2e`, and the converter MUST refuse a
+checkout whose `origin` is anything else, whose HEAD is on none of its branches,
+or whose `packs/` or `static/lang` JSON differs from HEAD.
+
+The move was first pinned to `b750770`, a commit of the owner's private fork of
+Foundry that nobody else can check out. That commit is public `312d70f` with
+starship commits on top; they add only starship strings to `static/lang/en.json`,
+and every pack rebuilds byte-identical from `312d70f`, so the pin is `312d70f`.
+
+The Starfinder packs MUST NOT be regenerated in this change and stay on
+`6b1bc5fd0`.
 
 Every id in the committed `pf2e-player-core` and `pf2e-player-core-2` MUST still
 exist after the move, in the same content file. An entry whose text changes MUST
@@ -232,8 +242,13 @@ Repertoire, gained its per-class rules text: Foundry writes it as
 
 #### Scenario: Ids survive the move
 
-- **WHEN** the PF2E packs are regenerated at `b750770`
+- **WHEN** the PF2E packs are regenerated at `312d70f`
 - **THEN** every id committed before the change is in the same file after it
+
+#### Scenario: A source nobody else can check out
+
+- **WHEN** the converter is run on a fork, a local-only commit or an edited checkout
+- **THEN** it stops with an error naming the reason, and writes nothing
 
 #### Scenario: Starfinder untouched
 
@@ -244,12 +259,12 @@ Repertoire, gained its per-class rules text: Foundry writes it as
 
 The PF2E packs MUST be generated in one converter run over every book in the
 `books` map, sharing one id namespace. Once the pin has moved, a second run at
-`b750770` MUST reproduce every PF2E pack byte-identical. A pack built on its own
+`312d70f` MUST reproduce every PF2E pack byte-identical. A pack built on its own
 with `--book` MUST NOT be committed, because its suffixes can differ.
 
 #### Scenario: Regeneration is stable
 
-- **WHEN** the converter regenerates all PF2E books twice from `b750770`
+- **WHEN** the converter regenerates all PF2E books twice from `312d70f`
 - **THEN** the second run produces no diff
 
 ### Requirement: Rules Text Only Under Reserved Material
@@ -263,7 +278,7 @@ relics, artifacts and deity-linked items are Reserved Material.
 Before publication, a reviewer MUST read the generated pack for setting names the
 denylist misses. A term added to the denylist MUST be checked against the two
 player packs; if it changes their text, that change MUST be listed under "Foundry
-Pin Moves to b750770".
+Pin Moves to 312d70f".
 
 Each README — this pack's and the two player packs' — MUST list every entry it
 drops, with the reason the converter gives.
@@ -280,7 +295,7 @@ The pack MUST have a `README.md` in the form of `pf2e-player-core-2`'s, holding:
 - a table of entries per content file;
 - where the content comes from, with the sparse-checkout and converter commands
   that regenerate **all** PF2E packs together, the sparse-checkout list gaining
-  `packs/pf2e/equipment` and `packs/pf2e/hazards`, and Foundry commit `b750770`;
+  `packs/pf2e/equipment` and `packs/pf2e/hazards`, and Foundry commit `312d70f`;
 - a note that the `item` and `hazard` reference types need Grimoire **1.12.0 or
   later** to show in the Compendium;
 - the rules-text-only policy and the dropped entries;
@@ -290,7 +305,7 @@ The two player packs' READMEs MUST be updated to the same commands and commit.
 
 #### Scenario: Regenerating from the README
 
-- **WHEN** a maintainer follows the README's commands on `b750770`
+- **WHEN** a maintainer follows the README's commands on `312d70f`
 - **THEN** all PF2E packs are regenerated with no diff
 
 ### Requirement: Catalogue Registration
