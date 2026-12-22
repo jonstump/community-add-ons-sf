@@ -1487,20 +1487,26 @@ def build(source: str, system: str, book: str, cfg: dict,
 
 
 #: The one public source the packs are built from; their READMEs pin a commit of it.
-PUBLIC_REPO = re.compile(r"github\.com[:/]foundryvtt/pf2e(?:\.git)?/?$")
+#: GitHub ignores the case of an owner and repository name.
+PUBLIC_REPO = re.compile(r"^(?:https://|ssh://)?(?:[^@/]+@)?github\.com[:/]foundryvtt/pf2e(?:\.git)?/?$",
+                         re.IGNORECASE)
 
 
 def check_source(source: str) -> str:
     """The commit `source` is at, once it is known to be public foundryvtt/pf2e.
 
-    A pack's README pins a commit anyone can check out. A checkout of a fork,
-    or a commit that exists only locally, would build packs nobody else can
-    rebuild, so the run stops before writing anything.
+    A pack's README pins a commit anyone can check out. A checkout of a fork, a
+    commit that exists only locally, or files edited since that commit would
+    build packs nobody else can rebuild, so the run stops before writing anything.
     """
     # Governing: SPEC-0013 REQ "Foundry Pin Moves to 312d70f", SPEC-0009
-    def git(*args: str) -> str:
-        done = subprocess.run(["git", "-C", source, *args], capture_output=True, text=True)
-        return done.stdout.strip() if done.returncode == 0 else ""
+    def git(*args: str) -> str | None:
+        """The command's output, or None when it fails."""
+        try:
+            done = subprocess.run(["git", "-C", source, *args], capture_output=True, text=True)
+        except FileNotFoundError:
+            fail("error: git: not found; the converter needs it to check where its source came from")
+        return done.stdout.strip() if done.returncode == 0 else None
 
     url = git("remote", "get-url", "origin")
     if not url:
@@ -1509,10 +1515,19 @@ def check_source(source: str) -> str:
     if not PUBLIC_REPO.search(url):
         fail(f"error: {source}: its origin is {url}, not https://github.com/foundryvtt/pf2e; "
              "build only from the public repository")
-    head = git("rev-parse", "HEAD")
-    if not git("branch", "-r", "--contains", head, "--list", "origin/*"):
-        fail(f"error: {source}: commit {head[:10]} is not on any branch of foundryvtt/pf2e "
-             "(git fetch origin, or check out a public commit)")
+    head = git("rev-parse", "--verify", "HEAD")
+    if not head or not git("branch", "-r", "--contains", head, "--list", "origin/*"):
+        fail(f"error: {source}: commit {(head or 'HEAD')[:10]} is not on any branch of "
+             "foundryvtt/pf2e (git fetch origin, or check out a public commit)")
+    # Only the JSON the converter reads; an ignored file is read like any other.
+    changed = git("status", "--porcelain", "--untracked-files=all", "--ignored", "--",
+                  ":(glob)packs/**/*.json", ":(glob)static/lang/*.json")
+    if changed is None:
+        fail(f"error: {source}: git status failed, so its files can't be checked against {head[:10]}")
+    if changed:
+        lines = changed.splitlines()
+        fail(f"error: {source}: {len(lines)} file(s) differ from commit {head[:10]}, "
+             f"such as {lines[0].split(maxsplit=1)[1]}; restore them, or use a fresh clone")
     return head
 
 

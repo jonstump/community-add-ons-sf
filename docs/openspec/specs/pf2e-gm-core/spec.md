@@ -214,7 +214,8 @@ The id-claiming, filtering and text-cleaning logic MUST NOT change, except where
 The `pf2e` packs MUST be regenerated from Foundry commit
 `312d70f4b2800b9ecf99e4fafab164eb904ca72b`. The pin MUST be a commit of the public
 repository, `https://github.com/foundryvtt/pf2e`, and the converter MUST refuse a
-checkout whose `origin` is anything else or whose HEAD is on none of its branches.
+checkout whose `origin` is anything else, whose HEAD is on none of its branches,
+or whose `packs/` or `static/lang` JSON differs from HEAD.
 
 The move was first pinned to `b750770`, a commit of the owner's private fork of
 Foundry that nobody else can check out. That commit is public `312d70f` with
@@ -243,6 +244,11 @@ Repertoire, gained its per-class rules text: Foundry writes it as
 
 - **WHEN** the PF2E packs are regenerated at `312d70f`
 - **THEN** every id committed before the change is in the same file after it
+
+#### Scenario: A source nobody else can check out
+
+- **WHEN** the converter is run on a fork, a local-only commit or an edited checkout
+- **THEN** it stops with an error naming the reason, and writes nothing
 
 #### Scenario: Starfinder untouched
 
