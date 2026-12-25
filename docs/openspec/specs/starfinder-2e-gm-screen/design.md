@@ -98,7 +98,7 @@ These facts constrain the design:
 
 ### Key tables open, the rest grouped
 
-**Choice**: Three untabbed panels (Checks and DCs, Dying and Recovery, Building Encounters), each one section joining its pages under `###` headings. Five themed tabbed panels (Combat, Senses and Exploration, Skills and Downtime, Starfinder, Subsystems), one section per page. The layout is a fixed 12-column grid, 50 rows deep, set by hand in the preset.
+**Choice**: Three untabbed panels (Checks and DCs, Dying and Recovery, Building Encounters), each one section joining its pages under `###` headings. Five themed tabbed panels (Combat, Senses and Exploration, Skills and Downtime, Starfinder, Subsystems), one section per page. The layout is a fixed 12-column grid, 61 rows deep, set by hand in the preset.
 
 **Rationale**:
 - The open panels hold what a GM checks every session: DCs, dying, encounter budget. Their combined text is small (under 3,500 characters each).
@@ -207,16 +207,17 @@ flowchart LR
     end
 ```
 
-The board as a GM sees it:
+The board as a GM sees it. Two panels are taller than one row here: Initiative runs down beside Checks and DCs and the scratch note, and Skills and Downtime runs down beside Subsystems and Senses and Exploration.
 
 ```mermaid
 block-beta
     columns 12
-    party["Party: HP, Temp HP, AC, Perception, saves, Class DC, Hero Points, Dying, Wounded"]:12
-    init["Initiative<br/>ordered, resets each scene"]:4 c1["Conditions (first half)<br/>table, no tabs"]:4 c2["Conditions (second half)<br/>table, no tabs"]:4
-    dcs["Checks and DCs<br/>no tabs"]:4 dying["Dying and Recovery<br/>no tabs"]:4 enc["Building Encounters<br/>no tabs"]:4
-    combat["Combat<br/>9 tabs"]:4 senses["Senses and Exploration<br/>10 tabs"]:4 skills["Skills and Downtime<br/>7 tabs"]:4
-    sf["Starfinder<br/>Hacking, Starship Scenes"]:4 subs["Subsystems<br/>6+ tabs"]:4 scratch["Scratch note"]:4
+    party["Party: HP, Temp HP, AC, Perception, saves, Class DC, Hero Points, Dying, Wounded"]:8 init["Initiative<br/>ordered, resets each scene"]:4
+    dcs["Checks and DCs<br/>no tabs"]:4 scratch["Scratch note"]:4 space:4
+    combat["Combat<br/>9 tabs"]:4 c1["Conditions (first half)<br/>table, no tabs"]:4 c2["Conditions (second half)<br/>table, no tabs"]:4
+    dying["Dying and Recovery<br/>no tabs"]:4 sf["Starfinder<br/>Hacking, Starship Scenes"]:4 skills["Skills and Downtime<br/>7 tabs"]:4
+    subs["Subsystems<br/>6+ tabs"]:4 senses["Senses and Exploration<br/>10 tabs"]:4 space:4
+    enc["Building Encounters<br/>no tabs"]:4 space:8
 ```
 
 ## Risks / Trade-offs

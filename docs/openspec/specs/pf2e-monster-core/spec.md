@@ -13,7 +13,7 @@ requires: [SPEC-0009, SPEC-0011, SPEC-0012]
 - **Requires:** [SPEC-0009](../pf2e-player-core-2/spec.md) — reuses the `pf2e` books map, its combined build and its regression gate
 - **Requires:** [SPEC-0011](../sf2e-gm-core/spec.md) — reuses the `item` reference type for the book's few items
 - **Requires:** [SPEC-0012](../sf2e-alien-core/spec.md) — reuses the `creature` reference type and its builder
-- **Follows:** [SPEC-0013](../pf2e-gm-core/spec.md) — the Pathfinder GM Core pack, which moved the `pf2e` packs to Foundry commit `b750770`
+- **Follows:** [SPEC-0013](../pf2e-gm-core/spec.md) — the Pathfinder GM Core pack, which moved the `pf2e` packs to Foundry commit `312d70f`
 
 ## Overview
 
@@ -34,7 +34,7 @@ Unlike Starfinder's *Alien Core*, the whole book goes to one pack, so no
 `creature_packs` routing is needed. Foundry keeps the bestiary in a directory of
 its own, `pathfinder-monster-core`.
 
-At Foundry commit `b750770`, the "Pathfinder Monster Core" title holds:
+At Foundry commit `312d70f`, the "Pathfinder Monster Core" title holds:
 
 | Foundry directory | Foundry type | Documents (ORC) | Goes to |
 |---|---|---|---|
@@ -178,12 +178,12 @@ text-cleaning MUST NOT change.
 The PF2E packs MUST be generated in one converter run over every book in the
 `books` map, sharing one id namespace. Regenerating `pf2e-player-core`,
 `pf2e-player-core-2` and `pf2e-gm-core` in that run, at Foundry commit
-`b750770`, MUST produce their content files byte-identical to the ones committed
+`312d70f`, MUST produce their content files byte-identical to the ones committed
 before this change. A pack built on its own with `--book` MUST NOT be committed.
 
 #### Scenario: PF2E regression gate
 
-- **WHEN** the converter regenerates all PF2E books at `b750770`
+- **WHEN** the converter regenerates all PF2E books at `312d70f`
 - **THEN** the three earlier packs' content files are byte-identical to the committed ones
 
 ### Requirement: Rules Text Only Under Reserved Material
@@ -213,7 +213,7 @@ The pack MUST have a `README.md` in the form of `pf2e-gm-core`'s, holding:
 - a table of entries per content file;
 - the sparse-checkout and converter commands that regenerate **all** PF2E packs
   together, the sparse-checkout list gaining `packs/pf2e/pathfinder-monster-core`,
-  and Foundry commit `b750770`;
+  and Foundry commit `312d70f`;
 - a note that the `creature` and `item` reference types need Grimoire **1.12.0
   or later** to show in the Compendium;
 - the rules-text-only policy and the dropped entries;
@@ -223,7 +223,7 @@ The earlier PF2E READMEs' sparse-checkout lists MUST gain the same directory.
 
 #### Scenario: Regenerating from the README
 
-- **WHEN** a maintainer follows the README's commands on `b750770`
+- **WHEN** a maintainer follows the README's commands on `312d70f`
 - **THEN** all PF2E packs are regenerated with no diff
 
 ### Requirement: Catalogue Registration

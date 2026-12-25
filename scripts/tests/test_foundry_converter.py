@@ -8,6 +8,7 @@ import importlib.util
 import json
 import re
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -23,6 +24,16 @@ def load_module(name: str, relative: str):
 
 
 conv = load_module("import_pf2e", "scripts/foundry-pf2e/import_pf2e.py")
+
+
+#: The real check, for the source tests at the end; every other test builds from a
+#: fixture tree that is not a git checkout.
+check_source = conv.check_source
+
+
+@pytest.fixture(autouse=True)
+def any_source(monkeypatch):
+    monkeypatch.setattr(conv, "check_source", lambda source: "0" * 40)
 
 
 # The language files are module state that `run` fills; every test starts empty.
@@ -739,7 +750,7 @@ def write_pf2e_source(source: Path, en: dict | None = None) -> None:
 # --- language-file text ------------------------------------------------------------
 
 
-# Governing: SPEC-0013 REQ "Foundry Pin Moves to b750770"
+# Governing: SPEC-0013 REQ "Foundry Pin Moves to 312d70f"
 @pytest.fixture
 def lang(monkeypatch):
     monkeypatch.setattr(conv, "LANG", [
@@ -895,7 +906,7 @@ def test_a_plain_inline_roll_is_left_as_written():
     assert conv.text("<p>Roll [[/r 1d4+1]] on the table</p>") == "Roll 1d4+1 on the table"
 
 
-# --- withheld kinds -----------------------------------------------------------------
+# --- player gear ---------------------------------------------------------------------
 
 
 def foundry_gear(name: str, book: str) -> dict:
@@ -906,8 +917,12 @@ def foundry_gear(name: str, book: str) -> dict:
         "traits": {"value": [], "rarity": "common"}, "usage": {"value": "held-in-one-hand"}}}
 
 
-# Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
-def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
+# Player Core's gear used to be withheld while Grimoire's contract test held the
+# pack to seven types; the sheet now declares `item`, so it ships with the ids it
+# always claimed.
+# Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment",
+#   SPEC-0016 REQ "Declared, Versioned and Indexed Together"
+def test_player_core_gear_is_written_with_the_ids_it_claimed(tmp_path, monkeypatch):
     # Each bestiary needs an ORC item of its own, or the run stops naming it.
     # Governing: SPEC-0014 REQ "Error Handling Standards"
     for book, slug_ in (("Pathfinder Player Core", "pc"), ("Pathfinder Player Core 2", "pc2"),
@@ -919,7 +934,7 @@ def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
         (feats / f"feat-{slug_}.json").write_text(json.dumps(feat))
     gear = tmp_path / "packs" / "pf2e" / "equipment"
     gear.mkdir(parents=True)
-    # The same name in both books: Player Core claims it even though it is withheld.
+    # The same name in both books: Player Core claims the plain id.
     (gear / "rope-pc.json").write_text(json.dumps(foundry_gear("Rope", "Pathfinder Player Core")))
     (gear / "rope-pc2.json").write_text(json.dumps(foundry_gear("Rope", "Pathfinder Player Core 2")))
     (gear / "lantern.json").write_text(json.dumps(foundry_gear("Lantern", "Pathfinder GM Core")))
@@ -928,7 +943,8 @@ def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
     monkeypatch.setattr(conv, "ROOT", out)
     conv.run([str(tmp_path)])
     packs_dir = out / "content-packs"
-    assert not (packs_dir / "pf2e-player-core" / "item.json").exists()
+    player_core = json.loads((packs_dir / "pf2e-player-core" / "item.json").read_text())
+    assert [r["_id"] for r in player_core] == ["rope"]
     assert (packs_dir / "pf2e-player-core" / "feat.json").exists()
     rows = json.loads((packs_dir / "pf2e-player-core-2" / "item.json").read_text())
     assert [r["_id"] for r in rows] == ["rope-item"]
@@ -1048,3 +1064,107 @@ def test_an_abbreviated_usage_id_is_spelled_out():
         "Etched Onto a Weapon Without a Holy Rune"
     assert conv.usage_text("held-in-one-plus-hands") == "Held in one or more Hands"
     assert conv.usage_text("held-in-one-hand") == "Held in one Hand"
+
+
+# --- the source is public foundryvtt/pf2e ---------------------------------------------
+# Governing: SPEC-0013 REQ "Foundry Pin Moves to 312d70f"
+
+PUBLIC = "https://github.com/foundryvtt/pf2e.git"
+FEAT = "packs/pf2e/feats/toughness.json"
+
+
+def git_repo(path: Path, origin: str = PUBLIC, fetched: bool = True) -> Path:
+    """A one-commit checkout; `fetched` puts its commit on a branch of origin."""
+    def git(*args: str) -> None:
+        subprocess.run(["git", "-C", str(path), "-c", "user.name=t", "-c", "user.email=t@t",
+                        "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
+    for name in (FEAT, "static/lang/en.json"):
+        (path / name).parent.mkdir(parents=True, exist_ok=True)
+        (path / name).write_text("{}")
+    (path / ".gitignore").write_text("ignored.json\n")
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-q", "-m", "x")
+    git("remote", "add", "origin", origin)
+    if fetched:
+        git("update-ref", "refs/remotes/origin/v14-dev", "HEAD")
+    return path
+
+
+def refusal(source: Path, capsys) -> str:
+    with pytest.raises(SystemExit):
+        check_source(str(source))
+    return capsys.readouterr().err
+
+
+def test_a_clean_public_checkout_is_accepted(tmp_path):
+    repo = git_repo(tmp_path / "pf2e")
+    (repo / "notes.txt").write_text("not read by the converter")
+    assert re.fullmatch(r"[0-9a-f]{40}", check_source(str(repo)))
+
+
+def test_a_source_that_is_not_a_git_checkout_stops_the_run(tmp_path, capsys):
+    assert "not a git checkout" in refusal(tmp_path, capsys)
+
+
+def test_a_fork_of_foundry_stops_the_run(tmp_path, capsys):
+    repo = git_repo(tmp_path / "pf2e", "ssh://git@git.example.com:2222/me/foundry-pf2e.git")
+    assert "not https://github.com/foundryvtt/pf2e" in refusal(repo, capsys)
+
+
+def test_a_commit_only_in_the_local_checkout_stops_the_run(tmp_path, capsys):
+    repo = git_repo(tmp_path / "pf2e", fetched=False)
+    assert "is not on any branch of foundryvtt/pf2e" in refusal(repo, capsys)
+
+
+@pytest.mark.parametrize("name", [FEAT, "static/lang/en.json", "packs/pf2e/feats/new.json",
+                                  "packs/pf2e/feats/ignored.json"])
+def test_a_file_that_differs_from_the_commit_stops_the_run(tmp_path, capsys, name):
+    repo = git_repo(tmp_path / "pf2e")
+    (repo / name).write_text('{"name": "Edited"}')
+    error = refusal(repo, capsys)
+    assert "1 file(s) differ" in error and name in error
+
+
+def test_a_deleted_file_stops_the_run(tmp_path, capsys):
+    repo = git_repo(tmp_path / "pf2e")
+    (repo / FEAT).unlink()
+    assert FEAT in refusal(repo, capsys)
+
+
+def test_a_machine_without_git_gets_an_error_not_a_traceback(tmp_path, capsys, monkeypatch):
+    monkeypatch.setenv("PATH", str(tmp_path))
+    assert "git: not found" in refusal(tmp_path, capsys)
+
+
+def test_a_run_checks_its_source_before_writing(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(conv, "check_source", check_source)
+    out = tmp_path / "repo"
+    monkeypatch.setattr(conv, "ROOT", out)
+    with pytest.raises(SystemExit):
+        conv.run([str(git_repo(tmp_path / "pf2e", fetched=False))])
+    assert "is not on any branch" in capsys.readouterr().err
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("url, public", [
+    (PUBLIC, True),
+    ("https://github.com/foundryvtt/pf2e", True),
+    ("https://github.com/FoundryVTT/pf2e.git", True),
+    ("git@github.com:foundryvtt/pf2e.git", True),
+    ("ssh://git@github.com/foundryvtt/pf2e.git", True),
+    ("https://notgithub.com/foundryvtt/pf2e", False),
+    ("https://example.com/github.com/foundryvtt/pf2e", False),
+    ("https://github.com/foundryvtt/pf2e-extra", False),
+    ("https://github.com/me/pf2e.git", False),
+])
+def test_only_the_public_repository_is_recognised(url, public):
+    assert bool(conv.PUBLIC_REPO.search(url)) is public
+
+
+# Governing: SPEC-0016 REQ "Pack Enrichment for Item Properties"
+def test_player_core_ships_full_plate():
+    rows = json.loads((REPO / "content-packs" / "pf2e-player-core" / "item.json").read_text())
+    plate = next(r for r in rows if r["name"] == "Full Plate")
+    assert (plate["ac_bonus"], plate["dex_cap"], plate["armor_category"], plate["bulk_value"]) == \
+        (6, 0, "heavy", 4)

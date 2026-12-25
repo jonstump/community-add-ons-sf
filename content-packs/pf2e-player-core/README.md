@@ -12,10 +12,7 @@ Content for the [`pathfinder-2e`](../../character-sheets/pathfinder-2e/) sheet, 
 | `feature.json` | 166 | Class features by level, and ancestry features |
 | `feat.json` | 846 | Ancestry, class, general and skill feats, with actions, traits and prerequisites |
 | `spell.json` | 489 | Spells and cantrips (rank 0), with traditions, casting, range, area, defense and heightening |
-
-Player Core's equipment is not in this pack yet. Grimoire's own contract test
-holds this pack to the sheet's seven types, so the converter claims the gear's
-ids in its run, keeping them stable, but writes no `item.json`.
+| `item.json` | 221 | Weapons, armor, shields and gear, with price, Bulk, usage, and the armor and weapon numbers the sheet's checker reads |
 
 ## Where it comes from
 
@@ -27,7 +24,7 @@ another book: the dwarf's Clan Dagger is from the OGL Core Rulebook, so it is no
 here.
 
 Every Pathfinder pack is built together, in one run, from Foundry commit
-`b750770` (2026-12-15):
+`312d70f` (2026-12-14):
 
 ```bash
 git clone --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git
@@ -37,7 +34,7 @@ cd pf2e && git sparse-checkout set packs/pf2e/ancestries packs/pf2e/ancestry-fea
     packs/pf2e/equipment packs/pf2e/hazards packs/pf2e/pathfinder-monster-core \
     packs/pf2e/pathfinder-monster-core-2 \
     static/lang
-git checkout b750770f17eb85c2e220be2eaffdfc66ccce749b
+git checkout 312d70f4b2800b9ecf99e4fafab164eb904ca72b
 # then, from this repository
 python3 scripts/foundry-pf2e/import_pf2e.py /path/to/pf2e
 python3 scripts/build_index.py
