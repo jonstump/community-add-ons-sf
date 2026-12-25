@@ -19,7 +19,7 @@ The converter already does most of the work:
 - so a combined `pf2e` run today already writes an `item.json` into both player
   packs. Those files were never committed.
 
-A survey of the local Foundry checkout at `b750770` (2026-12-15) found 934 ORC
+A survey of Foundry at `312d70f` (2026-12-14) found 934 ORC
 documents under "Pathfinder GM Core": 757 equipment, 32 hazards, 1 spell,
 23 vehicles, 42 actions and 79 effects. Only two GM Core names clash with
 earlier PF2E books (Invisibility and Ready), and neither is of a kind this pack
@@ -69,16 +69,18 @@ own reference types, without moving any id. `pf2e-player-core-2` rises to 1.1.0;
 - Skipping Player Core's items in the build: later books' suffixes would change
   when the gear ships.
 
-### Move the `pf2e` Foundry pin to `b750770`
+### Move the `pf2e` Foundry pin to `312d70f`
 
-**Choice**: the `pf2e` packs are regenerated from `b750770`; `sf2e` packs stay on
+**Choice**: the `pf2e` packs are regenerated from `312d70f`; `sf2e` packs stay on
 `6b1bc5fd0`.
 
-**Rationale**: the owner's checkout is at `b750770`, and it carries Foundry's
-errata since 2026-12-02. A dry run showed every existing id survives and five
+**Rationale**: `312d70f` (2026-12-14) is a public commit of foundryvtt/pf2e, so
+anyone can rebuild from it, and it carries Foundry's errata since 2026-12-02. The
+move was first pinned to `b750770`, a commit of the owner's private fork that is
+`312d70f` plus starship work; nothing the packs read differs between the two. A dry run showed every existing id survives and five
 entries' text changes. The byte-identical gate of SPEC-0009 is replaced, for
 this one change, by an id-survival gate plus a reviewed list of text changes.
-After the move, byte-identical regeneration at `b750770` is the gate again.
+After the move, byte-identical regeneration at `312d70f` is the gate again.
 
 **Alternatives considered**:
 
@@ -109,7 +111,7 @@ price, which is what the `item` type holds. A separate type would duplicate it.
 sequenceDiagram
     participant M as Maintainer
     participant C as import_pf2e.py --system pf2e
-    participant F as Foundry checkout (b750770)
+    participant F as Foundry checkout (312d70f)
     participant P1 as pf2e-player-core
     participant P2 as pf2e-player-core-2
     participant P3 as pf2e-gm-core
@@ -168,5 +170,5 @@ rebuild the indexes.
 1. **Artifact:** ADR-0007 already decides these packs, so the request for ADRs
    became specs, as for Starfinder.
 2. **Player-pack equipment:** → added in this change.
-3. **Foundry pin:** → move `pf2e` to `b750770`.
+3. **Foundry pin:** → move `pf2e` to `312d70f`.
 4. **Edges:** → `implements: [ADR-0007]`, `requires: [SPEC-0009, SPEC-0011]`.
