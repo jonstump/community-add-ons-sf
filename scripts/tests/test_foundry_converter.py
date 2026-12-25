@@ -906,7 +906,7 @@ def test_a_plain_inline_roll_is_left_as_written():
     assert conv.text("<p>Roll [[/r 1d4+1]] on the table</p>") == "Roll 1d4+1 on the table"
 
 
-# --- withheld kinds -----------------------------------------------------------------
+# --- player gear ---------------------------------------------------------------------
 
 
 def foundry_gear(name: str, book: str) -> dict:
@@ -917,8 +917,12 @@ def foundry_gear(name: str, book: str) -> dict:
         "traits": {"value": [], "rarity": "common"}, "usage": {"value": "held-in-one-hand"}}}
 
 
-# Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment"
-def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
+# Player Core's gear used to be withheld while Grimoire's contract test held the
+# pack to seven types; the sheet now declares `item`, so it ships with the ids it
+# always claimed.
+# Governing: SPEC-0013 REQ "Player Packs Gain Their Equipment",
+#   SPEC-0016 REQ "Declared, Versioned and Indexed Together"
+def test_player_core_gear_is_written_with_the_ids_it_claimed(tmp_path, monkeypatch):
     # Each bestiary needs an ORC item of its own, or the run stops naming it.
     # Governing: SPEC-0014 REQ "Error Handling Standards"
     for book, slug_ in (("Pathfinder Player Core", "pc"), ("Pathfinder Player Core 2", "pc2"),
@@ -930,7 +934,7 @@ def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
         (feats / f"feat-{slug_}.json").write_text(json.dumps(feat))
     gear = tmp_path / "packs" / "pf2e" / "equipment"
     gear.mkdir(parents=True)
-    # The same name in both books: Player Core claims it even though it is withheld.
+    # The same name in both books: Player Core claims the plain id.
     (gear / "rope-pc.json").write_text(json.dumps(foundry_gear("Rope", "Pathfinder Player Core")))
     (gear / "rope-pc2.json").write_text(json.dumps(foundry_gear("Rope", "Pathfinder Player Core 2")))
     (gear / "lantern.json").write_text(json.dumps(foundry_gear("Lantern", "Pathfinder GM Core")))
@@ -939,7 +943,8 @@ def test_player_core_gear_is_claimed_but_not_written(tmp_path, monkeypatch):
     monkeypatch.setattr(conv, "ROOT", out)
     conv.run([str(tmp_path)])
     packs_dir = out / "content-packs"
-    assert not (packs_dir / "pf2e-player-core" / "item.json").exists()
+    player_core = json.loads((packs_dir / "pf2e-player-core" / "item.json").read_text())
+    assert [r["_id"] for r in player_core] == ["rope"]
     assert (packs_dir / "pf2e-player-core" / "feat.json").exists()
     rows = json.loads((packs_dir / "pf2e-player-core-2" / "item.json").read_text())
     assert [r["_id"] for r in rows] == ["rope-item"]
@@ -1155,3 +1160,11 @@ def test_a_run_checks_its_source_before_writing(tmp_path, capsys, monkeypatch):
 ])
 def test_only_the_public_repository_is_recognised(url, public):
     assert bool(conv.PUBLIC_REPO.search(url)) is public
+
+
+# Governing: SPEC-0016 REQ "Pack Enrichment for Item Properties"
+def test_player_core_ships_full_plate():
+    rows = json.loads((REPO / "content-packs" / "pf2e-player-core" / "item.json").read_text())
+    plate = next(r for r in rows if r["name"] == "Full Plate")
+    assert (plate["ac_bonus"], plate["dex_cap"], plate["armor_category"], plate["bulk_value"]) == \
+        (6, 0, "heavy", 4)
