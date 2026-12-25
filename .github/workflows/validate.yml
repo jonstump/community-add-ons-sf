@@ -123,4 +123,4 @@ jobs:
         env:
           GRIMOIRE_PATH: ${{ github.workspace }}/grimoire
           REQUIRE_GRIMOIRE: "true"
-        run: python -m pytest scripts/tests/test_pf2e_sf2e_sheets.py scripts/tests/test_pf2e_sf2e_checker.py -q -p no:cacheprovider
+        run: python -m pytest scripts/tests/test_pf2e_sf2e_sheets.py scripts/tests/test_pf2e_sf2e_checker.py scripts/tests/test_pf2e_sf2e_creator.py -q -p no:cacheprovider

@@ -382,3 +382,6 @@
 .coins input {
   text-align: center;
 }
+
+/* Table actions: rest, hero points, level up. */
+.actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; }
