@@ -351,7 +351,7 @@ Each half MUST be at most 8,000 characters. A half over that limit MUST stop the
 #### Scenario: Split at the pinned commit
 
 - **WHEN** the generator runs against commit `6b1bc5fd06080261a9ace4ab31307a9173a65f33`
-- **THEN** panels 3 and 4 each hold one section, a `Condition | Rules` table; together they have the journal's 29 rows, the first panel taking 15 and the second 14
+- **THEN** panels 6 and 7 each hold one section, a `Condition | Rules` table; together they have the journal's 29 rows, the first panel taking 15 and the second 14
 
 #### Scenario: Starfinder's own conditions
 
