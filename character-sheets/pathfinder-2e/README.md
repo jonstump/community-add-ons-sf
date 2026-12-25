@@ -57,6 +57,33 @@ resulting modifiers, and warns if one is above +4 at 1st level.
 Ability fields hold **modifiers**, not scores, which is how PF2e character
 sheets are normally filled in.
 
+## Rules checker
+
+The sheet warns, without blocking, when the character breaks a rule the packs
+give it enough data to check:
+
+- **Attribute boosts**: at 1st to 4th level, the six modifiers must add up to
+  what the ancestry, background, class and free boosts give (Attribute Total
+  against Boosts Expected); an ancestry-boosted attribute must be at least +1,
+  a flawed one at most +3 at 1st level, and the key attribute at least +1.
+  *Ancestry Boosts* switches to the two-free-boosts option, and the *partial
+  boost* boxes track a boost spent on an attribute already at +4.
+- **Feats**: a feat above your level, an unmet attribute, skill-rank or feat
+  prerequisite, or more class, ancestry, skill or general feats than the
+  class's progression allows. Freeform feats are not checked.
+- **Spells**: a spell above your highest rank, a spell off your tradition's
+  list (focus spells excepted), or a tradition that is not your class's.
+- **Proficiencies**: armor or an equipped weapon your class is untrained in, a
+  skill your class or background trains that is missing, and master or
+  legendary skills before 7th or 15th level.
+- **Bulk and investment**: encumbered past `5 + Strength`, an error past
+  `10 + Strength`, and more than 10 invested items. *Gear* holds catalog items,
+  whose Bulk counts with their quantity.
+- **Key attribute**: one the class does not offer.
+
+The checks that read pack data need a pack built with it; with an older pack
+they stay quiet. The formulas are written by `scripts/build_pf2e_sf2e_checker.py`.
+
 ## Licence
 
 Pathfinder Second Edition's rules are available under the **ORC License**.

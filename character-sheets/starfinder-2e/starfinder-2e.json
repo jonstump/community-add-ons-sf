@@ -2,7 +2,7 @@
   "$schema": "../../schema/character-sheet.schema.json",
   "id": "starfinder-2e",
   "name": "Starfinder 2e",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "system": "Starfinder 2e",
   "description": "A character sheet for Starfinder 2e: proficiency ranks that add your level once trained, three saves, ranged strikes with ammunition, bulk-based encumbrance, credits, and rank-based spellcasting. Picking an ancestry, background or class fills in what it gives; every value can still be set by hand.",
   "author": "jonstump",
@@ -75,6 +75,70 @@
         "description": {
           "type": "textarea",
           "label": "Description"
+        },
+        "boost_list": {
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "strength",
+              "label": "Strength"
+            },
+            {
+              "value": "dexterity",
+              "label": "Dexterity"
+            },
+            {
+              "value": "constitution",
+              "label": "Constitution"
+            },
+            {
+              "value": "intelligence",
+              "label": "Intelligence"
+            },
+            {
+              "value": "wisdom",
+              "label": "Wisdom"
+            },
+            {
+              "value": "charisma",
+              "label": "Charisma"
+            }
+          ],
+          "label": "Fixed Boosts"
+        },
+        "free_boosts": {
+          "type": "number",
+          "label": "Free Boosts"
+        },
+        "flaw_list": {
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "strength",
+              "label": "Strength"
+            },
+            {
+              "value": "dexterity",
+              "label": "Dexterity"
+            },
+            {
+              "value": "constitution",
+              "label": "Constitution"
+            },
+            {
+              "value": "intelligence",
+              "label": "Intelligence"
+            },
+            {
+              "value": "wisdom",
+              "label": "Wisdom"
+            },
+            {
+              "value": "charisma",
+              "label": "Charisma"
+            }
+          ],
+          "label": "Flaws"
         }
       }
     },
@@ -209,6 +273,40 @@
         "description": {
           "type": "textarea",
           "label": "Description"
+        },
+        "boost_choices": {
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "strength",
+              "label": "Strength"
+            },
+            {
+              "value": "dexterity",
+              "label": "Dexterity"
+            },
+            {
+              "value": "constitution",
+              "label": "Constitution"
+            },
+            {
+              "value": "intelligence",
+              "label": "Intelligence"
+            },
+            {
+              "value": "wisdom",
+              "label": "Wisdom"
+            },
+            {
+              "value": "charisma",
+              "label": "Charisma"
+            }
+          ],
+          "label": "Boost Choices"
+        },
+        "free_boosts": {
+          "type": "number",
+          "label": "Free Boosts"
         }
       }
     },
@@ -376,6 +474,205 @@
         "description": {
           "type": "textarea",
           "label": "Description"
+        },
+        "key_options": {
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "strength",
+              "label": "Strength"
+            },
+            {
+              "value": "dexterity",
+              "label": "Dexterity"
+            },
+            {
+              "value": "constitution",
+              "label": "Constitution"
+            },
+            {
+              "value": "intelligence",
+              "label": "Intelligence"
+            },
+            {
+              "value": "wisdom",
+              "label": "Wisdom"
+            },
+            {
+              "value": "charisma",
+              "label": "Charisma"
+            }
+          ],
+          "label": "Key Attribute Options"
+        },
+        "simple_weapons": {
+          "type": "select",
+          "label": "Simple Weapons",
+          "options": [
+            {
+              "value": 0,
+              "label": "Untrained"
+            },
+            {
+              "value": 2,
+              "label": "Trained"
+            },
+            {
+              "value": 4,
+              "label": "Expert"
+            },
+            {
+              "value": 6,
+              "label": "Master"
+            },
+            {
+              "value": 8,
+              "label": "Legendary"
+            }
+          ]
+        },
+        "martial_weapons": {
+          "type": "select",
+          "label": "Martial Weapons",
+          "options": [
+            {
+              "value": 0,
+              "label": "Untrained"
+            },
+            {
+              "value": 2,
+              "label": "Trained"
+            },
+            {
+              "value": 4,
+              "label": "Expert"
+            },
+            {
+              "value": 6,
+              "label": "Master"
+            },
+            {
+              "value": 8,
+              "label": "Legendary"
+            }
+          ]
+        },
+        "advanced_weapons": {
+          "type": "select",
+          "label": "Advanced Weapons",
+          "options": [
+            {
+              "value": 0,
+              "label": "Untrained"
+            },
+            {
+              "value": 2,
+              "label": "Trained"
+            },
+            {
+              "value": 4,
+              "label": "Expert"
+            },
+            {
+              "value": 6,
+              "label": "Master"
+            },
+            {
+              "value": 8,
+              "label": "Legendary"
+            }
+          ]
+        },
+        "unarmed_attacks": {
+          "type": "select",
+          "label": "Unarmed Attacks",
+          "options": [
+            {
+              "value": 0,
+              "label": "Untrained"
+            },
+            {
+              "value": 2,
+              "label": "Trained"
+            },
+            {
+              "value": 4,
+              "label": "Expert"
+            },
+            {
+              "value": 6,
+              "label": "Master"
+            },
+            {
+              "value": 8,
+              "label": "Legendary"
+            }
+          ]
+        },
+        "caster": {
+          "type": "select",
+          "label": "Caster",
+          "options": [
+            "full",
+            "bounded",
+            "none"
+          ]
+        },
+        "progression": {
+          "type": "list",
+          "label": "Progression",
+          "columns": [
+            {
+              "key": "level",
+              "type": "number",
+              "label": "Level"
+            },
+            {
+              "key": "feature_ids",
+              "type": "text",
+              "label": "Feature Ids"
+            },
+            {
+              "key": "feature_names",
+              "type": "text",
+              "label": "Features"
+            },
+            {
+              "key": "class_feat",
+              "type": "checkbox",
+              "label": "Class Feat"
+            },
+            {
+              "key": "skill_feat",
+              "type": "checkbox",
+              "label": "Skill Feat"
+            },
+            {
+              "key": "general_feat",
+              "type": "checkbox",
+              "label": "General Feat"
+            },
+            {
+              "key": "ancestry_feat",
+              "type": "checkbox",
+              "label": "Ancestry Feat"
+            },
+            {
+              "key": "skill_increase",
+              "type": "checkbox",
+              "label": "Skill Increase"
+            },
+            {
+              "key": "ability_boosts",
+              "type": "checkbox",
+              "label": "Boosts"
+            },
+            {
+              "key": "max_rank",
+              "type": "number",
+              "label": "Max Rank"
+            }
+          ]
         }
       }
     },
@@ -476,6 +773,53 @@
         "description": {
           "type": "textarea",
           "label": "Description"
+        },
+        "prereq_level": {
+          "type": "number",
+          "label": "Prerequisite Level"
+        },
+        "prereq_abilities": {
+          "type": "list",
+          "label": "Prerequisite Attributes",
+          "columns": [
+            {
+              "key": "ability",
+              "type": "text",
+              "label": "Attribute"
+            },
+            {
+              "key": "min",
+              "type": "number",
+              "label": "Minimum"
+            }
+          ]
+        },
+        "prereq_skills": {
+          "type": "list",
+          "label": "Prerequisite Skills",
+          "columns": [
+            {
+              "key": "skill",
+              "type": "text",
+              "label": "Skill"
+            },
+            {
+              "key": "rank",
+              "type": "number",
+              "label": "Rank"
+            }
+          ]
+        },
+        "prereq_feats": {
+          "type": "list",
+          "label": "Prerequisite Feats",
+          "columns": [
+            {
+              "key": "id",
+              "type": "text",
+              "label": "Feat Id"
+            }
+          ]
         }
       }
     },
@@ -547,6 +891,144 @@
         "description": {
           "type": "textarea",
           "label": "Description"
+        },
+        "tradition_list": {
+          "type": "multiselect",
+          "label": "Tradition List",
+          "options": [
+            "Arcane",
+            "Divine",
+            "Occult",
+            "Primal"
+          ]
+        },
+        "kind": {
+          "type": "select",
+          "label": "Kind",
+          "options": [
+            "cantrip",
+            "spell",
+            "focus"
+          ]
+        }
+      }
+    },
+    "item": {
+      "label": "Item",
+      "label_plural": "Items",
+      "identity_field": "name",
+      "sort_default": [
+        "level",
+        "name"
+      ],
+      "search_fields": [
+        "name",
+        "traits",
+        "description"
+      ],
+      "filter_fields": [
+        "category",
+        "level",
+        "rarity",
+        "usage"
+      ],
+      "compact_display": "{category} {level} · {traits}",
+      "fields": {
+        "name": {
+          "type": "text",
+          "label": "Name"
+        },
+        "level": {
+          "type": "number",
+          "label": "Level"
+        },
+        "price": {
+          "type": "text",
+          "label": "Price"
+        },
+        "bulk": {
+          "type": "text",
+          "label": "Bulk"
+        },
+        "traits": {
+          "type": "text",
+          "label": "Traits"
+        },
+        "rarity": {
+          "type": "text",
+          "label": "Rarity"
+        },
+        "usage": {
+          "type": "text",
+          "label": "Usage"
+        },
+        "category": {
+          "type": "text",
+          "label": "Type"
+        },
+        "description": {
+          "type": "textarea",
+          "label": "Description"
+        },
+        "bulk_value": {
+          "type": "number",
+          "label": "Bulk (number)"
+        },
+        "item_type": {
+          "type": "text",
+          "label": "Item Type"
+        },
+        "ac_bonus": {
+          "type": "number",
+          "label": "AC Bonus"
+        },
+        "dex_cap": {
+          "type": "number",
+          "label": "Dex Cap"
+        },
+        "check_penalty": {
+          "type": "number",
+          "label": "Check Penalty"
+        },
+        "speed_penalty": {
+          "type": "number",
+          "label": "Speed Penalty"
+        },
+        "strength_req": {
+          "type": "number",
+          "label": "Strength"
+        },
+        "armor_category": {
+          "type": "text",
+          "label": "Armor Category"
+        },
+        "armor_group": {
+          "type": "text",
+          "label": "Armor Group"
+        },
+        "weapon_category": {
+          "type": "text",
+          "label": "Weapon Category"
+        },
+        "weapon_group": {
+          "type": "text",
+          "label": "Weapon Group"
+        },
+        "damage": {
+          "type": "text",
+          "label": "Damage"
+        },
+        "weapon_traits": {
+          "type": "text",
+          "label": "Weapon Traits"
+        },
+        "invested_trait": {
+          "type": "checkbox",
+          "label": "Invested"
+        },
+        "grade": {
+          "type": "text",
+          "label": "Grade"
         }
       }
     }
@@ -1022,7 +1504,7 @@
           "label": "Charisma"
         }
       ],
-      "default_from": "contains(ref(klass, 'key_ability'), ',') ? '' : ((contains(ref(klass, 'key_ability'), 'Strength') ? 'strength' : (contains(ref(klass, 'key_ability'), 'Dexterity') ? 'dexterity' : (contains(ref(klass, 'key_ability'), 'Constitution') ? 'constitution' : (contains(ref(klass, 'key_ability'), 'Intelligence') ? 'intelligence' : (contains(ref(klass, 'key_ability'), 'Wisdom') ? 'wisdom' : (contains(ref(klass, 'key_ability'), 'Charisma') ? 'charisma' : '')))))))"
+      "default_from": "len(ref(klass, 'key_options')) > 0 ? at(ref(klass, 'key_options'), 0) : (contains(ref(klass, 'key_ability'), 'Strength') ? 'strength' : (contains(ref(klass, 'key_ability'), 'Dexterity') ? 'dexterity' : (contains(ref(klass, 'key_ability'), 'Constitution') ? 'constitution' : (contains(ref(klass, 'key_ability'), 'Intelligence') ? 'intelligence' : (contains(ref(klass, 'key_ability'), 'Wisdom') ? 'wisdom' : (contains(ref(klass, 'key_ability'), 'Charisma') ? 'charisma' : ''))))))"
     },
     "weapon_proficiencies": {
       "type": "text",
@@ -1589,6 +2071,72 @@
       "type": "textarea",
       "label": "Notes",
       "rows": 6
+    },
+    "ancestry_boost_mode": {
+      "type": "select",
+      "label": "Ancestry Boosts",
+      "default": "standard",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "free",
+          "label": "Two free boosts"
+        }
+      ]
+    },
+    "strength_partial": {
+      "type": "checkbox",
+      "label": "Strength partial boost"
+    },
+    "dexterity_partial": {
+      "type": "checkbox",
+      "label": "Dexterity partial boost"
+    },
+    "constitution_partial": {
+      "type": "checkbox",
+      "label": "Constitution partial boost"
+    },
+    "intelligence_partial": {
+      "type": "checkbox",
+      "label": "Intelligence partial boost"
+    },
+    "wisdom_partial": {
+      "type": "checkbox",
+      "label": "Wisdom partial boost"
+    },
+    "charisma_partial": {
+      "type": "checkbox",
+      "label": "Charisma partial boost"
+    },
+    "gear": {
+      "type": "content_list",
+      "label": "Gear",
+      "content_type": "item",
+      "allow_freeform": true,
+      "per_entry_fields": {
+        "qty": {
+          "type": "number",
+          "label": "Qty",
+          "default": 1,
+          "min": 0
+        },
+        "equipped": {
+          "type": "checkbox",
+          "label": "Worn"
+        },
+        "invested": {
+          "type": "checkbox",
+          "label": "Inv."
+        }
+      },
+      "display_columns": [
+        "category",
+        "level",
+        "bulk"
+      ]
     }
   },
   "computed": {
@@ -1629,7 +2177,7 @@
       "label": "Spell Attack"
     },
     "bulk_carried": {
-      "formula": "sum_where(equipment, 'bulk')",
+      "formula": "floor(sum_qty(equipment, 'bulk') + sum_qty(gear, 'bulk_value'))",
       "label": "Bulk"
     },
     "bulk_limit": {
@@ -1637,7 +2185,7 @@
       "label": "Bulk Limit"
     },
     "invested_count": {
-      "formula": "count_where(equipment, 'invested')",
+      "formula": "count_where(equipment, 'invested') + count_refs(gear, 'invested')",
       "label": "Invested"
     },
     "prepared_count": {
@@ -1755,6 +2303,22 @@
     "charisma_display": {
       "formula": "signed(charisma)",
       "label": "Charisma"
+    },
+    "ability_total": {
+      "formula": "strength + dexterity + constitution + intelligence + wisdom + charisma",
+      "label": "Attribute Total"
+    },
+    "ability_total_expected": {
+      "formula": "(ancestry_boost_mode == 'free' ? 2 : len(ref(ancestry, 'boost_list')) + ref(ancestry, 'free_boosts') - len(ref(ancestry, 'flaw_list'))) + (ref(background, 'name') == '' ? 0 : 1 + ref(background, 'free_boosts')) + (ref(klass, 'name') == '' ? 0 : 1) + 4 + 4 * ((level >= 5 ? 1 : 0) + (level >= 10 ? 1 : 0) + (level >= 15 ? 1 : 0) + (level >= 20 ? 1 : 0)) - ((strength_partial ? 1 : 0) + (dexterity_partial ? 1 : 0) + (constitution_partial ? 1 : 0) + (intelligence_partial ? 1 : 0) + (wisdom_partial ? 1 : 0) + (charisma_partial ? 1 : 0))",
+      "label": "Boosts Expected"
+    },
+    "max_spell_rank": {
+      "formula": "len(ref(klass, 'progression')) > 0 ? max_each(ref(klass, 'progression'), row.max_rank, row.level <= level, 0) : (caster_level > 0 ? min(10, ceil(level / 2)) : 0)",
+      "label": "Highest Spell Rank"
+    },
+    "bulk_max": {
+      "formula": "10 + strength",
+      "label": "Bulk Maximum"
     }
   },
   "name_field": "hero_name",
@@ -1766,6 +2330,123 @@
     {
       "rule": "level > 1 or (strength <= 4 and dexterity <= 4 and constitution <= 4 and intelligence <= 4 and wisdom <= 4 and charisma <= 4)",
       "message": "At 1st level no attribute modifier can be above +4."
+    },
+    {
+      "rule": "level < 1 or level > 4 or ref(ancestry, 'name') == '' or ref(background, 'name') == '' or ability_total == ability_total_expected",
+      "message": "Your attribute modifiers don't add up to what your ancestry, background, class and free boosts give (see Attribute Total and Boosts Expected)."
+    },
+    {
+      "rule": "ref(background, 'name') == '' or ancestry_boost_mode == 'free' or level != 1 or not ((contains(ref(ancestry, 'boost_list'), 'strength') and strength < 1) or (contains(ref(ancestry, 'boost_list'), 'dexterity') and dexterity < 1) or (contains(ref(ancestry, 'boost_list'), 'constitution') and constitution < 1) or (contains(ref(ancestry, 'boost_list'), 'intelligence') and intelligence < 1) or (contains(ref(ancestry, 'boost_list'), 'wisdom') and wisdom < 1) or (contains(ref(ancestry, 'boost_list'), 'charisma') and charisma < 1))",
+      "message": "An attribute your ancestry boosts is below +1."
+    },
+    {
+      "rule": "ref(klass, 'name') == '' or key_ability == '' or (key_ability == 'strength' ? strength : (key_ability == 'dexterity' ? dexterity : (key_ability == 'constitution' ? constitution : (key_ability == 'intelligence' ? intelligence : (key_ability == 'wisdom' ? wisdom : charisma))))) >= 1",
+      "message": "Your key attribute is below +1."
+    },
+    {
+      "rule": "ref(background, 'name') == '' or ancestry_boost_mode == 'free' or level != 1 or not ((contains(ref(ancestry, 'flaw_list'), 'strength') and strength > 3) or (contains(ref(ancestry, 'flaw_list'), 'dexterity') and dexterity > 3) or (contains(ref(ancestry, 'flaw_list'), 'constitution') and constitution > 3) or (contains(ref(ancestry, 'flaw_list'), 'intelligence') and intelligence > 3) or (contains(ref(ancestry, 'flaw_list'), 'wisdom') and wisdom > 3) or (contains(ref(ancestry, 'flaw_list'), 'charisma') and charisma > 3))",
+      "message": "An attribute your ancestry gives a flaw is above +3 at 1st level."
+    },
+    {
+      "rule": "count_each(feats, row.level > level) == 0",
+      "message": "A feat is above your level."
+    },
+    {
+      "rule": "count_each(feats, row.prereq_level > level) == 0",
+      "message": "A feat's prerequisite level is above your level."
+    },
+    {
+      "rule": "count_each(feats, count_each(row.prereq_abilities, (row.ability == 'strength' ? strength : (row.ability == 'dexterity' ? dexterity : (row.ability == 'constitution' ? constitution : (row.ability == 'intelligence' ? intelligence : (row.ability == 'wisdom' ? wisdom : charisma))))) < row.min) > 0) == 0",
+      "message": "A feat needs a higher attribute modifier than you have."
+    },
+    {
+      "rule": "count_each(feats, count_each(row.prereq_skills, (contains(skills_legendary, row.skill) ? 4 : (contains(skills_master, row.skill) ? 3 : (contains(skills_expert, row.skill) ? 2 : (contains(skills_trained, row.skill) ? 1 : 0)))) < row.rank) > 0) == 0",
+      "message": "A feat needs a higher skill rank than you have."
+    },
+    {
+      "rule": "count_each(feats, count_each(row.prereq_feats, not has_ref(feats, row.id)) > 0) == 0",
+      "message": "A feat needs another feat you don't have."
+    },
+    {
+      "rule": "len(ref(klass, 'progression')) == 0 or count_refs(feats, 'category', 'class') <= count_each(ref(klass, 'progression'), row.class_feat and row.level <= level)",
+      "message": "You have more class feats than your level allows."
+    },
+    {
+      "rule": "len(ref(klass, 'progression')) == 0 or count_refs(feats, 'category', 'ancestry') <= count_each(ref(klass, 'progression'), row.ancestry_feat and row.level <= level)",
+      "message": "You have more ancestry feats than your level allows."
+    },
+    {
+      "rule": "len(ref(klass, 'progression')) == 0 or count_refs(feats, 'category', 'skill') <= count_each(ref(klass, 'progression'), row.skill_feat and row.level <= level) + 1",
+      "message": "You have more skill feats than your level and background allow."
+    },
+    {
+      "rule": "len(ref(klass, 'progression')) == 0 or count_refs(feats, 'category', 'general') <= count_each(ref(klass, 'progression'), row.general_feat and row.level <= level)",
+      "message": "You have more general feats than your level allows."
+    },
+    {
+      "rule": "count_each(spells, row.kind != 'focus' and not contains(row.traits, 'Focus') and row.rank > max_spell_rank) == 0",
+      "message": "A spell is above the highest rank you can cast."
+    },
+    {
+      "rule": "not is_caster or spell_tradition == '' or count_each(spells, row.kind != 'focus' and len(row.tradition_list) > 0 and not contains(row.tradition_list, spell_tradition)) == 0",
+      "message": "A spell is not on your tradition's list."
+    },
+    {
+      "rule": "ref(klass, 'tradition') == '' or spell_tradition == '' or spell_tradition == ref(klass, 'tradition')",
+      "message": "Your spell tradition is not your class's tradition."
+    },
+    {
+      "rule": "ref(klass, 'name') == '' or ref(klass, 'light_armor') > 0 or not (armor_category == 'light' or count_each(gear, row.equipped and row.armor_category == 'light') > 0)",
+      "message": "You are not trained in light armor."
+    },
+    {
+      "rule": "ref(klass, 'name') == '' or ref(klass, 'medium_armor') > 0 or not (armor_category == 'medium' or count_each(gear, row.equipped and row.armor_category == 'medium') > 0)",
+      "message": "You are not trained in medium armor."
+    },
+    {
+      "rule": "ref(klass, 'name') == '' or ref(klass, 'heavy_armor') > 0 or not (armor_category == 'heavy' or count_each(gear, row.equipped and row.armor_category == 'heavy') > 0)",
+      "message": "You are not trained in heavy armor."
+    },
+    {
+      "rule": "ref(klass, 'name') == '' or ref(klass, 'simple_weapons') == '' or ref(klass, 'simple_weapons') > 0 or count_each(gear, row.equipped and row.weapon_category == 'simple') == 0",
+      "message": "You are not trained in simple weapons."
+    },
+    {
+      "rule": "ref(klass, 'name') == '' or ref(klass, 'martial_weapons') == '' or ref(klass, 'martial_weapons') > 0 or count_each(gear, row.equipped and row.weapon_category == 'martial') == 0",
+      "message": "You are not trained in martial weapons."
+    },
+    {
+      "rule": "ref(klass, 'name') == '' or ref(klass, 'advanced_weapons') == '' or ref(klass, 'advanced_weapons') > 0 or count_each(gear, row.equipped and row.weapon_category == 'advanced') == 0",
+      "message": "You are not trained in advanced weapons."
+    },
+    {
+      "rule": "not (((contains(ref(klass, 'trained_skills'), 'Acrobatics') or contains(ref(background, 'skills'), 'Acrobatics')) and (contains(skills_legendary, 'Acrobatics') ? 4 : (contains(skills_master, 'Acrobatics') ? 3 : (contains(skills_expert, 'Acrobatics') ? 2 : (contains(skills_trained, 'Acrobatics') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Arcana') or contains(ref(background, 'skills'), 'Arcana')) and (contains(skills_legendary, 'Arcana') ? 4 : (contains(skills_master, 'Arcana') ? 3 : (contains(skills_expert, 'Arcana') ? 2 : (contains(skills_trained, 'Arcana') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Athletics') or contains(ref(background, 'skills'), 'Athletics')) and (contains(skills_legendary, 'Athletics') ? 4 : (contains(skills_master, 'Athletics') ? 3 : (contains(skills_expert, 'Athletics') ? 2 : (contains(skills_trained, 'Athletics') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Computers') or contains(ref(background, 'skills'), 'Computers')) and (contains(skills_legendary, 'Computers') ? 4 : (contains(skills_master, 'Computers') ? 3 : (contains(skills_expert, 'Computers') ? 2 : (contains(skills_trained, 'Computers') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Crafting') or contains(ref(background, 'skills'), 'Crafting')) and (contains(skills_legendary, 'Crafting') ? 4 : (contains(skills_master, 'Crafting') ? 3 : (contains(skills_expert, 'Crafting') ? 2 : (contains(skills_trained, 'Crafting') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Deception') or contains(ref(background, 'skills'), 'Deception')) and (contains(skills_legendary, 'Deception') ? 4 : (contains(skills_master, 'Deception') ? 3 : (contains(skills_expert, 'Deception') ? 2 : (contains(skills_trained, 'Deception') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Diplomacy') or contains(ref(background, 'skills'), 'Diplomacy')) and (contains(skills_legendary, 'Diplomacy') ? 4 : (contains(skills_master, 'Diplomacy') ? 3 : (contains(skills_expert, 'Diplomacy') ? 2 : (contains(skills_trained, 'Diplomacy') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Intimidation') or contains(ref(background, 'skills'), 'Intimidation')) and (contains(skills_legendary, 'Intimidation') ? 4 : (contains(skills_master, 'Intimidation') ? 3 : (contains(skills_expert, 'Intimidation') ? 2 : (contains(skills_trained, 'Intimidation') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Medicine') or contains(ref(background, 'skills'), 'Medicine')) and (contains(skills_legendary, 'Medicine') ? 4 : (contains(skills_master, 'Medicine') ? 3 : (contains(skills_expert, 'Medicine') ? 2 : (contains(skills_trained, 'Medicine') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Nature') or contains(ref(background, 'skills'), 'Nature')) and (contains(skills_legendary, 'Nature') ? 4 : (contains(skills_master, 'Nature') ? 3 : (contains(skills_expert, 'Nature') ? 2 : (contains(skills_trained, 'Nature') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Occultism') or contains(ref(background, 'skills'), 'Occultism')) and (contains(skills_legendary, 'Occultism') ? 4 : (contains(skills_master, 'Occultism') ? 3 : (contains(skills_expert, 'Occultism') ? 2 : (contains(skills_trained, 'Occultism') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Performance') or contains(ref(background, 'skills'), 'Performance')) and (contains(skills_legendary, 'Performance') ? 4 : (contains(skills_master, 'Performance') ? 3 : (contains(skills_expert, 'Performance') ? 2 : (contains(skills_trained, 'Performance') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Piloting') or contains(ref(background, 'skills'), 'Piloting')) and (contains(skills_legendary, 'Piloting') ? 4 : (contains(skills_master, 'Piloting') ? 3 : (contains(skills_expert, 'Piloting') ? 2 : (contains(skills_trained, 'Piloting') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Religion') or contains(ref(background, 'skills'), 'Religion')) and (contains(skills_legendary, 'Religion') ? 4 : (contains(skills_master, 'Religion') ? 3 : (contains(skills_expert, 'Religion') ? 2 : (contains(skills_trained, 'Religion') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Society') or contains(ref(background, 'skills'), 'Society')) and (contains(skills_legendary, 'Society') ? 4 : (contains(skills_master, 'Society') ? 3 : (contains(skills_expert, 'Society') ? 2 : (contains(skills_trained, 'Society') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Stealth') or contains(ref(background, 'skills'), 'Stealth')) and (contains(skills_legendary, 'Stealth') ? 4 : (contains(skills_master, 'Stealth') ? 3 : (contains(skills_expert, 'Stealth') ? 2 : (contains(skills_trained, 'Stealth') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Survival') or contains(ref(background, 'skills'), 'Survival')) and (contains(skills_legendary, 'Survival') ? 4 : (contains(skills_master, 'Survival') ? 3 : (contains(skills_expert, 'Survival') ? 2 : (contains(skills_trained, 'Survival') ? 1 : 0)))) == 0) or ((contains(ref(klass, 'trained_skills'), 'Thievery') or contains(ref(background, 'skills'), 'Thievery')) and (contains(skills_legendary, 'Thievery') ? 4 : (contains(skills_master, 'Thievery') ? 3 : (contains(skills_expert, 'Thievery') ? 2 : (contains(skills_trained, 'Thievery') ? 1 : 0)))) == 0))",
+      "message": "A skill your class or background trains is missing from your trained skills."
+    },
+    {
+      "rule": "level >= 7 or len(skills_master) == 0",
+      "message": "You can't be a master in a skill before 7th level."
+    },
+    {
+      "rule": "level >= 15 or len(skills_legendary) == 0",
+      "message": "You can't be legendary in a skill before 15th level."
+    },
+    {
+      "rule": "bulk_carried <= bulk_limit",
+      "message": "You are encumbered: your Bulk is over your limit."
+    },
+    {
+      "rule": "bulk_carried <= bulk_max",
+      "message": "You carry more than your maximum Bulk.",
+      "severity": "error"
+    },
+    {
+      "rule": "invested_count <= 10",
+      "message": "You can invest no more than 10 items."
+    },
+    {
+      "rule": "ref(klass, 'name') == '' or len(ref(klass, 'key_options')) == 0 or key_ability == '' or contains(ref(klass, 'key_options'), key_ability)",
+      "message": "Your key attribute is not one your class allows."
     }
   ],
   "layout_file": "starfinder-2e.html",
