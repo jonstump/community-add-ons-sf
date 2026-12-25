@@ -4,6 +4,11 @@
   "name": "Hidden Mind",
   "rank": 8,
   "traditions": "Arcane, Occult",
+  "tradition_list": [
+   "Arcane",
+   "Occult"
+  ],
+  "kind": "spell",
   "traits": "Concentrate, Manipulate",
   "rarity": "Uncommon",
   "cast": "[two actions]",

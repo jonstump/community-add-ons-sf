@@ -11,6 +11,11 @@
   "feat": "Student of the Canon",
   "feat_id": "student-of-the-canon",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Religion skill and the Scribing Lore skill. You gain the Student of the Canon skill feat."
  },
  {
@@ -25,6 +30,11 @@
   "feat": "Steady Balance",
   "feat_id": "steady-balance",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "dexterity"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Dexterity, and one is a free attribute boost.\n\nYou're trained in the Acrobatics skill and the Circus Lore skill. You gain the Steady Balance skill feat."
  },
  {
@@ -39,6 +49,11 @@
   "feat": "Train Animal",
   "feat_id": "train-animal",
   "rarity": "Common",
+  "boost_choices": [
+   "wisdom",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou're trained in the Nature skill and a Lore skill related to one terrain inhabited by animals you like (such as Plains Lore or Swamp Lore). You gain the Train Animal skill feat."
  },
  {
@@ -53,6 +68,11 @@
   "feat": "Specialty Crafting",
   "feat_id": "specialty-crafting",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "intelligence"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Crafting skill and the Guild Lore skill. You gain the Specialty Crafting skill feat."
  },
  {
@@ -67,6 +87,11 @@
   "feat": "Specialty Crafting",
   "feat_id": "specialty-crafting",
   "rarity": "Common",
+  "boost_choices": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou're trained in the Crafting skill and the Art Lore skill. You gain the Specialty Crafting skill feat."
  },
  {
@@ -81,6 +106,11 @@
   "feat": "Group Coercion",
   "feat_id": "group-coercion",
   "rarity": "Common",
+  "boost_choices": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou're trained in the Intimidation skill and a Lore skill related to the terrain you worked in (such as Desert Lore or Plains Lore). You gain the Group Coercion skill feat."
  },
  {
@@ -95,6 +125,11 @@
   "feat": "Hobnobber",
   "feat_id": "hobnobber",
   "rarity": "Common",
+  "boost_choices": [
+   "constitution",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Constitution or Charisma, and one is a free attribute boost.\n\nYou're trained in the Diplomacy skill and the Alcohol Lore skill. You gain the Hobnobber skill feat."
  },
  {
@@ -109,6 +144,11 @@
   "feat": "Group Impression",
   "feat_id": "group-impression",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Diplomacy skill and the Legal Lore skill. You gain the Group Impression skill feat."
  },
  {
@@ -123,6 +163,11 @@
   "feat": "Experienced Tracker",
   "feat_id": "experienced-tracker",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Survival skill and the Legal Lore skill. You gain the Experienced Tracker skill feat."
  },
  {
@@ -137,6 +182,11 @@
   "feat": "Charming Liar",
   "feat_id": "charming-liar",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Deception skill and the Underworld Lore skill. You gain the Charming Liar skill feat."
  },
  {
@@ -151,6 +201,11 @@
   "feat": "Seasoned",
   "feat_id": "seasoned",
   "rarity": "Common",
+  "boost_choices": [
+   "constitution",
+   "intelligence"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Constitution or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Survival skill and the Cooking Lore skill. You gain the Seasoned skill feat."
  },
  {
@@ -165,6 +220,11 @@
   "feat": "Experienced Smuggler",
   "feat_id": "experienced-smuggler",
   "rarity": "Common",
+  "boost_choices": [
+   "dexterity",
+   "intelligence"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Stealth skill and the Underworld Lore skill. You gain the Experienced Smuggler skill feat."
  },
  {
@@ -179,6 +239,11 @@
   "feat": "Schooled in Secrets",
   "feat_id": "schooled-in-secrets",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Occultism skill and a Lore skill related to your deity or cult. You gain the Schooled in Secrets skill feat."
  },
  {
@@ -193,6 +258,11 @@
   "feat": "Streetwise",
   "feat_id": "streetwise",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Society skill and the Underworld Lore skill. You gain the Streetwise skill feat."
  },
  {
@@ -207,6 +277,11 @@
   "feat": "Multilingual",
   "feat_id": "multilingual",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Society skill and a Lore skill related to one city you've visited often. You gain the Multilingual skill feat."
  },
  {
@@ -221,6 +296,11 @@
   "feat": "Fascinating Performance",
   "feat_id": "fascinating-performance",
   "rarity": "Common",
+  "boost_choices": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou're trained in the Performance skill and the Theater Lore skill. You gain the Fascinating Performance skill feat."
  },
  {
@@ -235,6 +315,11 @@
   "feat": "Assurance",
   "feat_id": "assurance",
   "rarity": "Common",
+  "boost_choices": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Athletics skill and the Farming Lore skill. You gain the Assurance skill feat with Athletics."
  },
  {
@@ -249,6 +334,11 @@
   "feat": "Battle Medicine",
   "feat_id": "battle-medicine",
   "rarity": "Common",
+  "boost_choices": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Medicine skill and the Warfare Lore skill. You gain the Battle Medicine skill feat."
  },
  {
@@ -263,6 +353,11 @@
   "feat": "Oddity Identification",
   "feat_id": "oddity-identification",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Occultism skill and the Fortune-Telling Lore skill. You gain the Oddity Identification skill feat."
  },
  {
@@ -277,6 +372,11 @@
   "feat": "Lie to Me",
   "feat_id": "lie-to-me",
   "rarity": "Common",
+  "boost_choices": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou're trained in the Deception skill and the Games Lore skill. You gain the Lie to Me skill feat."
  },
  {
@@ -291,6 +391,11 @@
   "feat": "Impressive Performance",
   "feat_id": "impressive-performance",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Charisma, and one is a free attribute boost.\n\nYou're trained in the Performance skill and the Gladiatorial Lore skill. You gain the Impressive Performance skill feat."
  },
  {
@@ -305,6 +410,11 @@
   "feat": "Quick Coercion",
   "feat_id": "quick-coercion",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Charisma, and one is a free attribute boost.\n\nYou're trained in the Intimidation skill and the Legal Lore or Warfare Lore skill. You gain the Quick Coercion skill feat."
  },
  {
@@ -319,6 +429,11 @@
   "feat": "Natural Medicine",
   "feat_id": "natural-medicine",
   "rarity": "Common",
+  "boost_choices": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Nature skill and the Herbalism Lore skill. You gain the Natural Medicine skill feat."
  },
  {
@@ -334,6 +449,11 @@
   "feat": "Dubious Knowledge",
   "feat_id": "dubious-knowledge",
   "rarity": "Common",
+  "boost_choices": [
+   "constitution",
+   "intelligence"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Constitution or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Nature or Occultism skill, plus a Lore skill related to the terrain you lived in as a hermit (such as Cave Lore or Desert Lore). You gain the Dubious Knowledge skill feat."
  },
  {
@@ -348,6 +468,11 @@
   "feat": "Survey Wildlife",
   "feat_id": "survey-wildlife",
   "rarity": "Common",
+  "boost_choices": [
+   "dexterity",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Survival skill and the Tanning Lore skill. You gain the Survey Wildlife skill feat."
  },
  {
@@ -362,6 +487,11 @@
   "feat": "Hefty Hauler",
   "feat_id": "hefty-hauler",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "constitution"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost.\n\nYou're trained in the Athletics skill and the Labor Lore skill. You gain the Hefty Hauler skill feat."
  },
  {
@@ -377,6 +507,11 @@
   "feat": "Cat Fall or Quick Jump",
   "feat_id": "",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "dexterity"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Dexterity, and one is a free attribute boost.\n\nYou're trained in your choice of the Acrobatics or Athletics skill. You gain a skill feat: Cat Fall if you chose Acrobatics or Quick Jump if you chose Athletics. You're also trained in the Warfare Lore skill."
  },
  {
@@ -391,6 +526,11 @@
   "feat": "Bargain Hunter",
   "feat_id": "bargain-hunter",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Diplomacy skill and the Mercantile Lore skill. You gain the Bargain Hunter skill feat."
  },
  {
@@ -405,6 +545,11 @@
   "feat": "Terrain Expertise",
   "feat_id": "terrain-expertise",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Survival skill and the Mining Lore skill. You gain the Terrain Expertise skill feat with underground terrain."
  },
  {
@@ -419,6 +564,11 @@
   "feat": "Courtly Graces",
   "feat_id": "courtly-graces",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou're trained in the Society skill and the Genealogy Lore or Heraldry Lore skill. You gain the Courtly Graces skill feat."
  },
  {
@@ -433,6 +583,11 @@
   "feat": "Assurance",
   "feat_id": "assurance",
   "rarity": "Common",
+  "boost_choices": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Survival skill and a Lore skill related to one terrain you traveled in (such as Desert Lore or Swamp Lore). You gain the Assurance skill feat with Survival."
  },
  {
@@ -447,6 +602,11 @@
   "feat": "Experienced Smuggler",
   "feat_id": "experienced-smuggler",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "constitution"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost.\n\nYou're trained in the Stealth skill and the Underworld Lore skill. You gain the Experienced Smuggler skill feat."
  },
  {
@@ -459,6 +619,15 @@
   "feat": "Assurance",
   "feat_id": "assurance",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "dexterity",
+   "constitution",
+   "intelligence",
+   "wisdom",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to an attribute specified in your deity's Divine Attribute, and the other is a free attribute boost.\n\nYou're trained in the deity's listed Divine Skill and gain the Assurance feat with that skill. You gain a Lore skill related to your deity."
  },
  {
@@ -473,6 +642,11 @@
   "feat": "Underwater Marauder",
   "feat_id": "underwater-marauder",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "dexterity"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Dexterity, and one is a free attribute boost.\n\nYou're trained in the Athletics skill and the Sailing Lore skill. You gain the Underwater Marauder skill feat."
  },
  {
@@ -490,6 +664,11 @@
   "feat": "Assurance",
   "feat_id": "assurance",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in your choice of the Arcana, Nature, Occultism, or Religion skill, and gain the Assurance skill feat in your chosen skill. You're also trained in the Academia Lore skill."
  },
  {
@@ -504,6 +683,11 @@
   "feat": "Forager",
   "feat_id": "forager",
   "rarity": "Common",
+  "boost_choices": [
+   "dexterity",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Survival skill and a Lore skill related to one terrain you scouted in (such as Forest Lore or Cavern Lore). You gain the Forager skill feat."
  },
  {
@@ -518,6 +702,11 @@
   "feat": "Pickpocket",
   "feat_id": "pickpocket",
   "rarity": "Common",
+  "boost_choices": [
+   "dexterity",
+   "constitution"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Constitution, and one is a free attribute boost.\n\nYou're trained in the Thievery skill and a Lore skill for the city you lived in as a street urchin. You gain the Pickpocket skill feat."
  },
  {
@@ -533,6 +722,11 @@
   "feat": "Experienced Professional",
   "feat_id": "experienced-professional",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in your choice of either the Performance or Society skill, as well as the Academia Lore skill. You gain the Experienced Professional skill feat."
  },
  {
@@ -547,6 +741,11 @@
   "feat": "Specialty Crafting",
   "feat_id": "specialty-crafting",
   "rarity": "Common",
+  "boost_choices": [
+   "dexterity",
+   "intelligence"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Crafting skill and the Engineering Lore skill. You gain the Specialty Crafting skill feat."
  },
  {
@@ -561,6 +760,11 @@
   "feat": "Intimidating Glare",
   "feat_id": "intimidating-glare",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "constitution"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost.\n\nYou're trained in the Intimidation skill and the Warfare Lore skill. You gain the Intimidating Glare skill feat."
  }
 ]

@@ -9,6 +9,15 @@
   "feat": "",
   "feat_id": "",
   "rarity": "Rare",
+  "boost_choices": [
+   "strength",
+   "dexterity",
+   "constitution",
+   "intelligence",
+   "wisdom",
+   "charisma"
+  ],
+  "free_boosts": 2,
   "description": "You gain three free attribute boosts. You choose two, and the GM chooses the third based on their first inklings of your character's possible history."
  },
  {
@@ -23,6 +32,11 @@
   "feat": "Oddity Identification",
   "feat_id": "",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in Occultism and Astrology Lore. You gain the Oddity Identification skill feat."
  },
  {
@@ -37,6 +51,11 @@
   "feat": "Risky Surgery",
   "feat_id": "risky-surgery",
   "rarity": "Common",
+  "boost_choices": [
+   "dexterity",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Medicine skill and the Surgery Lore skill. You gain the Risky Surgery skill feat."
  },
  {
@@ -49,6 +68,11 @@
   "feat": "",
   "feat_id": "",
   "rarity": "Rare",
+  "boost_choices": [
+   "wisdom",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou are trained in a Lore skill associated with the deity who blessed you if you know their identity, or else in a Lore skill of the GM's choice if you don't. Either you can cast Guidance as a divine innate spell at will, or you gain a similar blessing determined by the GM."
  },
  {
@@ -63,6 +87,11 @@
   "feat": "Eye for Numbers",
   "feat_id": "",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Society skill and the Accounting Lore skill. You gain the Eye for Numbers skill feat."
  },
  {
@@ -77,6 +106,11 @@
   "feat": "Glean Contents",
   "feat_id": "glean-contents",
   "rarity": "Common",
+  "boost_choices": [
+   "dexterity",
+   "intelligence"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost.\n\nYou're trained in the Society skill and the Lore skill for the city in which you were raised. You gain the Glean Contents skill feat."
  },
  {
@@ -91,6 +125,11 @@
   "feat": "Warding Sign",
   "feat_id": "",
   "rarity": "Rare",
+  "boost_choices": [
+   "intelligence",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou are trained in Occultism and Curse Lore. You gain the Warding Sign reaction. You and the GM should determine the full effects of the curse, though you've staved most of them off for now. The GM determines the curse's lingering manifestations on you, which usually include at least a constant or very frequent thematic effect and occasional more dangerous effects."
  },
  {
@@ -106,6 +145,12 @@
   "feat": "Forager",
   "feat_id": "",
   "rarity": "Rare",
+  "boost_choices": [
+   "strength",
+   "dexterity",
+   "constitution"
+  ],
+  "free_boosts": 0,
   "description": "You spent your youth in the wilderness, living close to or perhaps raised by animals. You have a close, mystical connection with these animals and gained certain abilities from them, though this limited your well-roundedness in mental pursuits.\n\nChoose one ability boost. It must be Strength, Dexterity, or Constitution.\n\nYou are trained in Nature and Survival. You gain low-light vision (or darkvision if you already had low-light vision), imprecise scent with a range of 30 feet, and the Forager skill feat."
  },
  {
@@ -118,6 +163,11 @@
   "feat": "Fey's Fortune",
   "feat_id": "",
   "rarity": "Rare",
+  "boost_choices": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou are trained in Fey Lore and gain the Fey's Fortune free action. You must follow some rule or limitation as part of your pact with the fey. If you violate the rule, you lose Fey's Fortune until you receive the effects of a successful Atone ritual using the Nature skill. The exact limitation is up to you and the GM, but the most common requirement is that you must fulfill a single request from any fey who knows your name."
  },
  {
@@ -132,6 +182,11 @@
   "feat": "",
   "feat_id": "",
   "rarity": "Rare",
+  "boost_choices": [
+   "wisdom",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou are trained in Occultism and an additional skill in which the haunting entity is well-versed, determined by the GM. Any time you attempt a skill check for the entity's skill, the GM can offer you a +1 circumstance bonus to the check, as though the entity were Aiding you. If you accept but fail the check, you are Frightened 2 (Frightened 4 on a critical failure). The initial Frightened value can't be reduced by effects that would reduce or prevent the condition (such as a fighter's bravery)."
  },
  {
@@ -146,6 +201,11 @@
   "feat": "Lengthy Diversion",
   "feat_id": "",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Deception skill and the Warfare Lore skill. You gain the Lengthy Diversion skill feat."
  },
  {
@@ -160,6 +220,11 @@
   "feat": "Express Rider",
   "feat_id": "express-rider",
   "rarity": "Common",
+  "boost_choices": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Nature skill and the Plains Lore skill. You gain the Express Rider skill feat."
  },
  {
@@ -174,6 +239,11 @@
   "feat": "Pilgrim's Token",
   "feat_id": "pilgrims-token",
   "rarity": "Common",
+  "boost_choices": [
+   "wisdom",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou're trained in the Religion skill and the Lore skill for your patron deity. You gain the Pilgrim's Token skill feat."
  },
  {
@@ -188,6 +258,11 @@
   "feat": "Streetwise",
   "feat_id": "",
   "rarity": "Common",
+  "boost_choices": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Society skill and a Lore skill related to the settlement you came from. You gain the Streetwise skill feat."
  },
  {
@@ -200,6 +275,11 @@
   "feat": "Diehard",
   "feat_id": "",
   "rarity": "Rare",
+  "boost_choices": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou gain the Diehard feat."
  },
  {
@@ -214,6 +294,11 @@
   "feat": "Root Magic",
   "feat_id": "root-magic",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Occultism skill and the Herbalism Lore skill. You gain the Root Magic skill feat."
  },
  {
@@ -228,6 +313,11 @@
   "feat": "Courtly Graces",
   "feat_id": "",
   "rarity": "Rare",
+  "boost_choices": [
+   "intelligence",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou are trained in Society. You gain the Courtly Graces skill feat and can influence commoners in your family's territory, as well as nobility anywhere. If you later gain the Leverage Connections skill feat, you automatically have common and noble connections within any community in your royal family's territory and have noble connections in large communities outside your territory."
  },
  {
@@ -242,6 +332,11 @@
   "feat": "Concealing Legerdemain",
   "feat_id": "concealing-legerdemain",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "dexterity"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Dexterity, and one is a free attribute boost.\n\nYou're trained in the Thievery skill and the Engineering Lore skill. You gain the Concealing Legerdemain skill feat."
  },
  {
@@ -256,6 +351,11 @@
   "feat": "Forager",
   "feat_id": "",
   "rarity": "Common",
+  "boost_choices": [
+   "intelligence",
+   "wisdom"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou're trained in the Survival skill and the Lore skill for the settlement you grew up scavenging in. You gain the Forager skill feat."
  },
  {
@@ -270,6 +370,11 @@
   "feat": "Read Lips",
   "feat_id": "",
   "rarity": "Common",
+  "boost_choices": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou're trained in the Society skill and the Labor Lore skill. You gain the Read Lips skill feat."
  },
  {
@@ -284,6 +389,11 @@
   "feat": "Armor Assist",
   "feat_id": "armor-assist",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "constitution"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost.\n\nYou're trained in the Athletics skill and your choice of the Heraldry Lore or Warfare Lore skill. You gain the Armor Assist skill feat."
  },
  {
@@ -298,6 +408,11 @@
   "feat": "Quick Coercion",
   "feat_id": "",
   "rarity": "Common",
+  "boost_choices": [
+   "strength",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Strength or Charisma, and one is a free attribute boost.\n\nYou're trained in the Intimidation skill and the Lore skill for the settlement that employed you. You gain the Quick Coercion skill feat."
  },
  {
@@ -312,6 +427,11 @@
   "feat": "Fascinating Performance",
   "feat_id": "",
   "rarity": "Common",
+  "boost_choices": [
+   "constitution",
+   "charisma"
+  ],
+  "free_boosts": 1,
   "description": "Choose two attribute boosts. One must be to Constitution or Charisma, and one is a free attribute boost.\n\nYou're trained in the Performance skill and the Genealogy Lore skill. You gain the Fascinating Performance skill feat."
  }
 ]

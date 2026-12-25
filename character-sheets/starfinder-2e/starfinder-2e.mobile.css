@@ -433,3 +433,6 @@
 .rows.strikes .gc-list > div > div > div:nth-child(7) {
   grid-column: span 2;
 }
+
+/* Table actions: rest, hero points, level up. */
+.actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; }

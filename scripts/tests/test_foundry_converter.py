@@ -1066,6 +1066,326 @@ def test_an_abbreviated_usage_id_is_spelled_out():
     assert conv.usage_text("held-in-one-hand") == "Held in one Hand"
 
 
+# --- creation data, prerequisites, progressions, spells and items (SPEC-0016) ------
+# Governing: SPEC-0016 REQ "Pack Enrichment for Creation Data",
+#   SPEC-0016 REQ "Pack Enrichment for Feat Prerequisites",
+#   SPEC-0016 REQ "Pack Enrichment for Class Progressions",
+#   SPEC-0016 REQ "Pack Enrichment for Spell Lists",
+#   SPEC-0016 REQ "Pack Enrichment for Item Properties",
+#   SPEC-0016 REQ "Error Handling Standards", ADR-0009
+
+PF2E_BOOK = "Pathfinder Player Core"
+ALL_SIX = ["str", "dex", "con", "int", "wis", "cha"]
+
+
+def pf2e_config() -> dict:
+    return {**conv.SYSTEMS["pf2e"], "reserved": conv.Reserved(conv.SYSTEMS["pf2e"]["terms"])}
+
+
+def foundry_entry(name: str, kind: str, system: dict, book: str = PF2E_BOOK) -> dict:
+    return {"name": name, "type": kind, "system": {
+        "publication": {"title": book, "license": "ORC"},
+        "description": {"value": "<p>You gain a +1 status bonus to Will saves.</p>"},
+        "traits": {"value": [], "rarity": "common"}, **system}}
+
+
+def write_tree(root: Path, game: str, entries: dict[str, list[dict]]) -> Path:
+    for directory, docs in entries.items():
+        folder = root / "packs" / game / directory
+        folder.mkdir(parents=True, exist_ok=True)
+        for doc in docs:
+            (folder / (conv.slug(doc["name"]) + ".json")).write_text(json.dumps(doc))
+    return root
+
+
+def foundry_class(name: str, spellcasting: int, key: list[str], class_feats: list[int],
+                  items: dict | None = None) -> dict:
+    return foundry_entry(name, "class", {
+        "hp": 6, "keyAbility": {"value": key}, "perception": 1,
+        "savingThrows": {"fortitude": 1, "reflex": 1, "will": 2},
+        "trainedSkills": {"additional": 2, "value": ["arcana"]},
+        "defenses": {"unarmored": 1, "light": 0, "medium": 0, "heavy": 0},
+        "attacks": {"simple": 1, "martial": 0, "advanced": 0, "unarmed": 1,
+                    "other": {"name": "", "rank": 0}},
+        "spellcasting": spellcasting, "items": items or {}, "rules": [],
+        "classFeatLevels": {"value": class_feats},
+        "skillFeatLevels": {"value": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]},
+        "generalFeatLevels": {"value": [3, 7, 11, 15, 19]},
+        "ancestryFeatLevels": {"value": [1, 5, 9, 13, 17]},
+        "skillIncreaseLevels": {"value": [3, 5, 7, 9, 11, 13, 15, 17, 19]}})
+
+
+def test_dwarf_boost_data():
+    dwarf = {"boosts": {"0": {"value": ["con"]}, "1": {"value": ["wis"]}, "2": {"value": ALL_SIX}},
+             "flaws": {"0": {"value": ["cha"]}}}
+    assert conv.ancestry_boost_data(dwarf) == {
+        "boost_list": ["constitution", "wisdom"], "free_boosts": 1, "flaw_list": ["charisma"]}
+
+
+def test_a_restricted_ancestry_slot_counts_as_a_free_boost():
+    # Urog: Constitution, Intelligence or Wisdom, and a free boost.
+    urog = {"boosts": {"0": {"value": ["con"]}, "1": {"value": ["int", "wis"]},
+                       "2": {"value": ALL_SIX}}, "flaws": {"0": {"value": ["cha"]}}}
+    assert conv.ancestry_boost_data(urog)["boost_list"] == ["constitution"]
+    assert conv.ancestry_boost_data(urog)["free_boosts"] == 2
+
+
+@pytest.mark.parametrize("slots, choices, free", [
+    ([["int", "wis"], ALL_SIX], ["intelligence", "wisdom"], 1),  # Acolyte
+    ([ALL_SIX, ALL_SIX, ALL_SIX], [a.lower() for a in conv.ATTRIBUTES.values()], 2),  # Amnesiac
+    ([["con", "dex", "str"], []], ["strength", "dexterity", "constitution"], 0),  # Feral Child
+])
+def test_background_boost_data(slots, choices, free):
+    system = {"boosts": {str(i): {"value": v} for i, v in enumerate(slots)}}
+    assert conv.background_boost_data(system) == {"boost_choices": choices, "free_boosts": free}
+
+
+def test_the_dwarf_row_keeps_its_text_and_gains_its_lists(tmp_path):
+    dwarf = foundry_entry("Dwarf", "ancestry", {
+        "hp": 10, "size": "med", "speed": 20, "vision": "darkvision",
+        "boosts": {"0": {"value": ["con"]}, "1": {"value": ["wis"]}, "2": {"value": ALL_SIX}},
+        "flaws": {"0": {"value": ["cha"]}}, "languages": {"value": ["common"]}, "items": {}})
+    write_tree(tmp_path, "pf2e", {"ancestries": [dwarf]})
+    out, _ = conv.build(str(tmp_path), "pf2e", PF2E_BOOK, pf2e_config(), {})
+    row = out["ancestry"][0]
+    assert row["boosts"] == "Constitution, Wisdom, Free" and row["flaws"] == "Charisma"
+    assert (row["boost_list"], row["free_boosts"], row["flaw_list"]) == \
+        (["constitution", "wisdom"], 1, ["charisma"])
+
+
+def test_champion_is_not_a_caster_though_foundry_says_spellcasting(tmp_path):
+    champion = foundry_class("Champion", 1, ["str", "dex"], [1, 2, 4])
+    write_tree(tmp_path, "pf2e", {"classes": [champion]})
+    out, _ = conv.build(str(tmp_path), "pf2e", PF2E_BOOK, pf2e_config(), {})
+    row = out["class"][0]
+    assert row["caster"] == "none"
+    assert row["key_options"] == ["strength", "dexterity"]
+    assert all(r["max_rank"] == 0 for r in row["progression"])
+
+
+def test_wizard_level_2_row(tmp_path):
+    wizard = foundry_class("Wizard", 1, ["int"], [2, 4, 6], items={
+        "a": {"level": 1, "name": "Arcane School", "uuid": "Compendium.pf2e.classfeatures.Item.Arcane School"},
+        "b": {"level": 11, "name": "Gone Feature", "uuid": "Compendium.pf2e.classfeatures.Item.Gone Feature"}})
+    feature = foundry_entry("Arcane School", "feat", {
+        "level": {"value": 1}, "category": "classfeature",
+        "traits": {"value": ["wizard"], "rarity": "common"}})
+    write_tree(tmp_path, "pf2e", {"classes": [wizard], "class-features": [feature]})
+    out, _ = conv.build(str(tmp_path), "pf2e", PF2E_BOOK, pf2e_config(), {})
+    row = out["class"][0]
+    rows = row["progression"]
+    assert [r["level"] for r in rows] == list(range(1, 21))
+    assert rows[1]["class_feat"] and rows[1]["skill_feat"]
+    assert not rows[1]["ancestry_feat"] and rows[1]["max_rank"] == 1
+    assert rows[0]["feature_ids"] == row["feature_ids"] == "arcane-school"
+    # A feature that was not built is not named.
+    assert rows[10]["feature_names"] == ""
+    assert [r["level"] for r in rows if r["ability_boosts"]] == [5, 10, 15, 20]
+    assert rows[19]["max_rank"] == 10
+    assert (row["simple_weapons"], row["martial_weapons"], row["advanced_weapons"],
+            row["unarmed_attacks"]) == (2, 0, 0, 2)
+
+
+def test_bounded_caster_rank_stops_at_9():
+    assert conv.max_spell_rank(20, "bounded") == 9
+    assert conv.max_spell_rank(20, "full") == 10
+    assert conv.max_spell_rank(3, "full") == 2
+
+
+def test_a_class_missing_from_the_caster_table_stops_the_build(tmp_path, capsys):
+    write_tree(tmp_path, "pf2e", {"classes": [foundry_class("Kineticist", 0, ["con"], [1])]})
+    with pytest.raises(SystemExit) as stopped:
+        conv.build(str(tmp_path), "pf2e", PF2E_BOOK, pf2e_config(), {})
+    assert stopped.value.code == 1
+    error = capsys.readouterr().err
+    assert '"Kineticist"' in error and "caster" in error
+
+
+def test_every_built_class_has_a_caster_entry():
+    for game in ("pf2e", "sf2e"):
+        for pack in conv.SYSTEMS[game]["books"].values():
+            path = REPO / "content-packs" / pack / "class.json"
+            if path.exists():
+                for row in json.loads(path.read_text()):
+                    assert row["caster"] == conv.SYSTEMS[game]["casters"][row["name"]]
+
+
+SKILLS = conv.SYSTEMS["pf2e"]["skills"]
+
+
+def test_skill_prerequisite_parsed():
+    parsed, missed = conv.parse_prerequisites(["expert in Athletics"], 2, SKILLS, {})
+    assert parsed["prereq_skills"] == [{"skill": "Athletics", "rank": 2}]
+    assert missed == []
+
+
+def test_unparsed_clause_kept_as_text_and_counted(tmp_path):
+    claws = foundry_entry("Accursed Claws", "feat", {
+        "level": {"value": 9}, "category": "ancestry", "actionType": {"value": "passive"},
+        "actions": {"value": None}, "prerequisites": {"value": [{"value": "claw unarmed attack"}]}})
+    write_tree(tmp_path, "pf2e", {"feats": [claws]})
+    missed: list = []
+    out, _ = conv.build(str(tmp_path), "pf2e", PF2E_BOOK, pf2e_config(), {}, {}, missed)
+    row = out["feat"][0]
+    assert row["prerequisites"] == "claw unarmed attack"
+    assert row["prereq_abilities"] == row["prereq_skills"] == row["prereq_feats"] == []
+    assert row["prereq_level"] == 9
+    assert missed == [("Accursed Claws", "claw unarmed attack")]
+
+
+@pytest.mark.parametrize("clause, key, value", [
+    ("Strength +2", "prereq_abilities", [{"ability": "strength", "min": 2}]),
+    ("trained in Stealth and Survival", "prereq_skills",
+     [{"skill": "Stealth", "rank": 1}, {"skill": "Survival", "rank": 1}]),
+    ("trained in Society, and Thievery", "prereq_skills",
+     [{"skill": "Society", "rank": 1}, {"skill": "Thievery", "rank": 1}]),
+    ("legendary in Arcana", "prereq_skills", [{"skill": "Arcana", "rank": 4}]),
+    ("Shield Block", "prereq_feats", [{"id": "shield-block"}]),
+    ("Nimbus Ward and Solar Shield", "prereq_feats", [{"id": "nimbus-ward"}, {"id": "solar-shield"}]),
+])
+def test_a_clause_the_parser_knows(clause, key, value):
+    feats = {"Shield Block": "shield-block", "Nimbus Ward": "nimbus-ward", "Solar Shield": "solar-shield"}
+    parsed, missed = conv.parse_prerequisites([clause], 1, SKILLS, feats)
+    assert parsed[key] == value and missed == []
+
+
+@pytest.mark.parametrize("clause", [
+    "trained in Arcana, Nature, Occultism, or Religion",  # an "or" is a choice
+    "Intelligence +2 or Charisma +2",
+    "master in Perception",  # not a skill
+    "trained in Warfare Lore",
+    "Wis +2 or ability to cast occult spells",
+    "leaf order",  # a class feature, not a feat
+    "shield block",  # a feat name only matches as written
+    "Nimbus Ward and Glow",
+])
+def test_a_clause_the_parser_does_not_know_is_not_guessed(clause):
+    parsed, missed = conv.parse_prerequisites([clause], 4, SKILLS, {"Shield Block": "shield-block",
+                                                                   "Nimbus Ward": "nimbus-ward"})
+    assert missed == [clause]
+    assert parsed == {"prereq_level": 4, "prereq_abilities": [], "prereq_skills": [], "prereq_feats": []}
+
+
+def test_a_level_clause_raises_the_prerequisite_level_only_upwards():
+    assert conv.parse_prerequisites(["8th level"], 4, SKILLS, {})[0]["prereq_level"] == 8
+    assert conv.parse_prerequisites(["2nd level"], 4, SKILLS, {})[0]["prereq_level"] == 4
+
+
+def test_a_feat_named_by_an_earlier_book_resolves_to_its_id(tmp_path):
+    later = foundry_entry("Follow Up", "feat", {
+        "level": {"value": 2}, "category": "class", "actionType": {"value": "passive"},
+        "actions": {"value": None}, "prerequisites": {"value": [{"value": "Earlier Feat"}]}},
+        book="Pathfinder Player Core 2")
+    write_tree(tmp_path, "pf2e", {"feats": [later]})
+    out, _ = conv.build(str(tmp_path), "pf2e", "Pathfinder Player Core 2", pf2e_config(), {},
+                        {"Earlier Feat": "earlier-feat"})
+    assert out["feat"][0]["prereq_feats"] == [{"id": "earlier-feat"}]
+
+
+@pytest.mark.parametrize("trait_values, kind", [
+    (["focus", "wizard"], "focus"), (["cantrip", "fire"], "cantrip"),
+    (["cantrip", "focus", "composition"], "focus"), (["fire"], "spell")])
+def test_spell_kind(trait_values, kind):
+    assert conv.spell_kind(trait_values) == kind
+
+
+def test_focus_spell(tmp_path):
+    spell = foundry_entry("Force Bolt", "spell", {
+        "level": {"value": 1}, "time": {"value": "1"},
+        "traits": {"value": ["focus", "force", "wizard"], "traditions": [], "rarity": "uncommon"}})
+    cantrip = foundry_entry("Ignition", "spell", {
+        "level": {"value": 1}, "time": {"value": "2"},
+        "traits": {"value": ["cantrip", "fire"], "traditions": ["arcane", "primal"], "rarity": "common"}})
+    write_tree(tmp_path, "pf2e", {"spells": [spell, cantrip]})
+    out, _ = conv.build(str(tmp_path), "pf2e", PF2E_BOOK, pf2e_config(), {})
+    rows = {r["name"]: r for r in out["spell"]}
+    assert rows["Force Bolt"]["kind"] == "focus"
+    assert rows["Ignition"]["kind"] == "cantrip"
+    assert rows["Ignition"]["tradition_list"] == ["Arcane", "Primal"]
+    assert rows["Ignition"]["traditions"] == "Arcane, Primal"
+
+
+FULL_PLATE = {"acBonus": 6, "dexCap": 0, "checkPenalty": -3, "speedPenalty": -10, "strength": 4,
+              "category": "heavy", "group": "plate", "bulk": {"value": 4}, "level": {"value": 2},
+              "price": {"value": {"gp": 30}}, "grade": None,
+              "traits": {"value": ["bulwark"], "rarity": "common"}}
+
+
+def test_full_plate(tmp_path):
+    write_tree(tmp_path, "pf2e", {"equipment": [foundry_entry("Full Plate", "armor", FULL_PLATE)]})
+    out, _ = conv.build(str(tmp_path), "pf2e", PF2E_BOOK, pf2e_config(), {})
+    row = out["item"][0]
+    assert (row["ac_bonus"], row["dex_cap"], row["armor_category"], row["bulk_value"]) == (6, 0, "heavy", 4)
+    assert (row["check_penalty"], row["speed_penalty"], row["strength_req"], row["armor_group"]) == \
+        (-3, -10, 4, "plate")
+    assert row["item_type"] == "armor" and row["invested_trait"] is False
+    assert row["bulk"] == "4" and row["category"] == "Armor"
+    # Pathfinder gear has no grade, and armour no weapon fields.
+    assert "grade" not in row and "weapon_category" not in row
+
+
+def test_armor_missing_a_required_field_stops_the_build_naming_both(tmp_path, capsys):
+    broken = {k: v for k, v in FULL_PLATE.items() if k != "dexCap"}
+    write_tree(tmp_path, "pf2e", {"equipment": [foundry_entry("Broken Plate", "armor", broken)]})
+    with pytest.raises(SystemExit):
+        conv.build(str(tmp_path), "pf2e", PF2E_BOOK, pf2e_config(), {})
+    error = capsys.readouterr().err
+    assert '"Broken Plate"' in error and "dexCap" in error
+
+
+def test_sf2e_grade(tmp_path):
+    stick = foundry_entry("Stun Stick (Ultimate)", "weapon", {
+        "category": "simple", "group": "club", "grade": "ultimate", "bulk": {"value": 0.1},
+        "damage": {"damageType": "bludgeoning", "dice": 1, "die": "d6"}, "level": {"value": 17},
+        "traits": {"value": ["finesse", "invested"], "rarity": "common"}},
+        book="Starfinder Player Core")
+    write_tree(tmp_path, "sf2e", {"equipment": [stick]})
+    out, _ = conv.build(str(tmp_path), "sf2e", "Starfinder Player Core", sf2e_config(), {})
+    row = out["item"][0]
+    assert row["grade"] == "ultimate"
+    assert (row["weapon_category"], row["weapon_group"], row["damage"]) == ("simple", "club", "1d6 bludgeoning")
+    assert row["bulk_value"] == 0.1 and row["invested_trait"] is True
+    assert row["weapon_traits"] == "Finesse, Invested"
+
+
+@pytest.mark.parametrize("damage, words", [
+    ({"damageType": "piercing", "dice": 1, "die": ""}, "1 piercing"),
+    ({"damageType": "acid", "dice": 1, "die": "",
+      "persistent": {"faces": 6, "number": 1, "type": "acid"}}, "1 acid plus 1d6 persistent acid"),
+    ({"damageType": "bludgeoning", "dice": 0, "die": ""}, ""),
+])
+def test_damage_text(damage, words):
+    assert conv.damage_text(damage) == words
+
+
+def test_the_pack_item_types_agree_with_the_sheets():
+    for pack in sorted((REPO / "content-packs").glob("*2e-*/_meta.json")):
+        meta = json.loads(pack.read_text())
+        item = (meta.get("content_types") or {}).get("item")
+        if not item:
+            continue
+        sheet = json.loads((REPO / "character-sheets" / meta["schema_id"]
+                            / f"{meta['schema_id']}.json").read_text())
+        assert item["fields"] == sheet["content_types"]["item"]["fields"], pack.parent.name
+
+
+def test_the_run_summary_prints_the_unparsed_count(tmp_path, monkeypatch, capsys):
+    for book, slug_ in (("Pathfinder Player Core", "pc"), ("Pathfinder Player Core 2", "pc2"),
+                        ("Pathfinder GM Core", "gm"), ("Pathfinder Monster Core", "mc"),
+                        ("Pathfinder Monster Core 2", "mc2")):
+        feat = foundry_entry(f"Feat {slug_}", "feat", {
+            "level": {"value": 1}, "category": "general", "actionType": {"value": "passive"},
+            "actions": {"value": None},
+            "prerequisites": {"value": [{"value": "claw unarmed attack"}]}}, book=book)
+        write_tree(tmp_path, "pf2e", {"feats": [feat]})
+    write_pf2e_source(tmp_path)
+    monkeypatch.setattr(conv, "ROOT", tmp_path / "repo")
+    conv.run([str(tmp_path)])
+    printed = capsys.readouterr().out
+    assert "pf2e-player-core unparsed prerequisite clauses: 1" in printed
+    assert printed.splitlines()[-1] == "unparsed prerequisite clauses: 5"
+
+
 # --- the source is public foundryvtt/pf2e ---------------------------------------------
 # Governing: SPEC-0013 REQ "Foundry Pin Moves to 312d70f"
 

@@ -12,6 +12,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "stowaway",
   "feature_names": "Stowaway",
+  "boost_list": [
+   "constitution",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "charisma"
+  ],
   "description": "Hit Points: 8. Size: Small. Speed: 20 feet.\n\nAttribute boosts: Constitution, Intelligence, Free. Attribute flaw: Charisma.\n\nLanguages: Aklo, Common, Gnarefuroid.\n\nLow Light Vision.\n\nTraits: Aberration, Cosmic, Gnarefuroid."
  },
  {
@@ -27,6 +35,14 @@
   "vision": "Darkvision",
   "feature_ids": "gravitational-adept, horns",
   "feature_names": "Gravitational Adept, Horns",
+  "boost_list": [
+   "constitution",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "charisma"
+  ],
   "description": "Hit Points: 10. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Constitution, Intelligence, Free. Attribute flaw: Charisma.\n\nLanguages: Common.\n\nDarkvision.\n\nTraits: Humanoid, Nuar."
  }
 ]

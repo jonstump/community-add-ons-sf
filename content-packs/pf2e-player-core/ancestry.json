@@ -12,6 +12,14 @@
   "vision": "Darkvision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "charisma"
+  ],
   "description": "Hit Points: 10. Size: Medium. Speed: 20 feet.\n\nAttribute boosts: Constitution, Wisdom, Free. Attribute flaw: Charisma.\n\nLanguages: Common, Dwarven.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Gnomish, Goblin, Jotun, Orcish, Petran, Sakvroth.\n\nDarkvision.\n\nTraits: Dwarf, Humanoid."
  },
  {
@@ -27,6 +35,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "dexterity",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "constitution"
+  ],
   "description": "Hit Points: 6. Size: Medium. Speed: 30 feet.\n\nAttribute boosts: Dexterity, Intelligence, Free. Attribute flaw: Constitution.\n\nLanguages: Common, Elven.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Draconic, Empyrean, Fey, Gnomish, Goblin, Kholo, Orcish.\n\nLow Light Vision.\n\nTraits: Elf, Humanoid."
  },
  {
@@ -42,6 +58,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "constitution",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 8. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Charisma, Constitution, Free. Attribute flaw: Strength.\n\nLanguages: Common, Fey, Gnomish.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Draconic, Dwarven, Elven, Goblin, Jotun, Orcish.\n\nLow Light Vision.\n\nTraits: Gnome, Humanoid."
  },
  {
@@ -57,6 +81,14 @@
   "vision": "Darkvision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Charisma, Dexterity, Free. Attribute flaw: Wisdom.\n\nLanguages: Common, Goblin.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Draconic, Dwarven, Gnomish, Halfling, Kholo, Orcish.\n\nDarkvision.\n\nTraits: Goblin, Humanoid."
  },
  {
@@ -72,6 +104,14 @@
   "vision": "Normal",
   "feature_ids": "keen-eyes",
   "feature_names": "Keen Eyes",
+  "boost_list": [
+   "dexterity",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Wisdom, Free. Attribute flaw: Strength.\n\nLanguages: Common, Halfling.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Dwarven, Elven, Gnomish, Goblin.\n\nTraits: Halfling, Humanoid."
  },
  {
@@ -87,6 +127,9 @@
   "vision": "Normal",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [],
+  "free_boosts": 2,
+  "flaw_list": [],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Free, Free.\n\nLanguages: Common.\n\nTraits: Human, Humanoid."
  },
  {
@@ -102,6 +145,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "plant-nourishment",
   "feature_names": "Plant Nourishment",
+  "boost_list": [
+   "constitution",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "intelligence"
+  ],
   "description": "Hit Points: 8. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Constitution, Wisdom, Free. Attribute flaw: Intelligence.\n\nLanguages: Common, Fey.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Draconic, Elven, Gnomish, Goblin, Halfling, Sakvroth.\n\nLow Light Vision.\n\nTraits: Leshy, Plant."
  },
  {
@@ -117,6 +168,9 @@
   "vision": "Darkvision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [],
+  "free_boosts": 2,
+  "flaw_list": [],
   "description": "Hit Points: 10. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Free, Free.\n\nLanguages: Common, Orcish.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Goblin, Jotun, Petran, Sakvroth.\n\nDarkvision.\n\nTraits: Humanoid, Orc."
  }
 ]

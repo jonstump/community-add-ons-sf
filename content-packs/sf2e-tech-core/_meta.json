@@ -3,7 +3,7 @@
   "pack_id": "sf2e-tech-core",
   "schema_id": "starfinder-2e",
   "name": "Starfinder Tech Core",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Starfinder Tech Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
   "license": "ORC",
   "license_url": "https://paizo.com/orclicense",
@@ -67,6 +67,66 @@
         "description": {
           "type": "textarea",
           "label": "Description"
+        },
+        "bulk_value": {
+          "type": "number",
+          "label": "Bulk (number)"
+        },
+        "item_type": {
+          "type": "text",
+          "label": "Item Type"
+        },
+        "ac_bonus": {
+          "type": "number",
+          "label": "AC Bonus"
+        },
+        "dex_cap": {
+          "type": "number",
+          "label": "Dex Cap"
+        },
+        "check_penalty": {
+          "type": "number",
+          "label": "Check Penalty"
+        },
+        "speed_penalty": {
+          "type": "number",
+          "label": "Speed Penalty"
+        },
+        "strength_req": {
+          "type": "number",
+          "label": "Strength"
+        },
+        "armor_category": {
+          "type": "text",
+          "label": "Armor Category"
+        },
+        "armor_group": {
+          "type": "text",
+          "label": "Armor Group"
+        },
+        "weapon_category": {
+          "type": "text",
+          "label": "Weapon Category"
+        },
+        "weapon_group": {
+          "type": "text",
+          "label": "Weapon Group"
+        },
+        "damage": {
+          "type": "text",
+          "label": "Damage"
+        },
+        "weapon_traits": {
+          "type": "text",
+          "label": "Weapon Traits"
+        },
+        "invested_trait": {
+          "type": "checkbox",
+          "label": "Invested"
+        },
+        "grade": {
+          "type": "text",
+          "label": "Grade"
         }
       }
     }

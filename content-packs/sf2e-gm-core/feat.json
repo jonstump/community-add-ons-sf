@@ -8,7 +8,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "Techitin Gnarefuroid heritage",
-  "description": "You gain the Augmented Body general feat. If the chosen augmentation deals damage, increase that damage by 1 for every two augmentations you have (minimum 1). If the chosen augmentation gives you resistance to damage or has Hardness, increase it by 1 for every two augmentations you have (minimum 1)."
+  "description": "You gain the Augmented Body general feat. If the chosen augmentation deals damage, increase that damage by 1 for every two augmentations you have (minimum 1). If the chosen augmentation gives you resistance to damage or has Hardness, increase it by 1 for every two augmentations you have (minimum 1).",
+  "prereq_level": 13,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "adhering-acid",
@@ -19,7 +23,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You mix your sticky, corrosive resin with certain weapons and spells. The next time this turn you Strike with a spell or weapon, one creature that takes non-persistent acid damage from the Strike becomes Clumsy 1 until the start of your next turn, then becomes immune to Adhering Acid for 24 hours."
+  "description": "You mix your sticky, corrosive resin with certain weapons and spells. The next time this turn you Strike with a spell or weapon, one creature that takes non-persistent acid damage from the Strike becomes Clumsy 1 until the start of your next turn, then becomes immune to Adhering Acid for 24 hours.",
+  "prereq_level": 9,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "adrenaline-rush",
@@ -30,7 +38,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Ghost Courier Dedication",
-  "description": "Frequency once per hour\n\nTrigger You roll initiative.\n\nDanger gives you a rush. For 1 minute, you ignore the encumbered condition and gain a +2 circumstance bonus to your Athletics checks. While you are not encumbered, you gain a +5-foot circumstance bonus to your Speed for the duration."
+  "description": "Frequency once per hour\n\nTrigger You roll initiative.\n\nDanger gives you a rush. For 1 minute, you ignore the encumbered condition and gain a +2 circumstance bonus to your Athletics checks. While you are not encumbered, you gain a +5-foot circumstance bonus to your Speed for the duration.",
+  "prereq_level": 4,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "ghost-courier-dedication"
+   }
+  ]
  },
  {
   "_id": "alter-weight",
@@ -41,7 +57,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You can cast Gravity Field as an 8th-rank occult innate spell once per day."
+  "description": "You can cast Gravity Field as an 8th-rank occult innate spell once per day.",
+  "prereq_level": 17,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "always-prepared",
@@ -52,7 +72,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Peacekeeper Dedication",
-  "description": "You're trained in Mission Lore, a special Lore skill that can be used only to Recall Knowledge, but on any topic related to an assignment, mission, or quest performed on behalf of another individual or organization. If you fail a check to Recall Knowledge with Mission Lore, you get the effects of the Dubious Knowledge skill feat unless the question was already answered during a mission briefing. If you have legendary proficiency in Society, you gain expert proficiency in Mission Lore, but you can't increase your proficiency rank in Mission Lore by any other means."
+  "description": "You're trained in Mission Lore, a special Lore skill that can be used only to Recall Knowledge, but on any topic related to an assignment, mission, or quest performed on behalf of another individual or organization. If you fail a check to Recall Knowledge with Mission Lore, you get the effects of the Dubious Knowledge skill feat unless the question was already answered during a mission briefing. If you have legendary proficiency in Society, you gain expert proficiency in Mission Lore, but you can't increase your proficiency rank in Mission Lore by any other means.",
+  "prereq_level": 4,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "peacekeeper-dedication"
+   }
+  ]
  },
  {
   "_id": "ancestral-growth",
@@ -63,7 +91,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You can cast Enlarge on yourself as a 2nd-rank occult innate spell once per day. At 13th level, this spell is heightened to 4th rank."
+  "description": "You can cast Enlarge on yourself as a 2nd-rank occult innate spell once per day. At 13th level, this spell is heightened to 4th rank.",
+  "prereq_level": 9,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "anticipate-danger",
@@ -74,7 +106,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Eyeswide Detective Dedication",
-  "description": "Frequency once per 10 minutes\n\nTrigger A creature attacks you while you're Off-Guard to them, you share a language with that creature, and that creature is within range of your limited telepathy.\n\nThe very thoughts of your enemies give them away. The triggering attack roll targets your Perception DC instead of your AC. Though this allows you to avoid taking penalties to your AC, it doesn't remove any conditions or other effects causing such penalties. For example, an enemy with sneak attack would still deal extra damage to you for being off-guard."
+  "description": "Frequency once per 10 minutes\n\nTrigger A creature attacks you while you're Off-Guard to them, you share a language with that creature, and that creature is within range of your limited telepathy.\n\nThe very thoughts of your enemies give them away. The triggering attack roll targets your Perception DC instead of your AC. Though this allows you to avoid taking penalties to your AC, it doesn't remove any conditions or other effects causing such penalties. For example, an enemy with sneak attack would still deal extra damage to you for being off-guard.",
+  "prereq_level": 12,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "eyeswide-detective-dedication"
+   }
+  ]
  },
  {
   "_id": "assistant-regional-manager",
@@ -85,7 +125,15 @@
   "traits": "Archetype, Fortune",
   "rarity": "Common",
   "prerequisites": "Franchise Manager Dedication",
-  "description": "Frequency once per hour\n\nYou've been promoted to assist a mysterious supervisor who communicates via suspiciously well-timed text messages, infosphere newsreels, or even conveniently placed graffiti that quickly conveys exactly what you need to know to get the job done. When you Recall Knowledge, your benefactor sends you a clue that allows you to make your check with Society instead of any other skill, as well as roll twice and use the better result. If you Recall Knowledge using Business Lore, Corporate Lore, or Society, reduce the frequency of Assistant Regional Manager to once per 10 minutes."
+  "description": "Frequency once per hour\n\nYou've been promoted to assist a mysterious supervisor who communicates via suspiciously well-timed text messages, infosphere newsreels, or even conveniently placed graffiti that quickly conveys exactly what you need to know to get the job done. When you Recall Knowledge, your benefactor sends you a clue that allows you to make your check with Society instead of any other skill, as well as roll twice and use the better result. If you Recall Knowledge using Business Lore, Corporate Lore, or Society, reduce the frequency of Assistant Regional Manager to once per 10 minutes.",
+  "prereq_level": 6,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "franchise-manager-dedication"
+   }
+  ]
  },
  {
   "_id": "assistive-goo-gush",
@@ -96,7 +144,11 @@
   "traits": "Gnarefuroid, Healing, Manipulate",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once every 10 minutes\n\nYour sticky resin flows into your wounds or the wounds of an adjacent creature currently taking persistent damage, helping to repair cellular damage. For the next minute, reduce the DC of any flat check the target rolls to recover from persistent damage as though it were being assisted. The target immediately rolls a flat check to see if it recovers from each ongoing source of persistent damage."
+  "description": "Frequency once every 10 minutes\n\nYour sticky resin flows into your wounds or the wounds of an adjacent creature currently taking persistent damage, helping to repair cellular damage. For the next minute, reduce the DC of any flat check the target rolls to recover from persistent damage as though it were being assisted. The target immediately rolls a flat check to see if it recovers from each ongoing source of persistent damage.",
+  "prereq_level": 5,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "battle-analysis",
@@ -107,7 +159,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per day\n\nTrigger You roll initiative.\n\nYou attempt a check to Recall Knowledge about a single creature you can sense. You gain a +1 circumstance bonus to your Recall Knowledge check if you use the same skill you're using to roll initiative. This bonus increases to +2 if you're a master in that skill."
+  "description": "Frequency once per day\n\nTrigger You roll initiative.\n\nYou attempt a check to Recall Knowledge about a single creature you can sense. You gain a +1 circumstance bonus to your Recall Knowledge check if you use the same skill you're using to roll initiative. This bonus increases to +2 if you're a master in that skill.",
+  "prereq_level": 5,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "biowaste-schmiowaste",
@@ -118,7 +174,16 @@
   "traits": "Gnarefuroid, Healing",
   "rarity": "Common",
   "prerequisites": "trained in Medicine",
-  "description": "Your become an expert in Medicine. If you were already an expert in Medicine or would automatically become expert from another source, you instead become trained in a skill of your choice. You gain the Unusual Treatment skill feat, and you can apply its benefit to Treat Disease and Treat Poison actions in addition to Treat Wounds."
+  "description": "Your become an expert in Medicine. If you were already an expert in Medicine or would automatically become expert from another source, you instead become trained in a skill of your choice. You gain the Unusual Treatment skill feat, and you can apply its benefit to Treat Disease and Treat Poison actions in addition to Treat Wounds.",
+  "prereq_level": 5,
+  "prereq_abilities": [],
+  "prereq_skills": [
+   {
+    "skill": "Medicine",
+    "rank": 1
+   }
+  ],
+  "prereq_feats": []
  },
  {
   "_id": "broad-shoulders",
@@ -129,7 +194,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Increase your maximum and encumbered Bulk limits by 4. You ignore the penalty to attack rolls using weapons with the kickback trait as if you had +2 Strength, regardless of your actual modifier."
+  "description": "Increase your maximum and encumbered Bulk limits by 4. You ignore the penalty to attack rolls using weapons with the kickback trait as if you had +2 Strength, regardless of your actual modifier.",
+  "prereq_level": 5,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "burst-of-speed",
@@ -140,7 +209,11 @@
   "traits": "Gnarefuroid, Traversal",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You overexert your internal hydraulics for a burst of speed. You Stride with a +10-foot circumstance bonus to your Speed. When your movement ends, you become Suppressed until the end of your next turn. You can't use this feat while suppressed."
+  "description": "You overexert your internal hydraulics for a burst of speed. You Stride with a +10-foot circumstance bonus to your Speed. When your movement ends, you become Suppressed until the end of your next turn. You can't use this feat while suppressed.",
+  "prereq_level": 1,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "calcifying-enzymes",
@@ -151,7 +224,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Whenever you're Clumsy, Drained, or Enfeebled, you gain resistance equal to the value of the condition against physical damage. This doesn't apply to conditions caused by beneficial effects, such as the Enlarge spell."
+  "description": "Whenever you're Clumsy, Drained, or Enfeebled, you gain resistance equal to the value of the condition against physical damage. This doesn't apply to conditions caused by beneficial effects, such as the Enlarge spell.",
+  "prereq_level": 13,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "call-forth-gravity",
@@ -162,7 +239,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You can cast Personal Gravity as a 3rd-rank occult innate spell once per day. The first time each day that you cast this spell while in a vacuum, that casting doesn't count toward this limit."
+  "description": "You can cast Personal Gravity as a 3rd-rank occult innate spell once per day. The first time each day that you cast this spell while in a vacuum, that casting doesn't count toward this limit.",
+  "prereq_level": 9,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "caustic-trail",
@@ -173,7 +254,11 @@
   "traits": "Acid, Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per day\n\nA mixture of resin and corrosive slime oozes from you and trails behind you as you move. You Climb or Stride twice. You leave a trail of slime in each square you leave as part of this movement, and each square adjacent to those squares, except the square where you end your movement. Each square containing slime becomes difficult terrain as well as hazardous terrain, dealing 2 acid damage for each square a creature moves through. The slime dries out, ending these effects, after 1 minute.\n\nAt 17th level, the hazardous terrain deals 6 acid damage."
+  "description": "Frequency once per day\n\nA mixture of resin and corrosive slime oozes from you and trails behind you as you move. You Climb or Stride twice. You leave a trail of slime in each square you leave as part of this movement, and each square adjacent to those squares, except the square where you end your movement. Each square containing slime becomes difficult terrain as well as hazardous terrain, dealing 2 acid damage for each square a creature moves through. The slime dries out, ending these effects, after 1 minute.\n\nAt 17th level, the hazardous terrain deals 6 acid damage.",
+  "prereq_level": 13,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "chemical-connoisseur",
@@ -184,7 +269,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "Chemoreceptive Gnarefuroid heritage",
-  "description": "Your acute taste boosts your immunities. You gain a +2 circumstance bonus to saves against effects with the disease, ingested, olfactory, or poison traits. Any disease you contract with a level lower than your own loses the virulent trait."
+  "description": "Your acute taste boosts your immunities. You gain a +2 circumstance bonus to saves against effects with the disease, ingested, olfactory, or poison traits. Any disease you contract with a level lower than your own loses the virulent trait.",
+  "prereq_level": 5,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "decorated-peacekeeper",
@@ -195,7 +284,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Peacekeeper Adornments",
-  "description": "As long as you are wearing armor with Peacekeeper Adornments, you can cast Command as an innate divine spell once per hour, heightened to a spell rank equal to half your level."
+  "description": "As long as you are wearing armor with Peacekeeper Adornments, you can cast Command as an innate divine spell once per hour, heightened to a spell rank equal to half your level.",
+  "prereq_level": 12,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "peacekeeper-adornments"
+   }
+  ]
  },
  {
   "_id": "delegate",
@@ -206,7 +303,15 @@
   "traits": "Archetype, Auditory, Manipulate",
   "rarity": "Common",
   "prerequisites": "Franchise Manager Dedication",
-  "description": "Frequency once per day\n\nYou know that teamwork makes the dream work, so you delegate your task to a teammate. Choose an ally within 30 feet who can perceive you and direct them to complete a simple task, such as attacking a target, moving to a location, or using an item. The creature becomes Quickened for 1 minute and can only use this extra action to Stride, Strike, or Activate an Item. If the target of Delegate completes your direction before the beginning of your next turn, you replenish your use of this feat."
+  "description": "Frequency once per day\n\nYou know that teamwork makes the dream work, so you delegate your task to a teammate. Choose an ally within 30 feet who can perceive you and direct them to complete a simple task, such as attacking a target, moving to a location, or using an item. The creature becomes Quickened for 1 minute and can only use this extra action to Stride, Strike, or Activate an Item. If the target of Delegate completes your direction before the beginning of your next turn, you replenish your use of this feat.",
+  "prereq_level": 8,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "franchise-manager-dedication"
+   }
+  ]
  },
  {
   "_id": "dissect-recordings",
@@ -217,7 +322,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Ghost Courier Dedication",
-  "description": "You've spent hours going through limdive footage, and now you're an expert at finding hidden details in recordings. You become trained in Computers; if you're already trained, you instead become trained in another skill of your choice. You gain the Hologram Skeptic skill feat. Additionally, when you critically fail your check to Decipher Writing, Recall Knowledge, or Seek by watching recorded footage, you fail instead."
+  "description": "You've spent hours going through limdive footage, and now you're an expert at finding hidden details in recordings. You become trained in Computers; if you're already trained, you instead become trained in another skill of your choice. You gain the Hologram Skeptic skill feat. Additionally, when you critically fail your check to Decipher Writing, Recall Knowledge, or Seek by watching recorded footage, you fail instead.",
+  "prereq_level": 4,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "ghost-courier-dedication"
+   }
+  ]
  },
  {
   "_id": "efficient-analysis",
@@ -228,7 +341,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You can cast the Analyze Target cantrip as an occult innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. Once per day, as part of Casting the Spell, you can attempt a Recall Knowledge check as a free action on the target, or a single creature among the targets if you cast it on multiple creatures."
+  "description": "You can cast the Analyze Target cantrip as an occult innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. Once per day, as part of Casting the Spell, you can attempt a Recall Knowledge check as a free action on the target, or a single creature among the targets if you cast it on multiple creatures.",
+  "prereq_level": 1,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "executive-aide",
@@ -239,7 +356,18 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Expense Account; Regional Manager",
-  "description": "You can use Prescient Planner even if you've already used it after purchasing goods, and you can use it as a single action instead of a 2-action activity, during which a corporate drone appears to deliver the item directly into your hand. In addition, five times per day, you can use Prescient Planner to pull out a common consumable item of up to 6 levels lower than your level."
+  "description": "You can use Prescient Planner even if you've already used it after purchasing goods, and you can use it as a single action instead of a 2-action activity, during which a corporate drone appears to deliver the item directly into your hand. In addition, five times per day, you can use Prescient Planner to pull out a common consumable item of up to 6 levels lower than your level.",
+  "prereq_level": 12,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "expense-account"
+   },
+   {
+    "id": "regional-manager"
+   }
+  ]
  },
  {
   "_id": "expense-account",
@@ -250,7 +378,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Franchise Manager Dedication",
-  "description": "You gain the Prescient Planner and Prescient Consumable general feats. When using Prescient Planner, you can find and draw the item from a worn container as a 2-action activity rather than taking 1 minute. You pick up new gifts the next time you're able to purchase goods."
+  "description": "You gain the Prescient Planner and Prescient Consumable general feats. When using Prescient Planner, you can find and draw the item from a worn container as a 2-action activity rather than taking 1 minute. You pick up new gifts the next time you're able to purchase goods.",
+  "prereq_level": 8,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "franchise-manager-dedication"
+   }
+  ]
  },
  {
   "_id": "eyeswide-detective-dedication",
@@ -261,7 +397,16 @@
   "traits": "Archetype, Dedication",
   "rarity": "Common",
   "prerequisites": "Wis +2 or ability to cast occult spells; trained in Society",
-  "description": "Access member of the Eyeswide Agency\n\nThe agency has provided you with some psychic training that helps you question suspects and track down leads. You gain limited telepathy with a range of 30 feet. If you already have limited telepathy, increase its range by 30 feet. You also become an expert in Society and gain the Streetwise skill feat. If you already have the Streetwise skill feat, whenever you use Society to Gather Information and get a critical failure, you get a failure instead."
+  "description": "Access member of the Eyeswide Agency\n\nThe agency has provided you with some psychic training that helps you question suspects and track down leads. You gain limited telepathy with a range of 30 feet. If you already have limited telepathy, increase its range by 30 feet. You also become an expert in Society and gain the Streetwise skill feat. If you already have the Streetwise skill feat, whenever you use Society to Gather Information and get a critical failure, you get a failure instead.",
+  "prereq_level": 2,
+  "prereq_abilities": [],
+  "prereq_skills": [
+   {
+    "skill": "Society",
+    "rank": 1
+   }
+  ],
+  "prereq_feats": []
  },
  {
   "_id": "foul-fragrance",
@@ -272,7 +417,11 @@
   "traits": "Aura, Gnarefuroid, Olfactory",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You mix your resin with other chemicals to make yourself repellent to specific attackers. When you select this feat, choose one trait from among animal, beast, celestial, dragon, elemental, fey, fiend, fungus, giant, ooze, plant, spirit, undead, or any ancestry trait, such as human or ysoki. Any creature with that trait that starts its turn within a 10-foot emanation of you or attacks you with a jaws attack must succeed at a Fortitude save against the higher of your class DC or spell DC or become Sickened 1 (Sickened 2 on a critical failure). A creature that succeeds at its save is temporarily immune to all foul fragrance auras for 24 hours. You can change which trait you choose by spending 1 day of downtime adjusting your internal chemistry."
+  "description": "You mix your resin with other chemicals to make yourself repellent to specific attackers. When you select this feat, choose one trait from among animal, beast, celestial, dragon, elemental, fey, fiend, fungus, giant, ooze, plant, spirit, undead, or any ancestry trait, such as human or ysoki. Any creature with that trait that starts its turn within a 10-foot emanation of you or attacks you with a jaws attack must succeed at a Fortitude save against the higher of your class DC or spell DC or become Sickened 1 (Sickened 2 on a critical failure). A creature that succeeds at its save is temporarily immune to all foul fragrance auras for 24 hours. You can change which trait you choose by spending 1 day of downtime adjusting your internal chemistry.",
+  "prereq_level": 1,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "franchise-manager-dedication",
@@ -283,7 +432,11 @@
   "traits": "Archetype, Dedication",
   "rarity": "Common",
   "prerequisites": "trained in Deception, Diplomacy, or Intimidation",
-  "description": "You become trained in Society and gain the Management Material skill feat. You can use Deception, Diplomacy, or Intimidation instead of Society to Make an Impression (Make an Impression, Make an Impression) or Impersonate (Make an Impression, Make an Impression) a professional using Management Material. You can Aid an ally using Deception, Diplomacy, or Intimidation instead of any other skill, depending on what style of management you think will help encourage them."
+  "description": "You become trained in Society and gain the Management Material skill feat. You can use Deception, Diplomacy, or Intimidation instead of Society to Make an Impression (Make an Impression, Make an Impression) or Impersonate (Make an Impression, Make an Impression) a professional using Management Material. You can Aid an ally using Deception, Diplomacy, or Intimidation instead of any other skill, depending on what style of management you think will help encourage them.",
+  "prereq_level": 2,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "ghost-courier-dedication",
@@ -294,7 +447,16 @@
   "traits": "Dedication",
   "rarity": "Uncommon",
   "prerequisites": "trained in Occultism",
-  "description": "You become trained in Survival or become an expert in it if you were already trained. You gain the Urban Survivalist skill feat.\n\nAdditionally, you've learned how to create and interpret coded symbols used for communication on the Ghost Levels. You learn the Courier Marks language, a language that's only expressed in written symbols. You can always Decipher Writing using Occultism."
+  "description": "You become trained in Survival or become an expert in it if you were already trained. You gain the Urban Survivalist skill feat.\n\nAdditionally, you've learned how to create and interpret coded symbols used for communication on the Ghost Levels. You learn the Courier Marks language, a language that's only expressed in written symbols. You can always Decipher Writing using Occultism.",
+  "prereq_level": 2,
+  "prereq_abilities": [],
+  "prereq_skills": [
+   {
+    "skill": "Occultism",
+    "rank": 1
+   }
+  ],
+  "prereq_feats": []
  },
  {
   "_id": "gigafuroid-form",
@@ -305,7 +467,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You trigger a dormant survival instinct to temporarily turn into your species' ultimate evolution. You can cast Animal Form as a 5th-rank primal innate spell once per day, except instead of choosing an animal, your battle form is an aberration with a Speed of 30 feet and climb Speed of 30 feet, resistance 10 to acid and poison damage, darkvision, precise scent 60 feet, and an unarmed tentacle Strike (reach 15 feet) that deals 2d10 bludgeoning damage plus 2d6 acid damage. You can spend an action after you hit a creature with your tentacle to Grab the target. You also gain the Gunk Spray ability while in this battle form."
+  "description": "You trigger a dormant survival instinct to temporarily turn into your species' ultimate evolution. You can cast Animal Form as a 5th-rank primal innate spell once per day, except instead of choosing an animal, your battle form is an aberration with a Speed of 30 feet and climb Speed of 30 feet, resistance 10 to acid and poison damage, darkvision, precise scent 60 feet, and an unarmed tentacle Strike (reach 15 feet) that deals 2d10 bludgeoning damage plus 2d6 acid damage. You can spend an action after you hit a creature with your tentacle to Grab the target. You also gain the Gunk Spray ability while in this battle form.",
+  "prereq_level": 17,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "gnarefuroid-lore",
@@ -316,7 +482,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You become trained in Crafting and Survival. If you would automatically become trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice. You also gain the Additional Lore general feat for Gnarefuroid Lore."
+  "description": "You become trained in Crafting and Survival. If you would automatically become trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice. You also gain the Additional Lore general feat for Gnarefuroid Lore.",
+  "prereq_level": 1,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "goring-rush",
@@ -327,7 +497,11 @@
   "traits": "Nuar, Traversal",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Stride twice or Push Off once, then make a horns Strike. If you moved at least 20 feet from your starting position, your horns Strike also deals 1d6 persistent bleed damage."
+  "description": "Stride twice or Push Off once, then make a horns Strike. If you moved at least 20 feet from your starting position, your horns Strike also deals 1d6 persistent bleed damage.",
+  "prereq_level": 9,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "hold-the-line",
@@ -338,7 +512,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Peacekeeper Dedication",
-  "description": "Frequency once per day\n\nAs part of your daily preparations, you make a motivating speech to 10 or fewer allies. Your allies must be able to perceive you during this time, but this doesn't otherwise impede their own preparation. When one of these allies is reduced to 0 Hit Points and isn't immediately killed, you can call out to them to ignite their sense of duty. The creature avoids being knocked out and remains at 1 Hit Point, and its Wounded condition increases by 1. Additionally, it gains a +5 foot status bonus to its Speed until the end of its next turn and a +1 status bonus to its first attack before the end of its next turn."
+  "description": "Frequency once per day\n\nAs part of your daily preparations, you make a motivating speech to 10 or fewer allies. Your allies must be able to perceive you during this time, but this doesn't otherwise impede their own preparation. When one of these allies is reduced to 0 Hit Points and isn't immediately killed, you can call out to them to ignite their sense of duty. The creature avoids being knocked out and remains at 1 Hit Point, and its Wounded condition increases by 1. Additionally, it gains a +5 foot status bonus to its Speed until the end of its next turn and a +1 status bonus to its first attack before the end of its next turn.",
+  "prereq_level": 10,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "peacekeeper-dedication"
+   }
+  ]
  },
  {
   "_id": "hostile-gravity",
@@ -349,7 +531,15 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "Call Forth Gravity",
-  "description": "Frequency once per day\n\nYou extend your innate ability to alter your personal gravity to harm another creature within 120 feet, the intense pressure buckling their bones. You deal 10d8 bludgeoning damage to the creature with a basic Fortitude save against the higher of your class DC or spell DC. On a failure, the creature also becomes Suppressed and Slowed 1 until the beginning of your next turn."
+  "description": "Frequency once per day\n\nYou extend your innate ability to alter your personal gravity to harm another creature within 120 feet, the intense pressure buckling their bones. You deal 10d8 bludgeoning damage to the creature with a basic Fortitude save against the higher of your class DC or spell DC. On a failure, the creature also becomes Suppressed and Slowed 1 until the beginning of your next turn.",
+  "prereq_level": 17,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "call-forth-gravity"
+   }
+  ]
  },
  {
   "_id": "hull-hop",
@@ -360,7 +550,15 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "Burst of Speed",
-  "description": "A starship hull can be a dangerous place. When the need arises, you can use your internal hydraulics to launch yourself to safety. You gain a fly Speed equal to your land Speed for 10 minutes."
+  "description": "A starship hull can be a dangerous place. When the need arises, you can use your internal hydraulics to launch yourself to safety. You gain a fly Speed equal to your land Speed for 10 minutes.",
+  "prereq_level": 9,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "burst-of-speed"
+   }
+  ]
  },
  {
   "_id": "iron-guts",
@@ -371,7 +569,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "When you succeed at a Fortitude save to retch, reduce your sickened value by 2 (or by 3 on a critical success). Any disease you contract with a level lower than your own loses the virulent trait."
+  "description": "When you succeed at a Fortitude save to retch, reduce your sickened value by 2 (or by 3 on a critical success). Any disease you contract with a level lower than your own loses the virulent trait.",
+  "prereq_level": 5,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "junkyard-resistance",
@@ -382,7 +584,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You resist the most common hazards of your unsavory habitat. Choose one damage type: acid, piercing, or poison. You gain resistance equal to half your level to that damage type.\n\nSpecial You can take this feat multiple times. Each time you do, select a different damage type."
+  "description": "You resist the most common hazards of your unsavory habitat. Choose one damage type: acid, piercing, or poison. You gain resistance equal to half your level to that damage type.\n\nSpecial You can take this feat multiple times. Each time you do, select a different damage type.",
+  "prereq_level": 5,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "labyrinthine-mind",
@@ -393,7 +599,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "When you roll a success on a saving throw against an emotion effect or a Mind Reading spell, you get a critical success instead."
+  "description": "When you roll a success on a saving throw against an emotion effect or a Mind Reading spell, you get a critical success instead.",
+  "prereq_level": 1,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "maze-lost",
@@ -404,7 +614,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You gain the Additional Lore feat, as well as the benefits of Unmistakable Lore for that Lore subcategory, even if you don't meet the prerequisites. You can retrain Maze Lost to a different Lore skill subcategory with 1 day of downtime."
+  "description": "You gain the Additional Lore feat, as well as the benefits of Unmistakable Lore for that Lore subcategory, even if you don't meet the prerequisites. You can retrain Maze Lost to a different Lore skill subcategory with 1 day of downtime.",
+  "prereq_level": 1,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "mazers-endurance",
@@ -415,7 +629,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Your focus is so powerful that it's easy for you to lose track of self care, but fortunately, you've trained to endure periods of stress. You're never Fatigued as a result of hunger or starvation as long as you spend time during your daily preparations solving or creating a puzzle or riddle. You only need to sleep for 2 hours a day, and you need only 4 hours of rest between your daily preparations. Choose a Lore skill related to the puzzle or riddle you worked on. Until your next daily preparations, you become trained in that skill, and if you roll a critical failure on a check to Recall Knowledge with that Lore skill, you get a failure instead."
+  "description": "Your focus is so powerful that it's easy for you to lose track of self care, but fortunately, you've trained to endure periods of stress. You're never Fatigued as a result of hunger or starvation as long as you spend time during your daily preparations solving or creating a puzzle or riddle. You only need to sleep for 2 hours a day, and you need only 4 hours of rest between your daily preparations. Choose a Lore skill related to the puzzle or riddle you worked on. Until your next daily preparations, you become trained in that skill, and if you roll a critical failure on a check to Recall Knowledge with that Lore skill, you get a failure instead.",
+  "prereq_level": 13,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "menacing-huff",
@@ -426,7 +644,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Your stature cuts a threatening figure, such that even a forceful breath can feel like a threat to smaller beings. You become trained in Intimidation. If you're already trained in Intimidation (from your background or class, for example), you become trained in another skill of your choice. You gain the Intimidating Glare skill feat. You also gain a +1 circumstance bonus to Demoralize targets that are smaller than you."
+  "description": "Your stature cuts a threatening figure, such that even a forceful breath can feel like a threat to smaller beings. You become trained in Intimidation. If you're already trained in Intimidation (from your background or class, for example), you become trained in another skill of your choice. You gain the Intimidating Glare skill feat. You also gain a +1 circumstance bonus to Demoralize targets that are smaller than you.",
+  "prereq_level": 1,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "new-path",
@@ -437,7 +659,15 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "Maze Lost",
-  "description": "Frequency once per day\n\nWith a short moment of introspection, you can reposition yourself within the maze of life to find a new vocation. You can spend 10 minutes to Retrain the Lore skill you chose with Maze Lost to a different subcategory."
+  "description": "Frequency once per day\n\nWith a short moment of introspection, you can reposition yourself within the maze of life to find a new vocation. You can spend 10 minutes to Retrain the Lore skill you chose with Maze Lost to a different subcategory.",
+  "prereq_level": 9,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "maze-lost"
+   }
+  ]
  },
  {
   "_id": "no-my-baubles",
@@ -448,7 +678,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Treasure on My Heart",
-  "description": "You can use Treasure on My Heart once per hour instead of once per day."
+  "description": "You can use Treasure on My Heart once per hour instead of once per day.",
+  "prereq_level": 10,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "treasure-on-my-heart"
+   }
+  ]
  },
  {
   "_id": "nonlethal-force",
@@ -459,7 +697,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Peacekeeper Dedication",
-  "description": "You avoid harm when you can help it. During your daily preparations, you can designate a weapon on your person. It gains the nonlethal trait while you wield it. If you designate a new weapon during daily preparations, the previously designated weapon loses the nonlethal trait."
+  "description": "You avoid harm when you can help it. During your daily preparations, you can designate a weapon on your person. It gains the nonlethal trait while you wield it. If you designate a new weapon during daily preparations, the previously designated weapon loses the nonlethal trait.",
+  "prereq_level": 4,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "peacekeeper-dedication"
+   }
+  ]
  },
  {
   "_id": "nonlethal-spell-peacekeeper",
@@ -470,7 +716,15 @@
   "traits": "Archetype, Manipulate, Spellshape",
   "rarity": "Common",
   "prerequisites": "Peacekeeper Dedication",
-  "description": "You can alter offensive spells to be less deadly. If your next action is to Cast a Spell that deals damage and doesn't have the death or void trait, that spell gains the nonlethal trait."
+  "description": "You can alter offensive spells to be less deadly. If your next action is to Cast a Spell that deals damage and doesn't have the death or void trait, that spell gains the nonlethal trait.",
+  "prereq_level": 4,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "peacekeeper-dedication"
+   }
+  ]
  },
  {
   "_id": "not-falling-for-that",
@@ -481,7 +735,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Ghost Courier Dedication",
-  "description": "Frequency once per day\n\nTrigger You would be reduced to 0 Hit Points but not immediately killed.\n\nThis isn't your last limdive. You avoid being knocked out and remain at 1 Hit Point, and your Wounded condition increases by 1. For the next minute, you gain a +1 circumstance bonus to your AC and a +5-foot status bonus to your Speed."
+  "description": "Frequency once per day\n\nTrigger You would be reduced to 0 Hit Points but not immediately killed.\n\nThis isn't your last limdive. You avoid being knocked out and remain at 1 Hit Point, and your Wounded condition increases by 1. For the next minute, you gain a +1 circumstance bonus to your AC and a +5-foot status bonus to your Speed.",
+  "prereq_level": 8,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "ghost-courier-dedication"
+   }
+  ]
  },
  {
   "_id": "nuar-lore",
@@ -492,7 +754,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You become trained in Piloting and Survival. If you're already trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice.\n\nYou also gain the Additional Lore general feat for Nuar Lore."
+  "description": "You become trained in Piloting and Survival. If you're already trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice.\n\nYou also gain the Additional Lore general feat for Nuar Lore.",
+  "prereq_level": 1,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "peacekeeper-adornments",
@@ -503,7 +769,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Peacekeeper Dedication",
-  "description": "You treat medium armor as light armor when determining your proficiency, and you treat heavy armor as medium armor. You customize your armor with Peacekeeper Adornments, gaining the armor specialization effects of that armor. While wearing this armor, you gain an item bonus to Intimidation checks equal to your armor's resilience value."
+  "description": "You treat medium armor as light armor when determining your proficiency, and you treat heavy armor as medium armor. You customize your armor with Peacekeeper Adornments, gaining the armor specialization effects of that armor. While wearing this armor, you gain an item bonus to Intimidation checks equal to your armor's resilience value.",
+  "prereq_level": 6,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "peacekeeper-dedication"
+   }
+  ]
  },
  {
   "_id": "peacekeeper-dedication",
@@ -514,7 +788,11 @@
   "traits": "Archetype, Dedication",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You become trained in Society or become an expert in it if you were already trained. You have familiarity with weapons with the nonlethal trait—for the purpose of proficiency, you treat any of these that are martial weapons as simple weapons and any that are advanced weapons as martial weapons.\n\nAt 5th level, whenever you get a critical hit with one of these weapons, you get its critical specialization effect."
+  "description": "You become trained in Society or become an expert in it if you were already trained. You have familiarity with weapons with the nonlethal trait—for the purpose of proficiency, you treat any of these that are martial weapons as simple weapons and any that are advanced weapons as martial weapons.\n\nAt 5th level, whenever you get a critical hit with one of these weapons, you get its critical specialization effect.",
+  "prereq_level": 2,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "peacekeepers-armory",
@@ -525,7 +803,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Peacekeeper Dedication",
-  "description": "You become trained in all martial weapons. If you're already trained in martial weapons, you become expert in a single weapon you're trained in.\n\nSpecial You can select this feat more than once. Each time you do, you become expert in a weapon you're trained in."
+  "description": "You become trained in all martial weapons. If you're already trained in martial weapons, you become expert in a single weapon you're trained in.\n\nSpecial You can select this feat more than once. Each time you do, you become expert in a weapon you're trained in.",
+  "prereq_level": 8,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "peacekeeper-dedication"
+   }
+  ]
  },
  {
   "_id": "performance-review",
@@ -536,7 +822,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Franchise Manager Dedication",
-  "description": "Trigger An ally within 30 feet of you critically fails a Strike\n\nYou quickly review your ally's strategy and give them the advice they need to improve their performance. The next Strike the triggering ally makes before the end of their turn has the same multiple attack penalty as the critically failed Strike, but it counts toward their multiple attack penalty as normal."
+  "description": "Trigger An ally within 30 feet of you critically fails a Strike\n\nYou quickly review your ally's strategy and give them the advice they need to improve their performance. The next Strike the triggering ally makes before the end of their turn has the same multiple attack penalty as the critically failed Strike, but it counts toward their multiple attack penalty as normal.",
+  "prereq_level": 4,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "franchise-manager-dedication"
+   }
+  ]
  },
  {
   "_id": "peril-delver",
@@ -547,7 +841,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Ghost Courier Dedication",
-  "description": "When using the Scout exploration activity, you gain a +2 circumstance bonus to your initiative roll instead of +1, but your allies still only receive a +1.\n\nSpecial If you have Incredible Initiative, you instead gain a +3 circumstance bonus to your initiative when using the Scout exploration activity."
+  "description": "When using the Scout exploration activity, you gain a +2 circumstance bonus to your initiative roll instead of +1, but your allies still only receive a +1.\n\nSpecial If you have Incredible Initiative, you instead gain a +3 circumstance bonus to your initiative when using the Scout exploration activity.",
+  "prereq_level": 4,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "ghost-courier-dedication"
+   }
+  ]
  },
  {
   "_id": "personal-legend",
@@ -558,7 +860,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You can use any Lore skill in which you're trained to Make an Impression or Create a Diversion, instead of using Diplomacy and Deception respectively. You take a –2 circumstance penalty to your Diplomacy checks using Lore if the target isn't interested in or trained in the same or a related Lore skill (creatures are trained in the skills listed in their stat blocks)."
+  "description": "You can use any Lore skill in which you're trained to Make an Impression or Create a Diversion, instead of using Diplomacy and Deception respectively. You take a –2 circumstance penalty to your Diplomacy checks using Lore if the target isn't interested in or trained in the same or a related Lore skill (creatures are trained in the skills listed in their stat blocks).",
+  "prereq_level": 5,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "plentiful-cirrisensors",
@@ -569,7 +875,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You can't be flanked by creatures of your level or lower."
+  "description": "You can't be flanked by creatures of your level or lower.",
+  "prereq_level": 9,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "predictive-strike",
@@ -580,7 +890,15 @@
   "traits": "Archetype, Concentrate, Fortune",
   "rarity": "Common",
   "prerequisites": "Eyeswide Detective Dedication",
-  "description": "Frequency once per 10 minutes\n\nRequirements The target is within range of your limited telepathy.\n\nYou reach out and sense the surface thoughts of your foe, helping you predict exactly where they're going to be so you can strike true. Attempt a Perception check to Sense Motive.\n\nCritical Success As success, except your attack also it deals 2 additional precision damage if you're trained in Perception, 4 if you're expert, 6 if you're master, and 8 if you're legendary.\n\nSuccess The next time you make an attack roll against the target, roll twice and use the better result. If your attack is a critical hit, the target is so surprised by the efficacy of your attack that they're also Off-Guard until the beginning of your next turn."
+  "description": "Frequency once per 10 minutes\n\nRequirements The target is within range of your limited telepathy.\n\nYou reach out and sense the surface thoughts of your foe, helping you predict exactly where they're going to be so you can strike true. Attempt a Perception check to Sense Motive.\n\nCritical Success As success, except your attack also it deals 2 additional precision damage if you're trained in Perception, 4 if you're expert, 6 if you're master, and 8 if you're legendary.\n\nSuccess The next time you make an attack roll against the target, roll twice and use the better result. If your attack is a critical hit, the target is so surprised by the efficacy of your attack that they're also Off-Guard until the beginning of your next turn.",
+  "prereq_level": 10,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "eyeswide-detective-dedication"
+   }
+  ]
  },
  {
   "_id": "preternatural-skill",
@@ -591,7 +909,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Your ability to focus on your interests encourages rapid talent growth, allowing you to leap ahead in your studies. You gain the Assurance feat for up to two Lore skills you're trained in. You can retrain Preternatural Skill to gain Assurance for one different Lore skill with 1 day of downtime."
+  "description": "Your ability to focus on your interests encourages rapid talent growth, allowing you to leap ahead in your studies. You gain the Assurance feat for up to two Lore skills you're trained in. You can retrain Preternatural Skill to gain Assurance for one different Lore skill with 1 day of downtime.",
+  "prereq_level": 13,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "psychic-interrogation",
@@ -602,7 +924,15 @@
   "traits": "Archetype, Concentrate, Linguistic, Mental",
   "rarity": "Common",
   "prerequisites": "Eyeswide Detective Dedication",
-  "description": "Requirements You share a language with the target, who is in range of your limited telepathy.\n\nYou mentally ambush a creature. Telepathically ask a question of a non-allied creature that you can see within range of your limited telepathy. The target must attempt a Will saving throw against the higher of your class DC or spell DC. Regardless of the result, the target is temporarily immune to your Psychic Interrogation for 1 hour.\n\nCritical Success The target is unaffected.\n\nSuccess The target is slightly distracted by your question and can't use reactions until the end of your next turn.\n\nFailure The target's mind is consumed by the thought of your question. They can't use reactions until the end of your next turn and are Stupefied 1 for 1 minute. They can end the stupefied condition early by taking an action to telepathically reply to your question. They don't have to answer truthfully, but you gain a +2 circumstance bonus to your Perception DC if the target attempts to Lie to you, which increases to +4 if you have the Psychic Investigation feat.\n\nCritical Failure As failure, but the target becomes Stupefied 2."
+  "description": "Requirements You share a language with the target, who is in range of your limited telepathy.\n\nYou mentally ambush a creature. Telepathically ask a question of a non-allied creature that you can see within range of your limited telepathy. The target must attempt a Will saving throw against the higher of your class DC or spell DC. Regardless of the result, the target is temporarily immune to your Psychic Interrogation for 1 hour.\n\nCritical Success The target is unaffected.\n\nSuccess The target is slightly distracted by your question and can't use reactions until the end of your next turn.\n\nFailure The target's mind is consumed by the thought of your question. They can't use reactions until the end of your next turn and are Stupefied 1 for 1 minute. They can end the stupefied condition early by taking an action to telepathically reply to your question. They don't have to answer truthfully, but you gain a +2 circumstance bonus to your Perception DC if the target attempts to Lie to you, which increases to +4 if you have the Psychic Investigation feat.\n\nCritical Failure As failure, but the target becomes Stupefied 2.",
+  "prereq_level": 6,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "eyeswide-detective-dedication"
+   }
+  ]
  },
  {
   "_id": "psychic-investigation",
@@ -613,7 +943,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Eyeswide Detective Dedication",
-  "description": "You gain a +2 circumstance bonus to Perception checks to Sense Motive and to Seek creatures who aren't immune to mental effects and within range of your limited telepathy, and a +2 circumstance bonus to your Perception DC against such creatures attempting to Lie to you."
+  "description": "You gain a +2 circumstance bonus to Perception checks to Sense Motive and to Seek creatures who aren't immune to mental effects and within range of your limited telepathy, and a +2 circumstance bonus to your Perception DC against such creatures attempting to Lie to you.",
+  "prereq_level": 4,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "eyeswide-detective-dedication"
+   }
+  ]
  },
  {
   "_id": "razor-scrap",
@@ -624,7 +962,15 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "Sturdy Scrap",
-  "description": "If a creature breaks or destroys your shield with an unarmed attack or melee weapon without the reach trait, it takes 1d6 bleed damage from the shrapnel."
+  "description": "If a creature breaks or destroys your shield with an unarmed attack or melee weapon without the reach trait, it takes 1d6 bleed damage from the shrapnel.",
+  "prereq_level": 13,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "sturdy-scrap"
+   }
+  ]
  },
  {
   "_id": "read-mental-dossier",
@@ -635,7 +981,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Eyeswide Detective Dedication",
-  "description": "You can cast Mind Reading as an innate occult spell once per day. Use your Intelligence as your spellcasting attribute for this innate spell if its modifier is higher than your Charisma modifier."
+  "description": "You can cast Mind Reading as an innate occult spell once per day. Use your Intelligence as your spellcasting attribute for this innate spell if its modifier is higher than your Charisma modifier.",
+  "prereq_level": 8,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "eyeswide-detective-dedication"
+   }
+  ]
  },
  {
   "_id": "refresh-cirrisensors",
@@ -646,7 +1000,11 @@
   "traits": "Concentrate, Gnarefuroid, Healing",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per round\n\nYour cirrisensors regenerate and help you shrug off afflictions. Attempt to counteract an effect of your choice imposing one of these conditions on you: Blinded, Dazzled, Deafened, Sickened, or Stupefied. This counteract check uses your Fortitude modifier against the target's DC, and your counteract rank is equal to half your level rounded up. If you didn't counteract the effect, but you would have if its counteract rank were 2 lower, you instead suppress the effect until the beginning of your next turn. The effect's duration doesn't elapse while it's suppressed in this way.\n\nThis effect can't cure curses, diseases, or other long-term afflictions with these conditions as part of their normal state, but it can temporarily remove the condition. If the underlying affliction isn't treated, any counteracted conditions return after 24 hours."
+  "description": "Frequency once per round\n\nYour cirrisensors regenerate and help you shrug off afflictions. Attempt to counteract an effect of your choice imposing one of these conditions on you: Blinded, Dazzled, Deafened, Sickened, or Stupefied. This counteract check uses your Fortitude modifier against the target's DC, and your counteract rank is equal to half your level rounded up. If you didn't counteract the effect, but you would have if its counteract rank were 2 lower, you instead suppress the effect until the beginning of your next turn. The effect's duration doesn't elapse while it's suppressed in this way.\n\nThis effect can't cure curses, diseases, or other long-term afflictions with these conditions as part of their normal state, but it can temporarily remove the condition. If the underlying affliction isn't treated, any counteracted conditions return after 24 hours.",
+  "prereq_level": 17,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "regional-manager",
@@ -657,7 +1015,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Assistant Regional Manager",
-  "description": "You can use the Aid reaction to help an ally, even if you haven't prepared to do so. If one or more of your allies are your employees, after you Aid an ally at a skill check that doesn't have the attack trait, you can also Aid any other ally who's also one of your employees who attempts the same skill check for the same purpose that round as a free action rather than a reaction. An ally is also your employee as long as they spend at least one day of Downtime per week Earning Income on behalf of your company. They keep any income they earn, but on a Critical Failure your company's reputation might suffer."
+  "description": "You can use the Aid reaction to help an ally, even if you haven't prepared to do so. If one or more of your allies are your employees, after you Aid an ally at a skill check that doesn't have the attack trait, you can also Aid any other ally who's also one of your employees who attempts the same skill check for the same purpose that round as a free action rather than a reaction. An ally is also your employee as long as they spend at least one day of Downtime per week Earning Income on behalf of your company. They keep any income they earn, but on a Critical Failure your company's reputation might suffer.",
+  "prereq_level": 10,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "assistant-regional-manager"
+   }
+  ]
  },
  {
   "_id": "return-to-roots",
@@ -668,7 +1034,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "Xenoresponsive Gnarefuroid heritage",
-  "description": "You expand the ways organisms can thrive in adverse settings. You can cast Entangling Flora and Verdant Code once per day each as 3rd-rank primal innate spells."
+  "description": "You expand the ways organisms can thrive in adverse settings. You can cast Entangling Flora and Verdant Code once per day each as 3rd-rank primal innate spells.",
+  "prereq_level": 9,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "sacrificial-shell-gnarefuroid",
@@ -679,7 +1049,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "If you have a shell and would die, you instead gain temporary Hit Points equal to twice your level that last for 1 minute. Your shell breaks, leaving hazardous terrain in a 10-foot emanation centered on you that deals piercing damage equal to half your level ((half your level, rounded down) piercing) for each square a creature moves through. Whether you use the shards of your broken shell or new materials, rebuilding a new shell is a downtime activity that takes 8 hours."
+  "description": "If you have a shell and would die, you instead gain temporary Hit Points equal to twice your level that last for 1 minute. Your shell breaks, leaving hazardous terrain in a 10-foot emanation centered on you that deals piercing damage equal to half your level ((half your level, rounded down) piercing) for each square a creature moves through. Whether you use the shards of your broken shell or new materials, rebuilding a new shell is a downtime activity that takes 8 hours.",
+  "prereq_level": 17,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "scrap-shield",
@@ -690,7 +1064,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "This shield can't be sold, repaired, upgraded, or altered in any way, and it disintegrates when you next make your daily preparations. You can use the Shield Block reaction with this shield."
+  "description": "This shield can't be sold, repaired, upgraded, or altered in any way, and it disintegrates when you next make your daily preparations. You can use the Shield Block reaction with this shield.",
+  "prereq_level": 1,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "scrappers-barricade",
@@ -701,7 +1079,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You gain the Barricade general feat. You can Barricade using resin and hazardous debris from your own body. Any attack that fails to hit you while you have cover from this barricade destroys it, dealing 4d8 acid damage to each creature in a 20-foot cone originating from the barricade with a basic Reflex save against the higher of your class or spell DC. You must spend 10 minutes collecting new debris and resin before you can make another barricade in this way.\n\nSpecial You can use Adhering Acid on your barricade to make any creature that fails a Reflex save against your barricade Clumsy 1 until the start of your next turn."
+  "description": "You gain the Barricade general feat. You can Barricade using resin and hazardous debris from your own body. Any attack that fails to hit you while you have cover from this barricade destroys it, dealing 4d8 acid damage to each creature in a 20-foot cone originating from the barricade with a basic Reflex save against the higher of your class or spell DC. You must spend 10 minutes collecting new debris and resin before you can make another barricade in this way.\n\nSpecial You can use Adhering Acid on your barricade to make any creature that fails a Reflex save against your barricade Clumsy 1 until the start of your next turn.",
+  "prereq_level": 9,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "see-the-pattern",
@@ -712,7 +1094,15 @@
   "traits": "Archetype, Concentrate, Prediction",
   "rarity": "Uncommon",
   "prerequisites": "Eyeswide Detective Dedication",
-  "description": "Frequency once per day\n\nYou spend 10 minutes going over clues you've learned about an investigation to draw a line to a possible solution. Choose a creature you've met and interacted with or studied for at least an hour, or a mystery that you've been investigating for at least a day, and ask a question about that topic that wouldn't normally fall under the purview of Recall Knowledge. The question must be specific and answerable, as determined by the GM. Some examples include, \"Did the tech entrepreneur really kill his assistant?\" or \"Was the hacker collective responsible for the data theft?\" You gain a flash of insight that allows you to know whether or not your line of thinking is on the right track, such as figuring out who to ask next, though you don't receive a definitive answer to your question. The GM determines your flash of insight."
+  "description": "Frequency once per day\n\nYou spend 10 minutes going over clues you've learned about an investigation to draw a line to a possible solution. Choose a creature you've met and interacted with or studied for at least an hour, or a mystery that you've been investigating for at least a day, and ask a question about that topic that wouldn't normally fall under the purview of Recall Knowledge. The question must be specific and answerable, as determined by the GM. Some examples include, \"Did the tech entrepreneur really kill his assistant?\" or \"Was the hacker collective responsible for the data theft?\" You gain a flash of insight that allows you to know whether or not your line of thinking is on the right track, such as figuring out who to ask next, though you don't receive a definitive answer to your question. The GM determines your flash of insight.",
+  "prereq_level": 14,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "eyeswide-detective-dedication"
+   }
+  ]
  },
  {
   "_id": "seemingly-random-study",
@@ -723,7 +1113,15 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "Maze Lost",
-  "description": "Who says topics can't be randomly connected? Whenever you attempt a check to Recall Knowledge, you can roll the Lore skill you gained from Maze Lost with a –3 circumstance penalty instead of rolling with a normally applicable skill."
+  "description": "Who says topics can't be randomly connected? Whenever you attempt a check to Recall Knowledge, you can roll the Lore skill you gained from Maze Lost with a –3 circumstance penalty instead of rolling with a normally applicable skill.",
+  "prereq_level": 13,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "maze-lost"
+   }
+  ]
  },
  {
   "_id": "something-to-protect",
@@ -734,7 +1132,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Peacekeeper Dedication",
-  "description": "You and each of your allies that heard or saw you gains temporary Hit Points equal to your level and a +1 status bonus to Will saves, AC, and attacks until the start of your next turn."
+  "description": "You and each of your allies that heard or saw you gains temporary Hit Points equal to your level and a +1 status bonus to Will saves, AC, and attacks until the start of your next turn.",
+  "prereq_level": 12,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "peacekeeper-dedication"
+   }
+  ]
  },
  {
   "_id": "steady-advance",
@@ -745,7 +1151,11 @@
   "traits": "Nuar, Traversal",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You Stride twice or Push Off once, gaining a +2 circumstance bonus to your AC against any reactions triggered by your movement. A creature that attempts such a reaction and fails its attack roll becomes Off-Guard until the beginning of your next turn."
+  "description": "You Stride twice or Push Off once, gaining a +2 circumstance bonus to your AC against any reactions triggered by your movement. A creature that attempts such a reaction and fails its attack roll becomes Off-Guard until the beginning of your next turn.",
+  "prereq_level": 9,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "step-between",
@@ -756,7 +1166,15 @@
   "traits": "Archetype, Teleportation",
   "rarity": "Common",
   "prerequisites": "Ghost Courier Dedication",
-  "description": "Frequency once every 10 minutes\n\nRequirements You're adjacent to a vertical surface, such as a wall.\n\nYou Stride. This Stride does not trigger reactions normally triggered by movement. You can move through other creatures' spaces as though you were Tiny. During this Stride, if you're ever not adjacent to the required surface, your Stride ends.\n\nSpecial If you're Untethered, you can Step Between as long as you're touching any surface. You ignore the untethered condition during your Stride as part of this action."
+  "description": "Frequency once every 10 minutes\n\nRequirements You're adjacent to a vertical surface, such as a wall.\n\nYou Stride. This Stride does not trigger reactions normally triggered by movement. You can move through other creatures' spaces as though you were Tiny. During this Stride, if you're ever not adjacent to the required surface, your Stride ends.\n\nSpecial If you're Untethered, you can Step Between as long as you're touching any surface. You ignore the untethered condition during your Stride as part of this action.",
+  "prereq_level": 6,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "ghost-courier-dedication"
+   }
+  ]
  },
  {
   "_id": "sticky-secretions",
@@ -767,7 +1185,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "Clinging Gnarefuroid heritage",
-  "description": "You become trained in Athletics. If you're already trained in Athletics (from your background or class, for example), you become trained in another skill of your choice. You gain a +1 circumstance bonus to your Fortitude or Reflex DC against attempts to Shove or Reposition you. Additionally, you gain the Goo Grab reaction."
+  "description": "You become trained in Athletics. If you're already trained in Athletics (from your background or class, for example), you become trained in another skill of your choice. You gain a +1 circumstance bonus to your Fortitude or Reflex DC against attempts to Shove or Reposition you. Additionally, you gain the Goo Grab reaction.",
+  "prereq_level": 1,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "stinging-tendril",
@@ -778,7 +1200,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Your tendrils have barbs that can deliver toxins. You gain a tendril unarmed attack that deals 1d6 poison damage in the dart weapon group and has the agile, finesse, injection, and unarmed traits.\n\nAt 5th level, whenever you get a critical hit with this attack, you get its critical specialization effect."
+  "description": "Your tendrils have barbs that can deliver toxins. You gain a tendril unarmed attack that deals 1d6 poison damage in the dart weapon group and has the agile, finesse, injection, and unarmed traits.\n\nAt 5th level, whenever you get a critical hit with this attack, you get its critical specialization effect.",
+  "prereq_level": 1,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "stretching-reach-nuar",
@@ -789,7 +1215,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "Bulky Nuar heritage",
-  "description": "You can leverage your size to extend your reach. When you wield a melee weapon that requires two hands and doesn't have reach, you can change between a typical two-handed grip and an extended two-handed stretch using an Interact action. Weapons wielded in your extended stretch gain a reach of 10 feet."
+  "description": "You can leverage your size to extend your reach. When you wield a melee weapon that requires two hands and doesn't have reach, you can change between a typical two-handed grip and an extended two-handed stretch using an Interact action. Weapons wielded in your extended stretch gain a reach of 10 feet.",
+  "prereq_level": 5,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "stride-between",
@@ -800,7 +1230,15 @@
   "traits": "Archetype, Teleportation",
   "rarity": "Common",
   "prerequisites": "Step Between",
-  "description": "You Stride twice; these Strides do not trigger reactions normally triggered by movement."
+  "description": "You Stride twice; these Strides do not trigger reactions normally triggered by movement.",
+  "prereq_level": 12,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "step-between"
+   }
+  ]
  },
  {
   "_id": "sturdy-scrap",
@@ -811,7 +1249,15 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "Scrap Shield",
-  "description": "You can create an advanced shield at 9th level, a superior shield at 13th level, and an elite shield at 17th level. In addition, you can use Scrap Shield to create a Riot Shield."
+  "description": "You can create an advanced shield at 9th level, a superior shield at 13th level, and an elite shield at 17th level. In addition, you can use Scrap Shield to create a Riot Shield.",
+  "prereq_level": 5,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "scrap-shield"
+   }
+  ]
  },
  {
   "_id": "thought-piercing-horns",
@@ -822,7 +1268,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Your unarmed horns attack deals an additional 1d6 mental damage. On a critical hit, the target also becomes Stupefied 2 until the beginning of your next turn."
+  "description": "Your unarmed horns attack deals an additional 1d6 mental damage. On a critical hit, the target also becomes Stupefied 2 until the beginning of your next turn.",
+  "prereq_level": 13,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "total-know-it-all",
@@ -833,7 +1283,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You gain the Automatic Knowledge general feat and can apply it to any skill you're expert in as long as you have Assurance in that skill. You can also cast Hypercognition as a 3rd-rank occult innate spell once per day."
+  "description": "You gain the Automatic Knowledge general feat and can apply it to any skill you're expert in as long as you have Assurance in that skill. You can also cast Hypercognition as a 3rd-rank occult innate spell once per day.",
+  "prereq_level": 17,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "toxic-runoff",
@@ -844,7 +1298,11 @@
   "traits": "Gnarefuroid, Poison",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "These poisons can't be properly used by any other creature, have no value, and become inert when you next make your daily preparations. The poison's save DC uses the higher of your class or spell DC.\n\nGnarefuroid Toxin (injury, poison)\n\nSaving Throw Fortitude\n\nMaximum Duration 6 rounds\n\nStage 1 1d6 poison damage and Enfeebled 1 (1 round)\n\nStage 2 1d6 poison damage, enfeebled 1, and Clumsy 1 (1 round)\n\nStage 3 2d6 poison damage, enfeebled 1, and clumsy 1 (1 round)"
+  "description": "These poisons can't be properly used by any other creature, have no value, and become inert when you next make your daily preparations. The poison's save DC uses the higher of your class or spell DC.\n\nGnarefuroid Toxin (injury, poison)\n\nSaving Throw Fortitude\n\nMaximum Duration 6 rounds\n\nStage 1 1d6 poison damage and Enfeebled 1 (1 round)\n\nStage 2 1d6 poison damage, enfeebled 1, and Clumsy 1 (1 round)\n\nStage 3 2d6 poison damage, enfeebled 1, and clumsy 1 (1 round)",
+  "prereq_level": 9,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "trash-tunneler",
@@ -855,7 +1313,11 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You gain a burrow Speed of 15 feet."
+  "description": "You gain a burrow Speed of 15 feet.",
+  "prereq_level": 9,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "treasure-on-my-heart",
@@ -866,7 +1328,15 @@
   "traits": "Archetype",
   "rarity": "Common",
   "prerequisites": "Ghost Courier Dedication",
-  "description": "Frequency once per day\n\nTrigger You would take damage from a Strike.\n\nRequirements You have at least one item of L Bulk.\n\nAs your life flashes before your eyes, you realize one of the trinkets you've been hoarding can soften the incoming blow. You gain resistance to the triggering damage equal to your level, and one item of L Bulk of your choice on your person is destroyed."
+  "description": "Frequency once per day\n\nTrigger You would take damage from a Strike.\n\nRequirements You have at least one item of L Bulk.\n\nAs your life flashes before your eyes, you realize one of the trinkets you've been hoarding can soften the incoming blow. You gain resistance to the triggering damage equal to your level, and one item of L Bulk of your choice on your person is destroyed.",
+  "prereq_level": 6,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "ghost-courier-dedication"
+   }
+  ]
  },
  {
   "_id": "unexpected-downsize",
@@ -877,7 +1347,15 @@
   "traits": "Archetype, Auditory, Skill",
   "rarity": "Common",
   "prerequisites": "Franchise Manager Dedication",
-  "description": "You use your experience and training as a manager to aggressively compel a foe within 30 feet into believing they've been fired. Roll a Deception check against the target's Will DC. If you're a leader in the organization, you can roll a Diplomacy or Society check instead. The target must be a member of an organization (such a corporation, cult, gang, or military) or working on behalf of that organization. The head of an organization is immune to the effects of Unexpected Downsize.\n\nCritical Success The creature becomes Unfriendly to all creatures from the same organization to which it wasn't already Hostile, even those that were previously allies. It treats no one as an ally for 1 minute.\n\nSuccess As success, but the effect ends after 1 round.\n\nCritical Failure The target knows you're bluffing and becomes immune to your Unexpected Downsize for 24 hours."
+  "description": "You use your experience and training as a manager to aggressively compel a foe within 30 feet into believing they've been fired. Roll a Deception check against the target's Will DC. If you're a leader in the organization, you can roll a Diplomacy or Society check instead. The target must be a member of an organization (such a corporation, cult, gang, or military) or working on behalf of that organization. The head of an organization is immune to the effects of Unexpected Downsize.\n\nCritical Success The creature becomes Unfriendly to all creatures from the same organization to which it wasn't already Hostile, even those that were previously allies. It treats no one as an ally for 1 minute.\n\nSuccess As success, but the effect ends after 1 round.\n\nCritical Failure The target knows you're bluffing and becomes immune to your Unexpected Downsize for 24 hours.",
+  "prereq_level": 5,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": [
+   {
+    "id": "franchise-manager-dedication"
+   }
+  ]
  },
  {
   "_id": "vengeful-gore",
@@ -888,7 +1366,11 @@
   "traits": "Nuar",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "Frequency once per hour\n\nTrigger An adjacent enemy deals damage to you with an unarmed melee Strike.\n\nWith an angry bellow, you lean into your horns to gore the offending opponent. Make a horns Strike against the triggering creature. If the attack is a success, the creature takes an additional 2d6 bleed damage."
+  "description": "Frequency once per hour\n\nTrigger An adjacent enemy deals damage to you with an unarmed melee Strike.\n\nWith an angry bellow, you lean into your horns to gore the offending opponent. Make a horns Strike against the triggering creature. If the attack is a success, the creature takes an additional 2d6 bleed damage.",
+  "prereq_level": 5,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  },
  {
   "_id": "void-vision",
@@ -899,6 +1381,10 @@
   "traits": "Gnarefuroid",
   "rarity": "Common",
   "prerequisites": "",
-  "description": "You gain darkvision."
+  "description": "You gain darkvision.",
+  "prereq_level": 1,
+  "prereq_abilities": [],
+  "prereq_skills": [],
+  "prereq_feats": []
  }
 ]

@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/content-pack-index.schema.json",
   "version": 1,
-  "generated": "2026-12-25T22:39:20+00:00",
+  "generated": "2026-12-25T22:39:45+00:00",
   "packs": [
     {
       "pack_id": "dnd-5e-srd",
@@ -386,8 +386,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/pf2e-gm-core/_meta.json",
-          "sha256": "9f48d413617e5f6ce91f463f1b900f1ba1bc9b41ba6c80df35f1a134defccb2f",
-          "bytes": 4615
+          "sha256": "925f7840aa78efdd06707437952599c5d4818aaf1e776855e140d0384df48148",
+          "bytes": 5960
         },
         {
           "name": "hazard.json",
@@ -398,14 +398,14 @@
         {
           "name": "item.json",
           "path": "content-packs/pf2e-gm-core/item.json",
-          "sha256": "072d3485f3afde26a298c4a6dc014893715d991d1c226bc43fdfdb416a393539",
-          "bytes": 500578
+          "sha256": "bb1e2e6a4d4a58f09d658b1b85c984c30537e889487e7f6ee67f8745ab5bfb94",
+          "bytes": 568574
         },
         {
           "name": "spell.json",
           "path": "content-packs/pf2e-gm-core/spell.json",
-          "sha256": "94f131dfa312fe120256db4b8f70cba9e0e979f792c04a5650df931c03f6ce24",
-          "bytes": 872
+          "sha256": "47ba5eba4ae58d3d39386020ba87483ad3e028f181875065dbf4886e8114db1d",
+          "bytes": 943
         }
       ],
       "entry_count": 766,
@@ -414,7 +414,7 @@
         "item",
         "spell"
       ],
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "The equipment, magic items, treasure, hazards and spell of Pathfinder GM Core (the remastered Game Master's book), converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
@@ -429,8 +429,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/pf2e-monster-core/_meta.json",
-          "sha256": "6ecdf75225ea190552c1cd4413d6fc0ac6bfbe5158e7765fa3c351fe7c179e7c",
-          "bytes": 6025
+          "sha256": "e2be20928f8766cf67b432faac901f12a26963b86aca414a6d9372d0d8c19b94",
+          "bytes": 7370
         },
         {
           "name": "creature.json",
@@ -441,14 +441,14 @@
         {
           "name": "item.json",
           "path": "content-packs/pf2e-monster-core/item.json",
-          "sha256": "c45e8959f9c14ba2267d6b15e07cfbd32428df19c603b8164a28a7f66de62670",
-          "bytes": 2516
+          "sha256": "b4353d42bda1e76e44ebe5de375ec2f427a675563d4d29f7d29d8a432461e1ea",
+          "bytes": 2953
         },
         {
           "name": "spell.json",
           "path": "content-packs/pf2e-monster-core/spell.json",
-          "sha256": "262a842a5d9d2c287ebfe7f7959e57a9982f75eff0e937c1de9593438b5ba967",
-          "bytes": 2744
+          "sha256": "d760753074ec2e292874db9e2138c8de869efe3e8c787003b514e0d535120a8b",
+          "bytes": 2873
         }
       ],
       "entry_count": 496,
@@ -457,7 +457,7 @@
         "item",
         "spell"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "The creatures of Pathfinder Monster Core - the remastered bestiary - with the few items and spells the book prints, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
@@ -472,8 +472,8 @@
         {
           "name": "_meta.json",
           "path": "content-packs/pf2e-monster-core-2/_meta.json",
-          "sha256": "6cdb4ee8013d520ff2b7ef4a54b06439eebe9cf47474f98df0aba26144a74d8b",
-          "bytes": 8120
+          "sha256": "4372e7f01196d79a381c207635a87fcc24a22751303569223659330e59f64616",
+          "bytes": 9465
         },
         {
           "name": "creature.json",
@@ -490,14 +490,14 @@
         {
           "name": "item.json",
           "path": "content-packs/pf2e-monster-core-2/item.json",
-          "sha256": "509644f024d178cd2441185464c625d53bbc30868d63d5e04226cd1a1eef0ede",
-          "bytes": 1314
+          "sha256": "ae5b2455d9c907c3adb0d44e87e720ad4d96ab6a7c2ec0a79c7cd0cca64f8efb",
+          "bytes": 1592
         },
         {
           "name": "spell.json",
           "path": "content-packs/pf2e-monster-core-2/spell.json",
-          "sha256": "73e5c360e2569c90170a952f99a9ba8fdf8bb491275efb9c397277b8fc6da0b0",
-          "bytes": 1944
+          "sha256": "d494e8a96a0d69aa67930ba7b3434bd96e4d55a10cea95268134f2ec8ee56016",
+          "bytes": 2030
         }
       ],
       "entry_count": 428,
@@ -507,7 +507,7 @@
         "item",
         "spell"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "The creatures of Pathfinder Monster Core 2, with the hazard, items and rituals the book prints, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
@@ -528,26 +528,26 @@
         {
           "name": "ancestry.json",
           "path": "content-packs/pf2e-player-core/ancestry.json",
-          "sha256": "3a1def2f5041743a74903a0238d079bf54ad0b574093c15a81c72d726faa2b06",
-          "bytes": 4831
+          "sha256": "547879d037829a10c44857133b52767128d3801c0ce8d30ba24f7272bb5f3a57",
+          "bytes": 5616
         },
         {
           "name": "background.json",
           "path": "content-packs/pf2e-player-core/background.json",
-          "sha256": "26cc8f9e043101d78bbcc7224e9327a6dd896b65c00bceda8ef61d39161c255a",
-          "bytes": 20503
+          "sha256": "0c1442310f25fc95107190ab0198d8f097acd3c3ad1bc3e97ba9849ebd03ca28",
+          "bytes": 23664
         },
         {
           "name": "class.json",
           "path": "content-packs/pf2e-player-core/class.json",
-          "sha256": "476875a355a8f2129d25c0cc16d6afe1e345d29a2dafea3460ba4f2b1c618394",
-          "bytes": 10442
+          "sha256": "69996916a6441e7d159f872083b5e7d290459437835a6630692fd76568f386de",
+          "bytes": 56494
         },
         {
           "name": "feat.json",
           "path": "content-packs/pf2e-player-core/feat.json",
-          "sha256": "03196ee7d2d8fc74e4f2ffc03ac8e734fa7de43716f277e6528fb025eadbedbe",
-          "bytes": 476827
+          "sha256": "7e9e03db0258a2628862dabc8a24600c113e1f16875cd1fa1c953603978a2dc4",
+          "bytes": 569889
         },
         {
           "name": "feature.json",
@@ -570,8 +570,8 @@
         {
           "name": "spell.json",
           "path": "content-packs/pf2e-player-core/spell.json",
-          "sha256": "068049d759dc13a36137626cab2a74fc1214fca19d25515b63026679beda63e8",
-          "bytes": 477054
+          "sha256": "274dc372b3bb609e106c1a7c819ded1f1311b154af263184c100d0c63a12a14d",
+          "bytes": 508184
         }
       ],
       "entry_count": 1827,
@@ -600,32 +600,32 @@
         {
           "name": "_meta.json",
           "path": "content-packs/pf2e-player-core-2/_meta.json",
-          "sha256": "43907216eb075ccecb2815586be91bbbefb4714711e79eb7b03fbdd6b5f4b2fd",
-          "bytes": 3145
+          "sha256": "6f53417415eb352da826c5c6fcbf97e0013553412da43d763304f5244495da90",
+          "bytes": 4490
         },
         {
           "name": "ancestry.json",
           "path": "content-packs/pf2e-player-core-2/ancestry.json",
-          "sha256": "3f1fd954489db5726bc8deb4deb518068b4377ee5a57da72f54fa4539f95315e",
-          "bytes": 5359
+          "sha256": "85decc58b59b33e1bc022370ec18862ed975c5fcd3d9fabbe08952dcc8f5f1ae",
+          "bytes": 6210
         },
         {
           "name": "background.json",
           "path": "content-packs/pf2e-player-core-2/background.json",
-          "sha256": "fde8484d5abe92ac724a7aa85a8907e34ce39eaeb66326053c1a0b04b28fbee0",
-          "bytes": 12461
+          "sha256": "04f0f242f533ae240003e88d656c3f3e27f4214b0c0f2cccc1395e2726886ca4",
+          "bytes": 14302
         },
         {
           "name": "class.json",
           "path": "content-packs/pf2e-player-core-2/class.json",
-          "sha256": "9f1bc6d5f0080964c5d5f7b367bf1a2c87b906823fb3d0853f08003e2375f570",
-          "bytes": 10250
+          "sha256": "0c6f1946237ccc445579604cfae9dc99385a28161945bbe366a98f7eba34ed18",
+          "bytes": 55959
         },
         {
           "name": "feat.json",
           "path": "content-packs/pf2e-player-core-2/feat.json",
-          "sha256": "89eb1b2ec1121ef2d94dd378c920dd456dbccc02f4834045c2455f185982b23e",
-          "bytes": 576374
+          "sha256": "86fbedc109de65c7bad7e3205bf9e862da0ee7b2b57aeeb88f91a288608432d0",
+          "bytes": 688227
         },
         {
           "name": "feature.json",
@@ -642,14 +642,14 @@
         {
           "name": "item.json",
           "path": "content-packs/pf2e-player-core-2/item.json",
-          "sha256": "19483f2956b0b40d2bf71da5f7c32f083a94bb7e23b0b4981ec6de0379465de5",
-          "bytes": 220842
+          "sha256": "41de64773bae7028e2a1d8fb3c638212ebb469fbfd44bbc6e6b13faaf383e680",
+          "bytes": 251800
         },
         {
           "name": "spell.json",
           "path": "content-packs/pf2e-player-core-2/spell.json",
-          "sha256": "34163d54224e32461fee7ca968bf2d327c874f711fd243f5519c31b69191c45c",
-          "bytes": 176997
+          "sha256": "d95971c0b43ce77e7408f8de6c50efdfce620c1668b5805d43e5ce19ee393454",
+          "bytes": 186682
         }
       ],
       "entry_count": 1699,
@@ -663,7 +663,7 @@
         "item",
         "spell"
       ],
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "The ancestries, heritages, backgrounds, classes, class features, feats, spells and equipment of Pathfinder Player Core 2, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
@@ -707,20 +707,20 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-galactic-ancestries/_meta.json",
-          "sha256": "66a5222939887eba20fcd7da63d5cc7248012145ef136bc0435912865c04f755",
-          "bytes": 2913
+          "sha256": "c9f7fe28d625ea2ae703753c5ef672ec8c3a525da3dc95024da8fb72291a3094",
+          "bytes": 4341
         },
         {
           "name": "ancestry.json",
           "path": "content-packs/sf2e-galactic-ancestries/ancestry.json",
-          "sha256": "426c54055ae836f1a9406b55f00d25b14d1d90292b8fe0d29991bdbcce7bf60f",
-          "bytes": 14463
+          "sha256": "ec113e0e00e2a55a9b9e7051246c1e40e9ad9212b5e48e8058da4ee38b6d10d3",
+          "bytes": 17392
         },
         {
           "name": "feat.json",
           "path": "content-packs/sf2e-galactic-ancestries/feat.json",
-          "sha256": "0211cba5d68130f41a6d81bb86f6362f6d933e1152d8272c920b14d32d335b57",
-          "bytes": 425147
+          "sha256": "502e0f4c993458a367a981eabcfc1f1dbf865590b63b52844151070b1fd46bdf",
+          "bytes": 500270
         },
         {
           "name": "feature.json",
@@ -737,8 +737,8 @@
         {
           "name": "item.json",
           "path": "content-packs/sf2e-galactic-ancestries/item.json",
-          "sha256": "9d2b5b9ffce6721c7e59da9850ebdb2ee53744236b0dc531d119fb0903aea7eb",
-          "bytes": 4638
+          "sha256": "f89917d51ddbcacac7b992c9cdad9533f3d86c05345607f0db91f6b0fcb7f349",
+          "bytes": 6004
         }
       ],
       "entry_count": 970,
@@ -749,7 +749,7 @@
         "heritage",
         "item"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "The ancestries, heritages, ancestry features and feats of Starfinder Galactic Ancestries, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
@@ -764,20 +764,20 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-gm-core/_meta.json",
-          "sha256": "60adfd144b028a24139d2ffa4f8cd9c85484d96a6e13d3d43282377b31a68489",
-          "bytes": 3456
+          "sha256": "398cc5ea69212906788a8e4128d30e457496c733b0c3b41dd15f30198544d60c",
+          "bytes": 4464
         },
         {
           "name": "ancestry.json",
           "path": "content-packs/sf2e-gm-core/ancestry.json",
-          "sha256": "24ccc18f50f0d95668a1434e6f83532a3c7b0cf63ec79b27853780d9028fcb6a",
-          "bytes": 1122
+          "sha256": "dc86265839016030536d16b5e3e955beabe71beb438f502234696731b143ec2c",
+          "bytes": 1354
         },
         {
           "name": "feat.json",
           "path": "content-packs/sf2e-gm-core/feat.json",
-          "sha256": "672582d23900292c0c689ef03375983266588199921191747f046d3b4e18033c",
-          "bytes": 48182
+          "sha256": "93d51478166214834f27f267c2bbd8768c9592efe7ec3580d4b656d76d064765",
+          "bytes": 57637
         },
         {
           "name": "feature.json",
@@ -800,8 +800,8 @@
         {
           "name": "item.json",
           "path": "content-packs/sf2e-gm-core/item.json",
-          "sha256": "5c3edbfb526b5f6321595ec6839bd8c11ccf9b15520be30c073eff99af85cbfa",
-          "bytes": 75503
+          "sha256": "0a99b7320b86b3d8d67eec8f9b0bd715c699b1a1be3f559141d64138fdd2f13e",
+          "bytes": 88335
         }
       ],
       "entry_count": 197,
@@ -813,7 +813,7 @@
         "heritage",
         "item"
       ],
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "The gear, feats, ancestries, heritages, ancestry features and hazards of Starfinder GM Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
@@ -828,32 +828,32 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-player-core/_meta.json",
-          "sha256": "36d04bd632c5855e6fa8ef76fc0bf8a5acac37b38aa824f2e27b886b55552cd1",
-          "bytes": 2572
+          "sha256": "bbdc908079629cdf639258cfa105cb01faa609f763e8a2344a478f586d2ddfa4",
+          "bytes": 4000
         },
         {
           "name": "ancestry.json",
           "path": "content-packs/sf2e-player-core/ancestry.json",
-          "sha256": "ebad34e658776e8436473d34437dfe36d7ac1eedee8522abd67dcc2f51db47c5",
-          "bytes": 5109
+          "sha256": "bc73feeb781b65a1e6d29e329b0dfc895ec8768221cd71b6c6875c99bfb00c3e",
+          "bytes": 6127
         },
         {
           "name": "background.json",
           "path": "content-packs/sf2e-player-core/background.json",
-          "sha256": "dcf55b4112f3b2d65282b3c6dcc943ca2140504bc45509eb925a4a5919ecd9a5",
-          "bytes": 16272
+          "sha256": "8a09ad6ed16fc9e27689a843333f13c2acb79e127a598ed6ea1911a72228eada",
+          "bytes": 19033
         },
         {
           "name": "class.json",
           "path": "content-packs/sf2e-player-core/class.json",
-          "sha256": "11cd100a4ac36c1c84ff2e3020ac5ce95a0a3e509815f5d0ee117e4486670c1c",
-          "bytes": 8321
+          "sha256": "09b301f612f4efee202fdf73aedcef2d232c911d7f33b46a95ea1f772b68915f",
+          "bytes": 44180
         },
         {
           "name": "feat.json",
           "path": "content-packs/sf2e-player-core/feat.json",
-          "sha256": "03429dab0cd84b0bbe5b14797b1886f719e3dd4ceac61ab6cec8efc6b2a1b4ed",
-          "bytes": 290542
+          "sha256": "14b94796336e5a72535aa59a9c1ff7d5650617d7286a61c70b3cb698e0babd8d",
+          "bytes": 345713
         },
         {
           "name": "feature.json",
@@ -870,14 +870,14 @@
         {
           "name": "item.json",
           "path": "content-packs/sf2e-player-core/item.json",
-          "sha256": "62f906dc59b6a438043fa64a6c61a08cefc21c4f8888353dcb64aa20d0d7b737",
-          "bytes": 284530
+          "sha256": "56f8b01d88af824e42de803d05da8178fd2cf22826fd94b3b993e8fa016c1e74",
+          "bytes": 337513
         },
         {
           "name": "spell.json",
           "path": "content-packs/sf2e-player-core/spell.json",
-          "sha256": "b4d5d3fcb972e328bb70d4d4ede0239fa856685a492578c5af9c14e64f872559",
-          "bytes": 169825
+          "sha256": "744fbeb5d2e84ee7e0213ced6a522aca49a61dcd8538bb7f9458c10e0a548f15",
+          "bytes": 179382
         }
       ],
       "entry_count": 1319,
@@ -891,7 +891,7 @@
         "item",
         "spell"
       ],
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Starfinder Player Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",
@@ -906,32 +906,32 @@
         {
           "name": "_meta.json",
           "path": "content-packs/sf2e-tech-core/_meta.json",
-          "sha256": "85686873c4e6f075082abe949a48c7dc2c5a613b343829768e6b9fe74e749330",
-          "bytes": 2828
+          "sha256": "c624bf670bfa96a1c73235ee5d1a71e99ff7a4ab74d88076cbab59c8986f3b2c",
+          "bytes": 4256
         },
         {
           "name": "ancestry.json",
           "path": "content-packs/sf2e-tech-core/ancestry.json",
-          "sha256": "4b37fc2c08e4a98dac4f6bea6f5fa7b58f4c5e776193c14e05663cce4c0771a2",
-          "bytes": 1692
+          "sha256": "825cebcb8824e4bc365863c984988c7d0667d3668aaa695eaecf2a8ed89fd285",
+          "bytes": 2014
         },
         {
           "name": "background.json",
           "path": "content-packs/sf2e-tech-core/background.json",
-          "sha256": "edd5cc5d120ad2042824028feb16f2f6ce225f64cc3d50fad772449031165caa",
-          "bytes": 7534
+          "sha256": "64a8fcb150ccd0e779f145ccf82cff1d066e33a8d3ab01ddc27cfd04d4a4412c",
+          "bytes": 8705
         },
         {
           "name": "class.json",
           "path": "content-packs/sf2e-tech-core/class.json",
-          "sha256": "7de5093d2a5bbb8ecab9085c8c23c2b162039fb556410407a3c55f52f8734881",
-          "bytes": 2690
+          "sha256": "468d27101e8ef72db99e1b629c96c87e85db38a6ae68f546463fd6f8de6839a5",
+          "bytes": 14152
         },
         {
           "name": "feat.json",
           "path": "content-packs/sf2e-tech-core/feat.json",
-          "sha256": "4b4218e2f3f9bb579cf5cfdfe7676edc93a252fad6a21883cea40c5a8a1c25c1",
-          "bytes": 184007
+          "sha256": "fc1e256eb0a9a4366c7f7ef89eacf0391a31e8ea9dc641f0e1dc2c6fd088f5de",
+          "bytes": 220187
         },
         {
           "name": "feature.json",
@@ -948,14 +948,14 @@
         {
           "name": "item.json",
           "path": "content-packs/sf2e-tech-core/item.json",
-          "sha256": "fa321d81d7e07b1c5577f381a280a15b006dfc971d6268b97f31c07f9274c7a1",
-          "bytes": 351007
+          "sha256": "82532f583b4d65c2d9785b48703a55f8586993188f7fb3230ad11b5bfcc607d5",
+          "bytes": 403311
         },
         {
           "name": "spell.json",
           "path": "content-packs/sf2e-tech-core/spell.json",
-          "sha256": "ca8fc7a47870310f774e8f65334790e270684d8d13184342343d7c63ad423d67",
-          "bytes": 87404
+          "sha256": "b216ad09687a81eac8143cec12a33b4460c635e44f69a1ab857097eb3cdf297a",
+          "bytes": 93837
         }
       ],
       "entry_count": 953,
@@ -969,7 +969,7 @@
         "item",
         "spell"
       ],
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "The ancestries, heritages, backgrounds, classes, class features, feats and spells of Starfinder Tech Core, converted from the Pathfinder Second Edition system for Foundry VTT. ORC-licensed content from that one book only.",
       "license": "ORC",
       "license_url": "https://paizo.com/orclicense",

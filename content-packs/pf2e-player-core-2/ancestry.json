@@ -12,6 +12,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "land-on-your-feet",
   "feature_names": "Land on Your Feet",
+  "boost_list": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Charisma, Dexterity, Free. Attribute flaw: Wisdom.\n\nLanguages: Amurrun, Common.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Draconic, Elven, Fey, Gnomish, Goblin, Halfling, Iruxi, Jotun.\n\nLow Light Vision.\n\nTraits: Catfolk, Humanoid."
  },
  {
@@ -27,6 +35,14 @@
   "vision": "Darkvision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "constitution",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Constitution, Intelligence, Free. Attribute flaw: Wisdom.\n\nLanguages: Common, Goblin.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Draconic, Dwarven, Halfling, Jotun, Kholo, Orcish.\n\nDarkvision.\n\nTraits: Hobgoblin, Humanoid."
  },
  {
@@ -42,6 +58,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "bite",
   "feature_names": "Bite",
+  "boost_list": [
+   "strength",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "wisdom"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Strength, Intelligence, Free. Attribute flaw: Wisdom.\n\nLanguages: Common, Kholo.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Draconic, Elven, Fey, Iruxi, Necril, Orcish.\n\nLow Light Vision.\n\nTraits: Humanoid, Kholo."
  },
  {
@@ -57,6 +81,14 @@
   "vision": "Darkvision",
   "feature_ids": "",
   "feature_names": "",
+  "boost_list": [
+   "dexterity",
+   "charisma"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "constitution"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Charisma, Dexterity, Free. Attribute flaw: Constitution.\n\nLanguages: Common, Sakvroth.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Aklo, Diabolic, Draconic, Dwarven, Empyrean, Fey, Gnomish, Petran.\n\nDarkvision.\n\nTraits: Humanoid, Kobold."
  },
  {
@@ -72,6 +104,14 @@
   "vision": "Normal",
   "feature_ids": "aquatic-adaptation, claws",
   "feature_names": "Aquatic Adaptation, Claws",
+  "boost_list": [
+   "strength",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "intelligence"
+  ],
   "description": "Hit Points: 8. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Strength, Wisdom, Free. Attribute flaw: Intelligence.\n\nLanguages: Common, Iruxi.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Amurrun, Boggard, Draconic, Elven, Fey, Jotun, Thalassic.\n\nTraits: Humanoid, Lizardfolk."
  },
  {
@@ -87,6 +127,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "sharp-teeth",
   "feature_names": "Sharp Teeth",
+  "boost_list": [
+   "dexterity",
+   "intelligence"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Intelligence, Free. Attribute flaw: Strength.\n\nLanguages: Common, Ysoki.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Aklo, Draconic, Dwarven, Gnomish, Goblin, Halfling, Kholo, Orcish, Sakvroth.\n\nLow Light Vision.\n\nTraits: Humanoid, Ratfolk."
  },
  {
@@ -102,6 +150,11 @@
   "vision": "Low Light Vision",
   "feature_ids": "sharp-beak",
   "feature_names": "Sharp Beak",
+  "boost_list": [
+   "dexterity"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [],
   "description": "Hit Points: 6. Size: Medium. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Free.\n\nLanguages: Common, Tengu.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Dwarven, Elven, Fey, Gnomish, Goblin, Halfling.\n\nLow Light Vision.\n\nTraits: Humanoid, Tengu."
  },
  {
@@ -117,6 +170,14 @@
   "vision": "Low Light Vision",
   "feature_ids": "natural-climber",
   "feature_names": "Natural Climber",
+  "boost_list": [
+   "dexterity",
+   "wisdom"
+  ],
+  "free_boosts": 1,
+  "flaw_list": [
+   "strength"
+  ],
   "description": "Hit Points: 6. Size: Small. Speed: 25 feet.\n\nAttribute boosts: Dexterity, Wisdom, Free. Attribute flaw: Strength.\n\nLanguages: Common, Tripkee.\n\nAdditional languages equal to your Intelligence modifier (if it's positive), chosen from Boggard, Chthonian, Draconic, Elven, Fey, Iruxi, Thalassic.\n\nLow Light Vision.\n\nTraits: Humanoid, Tripkee."
  }
 ]
