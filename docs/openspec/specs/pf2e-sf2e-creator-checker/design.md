@@ -46,8 +46,10 @@ design:
 
 **Choice**: `level` gets `min: 0, default: 0`, and the creator sets it to 1.
 **Rationale**: The request names `when: "level == 0"`, and it needs no extra
-field. Every formula already treats level as a multiplier, so level 0 shows
-blanks rather than errors.
+field. The derived numbers (`default_from`, `computed` and the Rest action) read
+`max(1, level)`, so level 0 is only the "not created" marker. Without that, a
+character saved before the creator, with the old default of 1 never touched,
+would lose a level of HP, a point from every proficiency and its spell slots.
 **Alternatives considered**:
 - `when: "ref(klass, 'name') == ''"`: it reopens for a sheet filled in by hand
   without a class, and it doesn't match the request.

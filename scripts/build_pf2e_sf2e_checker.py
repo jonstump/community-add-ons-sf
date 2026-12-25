@@ -13,7 +13,8 @@ What this script owns in each sheet's JSON:
 - `key_ability`'s `default_from`;
 - the checker's computed values, and every validator after the two the sheets
   already had;
-- `level` (0 means not yet created), `grimoire_min_version`, `start_prompt`,
+- `level` (0 means not yet created) and how the derived numbers read it,
+  `grimoire_min_version`, `start_prompt`,
   the `create`, `level_up` and `treat_wounds` prompts, and the table actions.
 
 It is idempotent: running it again writes the same files. The sheets' version
@@ -25,6 +26,7 @@ is not changed here; bump it in the same change.
 # Governing: ADR-0009 (creator and rules checker), SPEC-0016 REQ "One Build, Two Systems", REQ "Declared, Versioned and Indexed Together", REQ "Creation Start Prompt", REQ "Level-Up Prompt", REQ "Rest and Table Actions"
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -437,6 +439,10 @@ def build(sheet: dict, system: dict) -> dict:
 
     # The creator, the level-up prompt and the table actions.
     fields["level"].update({"min": 0, "default": 0})
+    for section, key in (("fields", "default_from"), ("computed", "formula")):
+        for definition in sheet[section].values():
+            if isinstance(definition.get(key), str):
+                definition[key] = at_least_first_level(definition[key])
     sheet["grimoire_min_version"] = "1.12.0"
     sheet["start_prompt"] = {"prompt": "create", "when": "level == 0"}
     sheet["prompts"] = {
@@ -446,6 +452,18 @@ def build(sheet: dict, system: dict) -> dict:
     }
     sheet["actions"] = actions()
     return _ordered(sheet)
+
+
+# `level` 0 only says the creator hasn't run. A character saved before that, who
+# never touched the old default of 1, reads 0 too, and must keep its 1st-level
+# hit points, proficiencies and spell slots.
+LEVEL = "max(1, level)"
+_BARE_LEVEL = re.compile(r"(?<![\w.])(?<!max\(1, )level(?!\w)")
+
+
+def at_least_first_level(formula: str) -> str:
+    """The formula with the character's level read as 1 while it is still 0."""
+    return _BARE_LEVEL.sub(LEVEL, formula)
 
 
 # Where the creator's keys sit in the sheet, so the JSON reads top to bottom:
@@ -712,7 +730,7 @@ def treat_wounds_prompt() -> dict:
 
 # --- table actions (SPEC-0016 REQ "Rest and Table Actions") -----------------
 
-REST_HP = "hp_current + max(1, constitution) * level"
+REST_HP = f"hp_current + max(1, constitution) * {LEVEL}"
 
 
 def actions() -> list[dict]:

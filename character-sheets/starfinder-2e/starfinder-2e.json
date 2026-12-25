@@ -1204,7 +1204,7 @@
       "label": "Max HP",
       "min": 0,
       "default": 10,
-      "default_from": "ref(klass, 'hp_per_level') ? ref(ancestry, 'hp') + (ref(klass, 'hp_per_level') + constitution) * level : ''"
+      "default_from": "ref(klass, 'hp_per_level') ? ref(ancestry, 'hp') + (ref(klass, 'hp_per_level') + constitution) * max(1, level) : ''"
     },
     "hp_current": {
       "type": "number",
@@ -1828,7 +1828,7 @@
       "min": 0,
       "max": 20,
       "default": 0,
-      "default_from": "ref(klass, 'spellcaster') ? level : ''"
+      "default_from": "ref(klass, 'spellcaster') ? max(1, level) : ''"
     },
     "cantrips_total": {
       "type": "number",
@@ -2142,27 +2142,27 @@
   },
   "computed": {
     "armor_class": {
-      "formula": "10 + min(dexterity, ac_dex_cap) + ac_item_bonus + (ac_prof > 0 ? level + ac_prof : 0) + (shield_raised ? shield_bonus : 0)",
+      "formula": "10 + min(dexterity, ac_dex_cap) + ac_item_bonus + (ac_prof > 0 ? max(1, level) + ac_prof : 0) + (shield_raised ? shield_bonus : 0)",
       "label": "Armor Class"
     },
     "fortitude": {
-      "formula": "signed(constitution + (fortitude_prof > 0 ? level + fortitude_prof : 0))",
+      "formula": "signed(constitution + (fortitude_prof > 0 ? max(1, level) + fortitude_prof : 0))",
       "label": "Fortitude"
     },
     "reflex": {
-      "formula": "signed(dexterity + (reflex_prof > 0 ? level + reflex_prof : 0))",
+      "formula": "signed(dexterity + (reflex_prof > 0 ? max(1, level) + reflex_prof : 0))",
       "label": "Reflex"
     },
     "will": {
-      "formula": "signed(wisdom + (will_prof > 0 ? level + will_prof : 0))",
+      "formula": "signed(wisdom + (will_prof > 0 ? max(1, level) + will_prof : 0))",
       "label": "Will"
     },
     "perception": {
-      "formula": "signed(wisdom + (perception_prof > 0 ? level + perception_prof : 0))",
+      "formula": "signed(wisdom + (perception_prof > 0 ? max(1, level) + perception_prof : 0))",
       "label": "Perception"
     },
     "class_dc": {
-      "formula": "10 + (class_dc_prof > 0 ? level + class_dc_prof : 0) + (key_ability == 'strength' ? strength : (key_ability == 'dexterity' ? dexterity : (key_ability == 'constitution' ? constitution : (key_ability == 'intelligence' ? intelligence : (key_ability == 'wisdom' ? wisdom : charisma)))))",
+      "formula": "10 + (class_dc_prof > 0 ? max(1, level) + class_dc_prof : 0) + (key_ability == 'strength' ? strength : (key_ability == 'dexterity' ? dexterity : (key_ability == 'constitution' ? constitution : (key_ability == 'intelligence' ? intelligence : (key_ability == 'wisdom' ? wisdom : charisma)))))",
       "label": "Class DC"
     },
     "key_ability_options": {
@@ -2170,11 +2170,11 @@
       "label": "Key Attribute Options"
     },
     "spell_dc": {
-      "formula": "10 + (spell_prof > 0 ? level + spell_prof : 0) + (key_ability == 'intelligence' ? intelligence : (key_ability == 'wisdom' ? wisdom : charisma))",
+      "formula": "10 + (spell_prof > 0 ? max(1, level) + spell_prof : 0) + (key_ability == 'intelligence' ? intelligence : (key_ability == 'wisdom' ? wisdom : charisma))",
       "label": "Spell DC"
     },
     "spell_attack": {
-      "formula": "signed((spell_prof > 0 ? level + spell_prof : 0) + (key_ability == 'intelligence' ? intelligence : (key_ability == 'wisdom' ? wisdom : charisma)))",
+      "formula": "signed((spell_prof > 0 ? max(1, level) + spell_prof : 0) + (key_ability == 'intelligence' ? intelligence : (key_ability == 'wisdom' ? wisdom : charisma)))",
       "label": "Spell Attack"
     },
     "bulk_carried": {
@@ -2194,83 +2194,83 @@
       "label": "Prepared"
     },
     "skill_acrobatics": {
-      "formula": "signed(dexterity + ((contains(skills_legendary, 'Acrobatics') ? 8 : (contains(skills_master, 'Acrobatics') ? 6 : (contains(skills_expert, 'Acrobatics') ? 4 : (contains(skills_trained, 'Acrobatics') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Acrobatics') ? 8 : (contains(skills_master, 'Acrobatics') ? 6 : (contains(skills_expert, 'Acrobatics') ? 4 : (contains(skills_trained, 'Acrobatics') ? 2 : 0)))) : 0))",
+      "formula": "signed(dexterity + ((contains(skills_legendary, 'Acrobatics') ? 8 : (contains(skills_master, 'Acrobatics') ? 6 : (contains(skills_expert, 'Acrobatics') ? 4 : (contains(skills_trained, 'Acrobatics') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Acrobatics') ? 8 : (contains(skills_master, 'Acrobatics') ? 6 : (contains(skills_expert, 'Acrobatics') ? 4 : (contains(skills_trained, 'Acrobatics') ? 2 : 0)))) : 0))",
       "label": "Acrobatics"
     },
     "skill_arcana": {
-      "formula": "signed(intelligence + ((contains(skills_legendary, 'Arcana') ? 8 : (contains(skills_master, 'Arcana') ? 6 : (contains(skills_expert, 'Arcana') ? 4 : (contains(skills_trained, 'Arcana') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Arcana') ? 8 : (contains(skills_master, 'Arcana') ? 6 : (contains(skills_expert, 'Arcana') ? 4 : (contains(skills_trained, 'Arcana') ? 2 : 0)))) : 0))",
+      "formula": "signed(intelligence + ((contains(skills_legendary, 'Arcana') ? 8 : (contains(skills_master, 'Arcana') ? 6 : (contains(skills_expert, 'Arcana') ? 4 : (contains(skills_trained, 'Arcana') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Arcana') ? 8 : (contains(skills_master, 'Arcana') ? 6 : (contains(skills_expert, 'Arcana') ? 4 : (contains(skills_trained, 'Arcana') ? 2 : 0)))) : 0))",
       "label": "Arcana"
     },
     "skill_athletics": {
-      "formula": "signed(strength + ((contains(skills_legendary, 'Athletics') ? 8 : (contains(skills_master, 'Athletics') ? 6 : (contains(skills_expert, 'Athletics') ? 4 : (contains(skills_trained, 'Athletics') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Athletics') ? 8 : (contains(skills_master, 'Athletics') ? 6 : (contains(skills_expert, 'Athletics') ? 4 : (contains(skills_trained, 'Athletics') ? 2 : 0)))) : 0))",
+      "formula": "signed(strength + ((contains(skills_legendary, 'Athletics') ? 8 : (contains(skills_master, 'Athletics') ? 6 : (contains(skills_expert, 'Athletics') ? 4 : (contains(skills_trained, 'Athletics') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Athletics') ? 8 : (contains(skills_master, 'Athletics') ? 6 : (contains(skills_expert, 'Athletics') ? 4 : (contains(skills_trained, 'Athletics') ? 2 : 0)))) : 0))",
       "label": "Athletics"
     },
     "skill_computers": {
-      "formula": "signed(intelligence + ((contains(skills_legendary, 'Computers') ? 8 : (contains(skills_master, 'Computers') ? 6 : (contains(skills_expert, 'Computers') ? 4 : (contains(skills_trained, 'Computers') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Computers') ? 8 : (contains(skills_master, 'Computers') ? 6 : (contains(skills_expert, 'Computers') ? 4 : (contains(skills_trained, 'Computers') ? 2 : 0)))) : 0))",
+      "formula": "signed(intelligence + ((contains(skills_legendary, 'Computers') ? 8 : (contains(skills_master, 'Computers') ? 6 : (contains(skills_expert, 'Computers') ? 4 : (contains(skills_trained, 'Computers') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Computers') ? 8 : (contains(skills_master, 'Computers') ? 6 : (contains(skills_expert, 'Computers') ? 4 : (contains(skills_trained, 'Computers') ? 2 : 0)))) : 0))",
       "label": "Computers"
     },
     "skill_crafting": {
-      "formula": "signed(intelligence + ((contains(skills_legendary, 'Crafting') ? 8 : (contains(skills_master, 'Crafting') ? 6 : (contains(skills_expert, 'Crafting') ? 4 : (contains(skills_trained, 'Crafting') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Crafting') ? 8 : (contains(skills_master, 'Crafting') ? 6 : (contains(skills_expert, 'Crafting') ? 4 : (contains(skills_trained, 'Crafting') ? 2 : 0)))) : 0))",
+      "formula": "signed(intelligence + ((contains(skills_legendary, 'Crafting') ? 8 : (contains(skills_master, 'Crafting') ? 6 : (contains(skills_expert, 'Crafting') ? 4 : (contains(skills_trained, 'Crafting') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Crafting') ? 8 : (contains(skills_master, 'Crafting') ? 6 : (contains(skills_expert, 'Crafting') ? 4 : (contains(skills_trained, 'Crafting') ? 2 : 0)))) : 0))",
       "label": "Crafting"
     },
     "skill_deception": {
-      "formula": "signed(charisma + ((contains(skills_legendary, 'Deception') ? 8 : (contains(skills_master, 'Deception') ? 6 : (contains(skills_expert, 'Deception') ? 4 : (contains(skills_trained, 'Deception') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Deception') ? 8 : (contains(skills_master, 'Deception') ? 6 : (contains(skills_expert, 'Deception') ? 4 : (contains(skills_trained, 'Deception') ? 2 : 0)))) : 0))",
+      "formula": "signed(charisma + ((contains(skills_legendary, 'Deception') ? 8 : (contains(skills_master, 'Deception') ? 6 : (contains(skills_expert, 'Deception') ? 4 : (contains(skills_trained, 'Deception') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Deception') ? 8 : (contains(skills_master, 'Deception') ? 6 : (contains(skills_expert, 'Deception') ? 4 : (contains(skills_trained, 'Deception') ? 2 : 0)))) : 0))",
       "label": "Deception"
     },
     "skill_diplomacy": {
-      "formula": "signed(charisma + ((contains(skills_legendary, 'Diplomacy') ? 8 : (contains(skills_master, 'Diplomacy') ? 6 : (contains(skills_expert, 'Diplomacy') ? 4 : (contains(skills_trained, 'Diplomacy') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Diplomacy') ? 8 : (contains(skills_master, 'Diplomacy') ? 6 : (contains(skills_expert, 'Diplomacy') ? 4 : (contains(skills_trained, 'Diplomacy') ? 2 : 0)))) : 0))",
+      "formula": "signed(charisma + ((contains(skills_legendary, 'Diplomacy') ? 8 : (contains(skills_master, 'Diplomacy') ? 6 : (contains(skills_expert, 'Diplomacy') ? 4 : (contains(skills_trained, 'Diplomacy') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Diplomacy') ? 8 : (contains(skills_master, 'Diplomacy') ? 6 : (contains(skills_expert, 'Diplomacy') ? 4 : (contains(skills_trained, 'Diplomacy') ? 2 : 0)))) : 0))",
       "label": "Diplomacy"
     },
     "skill_intimidation": {
-      "formula": "signed(charisma + ((contains(skills_legendary, 'Intimidation') ? 8 : (contains(skills_master, 'Intimidation') ? 6 : (contains(skills_expert, 'Intimidation') ? 4 : (contains(skills_trained, 'Intimidation') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Intimidation') ? 8 : (contains(skills_master, 'Intimidation') ? 6 : (contains(skills_expert, 'Intimidation') ? 4 : (contains(skills_trained, 'Intimidation') ? 2 : 0)))) : 0))",
+      "formula": "signed(charisma + ((contains(skills_legendary, 'Intimidation') ? 8 : (contains(skills_master, 'Intimidation') ? 6 : (contains(skills_expert, 'Intimidation') ? 4 : (contains(skills_trained, 'Intimidation') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Intimidation') ? 8 : (contains(skills_master, 'Intimidation') ? 6 : (contains(skills_expert, 'Intimidation') ? 4 : (contains(skills_trained, 'Intimidation') ? 2 : 0)))) : 0))",
       "label": "Intimidation"
     },
     "skill_medicine": {
-      "formula": "signed(wisdom + ((contains(skills_legendary, 'Medicine') ? 8 : (contains(skills_master, 'Medicine') ? 6 : (contains(skills_expert, 'Medicine') ? 4 : (contains(skills_trained, 'Medicine') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Medicine') ? 8 : (contains(skills_master, 'Medicine') ? 6 : (contains(skills_expert, 'Medicine') ? 4 : (contains(skills_trained, 'Medicine') ? 2 : 0)))) : 0))",
+      "formula": "signed(wisdom + ((contains(skills_legendary, 'Medicine') ? 8 : (contains(skills_master, 'Medicine') ? 6 : (contains(skills_expert, 'Medicine') ? 4 : (contains(skills_trained, 'Medicine') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Medicine') ? 8 : (contains(skills_master, 'Medicine') ? 6 : (contains(skills_expert, 'Medicine') ? 4 : (contains(skills_trained, 'Medicine') ? 2 : 0)))) : 0))",
       "label": "Medicine"
     },
     "skill_nature": {
-      "formula": "signed(wisdom + ((contains(skills_legendary, 'Nature') ? 8 : (contains(skills_master, 'Nature') ? 6 : (contains(skills_expert, 'Nature') ? 4 : (contains(skills_trained, 'Nature') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Nature') ? 8 : (contains(skills_master, 'Nature') ? 6 : (contains(skills_expert, 'Nature') ? 4 : (contains(skills_trained, 'Nature') ? 2 : 0)))) : 0))",
+      "formula": "signed(wisdom + ((contains(skills_legendary, 'Nature') ? 8 : (contains(skills_master, 'Nature') ? 6 : (contains(skills_expert, 'Nature') ? 4 : (contains(skills_trained, 'Nature') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Nature') ? 8 : (contains(skills_master, 'Nature') ? 6 : (contains(skills_expert, 'Nature') ? 4 : (contains(skills_trained, 'Nature') ? 2 : 0)))) : 0))",
       "label": "Nature"
     },
     "skill_occultism": {
-      "formula": "signed(intelligence + ((contains(skills_legendary, 'Occultism') ? 8 : (contains(skills_master, 'Occultism') ? 6 : (contains(skills_expert, 'Occultism') ? 4 : (contains(skills_trained, 'Occultism') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Occultism') ? 8 : (contains(skills_master, 'Occultism') ? 6 : (contains(skills_expert, 'Occultism') ? 4 : (contains(skills_trained, 'Occultism') ? 2 : 0)))) : 0))",
+      "formula": "signed(intelligence + ((contains(skills_legendary, 'Occultism') ? 8 : (contains(skills_master, 'Occultism') ? 6 : (contains(skills_expert, 'Occultism') ? 4 : (contains(skills_trained, 'Occultism') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Occultism') ? 8 : (contains(skills_master, 'Occultism') ? 6 : (contains(skills_expert, 'Occultism') ? 4 : (contains(skills_trained, 'Occultism') ? 2 : 0)))) : 0))",
       "label": "Occultism"
     },
     "skill_performance": {
-      "formula": "signed(charisma + ((contains(skills_legendary, 'Performance') ? 8 : (contains(skills_master, 'Performance') ? 6 : (contains(skills_expert, 'Performance') ? 4 : (contains(skills_trained, 'Performance') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Performance') ? 8 : (contains(skills_master, 'Performance') ? 6 : (contains(skills_expert, 'Performance') ? 4 : (contains(skills_trained, 'Performance') ? 2 : 0)))) : 0))",
+      "formula": "signed(charisma + ((contains(skills_legendary, 'Performance') ? 8 : (contains(skills_master, 'Performance') ? 6 : (contains(skills_expert, 'Performance') ? 4 : (contains(skills_trained, 'Performance') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Performance') ? 8 : (contains(skills_master, 'Performance') ? 6 : (contains(skills_expert, 'Performance') ? 4 : (contains(skills_trained, 'Performance') ? 2 : 0)))) : 0))",
       "label": "Performance"
     },
     "skill_piloting": {
-      "formula": "signed(dexterity + ((contains(skills_legendary, 'Piloting') ? 8 : (contains(skills_master, 'Piloting') ? 6 : (contains(skills_expert, 'Piloting') ? 4 : (contains(skills_trained, 'Piloting') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Piloting') ? 8 : (contains(skills_master, 'Piloting') ? 6 : (contains(skills_expert, 'Piloting') ? 4 : (contains(skills_trained, 'Piloting') ? 2 : 0)))) : 0))",
+      "formula": "signed(dexterity + ((contains(skills_legendary, 'Piloting') ? 8 : (contains(skills_master, 'Piloting') ? 6 : (contains(skills_expert, 'Piloting') ? 4 : (contains(skills_trained, 'Piloting') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Piloting') ? 8 : (contains(skills_master, 'Piloting') ? 6 : (contains(skills_expert, 'Piloting') ? 4 : (contains(skills_trained, 'Piloting') ? 2 : 0)))) : 0))",
       "label": "Piloting"
     },
     "skill_religion": {
-      "formula": "signed(wisdom + ((contains(skills_legendary, 'Religion') ? 8 : (contains(skills_master, 'Religion') ? 6 : (contains(skills_expert, 'Religion') ? 4 : (contains(skills_trained, 'Religion') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Religion') ? 8 : (contains(skills_master, 'Religion') ? 6 : (contains(skills_expert, 'Religion') ? 4 : (contains(skills_trained, 'Religion') ? 2 : 0)))) : 0))",
+      "formula": "signed(wisdom + ((contains(skills_legendary, 'Religion') ? 8 : (contains(skills_master, 'Religion') ? 6 : (contains(skills_expert, 'Religion') ? 4 : (contains(skills_trained, 'Religion') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Religion') ? 8 : (contains(skills_master, 'Religion') ? 6 : (contains(skills_expert, 'Religion') ? 4 : (contains(skills_trained, 'Religion') ? 2 : 0)))) : 0))",
       "label": "Religion"
     },
     "skill_society": {
-      "formula": "signed(intelligence + ((contains(skills_legendary, 'Society') ? 8 : (contains(skills_master, 'Society') ? 6 : (contains(skills_expert, 'Society') ? 4 : (contains(skills_trained, 'Society') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Society') ? 8 : (contains(skills_master, 'Society') ? 6 : (contains(skills_expert, 'Society') ? 4 : (contains(skills_trained, 'Society') ? 2 : 0)))) : 0))",
+      "formula": "signed(intelligence + ((contains(skills_legendary, 'Society') ? 8 : (contains(skills_master, 'Society') ? 6 : (contains(skills_expert, 'Society') ? 4 : (contains(skills_trained, 'Society') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Society') ? 8 : (contains(skills_master, 'Society') ? 6 : (contains(skills_expert, 'Society') ? 4 : (contains(skills_trained, 'Society') ? 2 : 0)))) : 0))",
       "label": "Society"
     },
     "skill_stealth": {
-      "formula": "signed(dexterity + ((contains(skills_legendary, 'Stealth') ? 8 : (contains(skills_master, 'Stealth') ? 6 : (contains(skills_expert, 'Stealth') ? 4 : (contains(skills_trained, 'Stealth') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Stealth') ? 8 : (contains(skills_master, 'Stealth') ? 6 : (contains(skills_expert, 'Stealth') ? 4 : (contains(skills_trained, 'Stealth') ? 2 : 0)))) : 0))",
+      "formula": "signed(dexterity + ((contains(skills_legendary, 'Stealth') ? 8 : (contains(skills_master, 'Stealth') ? 6 : (contains(skills_expert, 'Stealth') ? 4 : (contains(skills_trained, 'Stealth') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Stealth') ? 8 : (contains(skills_master, 'Stealth') ? 6 : (contains(skills_expert, 'Stealth') ? 4 : (contains(skills_trained, 'Stealth') ? 2 : 0)))) : 0))",
       "label": "Stealth"
     },
     "skill_survival": {
-      "formula": "signed(wisdom + ((contains(skills_legendary, 'Survival') ? 8 : (contains(skills_master, 'Survival') ? 6 : (contains(skills_expert, 'Survival') ? 4 : (contains(skills_trained, 'Survival') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Survival') ? 8 : (contains(skills_master, 'Survival') ? 6 : (contains(skills_expert, 'Survival') ? 4 : (contains(skills_trained, 'Survival') ? 2 : 0)))) : 0))",
+      "formula": "signed(wisdom + ((contains(skills_legendary, 'Survival') ? 8 : (contains(skills_master, 'Survival') ? 6 : (contains(skills_expert, 'Survival') ? 4 : (contains(skills_trained, 'Survival') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Survival') ? 8 : (contains(skills_master, 'Survival') ? 6 : (contains(skills_expert, 'Survival') ? 4 : (contains(skills_trained, 'Survival') ? 2 : 0)))) : 0))",
       "label": "Survival"
     },
     "skill_thievery": {
-      "formula": "signed(dexterity + ((contains(skills_legendary, 'Thievery') ? 8 : (contains(skills_master, 'Thievery') ? 6 : (contains(skills_expert, 'Thievery') ? 4 : (contains(skills_trained, 'Thievery') ? 2 : 0)))) > 0 ? level + (contains(skills_legendary, 'Thievery') ? 8 : (contains(skills_master, 'Thievery') ? 6 : (contains(skills_expert, 'Thievery') ? 4 : (contains(skills_trained, 'Thievery') ? 2 : 0)))) : 0))",
+      "formula": "signed(dexterity + ((contains(skills_legendary, 'Thievery') ? 8 : (contains(skills_master, 'Thievery') ? 6 : (contains(skills_expert, 'Thievery') ? 4 : (contains(skills_trained, 'Thievery') ? 2 : 0)))) > 0 ? max(1, level) + (contains(skills_legendary, 'Thievery') ? 8 : (contains(skills_master, 'Thievery') ? 6 : (contains(skills_expert, 'Thievery') ? 4 : (contains(skills_trained, 'Thievery') ? 2 : 0)))) : 0))",
       "label": "Thievery"
     },
     "lore_1": {
-      "formula": "signed(intelligence + (lore_1_prof > 0 ? level + lore_1_prof : 0))",
+      "formula": "signed(intelligence + (lore_1_prof > 0 ? max(1, level) + lore_1_prof : 0))",
       "label": "Lore"
     },
     "lore_2": {
-      "formula": "signed(intelligence + (lore_2_prof > 0 ? level + lore_2_prof : 0))",
+      "formula": "signed(intelligence + (lore_2_prof > 0 ? max(1, level) + lore_2_prof : 0))",
       "label": "Lore"
     },
     "focus_left": {
@@ -2310,11 +2310,11 @@
       "label": "Attribute Total"
     },
     "ability_total_expected": {
-      "formula": "(ancestry_boost_mode == 'free' ? 2 : len(ref(ancestry, 'boost_list')) + ref(ancestry, 'free_boosts') - len(ref(ancestry, 'flaw_list'))) + (ref(background, 'name') == '' ? 0 : 1 + ref(background, 'free_boosts')) + (ref(klass, 'name') == '' ? 0 : 1) + 4 + 4 * ((level >= 5 ? 1 : 0) + (level >= 10 ? 1 : 0) + (level >= 15 ? 1 : 0) + (level >= 20 ? 1 : 0)) - ((strength_partial ? 1 : 0) + (dexterity_partial ? 1 : 0) + (constitution_partial ? 1 : 0) + (intelligence_partial ? 1 : 0) + (wisdom_partial ? 1 : 0) + (charisma_partial ? 1 : 0))",
+      "formula": "(ancestry_boost_mode == 'free' ? 2 : len(ref(ancestry, 'boost_list')) + ref(ancestry, 'free_boosts') - len(ref(ancestry, 'flaw_list'))) + (ref(background, 'name') == '' ? 0 : 1 + ref(background, 'free_boosts')) + (ref(klass, 'name') == '' ? 0 : 1) + 4 + 4 * ((max(1, level) >= 5 ? 1 : 0) + (max(1, level) >= 10 ? 1 : 0) + (max(1, level) >= 15 ? 1 : 0) + (max(1, level) >= 20 ? 1 : 0)) - ((strength_partial ? 1 : 0) + (dexterity_partial ? 1 : 0) + (constitution_partial ? 1 : 0) + (intelligence_partial ? 1 : 0) + (wisdom_partial ? 1 : 0) + (charisma_partial ? 1 : 0))",
       "label": "Boosts Expected"
     },
     "max_spell_rank": {
-      "formula": "len(ref(klass, 'progression')) > 0 ? max_each(ref(klass, 'progression'), row.max_rank, row.level <= level, 0) : (caster_level > 0 ? min(10, ceil(level / 2)) : 0)",
+      "formula": "len(ref(klass, 'progression')) > 0 ? max_each(ref(klass, 'progression'), row.max_rank, row.level <= max(1, level), 0) : (caster_level > 0 ? min(10, ceil(max(1, level) / 2)) : 0)",
       "label": "Highest Spell Rank"
     },
     "bulk_max": {
@@ -2993,7 +2993,7 @@
       "steps": [
         {
           "set": "hp_current",
-          "to": "min(hp_max, hp_current + max(1, constitution) * level)"
+          "to": "min(hp_max, hp_current + max(1, constitution) * max(1, level))"
         },
         {
           "set": "slots_1_used",
@@ -3045,7 +3045,7 @@
         },
         {
           "set": "wounded",
-          "to": "hp_current + max(1, constitution) * level >= hp_max ? 0 : wounded"
+          "to": "hp_current + max(1, constitution) * max(1, level) >= hp_max ? 0 : wounded"
         }
       ]
     },

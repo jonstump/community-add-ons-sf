@@ -126,6 +126,29 @@ def test_new_character_opens_the_creator(sheet):
     assert sheet["prompts"]["create"]["steps"][0]["page"] == "ancestry"
 
 
+# Governing: SPEC-0016 REQ "Creation Start Prompt"
+@pytest.mark.parametrize("sheet_id", SHEET_IDS)
+@pytest.mark.parametrize("klass", ["fighter", "wizard"])
+def test_an_untouched_level_still_gives_first_level_numbers(sheet_id, klass):
+    # A character saved while `level` defaulted to 1 stores no level, so it now
+    # reads 0. Its numbers must not drop below 1st level's.
+    from backend.services.characters.schema import _build_context
+
+    loaded = engine.load_sheet(sheet_id)
+    data = {"klass": {"_ref": klass}, "constitution": 2, "dexterity": 2, "ac_prof": 2,
+            "fortitude_prof": 4, "class_dc_prof": 2, "spell_prof": 2,
+            "skills_trained": ["Arcana"], "lore_1_prof": 2}
+    at_first = {**data, "level": 1}
+    untouched, first = (_build_context(loaded, d, ENTRIES) for d in (data, at_first))
+    assert untouched.pop("level") == 0 and first.pop("level") == 1
+    fields = [name for name in loaded["fields"] if name in first]
+    assert {n: untouched[n] for n in fields} == {n: first[n] for n in fields}
+    assert first["hp_max"] > 0
+    computed = engine.computed(loaded, at_first, ENTRIES)
+    assert engine.computed(loaded, data, ENTRIES) == computed
+    assert computed["armor_class"] == 15
+
+
 def test_creator_pages_in_order(sheet):
     pages = []
     for each in sheet["prompts"]["create"]["steps"]:
