@@ -97,23 +97,23 @@ The `attribution` MUST be at most 1,000 characters, the schema's limit. It MUST:
 
 ### Requirement: Board Layout
 
-The preset MUST hold exactly these thirteen panels, in this order, on Grimoire's twelve-column grid:
+The preset MUST hold exactly these thirteen panels, in this order, on Grimoire's twelve-column grid. The layout follows a board tuned in play: the party and initiative side by side at the top, with checks and DCs and the scratch note under the party where a GM looks most:
 
 | # | `kind` | `title` | `x` | `y` | `w` | `h` |
 |---|--------|---------|-----|-----|-----|-----|
-| 1 | `party` | Party | 0 | 0 | 12 | 4 |
-| 2 | `initiative` | Initiative | 0 | 4 | 4 | 12 |
-| 3 | `reference` | Conditions (first half, generated title) | 4 | 4 | 4 | 12 |
-| 4 | `reference` | Conditions (second half, generated title) | 8 | 4 | 4 | 12 |
-| 5 | `reference` | Checks and DCs | 0 | 16 | 4 | 10 |
-| 6 | `reference` | Dying and Recovery | 4 | 16 | 4 | 10 |
-| 7 | `reference` | Building Encounters | 8 | 16 | 4 | 10 |
-| 8 | `reference` | Combat | 0 | 26 | 4 | 12 |
-| 9 | `reference` | Senses and Exploration | 4 | 26 | 4 | 12 |
-| 10 | `reference` | Skills and Downtime | 8 | 26 | 4 | 12 |
-| 11 | `reference` | Starfinder | 0 | 38 | 4 | 12 |
-| 12 | `reference` | Subsystems | 4 | 38 | 4 | 12 |
-| 13 | `scratch` | Scratch note | 8 | 38 | 4 | 6 |
+| 1 | `party` | Party | 0 | 0 | 8 | 7 |
+| 2 | `initiative` | Initiative | 8 | 0 | 4 | 17 |
+| 3 | `reference` | Checks and DCs | 0 | 7 | 4 | 10 |
+| 4 | `scratch` | Scratch note | 4 | 7 | 4 | 10 |
+| 5 | `reference` | Combat | 0 | 17 | 4 | 12 |
+| 6 | `reference` | Conditions (first half, generated title) | 4 | 17 | 4 | 12 |
+| 7 | `reference` | Conditions (second half, generated title) | 8 | 17 | 4 | 12 |
+| 8 | `reference` | Dying and Recovery | 0 | 29 | 4 | 10 |
+| 9 | `reference` | Starfinder | 4 | 29 | 4 | 10 |
+| 10 | `reference` | Skills and Downtime | 8 | 29 | 4 | 19 |
+| 11 | `reference` | Subsystems | 0 | 39 | 4 | 12 |
+| 12 | `reference` | Senses and Exploration | 4 | 39 | 4 | 8 |
+| 13 | `reference` | Building Encounters | 0 | 51 | 4 | 10 |
 
 Every panel MUST satisfy `x + w ≤ 12`, and no two panels may overlap. The preset MUST NOT contain `table`, `counter`, `clocks`, `pools` or `note` panels:
 - Starfinder 2E has no table-wide resource counter;
@@ -351,7 +351,7 @@ Each half MUST be at most 8,000 characters. A half over that limit MUST stop the
 #### Scenario: Split at the pinned commit
 
 - **WHEN** the generator runs against commit `6b1bc5fd06080261a9ace4ab31307a9173a65f33`
-- **THEN** panels 3 and 4 each hold one section, a `Condition | Rules` table; together they have the journal's 29 rows, the first panel taking 15 and the second 14
+- **THEN** panels 6 and 7 each hold one section, a `Condition | Rules` table; together they have the journal's 29 rows, the first panel taking 15 and the second 14
 
 #### Scenario: Starfinder's own conditions
 

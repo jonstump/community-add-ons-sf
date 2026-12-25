@@ -8,9 +8,9 @@ third step is creatures, "as a `creature` type. Each book gets its own pack
 the `creature` type and builder for Starfinder's *Alien Core*, and left open
 whether Pathfinder would reuse its field names.
 [SPEC-0013](../pf2e-gm-core/spec.md) moved the `pf2e` packs to Foundry commit
-`b750770` and added the `item` and `hazard` types to Pathfinder.
+`312d70f` and added the `item` and `hazard` types to Pathfinder.
 
-A survey of the checkout at `b750770` found, under "Pathfinder Monster Core":
+A survey of the checkout at `312d70f` found, under "Pathfinder Monster Core":
 
 - 492 `npc` documents in `pathfinder-monster-core`, the book's own directory;
 - 5 more `npc` copies in two adventure bestiaries;
@@ -88,7 +88,7 @@ SPEC-0012's first open question.
 
 ```mermaid
 flowchart LR
-    subgraph F["Foundry checkout (b750770)"]
+    subgraph F["Foundry checkout (312d70f)"]
         D1["packs/pf2e/pathfinder-monster-core<br/>492 npc"]
         D2["packs/pf2e/equipment, spells<br/>title = Monster Core, ORC"]
         D3["adventure bestiaries<br/>(copies, not read)"]
@@ -130,5 +130,5 @@ indexes.
 1. **Artifact:** ADR-0007 already decides this pack, so the request for an ADR
    became a spec.
 2. **Stray kinds:** → the book's items and spells stay in its own pack.
-3. **Foundry pin:** → `b750770`, set by SPEC-0013.
+3. **Foundry pin:** → `312d70f`, set by SPEC-0013.
 4. **Edges:** → `implements: [ADR-0007]`, `requires: [SPEC-0009, SPEC-0011, SPEC-0012]`.

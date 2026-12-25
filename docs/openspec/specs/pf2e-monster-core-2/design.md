@@ -8,7 +8,7 @@ This is the second Pathfinder bestiary under
 SPEC-0012's `creature` type reused verbatim, creatures read only from the
 book's own directory, and `creature_directories` as a list.
 
-A survey of the Foundry checkout at `b750770` found, under "Pathfinder Monster
+A survey of the Foundry checkout at `312d70f` found, under "Pathfinder Monster
 Core 2", 445 `npc` documents and one hazard (Sportlebore) in
 `pathfinder-monster-core-2`, two items and two spells elsewhere, one adventure
 copy of a creature, and no name shared with any earlier PF2E book.
@@ -64,7 +64,7 @@ the one hazard. Order matters only for clashes, and there are none.
 
 ```mermaid
 flowchart LR
-    subgraph F["Foundry checkout (b750770)"]
+    subgraph F["Foundry checkout (312d70f)"]
         D1["packs/pf2e/pathfinder-monster-core-2<br/>445 npc + 1 hazard"]
         D2["packs/pf2e/equipment, spells<br/>title = Monster Core 2"]
         D0["packs/pf2e/hazards"]
@@ -100,5 +100,5 @@ rebuild the indexes.
 1. **Artifact:** ADR-0007 already decides this pack, so the request for an ADR
    became a spec.
 2. **Stray kinds:** → the book's items, spells and hazard stay in its own pack.
-3. **Foundry pin:** → `b750770`, set by SPEC-0013.
+3. **Foundry pin:** → `312d70f`, set by SPEC-0013.
 4. **Edges:** → `implements: [ADR-0007]`, `requires: [SPEC-0009, SPEC-0011, SPEC-0012]`.

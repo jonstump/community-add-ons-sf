@@ -62,6 +62,44 @@ resulting modifiers, and warns if one is above +4 at 1st level.
 Ability fields hold **modifiers**, not scores, which is how second-edition
 character sheets are normally filled in.
 
+## Creating and levelling up
+
+A new character opens at level 0 on **Create your character**, a paged window.
+It asks, in order, for:
+
+1. ancestry and heritage (only that ancestry's and versatile heritages);
+2. background;
+3. class and key attribute;
+4. attribute boosts: the ancestry's (or two free boosts and no flaw), the
+   background's, the class's and four free ones;
+5. extra trained skills for Intelligence;
+6. a 1st-level ancestry feat and class feat;
+7. cantrips and 1st-rank spells, for a spellcaster.
+
+Confirming the window picks the entries, so each one's grants run as if you
+had picked it by hand. It also sets the attributes, sets level 1 and
+starting Hit Points. Put the window off, and it opens again next time.
+Characters made before this version keep their level and never see it.
+
+The buttons along the top are the table actions:
+
+- **Rest** (Hit Points by Constitution × level, spell slots and Focus Points
+  back, doomed down by 1);
+- **Refocus**;
+- **Hero Point** up and down;
+- **Treat wounds**;
+- **Recover from dying** (it asks first);
+- **Level up**.
+
+Level up asks for Hit Points, with the class's average offered, then only
+what the new level brings by the class's progression: four boosts, a skill
+increase, class, skill, general and ancestry feats, and spells up to the new
+highest rank. It also grants that level's class features. A boost to an
+attribute already at +4 ticks its *partial boost* box, and the second such
+boost raises it.
+
+The creator, level-up and actions need Grimoire 1.12.0 or later.
+
 ## Rules checker
 
 The sheet warns, without blocking, when the character breaks a rule the packs

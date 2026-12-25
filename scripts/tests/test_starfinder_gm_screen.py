@@ -64,19 +64,19 @@ FIXTURE_PAGES = [
 #: panels' titles are generated, so they carry `None` and are checked to begin
 #: with "Conditions".
 LAYOUT = [
-    ("party", "Party", 0, 0, 12, 4),
-    ("initiative", "Initiative", 0, 4, 4, 12),
-    ("reference", None, 4, 4, 4, 12),
-    ("reference", None, 8, 4, 4, 12),
-    ("reference", "Checks and DCs", 0, 16, 4, 10),
-    ("reference", "Dying and Recovery", 4, 16, 4, 10),
-    ("reference", "Building Encounters", 8, 16, 4, 10),
-    ("reference", "Combat", 0, 26, 4, 12),
-    ("reference", "Senses and Exploration", 4, 26, 4, 12),
-    ("reference", "Skills and Downtime", 8, 26, 4, 12),
-    ("reference", "Starfinder", 0, 38, 4, 12),
-    ("reference", "Subsystems", 4, 38, 4, 12),
-    ("scratch", "Scratch note", 8, 38, 4, 6),
+    ("party", "Party", 0, 0, 8, 7),
+    ("initiative", "Initiative", 8, 0, 4, 17),
+    ("reference", "Checks and DCs", 0, 7, 4, 10),
+    ("scratch", "Scratch note", 4, 7, 4, 10),
+    ("reference", "Combat", 0, 17, 4, 12),
+    ("reference", None, 4, 17, 4, 12),
+    ("reference", None, 8, 17, 4, 12),
+    ("reference", "Dying and Recovery", 0, 29, 4, 10),
+    ("reference", "Starfinder", 4, 29, 4, 10),
+    ("reference", "Skills and Downtime", 8, 29, 4, 19),
+    ("reference", "Subsystems", 0, 39, 4, 12),
+    ("reference", "Senses and Exploration", 4, 39, 4, 8),
+    ("reference", "Building Encounters", 0, 51, 4, 10),
 ]
 
 #: SPEC-0006 REQ "Party Panel": label, value, max, style, in this order.
