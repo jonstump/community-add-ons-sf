@@ -66,7 +66,7 @@ ALIEN_CORE = "Starfinder Alien Core"
 #: The conditions page, written as the two `Conditions X–Y` panels.
 CONDITIONS = "Conditions"
 
-#: The other owned panels, in board order: untabbed panels hold one section
+#: The other owned panels, in the page list's order: untabbed panels hold one section
 #: joining their pages, tabbed panels one section per page.
 # Governing: SPEC-0006 REQ "Reference Panels"
 PANELS = {
