@@ -75,8 +75,8 @@ deities, the Drift - as Reserved Material. So the pack carries rules text only:
 - Gear often has no rule prose beyond `Upgrades: 1`, so an item is left out for
   being colour alone only when a dropped sentence had rule words in it. The Laser
   Pistol loses "the most popular sidearm in the Pact Worlds" and keeps its stats.
-  Aeon Rifle and Shooting Starknife lose a colour sentence that only looks like a rule; the
-  converter lists those by name.
+  Aeon Rifle, Defrex Hide and Shooting Starknife lose a colour sentence
+  that only looks like a rule; the converter lists those by name.
 
 Left out by name (a name matching a reserved term):
 

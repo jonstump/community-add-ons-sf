@@ -105,9 +105,33 @@ def test_pathfinder_terms_do_not_include_starfinders():
     # the first of two clauses
     ("You gain Azlanti as a bonus language, and you can select ancestry feats from the human ancestry.",
      "You can select ancestry feats from the human ancestry."),
+    # where a maker is from
+    ("This spell was composed by pahtra battle singers of Pulonis to amplify a song into a "
+     "wave that deals 4d10 sonic damage.",
+     "This spell was composed by pahtra battle singers to amplify a song into a wave that "
+     "deals 4d10 sonic damage."),
 ])
 def test_only_the_phrase_naming_the_setting_goes(sf2e, before, after):
     assert sf2e.scrub(before) == after
+
+
+@pytest.mark.parametrize("text", [
+    "the hide of a beast native to Vesk-2", "their Pact World allies", "the Pact Worlds",
+    "breathe safely on Eox.", "Eoxian heads of state", "Lissala's symbol", "a Lissalan barrier",
+    "the world of Shimrinsara", "Triaxan space worms", "Vindicators of Calistra",
+    "Devourer cultists", "the Aeon Guard", "all over Near Space", "weapons in the Vast",
+    "The Vast is wide.", "Forgeworks Innovations' technology", "characters such as Zo!",
+    "singers of Pulonis",
+])
+def test_the_names_found_in_gear_are_reserved(sf2e, text):
+    assert sf2e.search(text)
+
+
+@pytest.mark.parametrize("text", [
+    "vesk", "a vast hall", "near space for one more", "an aeon stone", "Zoomies", "Zo is short",
+])
+def test_words_close_to_those_names_are_not_reserved(sf2e, text):
+    assert not sf2e.search(text)
 
 
 def test_a_rule_that_cannot_be_cleaned_leaves_the_entry_out(sf2e):

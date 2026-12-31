@@ -13,7 +13,7 @@ types itself (see [A pack's own content types](#a-packs-own-content-types)).
 | [`draw-steel-core`](draw-steel-core/) | `draw-steel` | Draw Steel Creator License | 1660 |
 | [`pf2e-player-core`](pf2e-player-core/) | `pathfinder-2e` | ORC | 1606 |
 | [`sf2e-player-core`](sf2e-player-core/) | `starfinder-2e` | ORC | 1330 |
-| [`sf2e-tech-core`](sf2e-tech-core/) | `starfinder-2e` | ORC | 961 |
+| [`sf2e-tech-core`](sf2e-tech-core/) | `starfinder-2e` | ORC | 956 |
 
 ## How a pack reaches a table
 

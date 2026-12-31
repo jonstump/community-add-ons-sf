@@ -97,6 +97,8 @@ SYSTEMS = {
         "colour_sentences": {
             "Aeon Rifle": "A mainstay of the",
             "Aeon Storm": "This submachine gun is a favored weapon",
+            "Carvesong": "Chiseled from sacred bark",
+            "Defrex Hide": "Made from the hide",
             "Shooting Starknife": "This traditional star-shaped blade design",
             "Stormbreaker Armor": "Originally developed to protect",
         },
@@ -566,6 +568,9 @@ class Reserved:
         # the target ...", "An ally who worships Pharasma, the target ...") stays.
         self._opening_phrase = re.compile(
             r"^(?:A|An)\s(?:[A-Za-z-]+\s){1,2}of\s[^,\d]*?" + t + r"[^,\d]*,\s+(?=the\b)")
+        # "This spell was composed by pahtra battle singers of Pulonis to amplify ...":
+        # where a maker is from goes, and the maker stays.
+        self._maker_home = re.compile(r"(\bcomposed by (?:[a-z-]+\s){1,4}?)of\s" + t + r"\s+")
 
     def search(self, value: str) -> re.Match | None:
         return self.pattern.search(value)
@@ -579,6 +584,7 @@ class Reserved:
             if opening.search(fixed):
                 fixed = opening.sub("", fixed, count=1)
                 fixed = fixed[:1].upper() + fixed[1:]
+        fixed = self._maker_home.sub(r"\1", fixed)
         for phrase in self._phrases:
             if not self.search(fixed):
                 break

@@ -152,26 +152,6 @@
   "description": "Activate [one action] (manipulate)\n\nThis bright pink serum is coveted by new recruits in militaries and mercenary companies alike. For the next hour after using this serum, you gain a +2 item bonus to Will saving throws or +3 to Will saving throws against fear effects."
  },
  {
-  "_id": "aeon-guard-battle-dress",
-  "name": "Aeon Guard Battle Dress",
-  "level": 9,
-  "price": "6,500 credits",
-  "bulk": "L",
-  "traits": "Aeon, Comfort, Tech, Weaponized",
-  "rarity": "Common",
-  "usage": "",
-  "category": "Armor",
-  "ac_bonus": 3,
-  "dex_cap": 2,
-  "check_penalty": -2,
-  "speed_penalty": -5,
-  "armor_category": "Medium",
-  "armor_group": "Ceramic",
-  "strength_req": 2,
-  "grade": "Advanced",
-  "description": "Upgrades: 0\n\nThe mainstay of the Aeon Guard is solid armor that provides a fair amount of mobility for the wearer. The Aeon Guard believes in being armed and armored at all times and stresses a certain amount of flexibility in how their gear operates so soldiers can adapt to any situation."
- },
- {
   "_id": "aeon-stone-containing",
   "name": "Aeon Stone (Containing)",
   "level": 12,
@@ -1004,7 +984,7 @@
   "armor_group": "Composite",
   "strength_req": 3,
   "grade": "Commercial",
-  "description": "Upgrades: 0\n\nThis menacing skeletal armor is adorned with a drapery of hanging wires and biotech mesh, and usually features a stylish cape. For generations, Eoxian heads of state and bone sages have worn bonecowl armor to inject some drama and theater to political gatherings while protecting themselves from assassins."
+  "description": "Upgrades: 0\n\nThis menacing skeletal armor is adorned with a drapery of hanging wires and biotech mesh, and usually features a stylish cape."
  },
  {
   "_id": "boom-ripple-commercial",
@@ -1070,7 +1050,7 @@
   "armor_group": "Plate",
   "strength_req": 1,
   "grade": "Commercial",
-  "description": "Upgrades: 0\n\nOriginating from the distant world of Shimrinsara, carapace armor is grown, not built, and remains alive while attached to an owner. After a short period of acclimation, during which it grows to cover the body, the armor perfectly matches the wearer's movements and provides environmental protection. The living carapace is self-sustaining, surviving on dead skin cells and body fluids without harming the wearer."
+  "description": "Upgrades: 0\n\nAfter a short period of acclimation, during which it grows to cover the body, the armor perfectly matches the wearer's movements and provides environmental protection. The living carapace is self-sustaining, surviving on dead skin cells and body fluids without harming the wearer."
  },
  {
   "_id": "carvesong",
@@ -1089,7 +1069,7 @@
   "armor_category": "Light",
   "armor_group": "Composite",
   "grade": "Advanced",
-  "description": "Upgrades: 1\n\nChiseled from sacred bark gathered from Vesk-3's remaining jungles, this armor surrounds the wearer with a magical magnetic field that ensures their survival in extreme environments. Rumors suggest that pahtra sorcerers who wear this armor can enhance their spells by channeling their planet's magnetic melodies through the runic carvings along the wooden plates."
+  "description": "Upgrades: 1\n\nRumors suggest that pahtra sorcerers who wear this armor can enhance their spells by channeling their planet's magnetic melodies through the runic carvings along the wooden plates."
  },
  {
   "_id": "charmed-smile",
@@ -2883,7 +2863,7 @@
   "capacity": 10,
   "expend": 5,
   "grade": "Advanced",
-  "description": "Upgrades: 1\n\nThe study of Triaxan space worms in cryo-anesthesia research led to first frostmaw, an armored, toothy tube that can be wielded as a weapon. A frostmaw can't be reloaded, but the liquid inside regenerates at a rate of 1 projectile every round. These weapons are living creatures that can be directed by telepathic wielders. Unlike most area weapons, a frostmaw can be used to make ranged Strikes, expending a single projectile with a range increment of 15 feet."
+  "description": "Upgrades: 1\n\nA frostmaw can't be reloaded, but the liquid inside regenerates at a rate of 1 projectile every round. These weapons are living creatures that can be directed by telepathic wielders. Unlike most area weapons, a frostmaw can be used to make ranged Strikes, expending a single projectile with a range increment of 15 feet."
  },
  {
   "_id": "frytech-rifle",
@@ -3965,58 +3945,7 @@
   "reload": "1",
   "expend": 5,
   "grade": "Commercial",
-  "description": "Upgrades: 1\n\nCompact and power hungry, the spinning barrels of this merciless weapon spray the battlefield with a corrosive storm of liquifying energy. Known to be a weapon capable of great collateral damage, it's discerningly popular among unscrupulous mercenaries and Devourer cultists."
- },
- {
-  "_id": "lissalan-barrier-superior",
-  "name": "Lissalan Barrier (Superior)",
-  "level": 11,
-  "price": "9,350 credits",
-  "bulk": "1",
-  "traits": "Battlement, Blocking Mental, Fortifying Mental, Magical",
-  "rarity": "Common",
-  "usage": "",
-  "category": "Shield",
-  "ac_bonus": 2,
-  "speed_penalty": 0,
-  "hardness": 5,
-  "hit_points": 66,
-  "broken_threshold": 33,
-  "description": "This shield (+2 AC, Hardness 5, HP 66, BT 33) prominently features Lissala's religious symbol. When a spell gem attached to the Lissalan barrier's weapon component is activated to Cast a Spell, the shield regains Hit Points equal to twice the spell's rank.\n\nThe included weapon can have both a single aeon stone and a single spell gem attached to it at once."
- },
- {
-  "_id": "lissalan-barrier-tactical",
-  "name": "Lissalan Barrier (Tactical)",
-  "level": 5,
-  "price": "1,100 credits",
-  "bulk": "1",
-  "traits": "Battlement, Blocking Mental, Fortifying Mental, Magical",
-  "rarity": "Common",
-  "usage": "",
-  "category": "Shield",
-  "ac_bonus": 2,
-  "speed_penalty": 0,
-  "hardness": 6,
-  "hit_points": 48,
-  "broken_threshold": 24,
-  "description": "This shield (+2 AC, Hardness 6, HP 48, BT 24) prominently features Lissala's religious symbol. When a spell gem attached to the Lissalan barrier's weapon component is activated to Cast a Spell, the shield regains Hit Points equal to twice the spell's rank."
- },
- {
-  "_id": "lissalan-barrier-ultimate",
-  "name": "Lissalan Barrier (Ultimate)",
-  "level": 18,
-  "price": "80,350 credits",
-  "bulk": "1",
-  "traits": "Battlement, Blocking Mental, Fortifying Mental, Magical",
-  "rarity": "Common",
-  "usage": "",
-  "category": "Shield",
-  "ac_bonus": 2,
-  "speed_penalty": 0,
-  "hardness": 9,
-  "hit_points": 102,
-  "broken_threshold": 51,
-  "description": "This shield (+2 AC, Hardness 9, HP 102, BT 51) prominently features Lissala's religious symbol. When a spell gem attached to the Lissalan barrier's weapon component is activated to Cast a Spell, the shield regains Hit Points equal to twice the spell's rank.\n\nThe included weapon can have both a single aeon stone and up to seven spell gems attached to it at once."
+  "description": "Upgrades: 1\n\nCompact and power hungry, the spinning barrels of this merciless weapon spray the battlefield with a corrosive storm of liquifying energy. Known to be a weapon capable of great collateral damage, it's discerningly popular among unscrupulous mercenaries."
  },
  {
   "_id": "living-ink-tattoo",
@@ -4695,19 +4624,7 @@
   "rarity": "Common",
   "usage": "Implanted",
   "category": "Equipment",
-  "description": "Spongy black webbing radiates from this grayish purple mass of necrotized flesh that pulses when exposed to air. Specially grown in vats from waste produced in the necrograft manufacturing process, necrolungs allow living creatures to breathe efficiently and safely on Eox. You can breathe in any toxic atmosphere for up to 24 hours without taking damage, and you gain a +2 status bonus to saves against inhaled diseases and poisons.\n\nInstalling or removing a necrolung takes only 1 minute and requires no skill checks as it slithers down your throat and integrates into your respiratory system. Unlike a commercial necrolung, this augmentation does count toward your implant limit."
- },
- {
-  "_id": "necrolung-commercial",
-  "name": "Necrolung (Commercial)",
-  "level": 0,
-  "price": "25 credits",
-  "bulk": "—",
-  "traits": "Necrograft",
-  "rarity": "Common",
-  "usage": "Implanted",
-  "category": "Equipment",
-  "description": "Spongy black webbing radiates from this grayish purple mass of necrotized flesh that pulses when exposed to air. Specially grown in vats from waste produced in the necrograft manufacturing process, necrolungs allow living creatures to breathe efficiently and safely on Eox. You can breathe the specific toxins in Eox's atmosphere for up to 24 hours before you begin taking damage, after which you must flush the lung in a clean atmosphere.\n\nInstalling or removing a necrolung takes only 1 minute and requires no skill checks as it slithers down your throat and integrates into your respiratory system. This augmentation doesn't count toward your implant limit."
+  "description": "Spongy black webbing radiates from this grayish purple mass of necrotized flesh that pulses when exposed to air. You can breathe in any toxic atmosphere for up to 24 hours without taking damage, and you gain a +2 status bonus to saves against inhaled diseases and poisons.\n\nInstalling or removing a necrolung takes only 1 minute and requires no skill checks as it slithers down your throat and integrates into your respiratory system. Unlike a commercial necrolung, this augmentation does count toward your implant limit."
  },
  {
   "_id": "necrolung-tactical",
@@ -4719,7 +4636,7 @@
   "rarity": "Common",
   "usage": "Implanted",
   "category": "Equipment",
-  "description": "Spongy black webbing radiates from this grayish purple mass of necrotized flesh that pulses when exposed to air. Specially grown in vats from waste produced in the necrograft manufacturing process, necrolungs allow living creatures to breathe efficiently and safely on Eox. You can breathe in any toxic atmosphere for up to 24 hours without taking damage, and you gain a +1 status bonus to saves against inhaled diseases and poisons.\n\nInstalling or removing a necrolung takes only 1 minute and requires no skill checks as it slithers down your throat and integrates into your respiratory system. Unlike a commercial necrolung, this augmentation does count toward your implant limit."
+  "description": "Spongy black webbing radiates from this grayish purple mass of necrotized flesh that pulses when exposed to air. You can breathe in any toxic atmosphere for up to 24 hours without taking damage, and you gain a +1 status bonus to saves against inhaled diseases and poisons.\n\nInstalling or removing a necrolung takes only 1 minute and requires no skill checks as it slithers down your throat and integrates into your respiratory system. Unlike a commercial necrolung, this augmentation does count toward your implant limit."
  },
  {
   "_id": "necrotic-infusion-commercial",
@@ -6475,7 +6392,7 @@
   "rarity": "Common",
   "usage": "Installed in armor",
   "category": "Equipment",
-  "description": "This synthetic biomesh is installed beneath your armor, replacing its fabric substrate with a form-fitting material reminiscent of necrotic tissue. The mesh was designed for joint missions between the Eoxian military and their Pact World allies. If you have the void healing ability, allied creatures can choose to treat you as living or undead when using vitality effects, and you can be healed by healing vitality effects. You're still damaged by vitality damage."
+  "description": "This synthetic biomesh is installed beneath your armor, replacing its fabric substrate with a form-fitting material reminiscent of necrotic tissue. If you have the void healing ability, allied creatures can choose to treat you as living or undead when using vitality effects, and you can be healed by healing vitality effects. You're still damaged by vitality damage."
  },
  {
   "_id": "voltaic-rifle",
@@ -6518,7 +6435,7 @@
   "capacity": 6,
   "expend": 1,
   "grade": "Commercial",
-  "description": "Upgrades: 1\n\nFavored by Vindicators of Calistra, this pistol's glass darts leave behind glass shards usually coated with poisons."
+  "description": "Upgrades: 1"
  },
  {
   "_id": "watchful-timepiece",
@@ -6548,6 +6465,6 @@
   "rarity": "Common",
   "usage": "Installed in armor",
   "category": "Equipment",
-  "description": "Chefs all over Near Space swear by Forgeworks Innovations' patented ZeroEdge technology to sharpen their knives without having to slow down the kitchen.\n\nActivate—Sharpen [one action] (manipulate)\n\nFrequency once per hour\n\nRequirements You're wielding a melee weapon that deals slashing damage and does not have the deadly trait\n\nEffect The required weapon gains the deadly d6 trait until the start of your next turn. The weapon becomes immune to the zero edge blade sharpener for 24 hours."
+  "description": "Activate—Sharpen [one action] (manipulate)\n\nFrequency once per hour\n\nRequirements You're wielding a melee weapon that deals slashing damage and does not have the deadly trait\n\nEffect The required weapon gains the deadly d6 trait until the start of your next turn. The weapon becomes immune to the zero edge blade sharpener for 24 hours."
  }
 ]

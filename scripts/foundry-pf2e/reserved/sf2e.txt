@@ -11,7 +11,7 @@
 # One term per line; # lines and blanks are ignored.
 Drift\w*
 Swarm
-Pact Worlds
+Pact Worlds?
 Pact System
 # the artefact at the heart of Absalom Station (Absalom is in pf2e.txt)
 Starstone
@@ -52,3 +52,20 @@ Tashtari\w*
 # Tech Core's gear)
 Daimalko
 Kyokor\w*
+# planets, regions, peoples, deities, organisations and a celebrity named in the
+# two books' gear. "Calistra" is Foundry's spelling; pf2e.txt has Calistria. "Zo!"
+# is matched up to its "!", since a term must end at a word boundary.
+Vesk-\d
+Eox\w*
+Lissala\w*
+Shimrinsara
+Triax\w*
+Calistra
+Devourer
+Aeon Guard
+Near Space
+[Tt]he Vast
+Forgeworks Innovations
+Zo(?=!)
+# the pahtra homeworld, named in one Mystic spell
+Pulonis

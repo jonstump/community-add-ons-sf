@@ -252,7 +252,7 @@
   "targets": "",
   "defense": "Will",
   "duration": "",
-  "description": "This spell was composed by pahtra battle singers of Pulonis to amplify a dissonant song into a deadly wave that deals 4d10 sonic damage. Each creature must attempt a Will save.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes half damage.\n\nFailure The creature takes full damage and is Deafened for 1 round.\n\nCritical Failure The creature takes double damage, is deafened for 1 minute, and becomes Stunned 1.\n\nHeightened (+1) The damage increases by 1d10."
+  "description": "This spell was composed by pahtra battle singers to amplify a dissonant song into a deadly wave that deals 4d10 sonic damage. Each creature must attempt a Will save.\n\nCritical Success The creature is unaffected.\n\nSuccess The creature takes half damage.\n\nFailure The creature takes full damage and is Deafened for 1 round.\n\nCritical Failure The creature takes double damage, is deafened for 1 minute, and becomes Stunned 1.\n\nHeightened (+1) The damage increases by 1d10."
  },
  {
   "_id": "binding-circle",

@@ -1414,7 +1414,7 @@
   "armor_group": "Leather",
   "strength_req": 2,
   "grade": "Commercial",
-  "description": "Upgrades: 1\n\nMade from the hide of a ferocious mammal native to Vesk-2, this medium armor is especially popular among vesk. Tanned slabs of the creature's thick hide are stitched together with metal wires, and the joints are reinforced with metal studs or scales."
+  "description": "Upgrades: 1\n\nTanned slabs of the creature's thick hide are stitched together with metal wires, and the joints are reinforced with metal studs or scales."
  },
  {
   "_id": "dermal-plating-advanced",
@@ -4562,7 +4562,7 @@
   "rarity": "Common",
   "usage": "",
   "category": "Equipment",
-  "description": "These miniatures come in many shapes, often resembling a programmer's personal avatar or popular media character, such as Captain Concierge or Zo!. The plush helps organize your thoughts; you gain a +3 item bonus to Computers checks.\n\nActivate—Secret Password [two actions] (auditory)\n\nEffect You whisper a secret passcode known only to yourself and your programmer's plushie, securing a computer, container, door, or lock from intrusion as a 7th-rank Lock with a DC of 35. Any creature can bypass this lock using the passcode while touching the target with the programmer's plushie."
+  "description": "The plush helps organize your thoughts; you gain a +3 item bonus to Computers checks.\n\nActivate—Secret Password [two actions] (auditory)\n\nEffect You whisper a secret passcode known only to yourself and your programmer's plushie, securing a computer, container, door, or lock from intrusion as a 7th-rank Lock with a DC of 35. Any creature can bypass this lock using the passcode while touching the target with the programmer's plushie."
  },
  {
   "_id": "programmers-plushie-commercial",
@@ -4574,7 +4574,7 @@
   "rarity": "Common",
   "usage": "",
   "category": "Equipment",
-  "description": "These miniatures come in many shapes, often resembling a programmer's personal avatar or popular media character, such as Captain Concierge or Zo!. The plush helps organize your thoughts; you gain a +1 item bonus to Computers checks.\n\nActivate—Secret Password [two actions] (auditory)\n\nEffect You whisper a secret passcode known only to yourself and your programmer's plushie, securing a computer, container, door, or lock from intrusion as a 1st-rank Lock with a DC of 18. Any creature can bypass this lock using the passcode while touching the target with the programmer's plushie."
+  "description": "The plush helps organize your thoughts; you gain a +1 item bonus to Computers checks.\n\nActivate—Secret Password [two actions] (auditory)\n\nEffect You whisper a secret passcode known only to yourself and your programmer's plushie, securing a computer, container, door, or lock from intrusion as a 1st-rank Lock with a DC of 18. Any creature can bypass this lock using the passcode while touching the target with the programmer's plushie."
  },
  {
   "_id": "programmers-plushie-tactical",
@@ -4586,7 +4586,7 @@
   "rarity": "Common",
   "usage": "",
   "category": "Equipment",
-  "description": "These miniatures come in many shapes, often resembling a programmer's personal avatar or popular media character, such as Captain Concierge or Zo!. The plush helps organize your thoughts; you gain a +2 item bonus to Computers checks.\n\nActivate—Secret Password [two actions] (auditory)\n\nEffect You whisper a secret passcode known only to yourself and your programmer's plushie, securing a computer, container, door, or lock from intrusion as a 3rd-rank Lock with a DC of 25. Any creature can bypass this lock using the passcode while touching the target with the programmer's plushie."
+  "description": "The plush helps organize your thoughts; you gain a +2 item bonus to Computers checks.\n\nActivate—Secret Password [two actions] (auditory)\n\nEffect You whisper a secret passcode known only to yourself and your programmer's plushie, securing a computer, container, door, or lock from intrusion as a 3rd-rank Lock with a DC of 25. Any creature can bypass this lock using the passcode while touching the target with the programmer's plushie."
  },
  {
   "_id": "projectile-ammo",
@@ -5073,7 +5073,7 @@
   "capacity": 1,
   "expend": 1,
   "grade": "Commercial",
-  "description": "Upgrades: 1\n\nThis single-shot sniper rifle is one of the most popular weapons in the Vast thanks to its stability and reliability with minimal upkeep."
+  "description": "Upgrades: 1"
  },
  {
   "_id": "semi-auto-pistol",
